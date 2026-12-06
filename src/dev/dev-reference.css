@@ -110,6 +110,7 @@
 }
 
 .dev-space-bar {
+  max-inline-size: 100%;
   height: var(--space-4);
   background-color: var(--ieee-blue);
   border-radius: var(--radius-xs);

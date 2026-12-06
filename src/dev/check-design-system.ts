@@ -11,6 +11,11 @@ export async function checkDesignSystem() {
     return element
   }
 
+  expect(
+    document.activeElement?.matches(':focus-visible') === true,
+    'Establish keyboard focus with Tab on the page before running this check',
+  )
+
   const navy = '#surface-regression'
   const light = `${navy} .ds-content-panel[data-surface="muted"]`
   const innerNavy = `${light} .ds-content-panel[data-surface="navy"]`
@@ -26,7 +31,15 @@ export async function checkDesignSystem() {
     const control = find(`${scope} ${scope === navy ? 'a' : 'button'}`)
     control.focus({ preventScroll: true })
     expect(document.activeElement === control, `${scope}: focus target`)
-    expect(getComputedStyle(control).outlineColor === `rgb(${ring})`, `${scope}: focus ring`)
+    expect(control.matches(':focus-visible'), `${scope}: keyboard focus is visible`)
+    const outline = getComputedStyle(control)
+    expect(
+      outline.outlineColor === `rgb(${ring})` &&
+        outline.outlineStyle === 'solid' &&
+        outline.outlineWidth === '2px' &&
+        outline.outlineOffset === '3px',
+      `${scope}: focus ring color, style, width and offset`,
+    )
   }
   const narrow = matchMedia('(max-width: 768px)').matches
   for (const [scope, top, bottom] of [
@@ -42,7 +55,11 @@ export async function checkDesignSystem() {
   expect(getComputedStyle(section).clipPath === 'none', 'section is not clipped')
   expect(getComputedStyle(find(`${navy} > .ds-section__bg`)).clipPath.startsWith('polygon'), 'only background is clipped')
   expect(Math.abs(line.top - section.getBoundingClientRect().top + 36) < 1 && line.height === 72, 'divider straddles boundary')
-  expect(document.documentElement.scrollWidth <= window.innerWidth, 'page reflows without horizontal scrolling')
+  const { scrollWidth, clientWidth } = document.documentElement
+  expect(
+    scrollWidth <= clientWidth,
+    `page reflows without horizontal scrolling (scrollWidth=${scrollWidth}, clientWidth=${clientWidth})`,
+  )
 
   const first = find('[role="tab"]')
   first.focus({ preventScroll: true })
