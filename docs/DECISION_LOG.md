@@ -1,67 +1,81 @@
 # IEEE UR-CST Student Branch — Engineering Decision Log (`ADR`)
 
-**Maintained By:** Engineering Team  
-**Last Updated:** 2026-12-06 (`Phase 0`)
+**Maintained By:** Gemini Carbon (Implementation) · GPT (Independent Review) · Gilbert (Decision Authority)  
+**Last Updated:** 2026-12-06 (`Phase 0 Remediation`)
 
 ---
 
-## ADR-001: Retain React 19 + TypeScript 6 + Vite 8 + Native CSS Custom Properties
-- **Date:** 2026-12-06
-- **Status:** Proposed (Pending Phase 1 Review)
-- **Context:** The existing workspace uses `react@^19.2.8`, `typescript@~6.0.2`, `vite@^8.3.0`, and native CSS without Tailwind or UI component libraries.
-- **Decision:** Keep the existing core stack and build the IEEE Design System using structured native CSS modules/files (`tokens.css`, `base.css`, `layout.css`, `components.css`). Add only `react-router-dom` (or `react-router`) as the single new runtime dependency for real URL routing.
-- **Consequences:** Zero framework churn, minimal JS bundle size, exact control over IEEE's `45°` clip-path chamfers, `1px` cyan architectural lines, and `1.5fr 1fr 1fr` editorial grids, and full compliance with Section 3 & Section 12 (*"Avoid unnecessary dependencies"*).
+## ADR-001: Retain React 19 + TypeScript 6 + Vite 8 + Native CSS Custom Properties (Zero Global Store)
+- **Owner:** Gilbert (Approval) / Gemini Carbon (Execution)
+- **Approval State:** **Endorsed in Independent Review (`IR-10`) — Pending Gilbert Phase 1 Sign-Off**
+- **Evidence:** `package.json` (`react@19.3.0`, `typescript@6.0.3`, `vite@8.3.0`), `docs/INDEPENDENT_REVIEW.md` line 10 (*"Retaining React, TypeScript, Vite and native CSS is sound"*).
+- **Decision:** Keep the existing core framework and styling model (`tokens.css`, `base.css`, `layout.css`, `components.css`). Use local React state for UI controls (menu, search, tabs, hero switcher, form) and plain TypeScript modules (`src/data/`) for shared navigation/records without adding Tailwind, UI kits, or Redux/Zustand.
 
 ---
 
-## ADR-002: Replace Hash-Based CSS Visibility Toggling with `react-router-dom` + Legacy Hash Redirects
-- **Date:** 2026-12-06
-- **Status:** Proposed
-- **Context:** `src/App.css` lines 90–95 attempt to simulate multi-page navigation by hiding sections with `display: none` based on `window.location.hash`, causing `#events` to hide Events, `#updates` to hide Updates, and `#contact` to render a blank page (`BUG-01`, `BUG-02`), while rendering duplicate `<h1>` elements in the DOM (`BUG-03`).
-- **Decision:** Migrate to true route-based rendering (`/`, `/about`, `/leadership`, `/membership`, `/events`, `/events/:slug`, `/news`, `/news/:slug`, `/projects`, `/projects/:slug`, `/communities`, `/opportunities`, `/resources`, `/gallery`, `/partners`, `/contact`, `/search`, `/privacy`, `/terms`) using `BrowserRouter` and `React.lazy()`, paired with a `useLegacyHashRedirect` hook so old `#about`, `#team`, `#events`, `#updates`, and `#contact` URLs redirect cleanly.
-- **Consequences:** Proper browser history, per-page SEO metadata/canonicals, single `<h1>` per page, natural DOM focus order, and complete elimination of `BUG-01`–`BUG-03`.
+## ADR-002: Simplified 4-Category Information Architecture, Content-Gated Routes & Host Rewrites
+- **Owner:** Gilbert (Approval) / Gemini Carbon (Execution)
+- **Approval State:** **Remediated per Brief §6 & `IR-01`/`IR-10` — Pending Gate Review**
+- **Evidence:** `src/App.css:90–95` broken hash selectors; `docs/INDEPENDENT_REVIEW.md` (`IR-01`, `IR-10`).
+- **Decision:**
+  1. Organize initial navigation around **four top-level categories**: *About IEEE UR-CST* (`About us`, `Leadership`, `Technical communities`), *Activities* (`Events`, `News and updates`, `Gallery`), *Innovation* (`Student projects`, `Research`, `Opportunities`), and *Get involved* (`Membership`, `Resources`, `Contact us`), plus `/`, `/search`, `/privacy`, `/terms`, and a `404` fallback.
+  2. Defer `/partners` and gate `:slug` detail routes (`/events/:slug`, `/news/:slug`, `/projects/:slug`) strictly on verified full-content records with unique non-null slugs—zero empty placeholder pages.
+  3. Map legacy hashes (`#home`, `#about`, `#team`, `#events`, `#updates`, `#contact`) via `replace` redirects in Phase 2, match DOM and visual order, manage route `<title>` and `<main>` focus, and ship static host SPA rewrite rules (`_redirects` / `vercel.json`).
 
 ---
 
-## ADR-003: Adopt `Open Sans` (`300`, `400`, `600`, `700`, `italic`) as Sole Primary Typeface
-- **Date:** 2026-12-06
-- **Status:** Proposed
-- **Context:** Official IEEE Brand Experience digital standards designate `Open Sans` as the preferred web typeface, and visual glyph analysis of the 11 reference screenshots confirms lightweight (`300`) `Open Sans` display headings paired with `400`/`700` body and UI labels. The current prototype's `Space Grotesk` (`-0.075em` tracking) and `DM Sans` create an uncharacteristic startup aesthetic.
-- **Decision:** Load `Open Sans` (`300`, `300i`, `400`, `400i`, `600`, `700`) via `<link rel="preconnect">` + non-blocking stylesheet in `index.html`, replacing the render-blocking `@import` in `src/App.css`.
-- **Consequences:** Immediate visual alignment with `ieee.org` and `ieee.org/membership/join`, improved First Contentful Paint (no CSS→Font waterfall), and cohesive institutional typography.
+## ADR-003: Propose `Open Sans` (`300`, `400`, `600`, `700`, `italic`) as Provisional Web Typeface
+- **Owner:** Gilbert (Visual Specimen Approval)
+- **Approval State:** **Provisional (`[PROPOSED-TOKEN]`) — Demonstrated in `specimen/index.html`**
+- **Evidence:** Reference Captures 1–7; `docs/INDEPENDENT_REVIEW.md` line 44 (*"Open Sans is a plausible design choice for the light editorial look. Screenshot glyphs alone cannot establish the exact font or prove it is mandated for branch identifiers."*).
+- **Decision:** Treat `Open Sans` (loaded via non-blocking `<link rel="preconnect">`) as a **proposed design decision** for editorial headings and UI copy (not claimed as a screenshot-proven official CSS mandate), submitted for visual sign-off via [`specimen/index.html`](../specimen/index.html).
 
 ---
 
-## ADR-004: IEEE Brand-Compliant Student Branch Lockup & Favicon Optimization
-- **Date:** 2026-12-06
-- **Status:** Proposed
-- **Context:** `src/GALLERY/logo.PNG` is an `861.1 KB` (`1774×887`) RGB PNG with an opaque white background and wide padding, causing it to appear as a small white box on the dark translucent header and forcing an `881.81 kB` download for `<link rel="icon">`. Meanwhile, the Branch's physical roll-up banners in `START4.jpg` and `TECHX2.jpg` show the standard IEEE Master Brand + UR Student Branch lockup.
-- **Decision:** Preserve `src/GALLERY/logo.PNG` on disk (no asset deletion), create a clean, transparent/vector-crisp IEEE UR-CST Student Branch lockup component honoring official IEEE `#00629B` (on white) and `#FFFFFF` (on dark hero) color rules without redrawing or distorting the IEEE emblem, and generate a lightweight (`<5 KB`) favicon.
-- **Consequences:** Eliminates `880 KB` of wasted initial page weight and matches `ieee.org`'s transparent-over-hero → blue-on-white sticky header transition (`#02` → `#04`).
+## ADR-004: Working Live-Text Identity & Official Lockup Provenance Gate
+- **Owner:** Gilbert & UR-CST / IEEE Branch Leadership
+- **Approval State:** **Interim Live-Text Rule Active (`IR-03`) — Official Graphic Lockup Pending**
+- **Evidence:** `src/GALLERY/logo.PNG` (`861.1 KB` opaque white PNG combining UR seal + text without documented permission); [IEEE Identity Guidelines p. 26](https://enotice.vtools.ieee.org/attachments/download/26853#page=26).
+- **Decision:**
+  1. Use proposed working display strings: **`IEEE University of Rwanda — College of Science and Technology Student Branch`** (full) and **`IEEE UR-CST Student Branch`** (short).
+  2. Never modify, redraw, or synthesize an unofficial IEEE kite logo, and do not assume `logo.PNG` is approved. Render the branch identity as clean **live HTML text** (`#FFFFFF` over dark hero, `#00629B` on white surfaces) paired with a lightweight (`<5 KB`) neutral favicon until Gilbert provides the official IEEE Student Branch master lockup and any required University of Rwanda seal permission.
 
 ---
 
-## ADR-005: Quarantine Stock & Watermarked Leadership Images; Never Fabricate Officer Names
-- **Date:** 2026-12-06
-- **Status:** Proposed
-- **Context:** Visual inspection of `src/team profile/` revealed that `secretary.jpeg` is a generic 3D robot graphic, `treasurer (2).jpeg` is a **Vecteezy-watermarked** AI cyborg stock photo, `vice chairman.png` resembles an official Rwandan government portrait requiring verification, and `src/App.tsx` omits all officer names.
-- **Decision:** Keep files untouched on disk until deletion/replacement is authorized, exclude `secretary.jpeg` and `treasurer (2).jpeg` (and hold `vice chairman.png` pending confirmation) from UI imports, render a dignified institutional monogram/silhouette placeholder for pending portraits, and display verified role titles without inventing names or academic credentials.
-- **Consequences:** Full compliance with Section 5, Section 6.09, and Section 15 (*"Never invent names, qualifications, or positions"*; *"Avoid... Placeholder leadership information. Unrelated stock photographs"*).
+## ADR-005: Quarantine Robot/Watermarked Portraits & Enforce Dignified Neutral Placeholders
+- **Owner:** Gilbert (Officer Verification & Consents) / Gemini Carbon (Enforcement)
+- **Approval State:** **Mandatory Governance Rule (`IR-03`, Brief §7)**
+- **Evidence:** `src/team profile/secretary.jpeg` (robot graphic), `treasurer (2).jpeg` (Vecteezy-watermarked cyborg), `vice chairman.png` (unverified national flag portrait), missing officer names in `src/App.tsx:34–41`.
+- **Decision:** Preserve all original files untouched on disk, exclude `secretary.jpeg`, `treasurer (2).jpeg`, and unverified portraits from public rendering, never invent officer names/bios, and display uniform neutral SVG silhouette placeholders (`Official Portrait Pending`) until verified portraits with consent and officer names are supplied by Gilbert.
 
 ---
 
-## ADR-006: Hybrid Supabase + Verified Static Fallback Data Layer
-- **Date:** 2026-12-06
-- **Status:** Proposed
-- **Context:** `supabase/schema.sql` defines `contact_messages`, `events`, and `updates`, but no `.env` file is present in the workspace (`supabase === null` locally) and `events`/`updates` are currently unused in `src/App.tsx`.
-- **Decision:** Implement typed data services (`eventsService`, `newsService`, `contactService`) that query Supabase when `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are configured, seamlessly falling back to curated, verified UR-CST records in `src/data/` when unconfigured or empty, while keeping all existing tables and RLS policies intact.
-- **Consequences:** Production deployments with Supabase get live dynamic events/news/contact storage, while local previews and fresh environments remain 100% functional and rich with verified branch content.
+## ADR-006: Publication Lifecycle (`draft`/`published`/`archived`) & Explicit 4-State Service Contract
+- **Owner:** Gilbert (DB Authorization) / Gemini Carbon (Phase 5 Implementation)
+- **Approval State:** **Specified in `CONTENT_GOVERNANCE.md` §3 (`IR-05`) — Pending Phase 5 Authorization**
+- **Evidence:** `supabase/schema.sql:36–42` (`using (true)` exposes all rows; zero publish status; nullable slug risk).
+- **Decision:** Require `publication_status` (`draft`, `published`, `archived`) enforced in PostgreSQL RLS (`publication_status = 'published'`) and backfilled non-null unique `slug`s before Phase 5 dynamic reads/detail links go live. Separate `unconfigured` (renders dated static repo archive), `loading`, `populated/empty` (`0` published rows renders an Empty State—never resurrects stale static fixtures!), and `error` states.
 
 ---
 
-## ADR-007: Strict External Handoff for IEEE Account & Membership Registration
-- **Date:** 2026-12-06
-- **Status:** Accepted (Mandatory Constraint)
-- **Context:** Screenshot `#11` shows `ieee.org`'s official `Create an IEEE Account` portal (`Country/Region: Rwanda`), and Section 10 forbids imitating IEEE authentication locally.
-- **Decision:** All official IEEE Membership / Account CTAs (`Join IEEE`, `Join as a Student`, `Renew Membership`) must open official `https://www.ieee.org/membership/...` URLs externally (`rel="noopener noreferrer"`). Local forms (`/contact`) are strictly scoped to UR-CST Student Branch inquiries, event suggestions, and local campus community onboarding.
-- **Consequences:** Zero credential-phishing risk and clear institutional boundary between local UR-CST Student Branch participation and global IEEE membership dues/accounts.
+## ADR-007: External Official IEEE Membership Handoff & Verification
+- **Owner:** Gilbert / Gemini Carbon
+- **Approval State:** **Accepted Mandatory Boundary (`IR-12`)**
+- **Evidence:** `src/App.tsx:43` (`JOIN_LINK`); Screenshot 11 (`Create an IEEE Account`).
+- **Decision:** Never collect IEEE credentials locally. Replace the legacy deep `createwebaccount` URL with canonical `https://www.ieee.org/membership/join` (`rel="noopener noreferrer"`), clearly distinguish local UR-CST Student Branch participation from global IEEE dues/membership, and verify redirect behavior manually in a fresh browser session before release.
+
+---
+
+## ADR-008: Server-Validated, Rate-Limited Contact Handling & Interim Email Fallback
+- **Owner:** Gilbert (Mailbox & Supabase Edge Function Authorization)
+- **Approval State:** **Specified in `CONTENT_GOVERNANCE.md` §4 (`IR-04`) — Pending Phase 5 Staging Verification**
+- **Evidence:** `supabase/schema.sql:1–7, 32–34` (`with check (true)` allows unbounded unvalidated `anon` inserts; client honeypots are bypassable).
+- **Decision:** Do not claim RLS alone secures `contact_messages`. Before enabling live database contact writes, enforce server-side field length/email `CHECK` constraints, route submissions through a rate-limited **Supabase Edge Function** (`REVOKE` direct `anon` `INSERT`/`SELECT` on `contact_messages`), document officer access and 12-month retention, and verify in staging. Until staging verification passes and `ieeeursb@ur.ac.rw` ownership is confirmed, use a transparent confirmed-email/campus contact presentation.
+
+---
+
+## ADR-009: Dedicated Project Git Repository & Standardized Node `22.23.2` Toolchain
+- **Owner:** Gemini Carbon / Gilbert
+- **Approval State:** **Implemented & Verified in Phase 0 Remediation (`IR-09`)**
+- **Evidence:** Parent `/home/gilbert/Documents/Project/.git` left `iee/` untracked; `/usr/bin/node` (`v18.19.1`) failed Vite `8.3.0`; unscoped `oxlint` scanned `node_modules/`.
+- **Decision:** Initialize `/home/gilbert/Documents/Project/iee/.git` with preserved baseline commit `ac0e171` on `main`, conduct remediation on `feat/ieee-redesign`, enforce `node >=22.12.0` (`22.23.2` in `.nvmrc`, `engine-strict=true` in `.npmrc`), and scope `npm run lint` via `.oxlintrc.json` (`oxlint -c .oxlintrc.json src vite.config.ts`).
