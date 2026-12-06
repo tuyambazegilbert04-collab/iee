@@ -102,3 +102,7 @@
 ## Phase 1 remediation implementation decisions
 
 On 2026-12-06 Codex took temporary implementation ownership at Gilbert's direction after Carbon's quota interruption. Retain the nearest-surface token model and clip only the decorative section layer. Keep the design system CSS and Open Sans request in the development reference until the production shell consumes them. The approved specimen is unchanged. A separate reviewer must validate rendered composition and keyboard behavior before Phase 2 authorization. See [the remediation implementation record](PHASE_1_REMEDIATION.md).
+
+## Phase 2 implementation decisions
+
+Gilbert authorized Phase 2 after the independent [Phase 1 final review](PHASE_1_FINAL_REVIEW.md). Adopt React Router v7 in browser data mode for semantic routes, history restoration, and recoverable error views. Keep searchable records static and content-gated until the publication policy is enforced in the backend. Use native modal dialogs for the shared menu and search. Preserve the approved working text identity and the approved specimen. Choose the compatible static host rewrite as the repository default and verify it on the actual host before release. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md).

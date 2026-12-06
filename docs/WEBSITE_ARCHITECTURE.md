@@ -57,7 +57,7 @@ No empty or thin placeholder pages will be shipped. Detail routes (`:slug`) and 
 ## 2. Routing, History, Focus & Host Rewrite Specification (`IR-01`, `IR-10`)
 
 1. **Single Semantic Route Contract:**
-   - Replace `<button onClick={() => goTo(...)}>` and CSS `.page-*` `display: none` selectors with real `<a href="/...">` (`react-router-dom` `<Link>` / `<NavLink>`).
+   - Replace `<button onClick={() => goTo(...)}>` and CSS `.page-*` `display: none` selectors with real `<a href="/...">` (`react-router` v7 `<Link>` / `<NavLink>`).
    - **DOM Order == Visual Order:** Every view renders a single `<h1>` in natural document sequence (eliminating Flexbox `order: 0..5` from `src/App.css:84–89`).
 2. **Legacy Hash Compatibility (`#home`, `#about`, `#team`, `#events`, `#updates`, `#contact`):**
    - On initial entry or `hashchange` at `/`, known legacy hashes redirect via `navigate(targetPath, { replace: true })` so `Back`/`Forward` history is never trapped in a redirect loop. Unknown hashes on `/` either scroll to a matching in-page `id` or surface a non-destructive notice / fallback rather than hiding sections.
@@ -119,3 +119,7 @@ Before live Supabase reads or writes are enabled in production (detailed in [`do
    - Enforce field length & format `CHECK` constraints in PostgreSQL (`name` `2..120`, `email` `5..254`, `message` `10..4000`).
    - Route public inquiries through a rate-limited **Supabase Edge Function** (revoking direct `anon` `INSERT` on `public.contact_messages`) or keep the form disabled in favor of verified institutional email until server rate limiting passes staging tests.
    - Maintain strict external handoff to `https://www.ieee.org/membership/join` for all IEEE account/membership actions (zero local credential collection).
+
+## Phase 2 implementation mapping
+
+The browser router, route titles, description metadata and error routes are in `src/app/routes.tsx`. `src/app/AppLayout.tsx` owns shell composition, temporary menu/search dialog state and route focus. Local content and search results share one catalog in `src/app/content.ts`. Public destinations have usable introductory content or documented activity/IEEE resource material. Individual project details, new legal policies and non-verified records remain content gated. The contact page uses published campus context and official IEEE support while inbox confirmation and Phase 5 controls remain open. Use `public/_redirects` on hosts that honor it, or replicate that fallback in the selected host configuration. See [implementation and QA handoff](PHASE_2_IMPLEMENTATION.md).

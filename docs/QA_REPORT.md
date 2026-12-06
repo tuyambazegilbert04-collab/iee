@@ -153,3 +153,9 @@ Prior independent disposition: **CHANGES REQUIRED** while the 320px overflow was
 The 2x CDP page-scale check at a 1280px physical viewport produced a 632.5px visual viewport and `scrollWidth=1265`, `clientWidth=1265`, with no document overflow. CDP page scaling is not a substitute for native Chrome zoom-menu verification. Native `Ctrl/Cmd + +` at 200% remains a manual release requirement.
 
 **Final independent disposition: APPROVED.** Recommend immediate progression to Phase 2. Real screen-reader announcements and native 200% browser zoom remain tracked accessibility requirements before production release.
+
+## Phase 2 implementation verification
+
+- [EXECUTED-CHECK] Node 22.23.2 type checking, scoped lint, Vite build, combined verify, six Phase 1 regression groups and four Phase 2 regression groups passed. Diff checks passed and the specimen remains identical to the approved tag. The production build emits the SPA rewrite and excludes the development reference.
+- [EXECUTED-CHECK] Chrome host implementation smoke used a temporary Vite listener and Chrome DevTools Protocol without disabling Chromium's sandbox. All six legacy redirects and refreshes, back/forward, solid header on scroll, Escape dismissal, search input focus and result navigation, route focus, the 320px expandable drawer with scroll lock, and 404 rendering passed. Home, Events, Gallery and Search had no horizontal overflow at 320, 390, 768, 1024, 1440 and 1920px (24 combinations).
+- [UNVERIFIED-ENV] The tracked Playwright runner is for Copilot's environment and was not run in this session. Independent visual fidelity, native 200% browser zoom, real screen readers, external redirects and the selected production host rewrite remain to be checked. See the [Phase 2 handoff](PHASE_2_IMPLEMENTATION.md).

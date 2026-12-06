@@ -1,6 +1,6 @@
 # IEEE UR-CST Student Branch — Implementation Roadmap (`Phase 0 Remediated`)
 
-**Current Disposition:** Phase 0 approved ([`docs/VISUAL_APPROVAL.md`](VISUAL_APPROVAL.md), [`docs/PHASE_0_FINAL_REVIEW.md`](PHASE_0_FINAL_REVIEW.md)). **Phase 1 implemented on `feat/ieee-redesign` and submitted for independent GPT review** before starting Phase 2.
+**Current Disposition:** Phases 0 and 1 approved. Phase 2 implementation authorized by Gilbert and submitted for independent QA. See the [implementation and browser handoff](PHASE_2_IMPLEMENTATION.md).
 
 ---
 
@@ -30,9 +30,9 @@ Per `docs/INDEPENDENT_REVIEW.md` (§ *Correction order and Phase 1 gate*), engin
 
 ### Phase 2 — Shared Institutional Shell, Semantic Routing & Host Rewrites
 - **Scope:**
-  1. Install `react-router-dom` (upon architecture approval) and replace broken CSS hash-hiding (`IR-01`) with semantic `<Link>` routes, single `<h1>` per view, matching DOM and visual order, route `<title>` and focus management, legacy `#hash` redirects (`#home`, `#about`, `#team`, `#events`, `#updates`, `#contact`), and `NotFoundPage` (`404`).
+  1. Use React Router v7 and replace broken CSS hash-hiding (`IR-01`) with semantic `<Link>` routes, single `<h1>` per view, matching DOM and visual order, route `<title>` and focus management, legacy `#hash` redirects (`#home`, `#about`, `#team`, `#events`, `#updates`, `#contact`), and `NotFoundPage` (`404`).
   2. Build `SkipLink`, `UtilityNav`, `MainHeader` (live-text working identity until official brand lockup is supplied — eliminating `881.81 kB` `logo.PNG` header/favicon bloat per `IR-03` & `IR-11`), `NavigationDrawer` (4-category IA with `aria-expanded` & `Escape`), `SearchDrawer`, and `GlobalFooter`.
-  3. Add static host SPA rewrite config (`_redirects` / `vercel.json`).
+  3. Provide `public/_redirects` for compatible hosts and confirm the equivalent rewrite on the selected deployment platform.
 - **Exit Gate:** `npm run verify` passes; keyboard traversal, focus restoration, legacy hashes, and deep-link rewrites verified.
 
 ### Phase 3 — Master Homepage Redesign (`/`)
