@@ -4,7 +4,7 @@
   --branch-header-height: 8rem;
 }
 
-.branch-app :is(main, article[id], li[id]) {
+.branch-app :is(main, article[id], li[id], .branch-actions a) {
   scroll-margin-top: calc(var(--branch-header-height) + var(--space-3));
 }
 

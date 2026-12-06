@@ -64,3 +64,5 @@
 1. **Phase 0 gate closed:** The [final engineering review](PHASE_0_FINAL_REVIEW.md) records the visual approval, verification results, and authorized scope. Items below apply to publication and later implementation.
 2. **Official Brand Identifier & UR Seal Permission (`IR-03`):** Provide the approved IEEE Student Branch master vector/PNG lockup and confirm whether University of Rwanda seal co-branding permission is held (live text will be used safely in the interim).
 3. **Branch Facts, Mailbox & Officer Consents (`IR-02`, `IR-03`):** Confirm active monitoring of `ieeeursb@ur.ac.rw`, authoritative branch establishment date, officer full names + portrait consents (replacing quarantined `secretary.jpeg`, `treasurer (2).jpeg`, and unverified `vice chairman.png`), and any formally chartered UR-CST Student Branch Chapters/Affinity Groups.
+
+Phase 2 shell corrections are implemented and verified by the implementer. The [remediation handoff](PHASE_2_REMEDIATION.md) awaits independent recheck. Phase 3 remains unauthorized.

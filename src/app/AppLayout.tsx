@@ -61,7 +61,7 @@ function DesktopNavigation({
   show,
 }: {
   open: Drawer | null
-  show: (drawer: Drawer) => void
+  show: (drawer: Drawer, trigger: HTMLButtonElement) => void
 }) {
   const { pathname } = useLocation()
   return (
@@ -78,7 +78,9 @@ function DesktopNavigation({
           aria-haspopup="dialog"
           aria-controls="branch-drawer"
           aria-expanded={open?.kind === 'menu' && open.group === group.id}
-          onClick={() => show({ kind: 'menu', group: group.id })}
+          onClick={(event) =>
+            show({ kind: 'menu', group: group.id }, event.currentTarget)
+          }
         >
           {group.label}
         </button>
@@ -94,7 +96,7 @@ function MainHeader({
 }: {
   solid: boolean
   open: Drawer | null
-  show: (drawer: Drawer) => void
+  show: (drawer: Drawer, trigger: HTMLButtonElement) => void
 }) {
   return (
     <div className="branch-main-header" data-surface={solid ? 'white' : 'navy'}>
@@ -113,7 +115,7 @@ function MainHeader({
             aria-haspopup="dialog"
             controlsId="branch-drawer"
             expanded={open?.kind === 'search'}
-            onClick={() => show({ kind: 'search' })}
+            onClick={(event) => show({ kind: 'search' }, event.currentTarget)}
           >
             <Search size={22} aria-hidden="true" />
           </IconButton>
@@ -122,7 +124,7 @@ function MainHeader({
             aria-haspopup="dialog"
             controlsId="branch-drawer"
             expanded={open?.kind === 'menu'}
-            onClick={() => show({ kind: 'menu' })}
+            onClick={(event) => show({ kind: 'menu' }, event.currentTarget)}
           >
             <Menu size={26} aria-hidden="true" />
           </IconButton>
@@ -334,39 +336,49 @@ export function AppLayout() {
     }
     if (lastLocation.current !== location.key) {
       lastLocation.current = location.key
+      trigger.current = null
       dialog.current?.close()
       setDrawer(null)
-    }
-    if (lastPath.current !== location.pathname) {
-      lastPath.current = location.pathname
-      main.current?.focus({ preventScroll: true })
     }
   }, [location, navigate])
 
   useLayoutEffect(() => {
-    if (!drawer || !dialog.current) return
+    if (lastPath.current === location.pathname) return
+    lastPath.current = location.pathname
+
+    // Wait for route commit, dialog cleanup and history scroll restoration.
+    const frame = requestAnimationFrame(() => {
+      main.current?.focus({ preventScroll: true })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [location.pathname])
+
+  const drawerOpen = drawer !== null
+  useLayoutEffect(() => {
     const element = dialog.current
+    if (!drawerOpen || !element) return
+
     const previousOverflow = document.body.style.overflow
     element.showModal()
     document.body.style.overflow = 'hidden'
-    element.querySelector<HTMLElement>('[data-drawer-focus]')?.focus()
     return () => {
       element.close()
       document.body.style.overflow = previousOverflow
     }
+  }, [drawerOpen])
+
+  useLayoutEffect(() => {
+    if (drawer)
+      dialog.current?.querySelector<HTMLElement>('[data-drawer-focus]')?.focus()
   }, [drawer])
 
-  function close(restore = true) {
+  function closeForNavigation() {
+    trigger.current = null
     dialog.current?.close()
-    setDrawer(null)
-    if (restore) trigger.current?.focus()
   }
 
-  function show(next: Drawer) {
-    trigger.current =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null
+  function show(next: Drawer, source: HTMLButtonElement) {
+    trigger.current = source
     setDrawer(next)
   }
 
@@ -395,9 +407,16 @@ export function AppLayout() {
         className="branch-drawer"
         aria-labelledby="branch-drawer-title"
         data-surface="white"
-        onCancel={(event) => {
-          event.preventDefault()
-          close()
+        onClose={(event) => {
+          // Escape uses the browser's default cancel action. All dismissal
+          // paths reconcile from the native close event.
+          if (event.currentTarget.open) return
+          const source = trigger.current
+          trigger.current = null
+          setDrawer(null)
+          if (source?.isConnected && source.getClientRects().length) {
+            source.focus({ preventScroll: true })
+          }
         }}
       >
         {drawer && (
@@ -409,7 +428,7 @@ export function AppLayout() {
               <IconButton
                 data-drawer-focus={drawer.kind === 'menu' ? '' : undefined}
                 ariaLabel="Close panel"
-                onClick={() => close()}
+                onClick={() => dialog.current?.close()}
               >
                 <X size={22} aria-hidden="true" />
               </IconButton>
@@ -417,10 +436,10 @@ export function AppLayout() {
             {drawer.kind === 'menu' ? (
               <NavigationDrawer
                 groupId={drawer.group}
-                onNavigate={() => close(false)}
+                onNavigate={closeForNavigation}
               />
             ) : (
-              <SearchOverlay onNavigate={() => close(false)} />
+              <SearchOverlay onNavigate={closeForNavigation} />
             )}
           </Container>
         )}
