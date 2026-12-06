@@ -1,6 +1,6 @@
 # IEEE UR-CST Student Branch — Engineering Progress Tracker
 
-**Current Gate Disposition:** **Phase 1 remediation implemented. Separate quality gate pending. Phase 2 remains unauthorized.** See the [handover and verification](PHASE_1_REMEDIATION.md).
+**Current Gate Disposition:** **PHASE 1 APPROVED — recommend immediate progression to Phase 2.** P1-01 and P1-02 rendered blocking defects and the 320px overflow are resolved. Static verification and the six SSR groups pass. Native screen-reader and 200% browser-zoom verification remain production-release accessibility requirements. See the [independent final review](PHASE_1_FINAL_REVIEW.md), [browser verification](PHASE_1_BROWSER_VERIFICATION.md), and [remediation handover](PHASE_1_REMEDIATION.md).
 **Last Updated:** 2026-12-06
 
 ---
@@ -20,8 +20,8 @@
 | Phase | Title | Status | Gate Condition |
 | :--- | :--- | :--- | :--- |
 | **Phase 0** | Audit, Remediation, Toolchain & Visual Specimen | **APPROVED** | Gilbert approved all ten v1.0 visual categories and the independent engineering gate passed. |
-| **Phase 1** | Master Design System Tokens & Accessible UI Primitives | **REMEDIATION SUBMITTED** | P1-01 and P1-02 implemented and structurally verified. Host browser evidence and separate quality gate pending. |
-| **Phase 2** | Shared Institutional Shell, Semantic Routing & Host Rewrites | **PENDING PHASE 1 GATE** | Re-review the corrected primitives and obtain Gilbert’s phase approval. |
+| **Phase 1** | Master Design System Tokens & Accessible UI Primitives | **APPROVED** | Independent browser recheck resolved overflow and focus regressions; Phase 1 quality gate passed. |
+| **Phase 2** | Shared Institutional Shell, Semantic Routing & Host Rewrites | **RECOMMENDED FOR IMMEDIATE AUTHORIZATION** | Begin only after Gilbert’s explicit phase authorization. |
 | **Phase 3** | Master Homepage Redesign (`/`) | **PENDING** | Uses approved specimen layout & verified branch content. |
 | **Phase 4** | Core Launch 4-Category Interior Pages | **PENDING** | Content-gated launch routes (`IR-02`, `IR-03`, `IR-10`). |
 | **Phase 5** | Staging Backend, Publication Lifecycle & Contact Hardening | **PENDING** | Server validation, Edge Function rate limiting & RLS `published` filter verified in staging (`IR-04`, `IR-05`). |

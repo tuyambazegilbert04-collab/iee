@@ -126,3 +126,30 @@ When browser access is available, rerun the staged preview against all six legac
 ## Phase 1 remediation verification by implementer
 
 Codex completed Carbon's interrupted changes. [EXECUTED-CHECK] Six tracked SSR regression groups passed with `node scripts/design-system-check.mjs`. Typecheck, lint, build, verify and Git whitespace checks passed. The legacy production CSS was 4.84 kB gzip and no development reference or design system CSS was emitted. The approved specimen and unrelated environment template edit were preserved. [UNVERIFIED-ENV] Vite could not bind loopback and Chrome could not start. The [remediation handoff](PHASE_1_REMEDIATION.md) provides repeatable host checks. This is implementation verification and the separate quality gate remains pending.
+
+## Phase 1 host browser verification handoff
+
+**Target:** `f4d972d` on `feat/ieee-redesign`. Chrome and Firefox are installed, but no browser automation connector or running localhost reference was available to this session. Rendered browser checks remain **NOT EXECUTED**. The [host verification record](PHASE_1_BROWSER_VERIFICATION.md) includes commands, viewport expectations, methods for collecting computed contrast and screenshots, and manual keyboard and screen-reader checks. Submit the resulting evidence to a separate reviewer before the Phase 2 gate.
+
+## Independent Phase 1 browser and quality gate (`2026-12-06`)
+
+[EXECUTED-CHECK] Chrome and Playwright browser control were available. The Vite reference listened on `127.0.0.1:5173` and returned HTTP 200. `npm run verify` and `git diff --check` passed. `node scripts/design-system-check.mjs` passed all six tracked SSR groups. The remediated rendered page was inspected at 320, 390, 768, 1024, 1440 and 1920px, by keyboard, with reduced-motion media emulation and at 200% CDP page scale.
+
+- P1-01: PASS in Chromium. Navy heading contrast 16.86:1; nested muted heading 19.11:1; nested navy heading 16.86:1. Real keyboard focus used 2px ring, 3px offset, cyan on navy and blue on light.
+- P1-02: PASS in Chromium for section padding variants, 24px/36px chamfer and 72px divider straddle.
+- P1-B-E1 (historical): FAIL. The initial 320px reference run reported `scrollWidth=321`; the final recheck below confirms the correction.
+- P1-B-E2: PASS for 200% CDP scale; visual viewport 632.5px and no measured horizontal overflow at the tested 1280px physical viewport.
+- Screen-reader announcements: NOT EXECUTED; no real assistive-technology session was available.
+- Production bundle isolation and specimen preservation: static checks passed; no diff is present under `specimen/`.
+
+Prior independent disposition: **CHANGES REQUIRED** while the 320px overflow was unresolved. The final recheck below supersedes that disposition.
+
+## Independent Phase 1 final browser recheck (`2026-12-06`)
+
+[EXECUTED-CHECK] The existing Vite server remained available at `127.0.0.1:5173`. At 320px, Chromium measured `innerWidth=320`, `clientWidth=305`, `scrollWidth=320` and `bodyScrollWidth=320`. At 390, 768, 1024, 1440 and 1920px, document `scrollWidth` matched `clientWidth` with no detected overflow. The fresh `checkDesignSystem()` run passed the `#surface-regression` heading, surface, target, keyboard visibility and ring assertions. Nested light and navy controls showed 2px solid 3px-offset rings in the expected blue and cyan colors.
+
+[EXECUTED-CHECK] `npm run verify`, `node scripts/design-system-check.mjs` and `git diff --check` passed. The approved `specimen/` directory remained unchanged.
+
+The 2x CDP page-scale check at a 1280px physical viewport produced a 632.5px visual viewport and `scrollWidth=1265`, `clientWidth=1265`, with no document overflow. CDP page scaling is not a substitute for native Chrome zoom-menu verification. Native `Ctrl/Cmd + +` at 200% remains a manual release requirement.
+
+**Final independent disposition: APPROVED.** Recommend immediate progression to Phase 2. Real screen-reader announcements and native 200% browser zoom remain tracked accessibility requirements before production release.
