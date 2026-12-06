@@ -111,7 +111,7 @@ src/
 Before live Supabase reads or writes are enabled in production (detailed in [`docs/CONTENT_GOVERNANCE.md`](CONTENT_GOVERNANCE.md) §§3–4):
 1. **Publication State & Slugs (`events`, `updates`, future `projects`):**
    - Additive migration adding `publication_status text not null default 'draft' check (publication_status in ('draft', 'published', 'archived'))` and backfilled `slug text not null unique`.
-   - Replace `using (true)` `SELECT` policies with `using (publication_status = 'published')`; restrict write/publish operations to authenticated admin roles enforced in PostgreSQL RLS.
+   - Replace `using (true)` `SELECT` policies with `using (publication_status = 'published' and published_at <= now())`; restrict write/publish operations to authenticated admin roles enforced in PostgreSQL RLS.
 2. **Explicit Runtime Fallback Semantics:**
    - When `supabase === null` (`unconfigured`), render dated static repository records.
    - When `supabase !== null` (`configured`) and a query succeeds with `0` rows, render an **Empty State**—never silently fall back to archived static fixtures!

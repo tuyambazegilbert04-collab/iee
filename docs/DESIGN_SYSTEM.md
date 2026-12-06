@@ -1,7 +1,9 @@
-# IEEE UR-CST Student Branch — Master Design System Specification (`Phase 0 Remediated`)
+# IEEE UR-CST Student Branch — Master Design System Specification (`Visual Baseline Locked`)
 
-**Status:** Pre-Phase-1 Specification (Pending Approval of [`specimen/index.html`](../specimen/index.html) & [`docs/VISUAL_SPECIMEN.md`](VISUAL_SPECIMEN.md))  
+**Status:** **APPROVED VISUAL FOUNDATION FOR PHASE 1** (`Master Visual Specimen v1.0` approved by Gilbert Tuyambaze on December 6, 2026 — see [`docs/VISUAL_APPROVAL.md`](VISUAL_APPROVAL.md); Phase 0 engineering gate approved in [`docs/PHASE_0_FINAL_REVIEW.md`](PHASE_0_FINAL_REVIEW.md))
+**Authoritative Specimen Baseline:** [`specimen/index.html`](../specimen/index.html) & [`specimen/specimen.css`](../specimen/specimen.css) at commit `6d9b89a3b2850fe3c3176608c8396b6da760c7c1` (tag: `visual-specimen-v1.0`)
 **Color Mode:** Light Institutional Mode Only (no dark mode).
+**Change-Control Rule:** Do **not** introduce alternative typography, colors, component geometry, border radii, layout patterns, or decorative treatments without explicit approval from Gilbert Tuyambaze.
 
 ---
 
@@ -10,7 +12,7 @@
 Every token and pattern in this specification is tagged by its verification basis (`IR-07`, `IR-13`):
 - **`[BRAND-RULE]`** — Official [IEEE Identity Guidelines (p. 26)](https://enotice.vtools.ieee.org/attachments/download/26853#page=26).
 - **`[SCREENSHOT-SAMPLED]`** — Sampled from the 7 primary desktop reference captures (see `docs/IEEE_REFERENCE_ANALYSIS.md`).
-- **`[PROPOSED-TOKEN]`** — Engineering token or responsive adaptation awaiting specimen sign-off.
+- **`[APPROVED-SPECIMEN v1.0]`** — Visual design token, typography, or responsive layout pattern formally approved by Gilbert Tuyambaze on `2026-12-06` (`6d9b89a3b2850fe3c3176608c8396b6da760c7c1`; covers visual direction only, not runtime accessibility/security certification).
 
 ---
 
@@ -37,7 +39,7 @@ Every token and pattern in this specification is tagged by its verification basi
   --surface-muted: #f4f4f5;          /* Alternating section & scrolled utility surface */
   --surface-cream: #feeecc;          /* Innovation card body surface */
 
-  /* [PROPOSED-TOKEN] Supporting Text, Borders & Semantic Feedback */
+  /* [APPROVED-SPECIMEN v1.0] Supporting Text, Borders & Semantic Feedback */
   --ieee-cyan-on-dark: #63d2fa;      /* 9.86:1 vs #181C24 dark utility bar (AAA) */
   --surface-utility-dark: rgba(24, 28, 36, 0.92);
   --text-primary: #222222;           /* 15.91:1 vs #FFFFFF; 14.47:1 vs #F4F4F5 (AAA) */
@@ -48,7 +50,7 @@ Every token and pattern in this specification is tagged by its verification basi
   --border-default: #d1d5db;
   --border-input: #6b7280;           /* 4.83:1 vs #FFFFFF (>3:1 UI non-text contrast SC 1.4.11) */
 
-  /* [PROPOSED-TOKEN] Accessible Form / Alert Status Pairs */
+  /* [APPROVED-SPECIMEN v1.0] Accessible Form / Alert Status Pairs */
   --status-success-bg: #ecfdf5;
   --status-success-text: #065f46;    /* 7.35:1 vs #ECFDF5 */
   --status-error-bg: #fef2f2;
@@ -56,7 +58,7 @@ Every token and pattern in this specification is tagged by its verification basi
 }
 ```
 
-### 2.2 Typography Scale (`[PROPOSED-TOKEN]`)
+### 2.2 Typography Scale (`[APPROVED-SPECIMEN v1.0]`)
 
 - **Font Stack:** `'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif` (loaded via `<link rel="preconnect">`, never `@import` in CSS).
 - **Scale & Weights:**
@@ -68,7 +70,7 @@ Every token and pattern in this specification is tagged by its verification basi
   - `--text-body`: `1rem` (`16px`), weight `400` Regular, line-height `1.62`.
   - `--text-kicker` / `--text-button`: `0.75rem` (`12px`), weight `700` Bold, uppercase, tracking `0.08em`–`0.10em`.
 
-### 2.3 Containers, Spacing & Geometry (`[SCREENSHOT-SAMPLED]` + `[PROPOSED-TOKEN]`)
+### 2.3 Containers, Spacing & Geometry (`[SCREENSHOT-SAMPLED]` + `[APPROVED-SPECIMEN v1.0]`)
 
 - **Container:** `--container-max: 82.5rem` (`1320px`); `--container-narrow: 43.5rem` (`696px`); `--gutter: clamp(1.25rem, 4vw, 3.5rem)` (`20px` mobile → `56px` desktop).
 - **Grid Gaps:** `28px` (`1.75rem`) desktop → `20px` (`1.25rem`) mobile.
@@ -95,7 +97,7 @@ Every interactive primitive (`Button`, `NavLink`, `Tab`, `IconTrigger`, `Input`,
   - Never use `min-height: calc(100vh - ...)` on content sections.
   - Never use `position: absolute; bottom: ...` to pin CTAs inside cards (use `display: flex; flex-direction: column` with `margin-top: auto` in normal flow so long local Kinyarwanda/English titles expand the card naturally without overlapping links).
   - Never stack multiple competing `@media` blocks for the same breakpoint.
-- **Concrete Reflow Breakpoints (`[PROPOSED-TOKEN]`):**
+- **Concrete Reflow Breakpoints (`[APPROVED-SPECIMEN v1.0]`):**
   - `>= 1025px`: Inline 4-category nav, `3`-col equal `"Happening"` grid, `5fr : 7fr` `"Find your path"` split, `1.5fr : 1fr : 1fr` `"Innovations"` grid, `4`-col footer.
   - `769px`–`1024px`: Collapsible `2×2` nav drawer, stacked `"Find your path"`, `2`-col `"Innovations"` (lead card spans `1 / -1`), `2`-col footer.
   - `320px`–`768px` (and `1280px` at `200%`–`400%` browser zoom): Single-column (`1fr`) grids, `16:10` relative hero media stacked cleanly above full-width split card, full-width stacked pill buttons where needed, and `>= 44×44px` touch targets.

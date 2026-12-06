@@ -68,7 +68,7 @@ Every managed content record must carry an explicit `publication_status` enum/ch
 
 ### 3.2 Database & Service Enforcement Rules
 1. **Server-Enforced Visibility (PostgreSQL RLS + Table Grants):**
-   - Public `anon` role is granted `SELECT` **only** where `publication_status = 'published'` (replacing the current `using (true)` policy in `supabase/schema.sql:36–42` that exposes every row indiscriminately).
+   - Public `anon` role is granted `SELECT` **only** where `publication_status = 'published' and published_at <= now()` (replacing the current `using (true)` policy in `supabase/schema.sql:36–42` that exposes every row indiscriminately and keeping future-dated scheduled items private).
    - `INSERT`, `UPDATE`, `DELETE`, and `publication_status` transitions require an authenticated administrative role verified via server-side RLS policies (`auth.uid()` membership in an authorized `branch_admins` table or Supabase service-role admin workflow)—**never** enforced solely through frontend UI hiding.
 2. **Deterministic Slugs:**
    - Detail routes (`/events/:slug`, `/news/:slug`) are enabled **only** for records with a non-null, unique, lowercase URL-safe `slug` (`^[a-z0-9]+(?:-[a-z0-9]+)*$`). Legacy rows must be backfilled with deterministic unique slugs before making `slug NOT NULL UNIQUE`.

@@ -1,6 +1,6 @@
 # IEEE UR-CST Student Branch — Implementation Roadmap (`Phase 0 Remediated`)
 
-**Current Disposition:** **CHANGES REQUIRED — Phase 1 Not Yet Authorized** (Remediated Phase 0 package on branch `feat/ieee-redesign` submitted for GPT independent review & Gilbert phase approval).
+**Current Disposition:** Phase 0 approved. Phase 1 authorized within the scope below. See the [final engineering review](PHASE_0_FINAL_REVIEW.md).
 
 ---
 
@@ -12,17 +12,17 @@ Per `docs/INDEPENDENT_REVIEW.md` (§ *Correction order and Phase 1 gate*), engin
 
 ## 2. Controlled Implementation Phases
 
-### Phase 0 — Audit, Remediation, Toolchain Baseline & Visual Specimen (`SUBMITTED FOR GATE REVIEW`)
+### Phase 0 — Audit, Remediation, Toolchain Baseline & Visual Specimen (`APPROVED`)
 - **Completed in `feat/ieee-redesign`:**
   1. Preserved baseline snapshot committed on `main` (`ac0e171`) with `.gitignore` and secret scan (`0` findings).
   2. Reproducible Node `22.23.2` toolchain (`.nvmrc`, `.npmrc`, `package.json` `engines` & `packageManager`, `.oxlintrc.json` scoped linting, `.env.example`, `README.md`, `AGENTS.md`).
   3. Isolated master visual design specimen (`specimen/index.html`, `specimen/specimen.css`, `docs/VISUAL_SPECIMEN.md`).
   4. Reconciled engineering & governance documentation (`PHASE_0_REMEDIATION.md`, `CONTENT_GOVERNANCE.md`, simplified 4-category IA in `WEBSITE_ARCHITECTURE.md`, evidence-tagged `IEEE_REFERENCE_ANALYSIS.md`, `DESIGN_SYSTEM.md`, `PROJECT_AUDIT.md`, `CONTENT_INVENTORY.md`, `DECISION_LOG.md`, `PROGRESS.md`, `QA_REPORT.md`).
-- **Exit Gate (`Required Before Phase 1 Starts`):**
+- **Exit Gate (met):**
   - Independent GPT review confirms `IR-07`, `IR-09`, `IR-10`, and `IR-13` are satisfied.
-  - Gilbert approves the visual specimen direction, working identity (`IEEE UR-CST Student Branch`), and simplified 4-category launch scope.
+  - Gilbert approved all ten visual specimen categories. Phase 1 may use the working text identity and four-category architecture. Formal identity and co-branding permissions remain publication requirements.
 
-### Phase 1 — Master Design System Tokens & Accessible UI Primitives (`NOT YET AUTHORIZED`)
+### Phase 1 — Master Design System Tokens & Accessible UI Primitives (`AUTHORIZED`)
 - **Strict Boundary (Separated from Phase 2 Routing Migration per Review):**
   - Phase 1 builds **only** centralized CSS tokens (`src/styles/tokens.css`, `base.css`, `layout.css`), shared TypeScript domain/governance contracts (`src/types/`), and isolated, accessible UI primitives (`Button`, `CyanDivider`, `SectionHeading`, `OverlayCard`, `CreamCard`, `OfficerCard` with neutral placeholder, `Breadcrumbs`, `AsyncState`).
   - **Accessibility at Inception (`IR-06`, `IR-08`):** Every Phase 1 primitive must ship with `:focus-visible` contrast `>=3:1`, `prefers-reduced-motion` compliance, semantic HTML, ARIA state attributes, content-driven heights (zero `100vh` or absolute-pinned CTA traps), and verified sRGB contrast ratios.

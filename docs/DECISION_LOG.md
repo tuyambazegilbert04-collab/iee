@@ -1,7 +1,7 @@
 # IEEE UR-CST Student Branch — Engineering Decision Log (`ADR`)
 
-**Maintained By:** Gemini Carbon (Implementation) · GPT (Independent Review) · Gilbert (Decision Authority)  
-**Last Updated:** 2026-12-06 (`Phase 0 Remediation`)
+**Maintained By:** Gemini Carbon (Implementation) · GPT (Independent Review) · Gilbert (Decision Authority)
+**Last Updated:** 2026-12-06 (`Phase 0 Approved — Visual Baseline v1.0 Locked`)
 
 ---
 
@@ -24,11 +24,11 @@
 
 ---
 
-## ADR-003: Propose `Open Sans` (`300`, `400`, `600`, `700`, `italic`) as Provisional Web Typeface
-- **Owner:** Gilbert (Visual Specimen Approval)
-- **Approval State:** **Provisional (`[PROPOSED-TOKEN]`) — Demonstrated in `specimen/index.html`**
-- **Evidence:** Reference Captures 1–7; `docs/INDEPENDENT_REVIEW.md` line 44 (*"Open Sans is a plausible design choice for the light editorial look. Screenshot glyphs alone cannot establish the exact font or prove it is mandated for branch identifiers."*).
-- **Decision:** Treat `Open Sans` (loaded via non-blocking `<link rel="preconnect">`) as a **proposed design decision** for editorial headings and UI copy (not claimed as a screenshot-proven official CSS mandate), submitted for visual sign-off via [`specimen/index.html`](../specimen/index.html).
+## ADR-003: Lock `Open Sans` (`300`, `400`, `600`, `700`, `italic`) as Approved Web Typeface
+- **Owner:** Gilbert Tuyambaze (Visual Specimen Approval)
+- **Approval State:** **APPROVED in `Master Visual Specimen v1.0` (`2026-12-06` — [`docs/VISUAL_APPROVAL.md`](VISUAL_APPROVAL.md))**
+- **Evidence:** Reference Captures 1–7; `specimen/index.html` (`6d9b89a3b2850fe3c3176608c8396b6da760c7c1`); `docs/INDEPENDENT_REVIEW.md` line 44.
+- **Decision:** Adopt `Open Sans` (loaded via non-blocking `<link rel="preconnect">`) as the locked editorial and UI typeface across Phase 1–7 implementation. Do not introduce alternative font families without explicit approval from Gilbert Tuyambaze.
 
 ---
 
@@ -54,7 +54,7 @@
 - **Owner:** Gilbert (DB Authorization) / Gemini Carbon (Phase 5 Implementation)
 - **Approval State:** **Specified in `CONTENT_GOVERNANCE.md` §3 (`IR-05`) — Pending Phase 5 Authorization**
 - **Evidence:** `supabase/schema.sql:36–42` (`using (true)` exposes all rows; zero publish status; nullable slug risk).
-- **Decision:** Require `publication_status` (`draft`, `published`, `archived`) enforced in PostgreSQL RLS (`publication_status = 'published'`) and backfilled non-null unique `slug`s before Phase 5 dynamic reads/detail links go live. Separate `unconfigured` (renders dated static repo archive), `loading`, `populated/empty` (`0` published rows renders an Empty State—never resurrects stale static fixtures!), and `error` states.
+- **Decision:** Require `publication_status` (`draft`, `published`, `archived`) and timestamp gating enforced together in PostgreSQL RLS (`using (publication_status = 'published' and published_at <= now())` so future-dated scheduled records remain private) alongside backfilled non-null unique `slug`s before Phase 5 dynamic reads/detail links go live. Separate `unconfigured` (renders dated static repo archive), `loading`, `populated/empty` (`0` published rows renders an Empty State—never resurrects stale static fixtures!), and `error` states.
 
 ---
 
@@ -79,3 +79,14 @@
 - **Approval State:** **Implemented & Verified in Phase 0 Remediation (`IR-09`)**
 - **Evidence:** Parent `/home/gilbert/Documents/Project/.git` left `iee/` untracked; `/usr/bin/node` (`v18.19.1`) failed Vite `8.3.0`; unscoped `oxlint` scanned `node_modules/`.
 - **Decision:** Initialize `/home/gilbert/Documents/Project/iee/.git` with preserved baseline commit `ac0e171` on `main`, conduct remediation on `feat/ieee-redesign`, enforce `node >=22.12.0` (`22.23.2` in `.nvmrc`, `engine-strict=true` in `.npmrc`), and scope `npm run lint` via `.oxlintrc.json` (`oxlint -c .oxlintrc.json src vite.config.ts`).
+
+---
+
+## ADR-010: Official Approval & Versioned Baseline Lock of Master Visual Specimen `v1.0`
+- **Owner:** Gilbert Tuyambaze (Project Owner & Phase Approval Authority)
+- **Approval State:** **APPROVED (`2026-12-06` — [`docs/VISUAL_APPROVAL.md`](VISUAL_APPROVAL.md))**
+- **Evidence:** [`specimen/index.html`](../specimen/index.html) (blob `d21b62f510275524d6bf355131d0875a059374d0`), [`specimen/specimen.css`](../specimen/specimen.css) (blob `557bcae29a674daa50ee61b8ffc5bbdc13809e49`), frozen at commit `6d9b89a3b2850fe3c3176608c8396b6da760c7c1` (tag `visual-specimen-v1.0`).
+- **Decision:**
+  1. All 10 visual assessment categories (header & utility nav, hero composition, typography, colors & navy panels, news/event card proportions, cyan dividers & angular transitions, interactive audience panel, buttons/spacing/alignment, footer design, and mobile/tablet presentation) are locked as the authoritative local visual baseline alongside `https://www.ieee.org/` and IEEE brand guidelines.
+  2. Preserve `specimen/index.html` and `specimen/specimen.css` unmodified as the versioned `v1.0` baseline. Neither engineering assistant may introduce alternative typography, colors, geometry, or layout patterns without explicit approval, nor re-request visual approval unless a material design change is proposed.
+  3. Scope boundary: Covers visual direction only; does not independently certify WCAG accessibility, security, functional correctness, or official institutional branding authorization. Paired with [`docs/PHASE_0_FINAL_REVIEW.md`](PHASE_0_FINAL_REVIEW.md), Phase 1 is authorized within the design-system tokens and accessible UI primitives scope.
