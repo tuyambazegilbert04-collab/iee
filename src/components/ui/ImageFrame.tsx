@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from 'react'
 import type { ImageRatio } from '../../types/design-system'
+import { getResponsiveImageAttrs } from './imageAttrs'
 import { cx } from './cx'
 
 export interface ImageFrameProps extends HTMLAttributes<HTMLElement> {
@@ -9,6 +10,8 @@ export interface ImageFrameProps extends HTMLAttributes<HTMLElement> {
   readonly height: number
   readonly ratio?: ImageRatio
   readonly focalPoint?: string
+  readonly srcSet?: string
+  readonly sizes?: string
   readonly priority?: boolean
   readonly flush?: boolean
   readonly caption?: string
@@ -22,6 +25,8 @@ export function ImageFrame({
   ratio = '16/9',
   focalPoint,
   priority = false,
+  srcSet,
+  sizes,
   flush = false,
   caption,
   className,
@@ -43,14 +48,7 @@ export function ImageFrame({
     >
       <div className="ds-image-frame__viewport">
         <img
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          loading={priority ? 'eager' : 'lazy'}
-          decoding={priority ? 'sync' : 'async'}
-          fetchPriority={priority ? 'high' : undefined}
-          style={focalPoint ? { objectPosition: focalPoint } : undefined}
+          {...getResponsiveImageAttrs({ src, alt, width, height, priority, focalPoint, srcSet, sizes })}
           className="ds-image-frame__img"
         />
       </div>

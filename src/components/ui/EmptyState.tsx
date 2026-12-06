@@ -18,7 +18,7 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div
-      role="status"
+      data-surface="muted"
       className={cx('ds-empty-state', className)}
       {...rest}
     >
@@ -27,8 +27,10 @@ export function EmptyState({
           {icon}
         </div>
       )}
-      <h3 className="ds-empty-state__title">{title}</h3>
-      <p className="ds-empty-state__desc">{description}</p>
+      <div role="status" className="ds-empty-state__message">
+        <h3 className="ds-empty-state__title">{title}</h3>
+        <p className="ds-empty-state__desc">{description}</p>
+      </div>
       {action && <div className="ds-empty-state__action">{action}</div>}
     </div>
   )

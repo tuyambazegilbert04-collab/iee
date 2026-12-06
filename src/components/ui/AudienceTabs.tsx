@@ -24,11 +24,11 @@ export function AudienceTabs({
     0,
     items.findIndex((item) => item.id === defaultActiveId),
   )
-  const [activeIndex, setActiveIndex] = useState(initialIndex)
+  const [activeId, setActiveId] = useState(items[initialIndex]?.id)
 
   if (items.length === 0) return null
 
-  const safeIndex = activeIndex < items.length ? activeIndex : 0
+  const safeIndex = Math.max(0, items.findIndex((item) => item.id === activeId))
   const promptId = `${baseId}-prompt`
 
   const handleKeyDown = (
@@ -37,9 +37,9 @@ export function AudienceTabs({
   ) => {
     let nextIndex: number | null = null
 
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+    if (event.key === 'ArrowDown') {
       nextIndex = (index + 1) % items.length
-    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+    } else if (event.key === 'ArrowUp') {
       nextIndex = (index - 1 + items.length) % items.length
     } else if (event.key === 'Home') {
       nextIndex = 0
@@ -49,7 +49,7 @@ export function AudienceTabs({
 
     if (nextIndex !== null) {
       event.preventDefault()
-      setActiveIndex(nextIndex)
+      setActiveId(items[nextIndex].id)
       tabRefs.current[nextIndex]?.focus()
     }
   }
@@ -74,8 +74,8 @@ export function AudienceTabs({
         >
           {items.map((item, index) => {
             const isSelected = index === safeIndex
-            const tabId = `${baseId}-tab-${item.id}`
-            const panelId = `${baseId}-panel-${item.id}`
+            const tabId = `${baseId}-tab-${encodeURIComponent(item.id)}`
+            const panelId = `${baseId}-panel-${encodeURIComponent(item.id)}`
 
             return (
               <button
@@ -90,7 +90,7 @@ export function AudienceTabs({
                 aria-controls={panelId}
                 tabIndex={isSelected ? 0 : -1}
                 className="ds-audience-tabs__tab"
-                onClick={() => setActiveIndex(index)}
+                onClick={() => setActiveId(item.id)}
                 onKeyDown={(event) => handleKeyDown(event, index)}
               >
                 {item.label}
@@ -100,11 +100,11 @@ export function AudienceTabs({
         </div>
       </div>
 
-      <div data-surface="dark" className="dark-surface">
+      <div data-surface="navy">
         {items.map((item, index) => {
           const isSelected = index === safeIndex
-          const tabId = `${baseId}-tab-${item.id}`
-          const panelId = `${baseId}-panel-${item.id}`
+          const tabId = `${baseId}-tab-${encodeURIComponent(item.id)}`
+          const panelId = `${baseId}-panel-${encodeURIComponent(item.id)}`
 
           return (
             <div

@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from 'react'
 import type { CardImageSpec, HeadingLevel } from '../../types/design-system'
 import { CategoryLabel } from './CategoryLabel'
+import { getResponsiveImageAttrs } from './imageAttrs'
 import { cx } from './cx'
 
 export interface FeatureCardProps
@@ -27,23 +28,12 @@ export function FeatureCard({
 }: FeatureCardProps) {
   return (
     <article
-      data-surface="dark"
-      className={cx('ds-feature-card dark-surface', className)}
+      data-surface="overlay"
+      className={cx('ds-feature-card', className)}
       {...rest}
     >
       <div className="ds-feature-card__media">
-        <img
-          src={image.src}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          loading={image.priority ? 'eager' : 'lazy'}
-          decoding={image.priority ? 'sync' : 'async'}
-          fetchPriority={image.priority ? 'high' : undefined}
-          style={
-            image.focalPoint ? { objectPosition: image.focalPoint } : undefined
-          }
-        />
+        <img {...getResponsiveImageAttrs(image)} />
       </div>
       <div className="ds-feature-card__panel">
         <div>

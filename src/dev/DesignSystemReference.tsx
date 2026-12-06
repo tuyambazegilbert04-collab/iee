@@ -8,7 +8,6 @@ import campusSign from '../GALLERY/START3.jpg'
 import branchForum from '../GALLERY/START4.jpg'
 import techXGroup from '../GALLERY/TECHX1.jpg'
 import techXSpeaker from '../GALLERY/TECHX4.jpg'
-import chairmanPortrait from '../team profile/chairman.png'
 import {
   ArchitecturalDivider,
   AudienceTabs,
@@ -32,6 +31,7 @@ import {
 } from '../components/ui'
 import type { AudienceTabItem } from '../types/design-system'
 import { WORKING_BRANCH_IDENTITY } from '../types/governance'
+import '../styles/design-system.css'
 import './dev-reference.css'
 
 const COLOR_SWATCHES = [
@@ -173,7 +173,7 @@ export default function DesignSystemReference() {
     <div className="ds-root">
       <SkipLink targetId="ds-ref-main" />
 
-      <header data-surface="dark" className="dev-ref-banner dark-surface">
+      <header data-surface="navy" className="dev-ref-banner">
         <Container>
           <div className="dev-ref-banner__inner">
             <div>
@@ -207,6 +207,28 @@ export default function DesignSystemReference() {
       </header>
 
       <main id="ds-ref-main" tabIndex={-1}>
+        <Section id="surface-regression" surface="navy" chamfer chamferBackdrop="white" topDivider="overlap">
+          <Container>
+            <h2>Plain heading on navy</h2>
+            <TextLink href="#spacing">Link on navy</TextLink>
+            <ContentPanel variant="muted">
+              <h3>Plain heading on a nested light surface</h3>
+              <Button>Focus on light</Button>
+              <ContentPanel variant="navy">
+                <h3>Plain heading on nested navy</h3>
+                <Button>Focus on navy</Button>
+              </ContentPanel>
+            </ContentPanel>
+          </Container>
+        </Section>
+        <Section id="compact-regression" spacing="compact" surface="muted">
+          <Container>Compact section</Container>
+        </Section>
+        <Section id="none-regression" spacing="none">
+          <Container>No section padding</Container>
+        </Section>
+
+
         {/* 01. COLOR PALETTE */}
         <Section id="palette" surface="white" aria-labelledby="heading-palette">
           <Container>
@@ -804,13 +826,7 @@ export default function DesignSystemReference() {
             <div className="ds-grid-3">
               <ProfilePlaceholder
                 role="Chairman"
-                statusNote="Student portrait in repo · Name & consent verification pending"
-                verifiedPortrait={{
-                  src: chairmanPortrait,
-                  alt: 'Portrait of the Student Branch Chairman',
-                  width: 328,
-                  height: 349,
-                }}
+                statusNote="Name and portrait consent pending"
               />
               <ProfilePlaceholder
                 role="Secretary"

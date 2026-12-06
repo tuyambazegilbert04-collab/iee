@@ -98,3 +98,7 @@
 - **Approval State:** **Implemented & Verified in Phase 1 (`2026-12-06`)**
 - **Evidence:** `src/main.tsx`, `src/dev/DesignSystemReference.tsx`, `vite build` output (`243.22 kB` JS identical to baseline; `grep` across `dist/` confirms `0` leaked dev-reference strings).
 - **Decision:** Gate the interactive component reference behind `import.meta.env.DEV ? lazy(() => import('./dev/DesignSystemReference.tsx')) : null` activated at `/?dev=design-system` in local Vite development. This exercises the exact production components in `src/components/ui/` without duplicating component code, adding public navigation routes, or shipping development showcase assets in production builds.
+
+## Phase 1 remediation implementation decisions
+
+On 2026-12-06 Codex took temporary implementation ownership at Gilbert's direction after Carbon's quota interruption. Retain the nearest-surface token model and clip only the decorative section layer. Keep the design system CSS and Open Sans request in the development reference until the production shell consumes them. The approved specimen is unchanged. A separate reviewer must validate rendered composition and keyboard behavior before Phase 2 authorization. See [the remediation implementation record](PHASE_1_REMEDIATION.md).

@@ -20,13 +20,14 @@ export function TextLink({
   children,
   ...rest
 }: TextLinkProps) {
+  const opensNewTab = external || target === '_blank'
   const showChevron = variant !== 'inline'
 
   return (
     <a
       href={href}
-      target={external ? '_blank' : target}
-      rel={external ? 'noopener noreferrer' : rel}
+      target={opensNewTab ? '_blank' : target}
+      rel={opensNewTab ? 'noopener noreferrer' : rel}
       className={cx(
         'ds-text-link',
         variant === 'chevron-secondary' && 'ds-text-link--chevron-secondary',
@@ -42,8 +43,8 @@ export function TextLink({
         </span>
       )}
       <span>{children}</span>
-      {external && <span className="sr-only"> (opens in a new tab)</span>}
-      {external && (
+      {opensNewTab && <span className="sr-only"> (opens in a new tab)</span>}
+      {opensNewTab && (
         <span className="ds-text-link__glyph" aria-hidden="true">
           &#8599;
         </span>

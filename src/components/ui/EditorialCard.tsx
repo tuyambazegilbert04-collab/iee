@@ -32,6 +32,7 @@ export function EditorialCard({
 }: EditorialCardProps) {
   return (
     <article
+      data-surface="cream"
       className={cx(
         'ds-editorial-card',
         featured && 'ds-editorial-card--featured',
@@ -40,12 +41,7 @@ export function EditorialCard({
       {...rest}
     >
       <ImageFrame
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        focalPoint={image.focalPoint}
-        priority={image.priority}
+        {...image}
         ratio="16/9"
         flush
       />

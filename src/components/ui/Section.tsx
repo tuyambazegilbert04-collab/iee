@@ -12,7 +12,7 @@ export interface SectionProps extends HTMLAttributes<HTMLElement> {
   readonly surface?: SectionSurface
   readonly spacing?: SectionSpacing
   readonly chamfer?: boolean
-  readonly chamferBackdrop?: 'white' | 'muted'
+  readonly chamferBackdrop?: SectionSurface
   readonly topDivider?: SectionTopDivider
   readonly children: ReactNode
 }
@@ -28,41 +28,40 @@ export function Section({
   children,
   ...rest
 }: SectionProps) {
-  const sectionNode = (
+  return (
     <Tag
-      data-surface={surface === 'navy' ? 'dark' : undefined}
+      data-surface={surface}
       className={cx(
         'ds-section',
-        surface === 'white' && 'ds-section--white',
-        surface === 'muted' && 'ds-section--muted',
-        surface === 'navy' && 'ds-section--navy dark-surface',
-        spacing === 'compact' && 'ds-section--compact',
-        spacing === 'none' && 'ds-section--none',
-        chamfer && 'ds-section--chamfer',
+        spacing === 'default' && 'ds-section--spacing-default',
+        spacing === 'compact' && 'ds-section--spacing-compact',
+        spacing === 'none' && 'ds-section--spacing-none',
+        chamfer &&
+          chamferBackdrop === 'white' &&
+          'ds-section--backdrop-white',
+        chamfer &&
+          chamferBackdrop === 'muted' &&
+          'ds-section--backdrop-muted',
+        chamfer && chamferBackdrop === 'navy' && 'ds-section--backdrop-navy',
         className,
       )}
       {...rest}
     >
+      <div
+        aria-hidden="true"
+        className={cx('ds-section__bg', chamfer && 'ds-section__bg--chamfer')}
+      />
+
       {topDivider === 'overlap' && (
-        <ArchitecturalDivider variant="vertical-overlap" />
+        <div aria-hidden="true" className="ds-section__overlap-slot">
+          <ArchitecturalDivider variant="vertical-overlap" />
+        </div>
       )}
-      {topDivider === 'inset' && <ArchitecturalDivider variant="vertical" />}
-      {children}
+
+      <div className="ds-section__content">
+        {topDivider === 'inset' && <ArchitecturalDivider variant="vertical" />}
+        {children}
+      </div>
     </Tag>
   )
-
-  if (chamfer && chamferBackdrop) {
-    return (
-      <div
-        className={cx(
-          chamferBackdrop === 'white' && 'ds-chamfer-backdrop--white',
-          chamferBackdrop === 'muted' && 'ds-chamfer-backdrop--muted',
-        )}
-      >
-        {sectionNode}
-      </div>
-    )
-  }
-
-  return sectionNode
 }

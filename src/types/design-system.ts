@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { PortraitVerificationStatus } from './governance'
 
 export type ContainerSize = 'default' | 'narrow' | 'prose'
 
@@ -28,9 +29,14 @@ export type TextLinkVariant =
 
 export type ImageRatio = '16/9' | '16/10' | '4/3' | 'portrait' | 'square'
 
-export type CategoryTone = 'black' | 'gold' | 'blue' | 'navy'
+export type CategoryTone = 'auto' | 'black' | 'gold' | 'blue' | 'navy'
 
-export type ContentPanelVariant = 'navy' | 'muted' | 'bordered' | 'hero-split'
+export type ContentPanelVariant =
+  | 'navy'
+  | 'white'
+  | 'muted'
+  | 'bordered'
+  | 'hero-split'
 
 export interface BreadcrumbItem {
   readonly label: string
@@ -55,6 +61,15 @@ export interface CardImageSpec {
   readonly height: number
   readonly focalPoint?: string
   readonly priority?: boolean
+  readonly srcSet?: string
+  readonly sizes?: string
+}
+
+export interface VerifiedPortraitSpec extends CardImageSpec {
+  readonly verification: Extract<
+    PortraitVerificationStatus,
+    'verified-with-consent'
+  >
 }
 
 export interface WithOptionalAction {

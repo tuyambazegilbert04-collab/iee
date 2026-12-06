@@ -1,6 +1,6 @@
 # IEEE UR-CST Student Branch — Engineering Progress Tracker
 
-**Current Gate Disposition:** **Phase 1 implemented on `feat/ieee-redesign` — Submitted for Independent GPT Review.** (Phase 0 approved via [`docs/VISUAL_APPROVAL.md`](VISUAL_APPROVAL.md) and [`docs/PHASE_0_FINAL_REVIEW.md`](PHASE_0_FINAL_REVIEW.md).)
+**Current Gate Disposition:** **Phase 1 remediation implemented. Separate quality gate pending. Phase 2 remains unauthorized.** See the [handover and verification](PHASE_1_REMEDIATION.md).
 **Last Updated:** 2026-12-06
 
 ---
@@ -20,8 +20,8 @@
 | Phase | Title | Status | Gate Condition |
 | :--- | :--- | :--- | :--- |
 | **Phase 0** | Audit, Remediation, Toolchain & Visual Specimen | **APPROVED** | Gilbert approved all ten v1.0 visual categories and the independent engineering gate passed. |
-| **Phase 1** | Master Design System Tokens & Accessible UI Primitives | **COMPLETED — IN REVIEW** | Tokens (`src/styles/`), contracts (`src/types/`), 19 UI primitives (`src/components/ui/`), and dev-only reference (`src/dev/`) implemented & verified. Awaiting GPT gate review before Phase 2. |
-| **Phase 2** | Shared Institutional Shell, Semantic Routing & Host Rewrites | **PENDING** | Follows Phase 1 primitive review (`IR-01`, `IR-10`, `IR-11`). |
+| **Phase 1** | Master Design System Tokens & Accessible UI Primitives | **REMEDIATION SUBMITTED** | P1-01 and P1-02 implemented and structurally verified. Host browser evidence and separate quality gate pending. |
+| **Phase 2** | Shared Institutional Shell, Semantic Routing & Host Rewrites | **PENDING PHASE 1 GATE** | Re-review the corrected primitives and obtain Gilbert’s phase approval. |
 | **Phase 3** | Master Homepage Redesign (`/`) | **PENDING** | Uses approved specimen layout & verified branch content. |
 | **Phase 4** | Core Launch 4-Category Interior Pages | **PENDING** | Content-gated launch routes (`IR-02`, `IR-03`, `IR-10`). |
 | **Phase 5** | Staging Backend, Publication Lifecycle & Contact Hardening | **PENDING** | Server validation, Edge Function rate limiting & RLS `published` filter verified in staging (`IR-04`, `IR-05`). |

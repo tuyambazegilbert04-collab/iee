@@ -1,6 +1,7 @@
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
+  MouseEvent,
   ReactNode,
 } from 'react'
 import type { ButtonSize, ButtonVariant } from '../../types/design-system'
@@ -17,16 +18,23 @@ interface SharedButtonProps {
 
 export interface NativeButtonProps
   extends SharedButtonProps,
-    Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'className'> {
+    Omit<
+      ButtonHTMLAttributes<HTMLButtonElement>,
+      'children' | 'className' | 'aria-disabled'
+    > {
   readonly href?: undefined
   readonly external?: never
 }
 
 export interface LinkButtonProps
   extends SharedButtonProps,
-    Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children' | 'className'> {
+    Omit<
+      AnchorHTMLAttributes<HTMLAnchorElement>,
+      'children' | 'className' | 'aria-disabled'
+    > {
   readonly href: string
   readonly external?: boolean
+  readonly disabled?: boolean
 }
 
 export type ButtonProps = NativeButtonProps | LinkButtonProps
@@ -54,6 +62,7 @@ export function Button(props: ButtonProps) {
     const {
       href,
       external = false,
+      disabled = false,
       variant: _v,
       size: _s,
       iconLeft: _il,
@@ -62,21 +71,37 @@ export function Button(props: ButtonProps) {
       className: _cn,
       target,
       rel,
+      tabIndex,
+      onClick,
       ...anchorRest
     } = props
 
+    const opensNewTab = !disabled && (external || target === '_blank')
+
+    const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+      if (disabled) {
+        event.preventDefault()
+        return
+      }
+      onClick?.(event)
+    }
+
     return (
       <a
-        href={href}
-        target={external ? '_blank' : target}
-        rel={external ? 'noopener noreferrer' : rel}
+        href={disabled ? undefined : href}
+        role={disabled ? 'link' : undefined}
+        aria-disabled={disabled ? true : undefined}
+        tabIndex={disabled ? -1 : tabIndex}
+        target={opensNewTab ? '_blank' : target}
+        rel={opensNewTab ? 'noopener noreferrer' : rel}
         className={classes}
+        onClick={handleClick}
         {...anchorRest}
       >
         {iconLeft && <span aria-hidden="true">{iconLeft}</span>}
         <span>{children}</span>
-        {external && <span className="sr-only"> (opens in a new tab)</span>}
-        {(iconRight ?? (external ? '↗' : null)) && (
+        {opensNewTab && <span className="sr-only"> (opens in a new tab)</span>}
+        {(iconRight ?? (opensNewTab ? '↗' : null)) && (
           <span aria-hidden="true">{iconRight ?? '↗'}</span>
         )}
       </a>

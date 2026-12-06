@@ -112,3 +112,17 @@ When browser access is available, rerun the staged preview against all six legac
 | **React 19 SSR Render & ARIA Contract Check** | `[EXECUTED-CHECK]` | Node `v22.23.2` + Vite `ssrLoadModule` + `renderToStaticMarkup` across `DesignSystemReference` and `src/components/ui/index.ts` | **PASS (`13/13` assertions, `19` exported components, `36,213` chars semantic HTML)**: verified `.ds-root`, `SkipLink`, `Breadcrumb` (`aria-current="page"`), `AudienceTabs` (`tablist`, `4` `tab`s with roving `tabIndex`, `4` `tabpanel`s), external `Button` `rel="noopener noreferrer"` + `.sr-only` hint, `IconButton` `aria-expanded`, `FeatureCard` & `EditorialCard`, `ProfilePlaceholder` neutral SVG, `EmptyState` (`role="status"`), `LoadingState` (`aria-busy="true"`), and `ErrorState` (`role="alert"`). |
 | **Locked Visual Specimen Integrity** | `[EXECUTED-CHECK]` | `git diff --stat 6d9b89a -- specimen/` | **PASS** (`0` bytes modified in `specimen/index.html` and `specimen/specimen.css`). |
 | **Interactive Browser Rendering & Reflow** | `[UNVERIFIED-ENV]` | `chrome_devtools` MCP unavailable in agent session | **UNEXECUTED IN AGENT SANDBOX** — Inspect `http://localhost:5173/?dev=design-system` on host across `320px`–`1920px` and `200%` zoom. |
+
+## Independent Phase 1 verification
+
+**2026-12-06 · `ad9c6e2` · Changes required.** See the [Phase 1 independent review](PHASE_1_INDEPENDENT_REVIEW.md).
+
+- [EXECUTED-CHECK] `npm run typecheck`, `npm run lint`, `npm run build`, `npm run verify`, and Git whitespace checks passed. Node 22.23.2, Vite 8.3.0. CSS 43.04 kB / 9.44 kB gzip, JS 243.22 kB / 75.91 kB gzip.
+- [EXECUTED-CHECK] Approved specimen files match the tag. Emitted production code excludes the dev reference and its CSS, while retaining shared component CSS.
+- [EXECUTED-CHECK] Five independent temporary SSR checks passed: 19 exports, four tabs, four panels, skip href and focusable target. The prior 13-assertion suite is not checked into the repository.
+- [SOURCE-OBSERVED] Plain headings on navy and inherited focus rings on nested light surfaces fail contrast in supported compositions. Mobile section rules override compact/none spacing, and section clipping cuts off the overlap divider.
+- [UNVERIFIED-ENV] No localhost server was available. Vite listener failed with EPERM and Chrome startup failed on a restricted Crashpad socket operation. Browser keyboard, responsive layout, assistive technology and runtime performance remain unverified. The independent review lists host reproduction steps.
+
+## Phase 1 remediation verification by implementer
+
+Codex completed Carbon's interrupted changes. [EXECUTED-CHECK] Six tracked SSR regression groups passed with `node scripts/design-system-check.mjs`. Typecheck, lint, build, verify and Git whitespace checks passed. The legacy production CSS was 4.84 kB gzip and no development reference or design system CSS was emitted. The approved specimen and unrelated environment template edit were preserved. [UNVERIFIED-ENV] Vite could not bind loopback and Chrome could not start. The [remediation handoff](PHASE_1_REMEDIATION.md) provides repeatable host checks. This is implementation verification and the separate quality gate remains pending.

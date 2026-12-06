@@ -8,7 +8,7 @@ export interface CategoryLabelProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 export function CategoryLabel({
-  tone = 'black',
+  tone = 'auto',
   className,
   children,
   ...rest

@@ -46,7 +46,7 @@ export function SectionHeading({
       <div className="ds-section-heading__copy">
         {kicker && (
           <div>
-            <CategoryLabel tone={inverse ? 'gold' : 'blue'}>
+            <CategoryLabel tone={inverse ? 'gold' : 'auto'}>
               {kicker}
             </CategoryLabel>
           </div>
@@ -62,6 +62,9 @@ export function SectionHeading({
           {title}
         </HeadingTag>
         {subtitle && <p className="ds-section-heading__subtitle">{subtitle}</p>}
+        {align === 'centered' && action && (
+          <div className="ds-section-heading__centered-action">{action}</div>
+        )}
       </div>
       {align === 'split' && action && <div>{action}</div>}
     </header>

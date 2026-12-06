@@ -19,7 +19,7 @@ export function LoadingState({
       <div
         role="status"
         aria-live="polite"
-        aria-busy="true"
+        data-surface="muted"
         className={cx('ds-loading-inline', className)}
         {...rest}
       >
@@ -34,7 +34,6 @@ export function LoadingState({
       <div
         role="status"
         aria-live="polite"
-        aria-busy="true"
         className={cx('ds-loading-card', className)}
         {...rest}
       >
@@ -55,7 +54,6 @@ export function LoadingState({
     <div
       role="status"
       aria-live="polite"
-      aria-busy="true"
       className={cx('ds-grid-3', className)}
       {...rest}
     >

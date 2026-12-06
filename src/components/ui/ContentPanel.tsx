@@ -19,22 +19,25 @@ export function ContentPanel({
     return (
       <div className={cx('ds-hero-split', className)} {...rest}>
         {topSlot && (
-          <div data-surface="dark" className="ds-hero-split__top dark-surface">
+          <div data-surface="navy" className="ds-hero-split__top">
             {topSlot}
           </div>
         )}
-        <div className="ds-hero-split__bottom">{children}</div>
+        <div data-surface="white" className="ds-hero-split__bottom">
+          {children}
+        </div>
       </div>
     )
   }
 
+  const surfaceAttr =
+    variant === 'navy' ? 'navy' : variant === 'muted' ? 'muted' : 'white'
+
   return (
     <div
-      data-surface={variant === 'navy' ? 'dark' : undefined}
+      data-surface={surfaceAttr}
       className={cx(
         'ds-content-panel',
-        variant === 'navy' && 'ds-content-panel--navy dark-surface',
-        variant === 'muted' && 'ds-content-panel--muted',
         variant === 'bordered' && 'ds-content-panel--bordered',
         className,
       )}

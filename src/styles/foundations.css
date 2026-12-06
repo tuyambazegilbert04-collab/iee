@@ -1,48 +1,128 @@
 /*
- * IEEE UR-CST Student Branch — Global CSS Reset, Typography & Accessibility Foundations
- * Zero-specificity :where() defaults + .ds-root scope preserve compatibility with legacy App.css
- * until Phase 2-3 migrate the application shell.
+ * IEEE UR-CST Student Branch — Surface-Aware Foundations & Scoped Normalization (Phase 1 Remediated)
+ *
+ * Architectural Fixes:
+ * 1. P1-01 (Surface Contrast & Focus Inheritance): Every [data-surface] boundary resets ALL semantic
+ *    foreground, heading, link, button, and --surface-focus-ring tokens via CSS custom property
+ *    inheritance. Nested light surfaces inside dark sections (and dark inside light) resolve
+ *    automatically at arbitrary depth with zero ancestor selector specificity conflicts.
+ * 2. P1-07 (Legacy App Isolation & Reflow Visibility): All resets, typography, focus, and motion rules
+ *    are scoped to .ds-root (never altering the legacy App or masking horizontal overflow via body clip).
  */
 
-*,
-*::before,
-*::after {
+/* ==========================================================================
+   1. Semantic Surface Context Boundaries (Arbitrary Nesting Safe)
+   ========================================================================== */
+.ds-root,
+.ds-root [data-surface="white"] {
+  --surface-bg: var(--surface-white);
+  --surface-fg: var(--text-primary);
+  --surface-fg-strong: var(--text-display);
+  --surface-fg-muted: var(--text-secondary);
+  --surface-kicker: var(--ieee-blue);
+  --surface-link: var(--ieee-action-blue);
+  --surface-link-hover: var(--ieee-blue-hover);
+  --surface-chevron-primary: var(--ieee-navy);
+  --surface-focus-ring: var(--focus-ring-light);
+  --surface-btn-border: var(--ieee-action-blue);
+  --surface-btn-fg: var(--ieee-action-blue);
+  --surface-btn-hover-bg: var(--ieee-blue);
+  --surface-btn-hover-fg: var(--text-inverse);
+  --surface-icon-fg: var(--ieee-action-blue);
+  --surface-icon-hover-bg: var(--surface-muted);
+}
+
+.ds-root [data-surface="muted"] {
+  --surface-bg: var(--surface-muted);
+  --surface-fg: var(--text-primary);
+  --surface-fg-strong: var(--text-display);
+  --surface-fg-muted: var(--text-secondary);
+  --surface-kicker: var(--ieee-blue);
+  --surface-link: var(--ieee-action-blue);
+  --surface-link-hover: var(--ieee-blue-hover);
+  --surface-chevron-primary: var(--ieee-navy);
+  --surface-focus-ring: var(--focus-ring-light);
+  --surface-btn-border: var(--ieee-action-blue);
+  --surface-btn-fg: var(--ieee-action-blue);
+  --surface-btn-hover-bg: var(--ieee-blue);
+  --surface-btn-hover-fg: var(--text-inverse);
+  --surface-icon-fg: var(--ieee-action-blue);
+  --surface-icon-hover-bg: var(--surface-white);
+}
+
+.ds-root [data-surface="cream"] {
+  --surface-bg: var(--surface-cream);
+  --surface-fg: var(--text-primary);
+  --surface-fg-strong: var(--text-display);
+  --surface-fg-muted: var(--text-secondary);
+  --surface-kicker: var(--text-display);
+  --surface-link: var(--ieee-action-blue);
+  --surface-link-hover: var(--ieee-blue-hover);
+  --surface-chevron-primary: var(--ieee-navy);
+  --surface-focus-ring: var(--focus-ring-light);
+  --surface-btn-border: var(--ieee-action-blue);
+  --surface-btn-fg: var(--ieee-action-blue);
+  --surface-btn-hover-bg: var(--ieee-blue);
+  --surface-btn-hover-fg: var(--text-inverse);
+  --surface-icon-fg: var(--ieee-action-blue);
+  --surface-icon-hover-bg: var(--surface-cream-hover);
+}
+
+.ds-root [data-surface="navy"],
+.ds-root [data-surface="overlay"] {
+  --surface-bg: var(--ieee-navy);
+  --surface-fg: var(--text-inverse-soft);
+  --surface-fg-strong: var(--text-inverse);
+  --surface-fg-muted: var(--text-inverse-soft);
+  --surface-kicker: var(--ieee-gold);
+  --surface-link: var(--ieee-cyan-on-dark);
+  --surface-link-hover: var(--text-inverse);
+  --surface-chevron-primary: var(--text-inverse);
+  --surface-focus-ring: var(--focus-ring-dark);
+  --surface-btn-border: var(--text-inverse);
+  --surface-btn-fg: var(--text-inverse);
+  --surface-btn-hover-bg: var(--text-inverse);
+  --surface-btn-hover-fg: var(--ieee-navy);
+  --surface-icon-fg: var(--text-inverse);
+  --surface-icon-hover-bg: var(--overlay-hover-inverse);
+}
+
+.ds-root [data-surface="overlay"] {
+  --surface-bg: var(--ieee-overlay-blue-solid);
+}
+
+/* ==========================================================================
+   2. Scoped Normalization & Surface-Aware Base Typography
+   ========================================================================== */
+.ds-root,
+.ds-root *,
+.ds-root *::before,
+.ds-root *::after {
   box-sizing: border-box;
 }
 
-:where(html) {
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: var(--leading-normal);
-  color: var(--text-primary);
-  background-color: var(--surface-white);
-  scroll-behavior: smooth;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-:where(body) {
-  margin: 0;
-  min-width: var(--bp-xs);
-  overflow-x: clip;
-}
-
-/* Explicit Design System Scope (applied to redesigned layouts & component reference) */
 .ds-root {
   font-family: var(--font-sans);
   font-size: var(--text-body);
   font-weight: var(--font-weight-regular);
   line-height: var(--leading-normal);
-  color: var(--text-primary);
-  background-color: var(--surface-white);
+  color: var(--surface-fg);
+  background-color: var(--surface-bg);
   min-height: 100vh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ds-root [data-surface] {
+  color: var(--surface-fg);
 }
 
 .ds-root :where(h1, h2, h3, h4, h5, h6) {
   font-family: var(--font-sans);
   margin-block: 0;
-  color: var(--text-display);
+  max-inline-size: none;
+  color: var(--surface-fg-strong);
   font-weight: var(--font-weight-light);
   line-height: var(--leading-heading);
   letter-spacing: var(--tracking-display);
@@ -50,39 +130,47 @@
 
 .ds-root :where(p, ul, ol, dl, figure, blockquote) {
   margin-block: 0;
+  color: var(--surface-fg);
 }
 
-:where(img, svg, video) {
+.ds-root :where(a:not([class])) {
+  color: var(--surface-link);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.ds-root :where(a:not([class]):hover) {
+  color: var(--surface-link-hover);
+}
+
+.ds-root :where(img, svg, video) {
   max-width: 100%;
   display: block;
 }
 
-:where(img) {
+.ds-root :where(img) {
   height: auto;
 }
 
-:where(button, input, select, textarea) {
+.ds-root :where(button, input, select, textarea) {
   font: inherit;
   color: inherit;
 }
 
-:where(button) {
+.ds-root :where(button) {
   cursor: pointer;
 }
 
-:where(button:disabled, [aria-disabled="true"]) {
+.ds-root :where(button:disabled, [aria-disabled="true"]) {
   cursor: not-allowed;
 }
 
-/* High-contrast unobscured keyboard focus indicators (WCAG 2.2 AA SC 2.4.7 / 2.4.11) */
-:focus-visible {
-  outline: var(--focus-ring-light);
-  outline-offset: var(--focus-ring-offset);
-}
-
-.dark-surface :focus-visible,
-[data-surface="dark"] :focus-visible {
-  outline: var(--focus-ring-dark);
+/* ==========================================================================
+   3. Surface-Aware Unobscured Focus Ring (WCAG 2.2 AA >= 3:1 on all surfaces)
+   ========================================================================== */
+.ds-root :focus-visible {
+  outline: var(--surface-focus-ring);
   outline-offset: var(--focus-ring-offset);
 }
 
@@ -99,15 +187,12 @@
   border: 0;
 }
 
-/* Reduced-motion enforcement across all animations, transitions & smooth scroll */
+/* Scoped Reduced-Motion Enforcement */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto !important;
-  }
-
-  *,
-  *::before,
-  *::after {
+  .ds-root,
+  .ds-root *,
+  .ds-root *::before,
+  .ds-root *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

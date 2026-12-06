@@ -3,7 +3,10 @@ import type { IconButtonTone } from '../../types/design-system'
 import { cx } from './cx'
 
 export interface IconButtonProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label'> {
+  extends Omit<
+    ButtonHTMLAttributes<HTMLButtonElement>,
+    'aria-label' | 'aria-expanded' | 'aria-pressed' | 'aria-controls'
+  > {
   readonly ariaLabel: string
   readonly tone?: IconButtonTone
   readonly expanded?: boolean

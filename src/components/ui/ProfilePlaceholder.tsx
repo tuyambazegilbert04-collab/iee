@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from 'react'
-import type { CardImageSpec, HeadingLevel } from '../../types/design-system'
+import type { VerifiedPortraitSpec, HeadingLevel } from '../../types/design-system'
 import { CategoryLabel } from './CategoryLabel'
+import { getResponsiveImageAttrs } from './imageAttrs'
 import { cx } from './cx'
 
 export interface ProfilePlaceholderProps extends HTMLAttributes<HTMLElement> {
@@ -8,7 +9,7 @@ export interface ProfilePlaceholderProps extends HTMLAttributes<HTMLElement> {
   readonly name?: string
   readonly affiliation?: string
   readonly statusNote?: string
-  readonly verifiedPortrait?: CardImageSpec
+  readonly verifiedPortrait?: VerifiedPortraitSpec
   readonly placeholderLabel?: string
   readonly headingLevel?: HeadingLevel
 }
@@ -25,22 +26,10 @@ export function ProfilePlaceholder({
   ...rest
 }: ProfilePlaceholderProps) {
   return (
-    <article className={cx('ds-profile-card', className)} {...rest}>
+    <article data-surface="white" className={cx('ds-profile-card', className)} {...rest}>
       <div className="ds-profile-card__media">
-        {verifiedPortrait ? (
-          <img
-            src={verifiedPortrait.src}
-            alt={verifiedPortrait.alt}
-            width={verifiedPortrait.width}
-            height={verifiedPortrait.height}
-            loading={verifiedPortrait.priority ? 'eager' : 'lazy'}
-            decoding={verifiedPortrait.priority ? 'sync' : 'async'}
-            style={
-              verifiedPortrait.focalPoint
-                ? { objectPosition: verifiedPortrait.focalPoint }
-                : undefined
-            }
-          />
+        {verifiedPortrait?.verification === 'verified-with-consent' ? (
+          <img {...getResponsiveImageAttrs(verifiedPortrait)} />
         ) : (
           <div
             role="img"
