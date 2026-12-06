@@ -1,8 +1,9 @@
-# IEEE UR-CST Student Branch — Master Design System Specification (`Visual Baseline Locked`)
+# IEEE UR-CST Student Branch — Master Design System Specification (`Phase 1 Implemented`)
 
-**Status:** **APPROVED VISUAL FOUNDATION FOR PHASE 1** (`Master Visual Specimen v1.0` approved by Gilbert Tuyambaze on December 6, 2026 — see [`docs/VISUAL_APPROVAL.md`](VISUAL_APPROVAL.md); Phase 0 engineering gate approved in [`docs/PHASE_0_FINAL_REVIEW.md`](PHASE_0_FINAL_REVIEW.md))
-**Authoritative Specimen Baseline:** [`specimen/index.html`](../specimen/index.html) & [`specimen/specimen.css`](../specimen/specimen.css) at commit `6d9b89a3b2850fe3c3176608c8396b6da760c7c1` (tag: `visual-specimen-v1.0`)
+**Status:** **IMPLEMENTED IN PHASE 1** (`src/styles/`, `src/types/`, `src/components/ui/`, and dev-only `src/dev/DesignSystemReference.tsx`)
+**Authoritative Specimen Baseline:** [`specimen/index.html`](../specimen/index.html) & [`specimen/specimen.css`](../specimen/specimen.css) at commit `6d9b89a3b2850fe3c3176608c8396b6da760c7c1` (tag: `visual-specimen-v1.0`; [`docs/VISUAL_APPROVAL.md`](VISUAL_APPROVAL.md))
 **Color Mode:** Light Institutional Mode Only (no dark mode).
+**Dev-Only Component Reference:** Run `nvm use && npm run dev` and open `http://localhost:5173/?dev=design-system` (statically tree-shaken from production `dist/` via `import.meta.env.DEV`).
 **Change-Control Rule:** Do **not** introduce alternative typography, colors, component geometry, border radii, layout patterns, or decorative treatments without explicit approval from Gilbert Tuyambaze.
 
 ---
@@ -104,18 +105,28 @@ Every interactive primitive (`Button`, `NavLink`, `Tab`, `IconTrigger`, `Input`,
 
 ---
 
-## 4. Core Component Primitives (Phase 1–2 Scope)
+## 4. Implemented Production Component Library (`src/components/ui/`)
 
-| Primitive | Phase | Responsibility & Accessibility Contract |
-| :--- | :--- | :--- |
-| **`SkipLink`** | Phase 2 | First focusable element jumping to `<main id="main-content">`. |
-| **`UtilityNav` & `MainHeader`** | Phase 2 | Global IEEE links + live-text working identity (`IEEE UR-CST Student Branch`) + 4-category nav + `aria-expanded` Search & Menu drawers (`Escape` closes & restores trigger focus). |
-| **`HeroSplitBanner`** | Phase 3 | Static-by-default full-bleed `<img fetchpriority="high">` + `#131157`/`#FFFFFF` split overlay + `45°` chamfer. |
-| **`CyanDivider`** | Phase 1 | `aria-hidden="true"` decorative `1px` `#2AB5E8` vertical, `45°`-angled SVG, and horizontal rules. |
-| **`Button` / `PillLink`** | Phase 1 | `pill-outline`, `pill-inverse`, and `chevron-cta` variants supporting `<button>`, `<Link>`, and external `<a rel="noopener noreferrer">`. |
-| **`OverlayFeatureCard`** | Phase 1 | Flex-column photo card with `rgba(29,77,143,0.92)` bottom panel, `#FAE043` kicker, and stretched-link `<h3><a>`. |
-| **`EditorialCreamCard`** | Phase 1 | `16:9` `<img>` + `#FEEECC` body (`lead` and `standard` variants) with content-driven height. |
-| **`PathSelectorPanel`** | Phase 3 | Keyboard-navigable (`ArrowUp`/`Down`/`Home`/`End`) WAI-ARIA `tablist` + `#131157` `tabpanel`. |
-| **`OfficerCard`** | Phase 1 | `4:4.4` portrait frame rendering verified `<img>` or neutral SVG silhouette placeholder (`Official Portrait Pending`). |
-| **`AsyncState`** | Phase 1 | Separate `unconfigured`, `loading` (`aria-busy`), `empty`, and `error` (`role="alert"`) presentations. |
-| **`GlobalFooter`** | Phase 2 | `#FFFFFF` 4-category sitemap under `#2AB5E8` rule, provisional contact/identity disclosures, and official IEEE policy links. |
+All 19 production primitives are exported from [`src/components/ui/index.ts`](../src/components/ui/index.ts) and consume [`src/styles/design-system.css`](../src/styles/design-system.css):
+
+| Component | Source File | Key Props & Variants | Accessibility & Governance Contract |
+| :--- | :--- | :--- | :--- |
+| **`Container`** | `src/components/ui/Container.tsx` | `size?: 'default' \| 'narrow' \| 'prose'`, `as?` | Fluid `clamp(1.25rem, 4vw, 3.5rem)` gutters up to `1320px`. |
+| **`Section`** | `src/components/ui/Section.tsx` | `surface?: 'white' \| 'muted' \| 'navy'`, `spacing?`, `chamfer?`, `chamferBackdrop?`, `topDivider?` | Zero `100vh` height locks (`IR-08`); `.dark-surface` focus scope on `navy`. |
+| **`SectionHeading`** | `src/components/ui/SectionHeading.tsx` | `title`, `subtitle?`, `kicker?`, `level?: 'h1'\|'h2'\|'h3'`, `align?: 'centered'\|'split'`, `action?`, `inverse?` | Semantic heading hierarchy with optional right-aligned pill CTA slot. |
+| **`ArchitecturalDivider`** | `src/components/ui/ArchitecturalDivider.tsx` | `variant?: 'vertical' \| 'vertical-overlap' \| 'angled-left' \| 'horizontal'` | `aria-hidden="true"` decorative `1px` `#2AB5E8` cyan hairlines & `45°` SVG rule. |
+| **`Button`** | `src/components/ui/Button.tsx` | `variant?: 'pill-outline' \| 'pill-solid' \| 'pill-inverse'`, `size?`, `href?`, `external?` | `>=44px` target; defaults to `type="button"`; external links add `noopener noreferrer` + `.sr-only` new-tab hint. |
+| **`IconButton`** | `src/components/ui/IconButton.tsx` | `ariaLabel` (required), `tone?: 'default' \| 'inverse' \| 'overlay'`, `expanded?`, `pressed?`, `controlsId?` | Enforces `44×44px` minimum touch size and explicit accessible name + state attributes. |
+| **`TextLink`** | `src/components/ui/TextLink.tsx` | `href`, `variant?: 'chevron' \| 'chevron-secondary' \| 'chevron-inverse' \| 'inline'`, `external?` | Bold `›` IEEE chevron CTA or underlined inline link with external tab announcement. |
+| **`EditorialCard`** | `src/components/ui/EditorialCard.tsx` | `category`, `title`, `href?`, `excerpt?`, `meta?`, `image`, `featured?`, `headingLevel?` | `#FEEECC` warm cream card (`18.32:1` ink contrast), `16:9` `ImageFrame`, stretched heading link, content-driven height. |
+| **`FeatureCard`** | `src/components/ui/FeatureCard.tsx` | `category`, `title`, `href?`, `meta?`, `image`, `headingLevel?` | Full-bleed photo with `rgba(29,77,143,0.92)` panel, `#FAE043` kicker (`6.30:1`), `.dark-surface` focus ring. |
+| **`ContentPanel`** | `src/components/ui/ContentPanel.tsx` | `variant?: 'navy' \| 'muted' \| 'bordered' \| 'hero-split'`, `topSlot?` | Supports both `#131157` navy blocks and the two-tier `#131157` + `#FFFFFF` hero split panel. |
+| **`ImageFrame`** | `src/components/ui/ImageFrame.tsx` | `src`, `alt`, `width`, `height`, `ratio?`, `focalPoint?`, `priority?`, `flush?`, `caption?` | Explicit dimensions prevent CLS; defaults to `loading="lazy"` + `decoding="async"`, or `fetchPriority="high"` when `priority`. |
+| **`CategoryLabel`** | `src/components/ui/CategoryLabel.tsx` | `tone?: 'black' \| 'gold' \| 'blue' \| 'navy'` | `12px` bold uppercase tracked (`0.1em`) institutional kicker. |
+| **`Breadcrumb`** | `src/components/ui/Breadcrumb.tsx` | `items: readonly BreadcrumbItem[]`, `inverse?` | `<nav aria-label="Breadcrumb"><ol>` with `aria-current="page"` on final item. |
+| **`AudienceTabs`** | `src/components/ui/AudienceTabs.tsx` | `prompt?`, `items: readonly AudienceTabItem[]`, `defaultActiveId?` | WAI-ARIA `tablist`/`tabpanel`, roving `tabIndex`, `ArrowUp`/`Down`/`Home`/`End` keyboard nav, `45°` cyan connector. |
+| **`SkipLink`** | `src/components/ui/SkipLink.tsx` | `targetId?` (`'main-content'`), `label?` | Off-screen until `:focus-visible`, `z-index: 200`. |
+| **`ProfilePlaceholder`** | `src/components/ui/ProfilePlaceholder.tsx` | `role`, `name?`, `affiliation?`, `statusNote?`, `verifiedPortrait?`, `placeholderLabel?` | Enforces `IR-03`: renders neutral SVG silhouette placeholder unless a verified portrait with consent is supplied; never invents names. |
+| **`LoadingState`** | `src/components/ui/LoadingState.tsx` | `variant?: 'cards' \| 'panel' \| 'inline'`, `count?`, `label?` | `role="status"` + `aria-live="polite"` + `aria-busy="true"`; animation disabled under `prefers-reduced-motion: reduce`. |
+| **`EmptyState`** | `src/components/ui/EmptyState.tsx` | `title`, `description`, `icon?`, `action?` | `role="status"` empty collection display (`IR-05`). |
+| **`ErrorState`** | `src/components/ui/ErrorState.tsx` | `title?`, `message`, `retryLabel?`, `onRetry?`, `secondaryAction?` | `role="alert"` with `#991B1B` on `#FEF2F2` (`7.52:1` AAA contrast) and optional retry action. |

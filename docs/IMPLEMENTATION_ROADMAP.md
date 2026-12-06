@@ -1,6 +1,6 @@
 # IEEE UR-CST Student Branch — Implementation Roadmap (`Phase 0 Remediated`)
 
-**Current Disposition:** Phase 0 approved. Phase 1 authorized within the scope below. See the [final engineering review](PHASE_0_FINAL_REVIEW.md).
+**Current Disposition:** Phase 0 approved ([`docs/VISUAL_APPROVAL.md`](VISUAL_APPROVAL.md), [`docs/PHASE_0_FINAL_REVIEW.md`](PHASE_0_FINAL_REVIEW.md)). **Phase 1 implemented on `feat/ieee-redesign` and submitted for independent GPT review** before starting Phase 2.
 
 ---
 
@@ -22,7 +22,7 @@ Per `docs/INDEPENDENT_REVIEW.md` (§ *Correction order and Phase 1 gate*), engin
   - Independent GPT review confirms `IR-07`, `IR-09`, `IR-10`, and `IR-13` are satisfied.
   - Gilbert approved all ten visual specimen categories. Phase 1 may use the working text identity and four-category architecture. Formal identity and co-branding permissions remain publication requirements.
 
-### Phase 1 — Master Design System Tokens & Accessible UI Primitives (`AUTHORIZED`)
+### Phase 1 — Master Design System Tokens & Accessible UI Primitives (`COMPLETED — SUBMITTED FOR REVIEW`)
 - **Strict Boundary (Separated from Phase 2 Routing Migration per Review):**
   - Phase 1 builds **only** centralized CSS tokens (`src/styles/tokens.css`, `base.css`, `layout.css`), shared TypeScript domain/governance contracts (`src/types/`), and isolated, accessible UI primitives (`Button`, `CyanDivider`, `SectionHeading`, `OverlayCard`, `CreamCard`, `OfficerCard` with neutral placeholder, `Breadcrumbs`, `AsyncState`).
   - **Accessibility at Inception (`IR-06`, `IR-08`):** Every Phase 1 primitive must ship with `:focus-visible` contrast `>=3:1`, `prefers-reduced-motion` compliance, semantic HTML, ARIA state attributes, content-driven heights (zero `100vh` or absolute-pinned CTA traps), and verified sRGB contrast ratios.

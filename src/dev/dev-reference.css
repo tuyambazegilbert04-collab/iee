@@ -1,0 +1,138 @@
+/*
+ * Development-Only Component Reference Layout Helpers
+ * Imported exclusively by src/dev/DesignSystemReference.tsx (excluded from production builds).
+ */
+
+.dev-ref-banner {
+  background-color: var(--ieee-navy);
+  color: var(--text-inverse);
+  border-bottom: var(--border-width-accent) solid var(--ieee-cyan);
+  padding-block: var(--space-4);
+}
+
+.dev-ref-banner__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.dev-ref-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-xs);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--ieee-cyan-on-dark);
+}
+
+.dev-ref-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  list-style: none;
+  padding: var(--space-4) 0 0;
+  margin: var(--space-4) 0 0;
+  border-top: var(--border-width-thin) solid rgba(255, 255, 255, 0.18);
+  font-size: var(--text-xs);
+}
+
+.dev-ref-toc a {
+  color: var(--text-inverse-soft);
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+}
+
+.dev-ref-toc a:hover {
+  color: var(--ieee-cyan-on-dark);
+  text-decoration: underline;
+}
+
+.dev-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--space-4);
+}
+
+.dev-swatch {
+  border: var(--border-width-thin) solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: var(--surface-white);
+}
+
+.dev-swatch__chip {
+  height: 4.25rem;
+  border-bottom: var(--border-width-thin) solid var(--border-hairline);
+}
+
+.dev-swatch__body {
+  padding: var(--space-4);
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+}
+
+.dev-swatch__token {
+  font-family: var(--font-mono);
+  color: var(--ieee-blue);
+  font-weight: var(--font-weight-bold);
+}
+
+.dev-type-specimen {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.dev-type-row {
+  padding-bottom: var(--space-5);
+  border-bottom: var(--border-width-thin) solid var(--border-hairline);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.dev-space-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.dev-space-row {
+  display: grid;
+  grid-template-columns: 9rem 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+}
+
+.dev-space-bar {
+  height: var(--space-4);
+  background-color: var(--ieee-blue);
+  border-radius: var(--radius-xs);
+}
+
+.dev-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.dev-grid-cell {
+  background-color: var(--surface-muted);
+  border: var(--border-width-thin) solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .dev-space-row {
+    grid-template-columns: 7rem 4rem minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+}

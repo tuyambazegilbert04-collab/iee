@@ -1,0 +1,208 @@
+/*
+ * IEEE UR-CST Student Branch — Centralized Design System Tokens (Phase 1)
+ * Baseline Reference: Master Visual Specimen v1.0 (commit 6d9b89a3b2850fe3c3176608c8396b6da760c7c1, tag visual-specimen-v1.0)
+ *
+ * Provenance Legend:
+ *   [BRAND-RULE]          Official IEEE Identity Guidelines (#00629B, #FFFFFF, #000000)
+ *   [SCREENSHOT-SAMPLED]  Measured from supplied IEEE reference captures
+ *   [APPROVED-SPECIMEN]   Locked by Gilbert Tuyambaze in Master Visual Specimen v1.0 (docs/VISUAL_APPROVAL.md)
+ */
+
+:root {
+  /* ========================================================================
+     1. Brand & Editorial Surface Palette
+     ======================================================================== */
+  /* [BRAND-RULE] Official IEEE Brand Colors */
+  --ieee-blue: #00629b;                     /* 6.52:1 on #FFFFFF (WCAG AA Normal & Large) */
+  --ieee-blue-hover: #004b78;               /* 9.22:1 on #FFFFFF (WCAG AAA) */
+  --surface-white: #ffffff;
+  --text-display: #000000;                  /* 21.00:1 on #FFFFFF; 18.32:1 on #FEEECC */
+
+  /* [SCREENSHOT-SAMPLED] + [APPROVED-SPECIMEN] Editorial Palette */
+  --ieee-navy: #131157;                     /* 16.86:1 on #FFFFFF; 15.34:1 on #F4F4F5 */
+  --ieee-navy-hover: #1d1a73;
+  --ieee-action-blue: #22509e;              /* 7.75:1 on #FFFFFF; 7.05:1 on #F4F4F5 */
+  --ieee-action-blue-hover: #183b78;
+  --ieee-overlay-blue-solid: #1d4d8f;       /* Solid contrast baseline for photo overlays */
+  --ieee-overlay-blue: rgba(29, 77, 143, 0.92); /* 8.37:1 with #FFFFFF; 6.30:1 with #FAE043 */
+  --ieee-cyan: #2ab5e8;                     /* Decorative 1px hairlines ONLY (never text on light bg) */
+  --ieee-cyan-tint: rgba(42, 181, 232, 0.10);
+  --ieee-cyan-on-dark: #63d2fa;             /* 9.86:1 on #181C24 dark utility surface */
+  --ieee-gold: #fae043;                     /* 6.30:1 on #1D4D8F; 13.41:1 on #131157 */
+
+  --surface-muted: #f4f4f5;                 /* Section Cool Gray */
+  --surface-cream: #feeecc;                 /* Editorial Cream card body */
+  --surface-cream-hover: #fde5b4;
+  --surface-utility-dark: rgba(24, 28, 36, 0.92);
+  --surface-hero-fallback: #101929;
+  --surface-card-media: #e5e7eb;
+  --surface-placeholder-start: #eef2f7;
+  --surface-placeholder-end: #e2e8f0;
+
+  /* ========================================================================
+     2. Text, Border & Semantic Feedback Colors [APPROVED-SPECIMEN]
+     ======================================================================== */
+  --text-primary: #222222;                  /* 15.91:1 on #FFFFFF; 14.47:1 on #F4F4F5 */
+  --text-secondary: #4b5058;                /* 8.12:1 on #FFFFFF; 7.38:1 on #F4F4F5; 7.08:1 on #FEEECC */
+  --text-inverse: #ffffff;
+  --text-inverse-soft: #e2e8f5;             /* 13.73:1 on #131157 */
+
+  --border-hairline: #e5e7eb;
+  --border-subtle: #d6dae1;
+  --border-default: #cbd5e1;
+  --border-control: #6b7280;                /* 4.83:1 on #FFFFFF (>3:1 WCAG 1.4.11 UI boundary) */
+
+  /* Semantic Status Pairs (WCAG AA/AAA verified) */
+  --status-info-bg: #eff6ff;
+  --status-info-text: #1e40af;
+  --status-info-border: #93c5fd;
+
+  --status-success-bg: #ecfdf5;
+  --status-success-text: #065f46;           /* 7.35:1 on #ECFDF5 */
+  --status-success-border: #6ee7b7;
+
+  --status-warning-bg: #fffbeb;
+  --status-warning-text: #92400e;
+  --status-warning-border: #fcd34d;
+
+  --status-error-bg: #fef2f2;
+  --status-error-text: #991b1b;             /* 7.52:1 on #FEF2F2 */
+  --status-error-border: #fca5a5;
+
+  /* ========================================================================
+     3. Typography Families, Sizes, Weights, Line Heights & Tracking
+     ======================================================================== */
+  --font-sans: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --text-hero: clamp(1.875rem, 3.1vw, 2.75rem);     /* 30px -> 44px */
+  --text-h1: clamp(2rem, 3.2vw, 3rem);              /* 32px -> 48px */
+  --text-h2: clamp(1.875rem, 3vw, 2.875rem);        /* 30px -> 46px */
+  --text-h3: clamp(1.25rem, 1.8vw, 1.5rem);         /* 20px -> 24px */
+  --text-prompt: clamp(1.25rem, 1.8vw, 1.5625rem);  /* 20px -> 25px */
+  --text-card-lead: 1.375rem;                       /* 22px */
+  --text-card-overlay: 1.1875rem;                   /* 19px */
+  --text-card: 1.125rem;                            /* 18px */
+  --text-tab: 1.0625rem;                            /* 17px */
+  --text-lead: 1.0625rem;                           /* 17px */
+  --text-body: 1rem;                                /* 16px */
+  --text-sm: 0.875rem;                              /* 14px */
+  --text-xs: 0.75rem;                               /* 12px */
+
+  --leading-none: 1;
+  --leading-tight: 1.2;
+  --leading-heading: 1.22;
+  --leading-snug: 1.36;
+  --leading-card: 1.38;
+  --leading-normal: 1.62;
+  --leading-relaxed: 1.68;
+
+  --tracking-display: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-button: 0.08em;
+  --tracking-kicker: 0.1em;
+
+  /* ========================================================================
+     4. Spacing Scale (4px Base Grid)
+     ======================================================================== */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-7: 1.75rem;   /* 28px — standard desktop editorial card gap */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-14: 3.5rem;   /* 56px — desktop container gutter & section top */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px — section bottom rhythm */
+  --space-24: 6rem;     /* 96px */
+
+  /* ========================================================================
+     5. Containers, Breakpoint Reference Tokens & Geometry
+     ======================================================================== */
+  --container-max: 82.5rem;                         /* 1320px */
+  --container-narrow: 43.5rem;                      /* 696px centered editorial copy */
+  --container-prose: 48rem;                         /* 768px long-form article copy */
+  --container-gutter: clamp(1.25rem, 4vw, 3.5rem);  /* 20px -> 56px */
+
+  /* Standardized Viewport Reference Values (CSS @media queries use literal px/rem per spec) */
+  --bp-xs: 20rem;        /* 320px */
+  --bp-sm: 22.5rem;      /* 360px */
+  --bp-mobile: 24.375rem;/* 390px */
+  --bp-md: 48rem;        /* 768px */
+  --bp-lg: 64rem;        /* 1024px */
+  --bp-xl: 80rem;        /* 1280px */
+  --bp-2xl: 90rem;       /* 1440px */
+  --bp-3xl: 120rem;      /* 1920px */
+
+  --border-width-thin: 1px;
+  --border-width-thick: 1.5px;
+  --border-width-accent: 2px;
+
+  --radius-none: 0px;
+  --radius-xs: 3px;
+  --radius-card: 4px;
+  --radius-md: 6px;
+  --radius-pill: 9999px;
+
+  --ratio-widescreen: 16 / 9;
+  --ratio-landscape: 16 / 10;
+  --ratio-standard: 4 / 3;
+  --ratio-portrait: 4 / 4.4;
+  --ratio-square: 1 / 1;
+
+  --chamfer-size: 2.25rem;                          /* 36px desktop -> 24px mobile */
+  --chamfer-clip-br: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-size)),
+    calc(100% - var(--chamfer-size)) 100%,
+    0 100%
+  );
+  --divider-height: 4.5rem;                         /* 72px vertical cyan hairline */
+  --divider-overlap: -2.25rem;                      /* -36px straddling section edge */
+  --touch-target-min: 2.75rem;                      /* 44px WCAG 2.2 target size */
+
+  /* ========================================================================
+     6. Focus Indicators, Elevation, Motion & Z-Index Scale
+     ======================================================================== */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+  --focus-ring-light: var(--focus-ring-width) solid var(--ieee-blue);
+  --focus-ring-dark: var(--focus-ring-width) solid var(--ieee-cyan-on-dark);
+
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-header: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover: 0 8px 24px rgba(19, 17, 87, 0.10);
+  --shadow-hero-panel: 0 12px 32px rgba(0, 0, 0, 0.18);
+  --shadow-drawer: 0 18px 40px rgba(12, 18, 28, 0.22);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 350ms;
+
+  --z-base: 1;
+  --z-divider: 5;
+  --z-sticky-bar: 20;
+  --z-header: 40;
+  --z-drawer: 50;
+  --z-modal: 60;
+  --z-skip-link: 200;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --chamfer-size: 1.5rem; /* 24px mobile chamfer */
+  }
+}

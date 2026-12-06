@@ -1,6 +1,6 @@
 # IEEE UR-CST Student Branch — Engineering Progress Tracker
 
-**Current Gate Disposition:** **Phase 0 approved. Phase 1 authorized for design tokens and accessible UI primitives.** See [`docs/VISUAL_APPROVAL.md`](VISUAL_APPROVAL.md) and [`docs/PHASE_0_FINAL_REVIEW.md`](PHASE_0_FINAL_REVIEW.md).
+**Current Gate Disposition:** **Phase 1 implemented on `feat/ieee-redesign` — Submitted for Independent GPT Review.** (Phase 0 approved via [`docs/VISUAL_APPROVAL.md`](VISUAL_APPROVAL.md) and [`docs/PHASE_0_FINAL_REVIEW.md`](PHASE_0_FINAL_REVIEW.md).)
 **Last Updated:** 2026-12-06
 
 ---
@@ -9,7 +9,7 @@
 
 - **Project Git Root:** `/home/gilbert/Documents/Project/iee/.git` (isolated from parent `/home/gilbert/Documents/Project/.git`).
 - **Preserved Baseline Branch:** `main` (`ac0e171` — *chore: establish preserved pre-remediation repository baseline*; `src/`, `index.html`, `public/`, `supabase/`, and `docs/INDEPENDENT_REVIEW.md` preserved intact).
-- **Active Remediation Branch:** `feat/ieee-redesign` (`git diff main -- src/ index.html public/ supabase/ docs/INDEPENDENT_REVIEW.md` = **`0` lines changed**).
+- **Active Remediation Branch:** `feat/ieee-redesign` (`specimen/` and `docs/INDEPENDENT_REVIEW.md` preserved unmodified).
 - **Locked Visual Specimen Baseline (`v1.0`):** Commit `6d9b89a3b2850fe3c3176608c8396b6da760c7c1` (tag `visual-specimen-v1.0`) — [`specimen/index.html`](../specimen/index.html) & [`specimen/specimen.css`](../specimen/specimen.css) preserved unmodified per [`docs/VISUAL_APPROVAL.md`](VISUAL_APPROVAL.md).
 - **Standardized Runtime:** Node.js `v22.23.2` (`.nvmrc`), `npm@10.9.8`, `engines: { "node": ">=22.12.0", "npm": ">=10.0.0" }`, `.npmrc` (`engine-strict=true`), scoped `.oxlintrc.json`, `.env.example`.
 
@@ -20,7 +20,7 @@
 | Phase | Title | Status | Gate Condition |
 | :--- | :--- | :--- | :--- |
 | **Phase 0** | Audit, Remediation, Toolchain & Visual Specimen | **APPROVED** | Gilbert approved all ten v1.0 visual categories and the independent engineering gate passed. |
-| **Phase 1** | Master Design System Tokens & Accessible UI Primitives | **AUTHORIZED** | Implement tokens, shared contracts, and isolated accessible primitives. Routing and backend work stay in their assigned phases. |
+| **Phase 1** | Master Design System Tokens & Accessible UI Primitives | **COMPLETED — IN REVIEW** | Tokens (`src/styles/`), contracts (`src/types/`), 19 UI primitives (`src/components/ui/`), and dev-only reference (`src/dev/`) implemented & verified. Awaiting GPT gate review before Phase 2. |
 | **Phase 2** | Shared Institutional Shell, Semantic Routing & Host Rewrites | **PENDING** | Follows Phase 1 primitive review (`IR-01`, `IR-10`, `IR-11`). |
 | **Phase 3** | Master Homepage Redesign (`/`) | **PENDING** | Uses approved specimen layout & verified branch content. |
 | **Phase 4** | Core Launch 4-Category Interior Pages | **PENDING** | Content-gated launch routes (`IR-02`, `IR-03`, `IR-10`). |
@@ -49,7 +49,13 @@
 - [`docs/IMPLEMENTATION_ROADMAP.md`](IMPLEMENTATION_ROADMAP.md)
 - [`docs/CONTENT_INVENTORY.md`](CONTENT_INVENTORY.md)
 - [`docs/DECISION_LOG.md`](DECISION_LOG.md)
-- [`docs/QA_REPORT.md`](QA_REPORT.md) (historical baseline + verbatim independent verification + remediation run preserved with attribution)
+- [`docs/QA_REPORT.md`](QA_REPORT.md) (historical baseline + verbatim independent verification + Phase 0 & Phase 1 verification runs)
+
+### Completed Phase 1 Production Files (`feat/ieee-redesign`)
+- **Stylesheets (`src/styles/`):** `tokens.css`, `foundations.css`, `layout.css`, `components.css`, `design-system.css` + non-blocking `Open Sans` `<link rel="preconnect">` in `index.html`.
+- **Shared Contracts (`src/types/`):** `governance.ts`, `design-system.ts`.
+- **19 Production UI Components (`src/components/ui/`):** `Container`, `Section`, `SectionHeading`, `ArchitecturalDivider`, `Button`, `IconButton`, `TextLink`, `EditorialCard`, `FeatureCard`, `ContentPanel`, `ImageFrame`, `CategoryLabel`, `Breadcrumb`, `AudienceTabs`, `SkipLink`, `ProfilePlaceholder`, `LoadingState`, `EmptyState`, `ErrorState`, `cx.ts`, `index.ts`.
+- **Dev-Only Component Reference (`src/dev/`):** `DesignSystemReference.tsx`, `dev-reference.css`, and `import.meta.env.DEV` gate in `src/main.tsx` (`?dev=design-system`, verified `0` bytes in production JS bundle).
 
 ---
 

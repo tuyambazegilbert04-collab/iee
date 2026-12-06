@@ -98,3 +98,17 @@ When browser access is available, rerun the staged preview against all six legac
 | **Specimen Asset Integrity** | `[EXECUTED-CHECK]` | Node script resolving every `src="..."` path in `specimen/index.html` | **PASS** (`8/8` relative branch image paths resolve to existing files). |
 | **Specimen Contrast Pairs** | `[EXECUTED-CHECK]` | Python sRGB WCAG relative luminance verification across all 16 specimen pairs | **PASS** (`6.30:1` minimum text pair `#FAE043` on `#1D4D8F`; all text pairs exceed `4.5:1` AA). |
 | **Interactive Browser Rendering, Zoom/Reflow & External URLs** | `[UNVERIFIED-ENV]` | Chrome DevTools MCP remains disconnected in current session (`chrome_devtools` unavailable) | **UNEXECUTED IN AGENT SANDBOX** — Manual verification procedure documented in [`README.md`](../README.md#5-manual-browser-verification-procedure) for host execution. |
+
+---
+
+## Phase 1 Implementation Verification (`2026-12-06` · Gemini Carbon · Branch `feat/ieee-redesign`)
+
+| Check | Method Tag | Command / Procedure | Result |
+| :--- | :--- | :--- | :--- |
+| **TypeScript Compilation (`28` source files)** | `[EXECUTED-CHECK]` | `npm run typecheck` (`tsc -b --pretty false` under Node `v22.23.2`) | **PASS (`0` errors)** across `src/types/`, `src/components/ui/`, `src/dev/`, and preserved `src/App.tsx`. |
+| **Scoped Lint (`Oxlint 1.83.0`)** | `[EXECUTED-CHECK]` | `npm run lint` (`oxlint -c .oxlintrc.json src vite.config.ts`) | **PASS (`0` warnings, `0` errors)** on `28` files with `129` rules (`123ms`). |
+| **Production Build (`Vite 8.3.0`)** | `[EXECUTED-CHECK]` | `npm run build` under Node `v22.23.2` | **PASS** (`1,939` modules transformed in `2.58s`; JS `243.22 kB` / `75.91 kB` gzip; CSS `43.04 kB` / `9.44 kB` gzip; `index.html` `0.77 kB`). |
+| **Dev Component Reference Exclusion** | `[EXECUTED-CHECK]` | `grep -rqE "DEV-ONLY COMPONENT REFERENCE\|dev-ref-banner\|DesignSystemReference" dist/` | **PASS** (`0` matches in `dist/`; production JS remains `243.22 kB`, confirming static dead-code elimination of `src/dev/*`). |
+| **React 19 SSR Render & ARIA Contract Check** | `[EXECUTED-CHECK]` | Node `v22.23.2` + Vite `ssrLoadModule` + `renderToStaticMarkup` across `DesignSystemReference` and `src/components/ui/index.ts` | **PASS (`13/13` assertions, `19` exported components, `36,213` chars semantic HTML)**: verified `.ds-root`, `SkipLink`, `Breadcrumb` (`aria-current="page"`), `AudienceTabs` (`tablist`, `4` `tab`s with roving `tabIndex`, `4` `tabpanel`s), external `Button` `rel="noopener noreferrer"` + `.sr-only` hint, `IconButton` `aria-expanded`, `FeatureCard` & `EditorialCard`, `ProfilePlaceholder` neutral SVG, `EmptyState` (`role="status"`), `LoadingState` (`aria-busy="true"`), and `ErrorState` (`role="alert"`). |
+| **Locked Visual Specimen Integrity** | `[EXECUTED-CHECK]` | `git diff --stat 6d9b89a -- specimen/` | **PASS** (`0` bytes modified in `specimen/index.html` and `specimen/specimen.css`). |
+| **Interactive Browser Rendering & Reflow** | `[UNVERIFIED-ENV]` | `chrome_devtools` MCP unavailable in agent session | **UNEXECUTED IN AGENT SANDBOX** — Inspect `http://localhost:5173/?dev=design-system` on host across `320px`–`1920px` and `200%` zoom. |

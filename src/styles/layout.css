@@ -1,0 +1,119 @@
+/*
+ * IEEE UR-CST Student Branch — Responsive Containers, Sections, Chamfers & Editorial Grids
+ * Derived directly from Master Visual Specimen v1.0 (6d9b89a3b2850fe3c3176608c8396b6da760c7c1)
+ * Reflow-safe: zero 100vh section minimums, zero overlapping pinned card actions (IR-08).
+ */
+
+/* Containers */
+.ds-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+.ds-container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.ds-container--prose {
+  max-width: var(--container-prose);
+}
+
+/* Chamfer Backdrop Wrapper (reveals the adjacent section's color beneath the 45° cut) */
+.ds-chamfer-backdrop--white {
+  background-color: var(--surface-white);
+}
+
+.ds-chamfer-backdrop--muted {
+  background-color: var(--surface-muted);
+}
+
+/* Sections */
+.ds-section {
+  position: relative;
+  padding-block: var(--space-14) var(--space-20);
+}
+
+.ds-section--compact {
+  padding-block: var(--space-10) var(--space-12);
+}
+
+.ds-section--none {
+  padding-block: 0;
+}
+
+.ds-section--white {
+  background-color: var(--surface-white);
+  color: var(--text-primary);
+}
+
+.ds-section--muted {
+  background-color: var(--surface-muted);
+  color: var(--text-primary);
+}
+
+.ds-section--navy {
+  background-color: var(--ieee-navy);
+  color: var(--text-inverse);
+}
+
+.ds-section--chamfer {
+  clip-path: var(--chamfer-clip-br);
+}
+
+/* Editorial Layout Grids */
+.ds-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-7);
+}
+
+.ds-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-7);
+}
+
+.ds-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+/* Asymmetric 1.5fr : 1fr : 1fr Editorial Innovations Grid (506:337:338 specimen ratio) */
+.ds-grid-innovations {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+/* Responsive Breakpoints (1024px Tablet, 768px Mobile, down to 320px & 200% zoom) */
+@media (max-width: 1024px) {
+  .ds-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ds-grid-innovations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ds-grid-innovations > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .ds-section {
+    padding-block: var(--space-10) var(--space-14);
+  }
+
+  .ds-grid-2,
+  .ds-grid-3,
+  .ds-grid-4,
+  .ds-grid-innovations {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}

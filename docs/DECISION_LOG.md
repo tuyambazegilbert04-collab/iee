@@ -90,3 +90,11 @@
   1. All 10 visual assessment categories (header & utility nav, hero composition, typography, colors & navy panels, news/event card proportions, cyan dividers & angular transitions, interactive audience panel, buttons/spacing/alignment, footer design, and mobile/tablet presentation) are locked as the authoritative local visual baseline alongside `https://www.ieee.org/` and IEEE brand guidelines.
   2. Preserve `specimen/index.html` and `specimen/specimen.css` unmodified as the versioned `v1.0` baseline. Neither engineering assistant may introduce alternative typography, colors, geometry, or layout patterns without explicit approval, nor re-request visual approval unless a material design change is proposed.
   3. Scope boundary: Covers visual direction only; does not independently certify WCAG accessibility, security, functional correctness, or official institutional branding authorization. Paired with [`docs/PHASE_0_FINAL_REVIEW.md`](PHASE_0_FINAL_REVIEW.md), Phase 1 is authorized within the design-system tokens and accessible UI primitives scope.
+
+---
+
+## ADR-011: Build-Time Elimination of Dev Component Reference via `import.meta.env.DEV`
+- **Owner:** Gemini Carbon
+- **Approval State:** **Implemented & Verified in Phase 1 (`2026-12-06`)**
+- **Evidence:** `src/main.tsx`, `src/dev/DesignSystemReference.tsx`, `vite build` output (`243.22 kB` JS identical to baseline; `grep` across `dist/` confirms `0` leaked dev-reference strings).
+- **Decision:** Gate the interactive component reference behind `import.meta.env.DEV ? lazy(() => import('./dev/DesignSystemReference.tsx')) : null` activated at `/?dev=design-system` in local Vite development. This exercises the exact production components in `src/components/ui/` without duplicating component code, adding public navigation routes, or shipping development showcase assets in production builds.

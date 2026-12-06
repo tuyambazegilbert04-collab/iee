@@ -1,0 +1,116 @@
+/*
+ * IEEE UR-CST Student Branch — Global CSS Reset, Typography & Accessibility Foundations
+ * Zero-specificity :where() defaults + .ds-root scope preserve compatibility with legacy App.css
+ * until Phase 2-3 migrate the application shell.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:where(html) {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  background-color: var(--surface-white);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:where(body) {
+  margin: 0;
+  min-width: var(--bp-xs);
+  overflow-x: clip;
+}
+
+/* Explicit Design System Scope (applied to redesigned layouts & component reference) */
+.ds-root {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  background-color: var(--surface-white);
+  min-height: 100vh;
+}
+
+.ds-root :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-sans);
+  margin-block: 0;
+  color: var(--text-display);
+  font-weight: var(--font-weight-light);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-display);
+}
+
+.ds-root :where(p, ul, ol, dl, figure, blockquote) {
+  margin-block: 0;
+}
+
+:where(img, svg, video) {
+  max-width: 100%;
+  display: block;
+}
+
+:where(img) {
+  height: auto;
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(button) {
+  cursor: pointer;
+}
+
+:where(button:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+}
+
+/* High-contrast unobscured keyboard focus indicators (WCAG 2.2 AA SC 2.4.7 / 2.4.11) */
+:focus-visible {
+  outline: var(--focus-ring-light);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.dark-surface :focus-visible,
+[data-surface="dark"] :focus-visible {
+  outline: var(--focus-ring-dark);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Visually hidden screen-reader utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced-motion enforcement across all animations, transitions & smooth scroll */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

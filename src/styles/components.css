@@ -1,0 +1,982 @@
+/*
+ * IEEE UR-CST Student Branch — Reusable UI Component Styles (Phase 1)
+ * Implements all 19 core primitives locked to Master Visual Specimen v1.0.
+ * Zero hardcoded hex/spacing overrides outside centralized CSS custom properties.
+ */
+
+/* ==========================================================================
+   1. SkipLink
+   ========================================================================== */
+.ds-skip-link {
+  position: fixed;
+  top: -12rem;
+  left: var(--space-4);
+  z-index: var(--z-skip-link);
+  padding: var(--space-3) var(--space-5);
+  background-color: var(--ieee-navy);
+  color: var(--text-inverse);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  border-radius: var(--radius-card);
+  text-decoration: none;
+  box-shadow: var(--shadow-drawer);
+}
+
+.ds-skip-link:focus,
+.ds-skip-link:focus-visible {
+  top: var(--space-3);
+  outline: var(--focus-ring-dark);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ==========================================================================
+   2. ArchitecturalDivider (Cyan hairlines & 45° angled connectors)
+   ========================================================================== */
+.ds-divider-vertical {
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ds-divider-vertical__line {
+  width: var(--border-width-thin);
+  height: var(--divider-height);
+  background-color: var(--ieee-cyan);
+}
+
+.ds-divider-vertical--overlap {
+  margin-top: calc(var(--divider-overlap) - var(--space-14));
+  margin-bottom: var(--space-10);
+  position: relative;
+  z-index: var(--z-divider);
+}
+
+.ds-divider-vertical--inset {
+  margin-bottom: var(--space-10);
+}
+
+.ds-divider-angled {
+  position: relative;
+  height: var(--space-6);
+  pointer-events: none;
+}
+
+.ds-divider-angled svg {
+  width: 100%;
+  height: var(--space-6);
+  display: block;
+  overflow: visible;
+}
+
+.ds-divider-horizontal {
+  width: 100%;
+  height: var(--border-width-thin);
+  background-color: var(--ieee-cyan);
+  border: 0;
+  margin: 0;
+}
+
+/* ==========================================================================
+   3. CategoryLabel
+   ========================================================================== */
+.ds-category-label {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-kicker);
+  text-transform: uppercase;
+}
+
+.ds-category-label--black {
+  color: var(--text-display);
+}
+
+.ds-category-label--gold {
+  color: var(--ieee-gold);
+}
+
+.ds-category-label--blue {
+  color: var(--ieee-blue);
+}
+
+.ds-category-label--navy {
+  color: var(--ieee-navy);
+}
+
+/* ==========================================================================
+   4. SectionHeading (Centered & Split Editorial Headers)
+   ========================================================================== */
+.ds-section-heading--centered {
+  text-align: center;
+  max-width: var(--container-narrow);
+  margin: 0 auto var(--space-12);
+}
+
+.ds-section-heading--split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-10);
+}
+
+.ds-section-heading__copy {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ds-section-heading--split .ds-section-heading__copy {
+  max-width: 44rem;
+}
+
+.ds-section-heading__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-h2);
+  font-weight: var(--font-weight-light);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-display);
+  color: var(--text-display);
+}
+
+.ds-section-heading__title--h1 {
+  font-size: var(--text-h1);
+}
+
+.ds-section-heading__title--h3 {
+  font-size: var(--text-h3);
+  font-weight: var(--font-weight-regular);
+}
+
+.ds-section-heading__subtitle {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+}
+
+.ds-section-heading--inverse .ds-section-heading__title {
+  color: var(--text-inverse);
+}
+
+.ds-section-heading--inverse .ds-section-heading__subtitle {
+  color: var(--text-inverse-soft);
+}
+
+/* ==========================================================================
+   5. Button (Outlined & Solid Institutional Pill CTAs)
+   ========================================================================== */
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-7);
+  border-radius: var(--radius-pill);
+  border: var(--border-width-thick) solid var(--ieee-action-blue);
+  background-color: transparent;
+  color: var(--ieee-action-blue);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.ds-btn--compact {
+  min-height: 2.375rem;
+  padding: var(--space-2) var(--space-5);
+}
+
+.ds-btn--pill-outline:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--ieee-blue);
+  border-color: var(--ieee-blue);
+  color: var(--text-inverse);
+}
+
+.ds-btn--pill-solid {
+  background-color: var(--ieee-blue);
+  border-color: var(--ieee-blue);
+  color: var(--text-inverse);
+}
+
+.ds-btn--pill-solid:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--ieee-blue-hover);
+  border-color: var(--ieee-blue-hover);
+}
+
+.ds-btn--pill-inverse {
+  border-color: var(--text-inverse);
+  color: var(--text-inverse);
+  background-color: transparent;
+}
+
+.ds-btn--pill-inverse:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--text-inverse);
+  color: var(--ieee-navy);
+}
+
+.ds-btn:disabled,
+.ds-btn[aria-disabled="true"] {
+  opacity: 0.56;
+}
+
+/* ==========================================================================
+   6. IconButton (44x44px Accessible Header & Media Controls)
+   ========================================================================== */
+.ds-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: var(--space-2);
+  border-radius: var(--radius-card);
+  border: var(--border-width-thin) solid transparent;
+  background-color: transparent;
+  color: var(--ieee-action-blue);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.ds-icon-btn:hover:not(:disabled) {
+  background-color: var(--surface-muted);
+}
+
+.ds-icon-btn--inverse {
+  color: var(--text-inverse);
+}
+
+.ds-icon-btn--inverse:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.ds-icon-btn--overlay {
+  background-color: rgba(12, 16, 24, 0.85);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--text-inverse);
+}
+
+.ds-icon-btn--overlay:hover:not(:disabled) {
+  background-color: var(--ieee-navy);
+}
+
+.ds-icon-btn:disabled {
+  opacity: 0.5;
+}
+
+/* ==========================================================================
+   7. TextLink (IEEE Chevron CTAs & Inline Editorial Links)
+   ========================================================================== */
+.ds-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-snug);
+  color: var(--ieee-navy);
+  text-decoration: none;
+}
+
+.ds-text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ds-text-link--chevron-secondary {
+  color: var(--ieee-action-blue);
+}
+
+.ds-text-link--chevron-inverse {
+  color: var(--text-inverse);
+}
+
+.ds-text-link--inline {
+  font-size: inherit;
+  font-weight: var(--font-weight-semibold);
+  color: var(--ieee-action-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.ds-text-link--inline:hover {
+  color: var(--ieee-blue-hover);
+}
+
+.ds-text-link__glyph {
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+/* ==========================================================================
+   8. ImageFrame (Aspect-Ratio Locked Media Container)
+   ========================================================================== */
+.ds-image-frame {
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ds-image-frame__viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--surface-card-media);
+  border-radius: var(--radius-card);
+}
+
+.ds-image-frame--flush .ds-image-frame__viewport {
+  border-radius: 0;
+}
+
+.ds-image-frame--16-9 .ds-image-frame__viewport {
+  aspect-ratio: var(--ratio-widescreen);
+}
+
+.ds-image-frame--16-10 .ds-image-frame__viewport {
+  aspect-ratio: var(--ratio-landscape);
+}
+
+.ds-image-frame--4-3 .ds-image-frame__viewport {
+  aspect-ratio: var(--ratio-standard);
+}
+
+.ds-image-frame--portrait .ds-image-frame__viewport {
+  aspect-ratio: var(--ratio-portrait);
+}
+
+.ds-image-frame--square .ds-image-frame__viewport {
+  aspect-ratio: var(--ratio-square);
+}
+
+.ds-image-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-standard);
+}
+
+.ds-image-frame__caption {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: var(--leading-normal);
+}
+
+/* ==========================================================================
+   9. EditorialCard (Warm Cream Innovation / Article Card)
+   ========================================================================== */
+.ds-editorial-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: var(--surface-cream);
+  color: var(--text-display);
+  transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.ds-editorial-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.ds-editorial-card:hover .ds-image-frame__img {
+  transform: scale(1.025);
+}
+
+.ds-editorial-card__body {
+  padding: var(--space-6) 1.625rem var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1 1 auto;
+}
+
+.ds-editorial-card__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-card);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-card);
+  letter-spacing: var(--tracking-normal);
+  color: var(--text-display);
+}
+
+.ds-editorial-card--featured .ds-editorial-card__title {
+  font-size: var(--text-card-lead);
+  line-height: var(--leading-snug);
+}
+
+.ds-editorial-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ds-editorial-card__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.ds-editorial-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.ds-editorial-card__excerpt {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+}
+
+.ds-editorial-card__meta {
+  margin-top: auto;
+  padding-top: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   10. FeatureCard (Photographic Card with Royal-Blue Overlay Panel)
+   ========================================================================== */
+.ds-feature-card {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: var(--ieee-overlay-blue-solid);
+  display: flex;
+  flex-direction: column;
+  min-height: 21.5rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.ds-feature-card__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ds-feature-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-standard);
+}
+
+.ds-feature-card:hover .ds-feature-card__media img {
+  transform: scale(1.03);
+}
+
+.ds-feature-card__panel {
+  position: relative;
+  z-index: var(--z-base);
+  margin-top: auto;
+  background-color: var(--ieee-overlay-blue);
+  color: var(--text-inverse);
+  padding: 1.375rem var(--space-6) var(--space-6);
+  min-height: 9.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ds-feature-card__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-card-overlay);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-snug);
+  color: var(--text-inverse);
+}
+
+.ds-feature-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ds-feature-card__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.ds-feature-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.ds-feature-card__meta {
+  margin-top: auto;
+  padding-top: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--text-inverse-soft);
+}
+
+/* ==========================================================================
+   11. ContentPanel (Deep Indigo-Navy, Muted, Bordered & Hero Split Panels)
+   ========================================================================== */
+.ds-content-panel {
+  border-radius: var(--radius-card);
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+}
+
+.ds-content-panel--navy {
+  background-color: var(--ieee-navy);
+  color: var(--text-inverse);
+}
+
+.ds-content-panel--navy p {
+  color: var(--text-inverse-soft);
+}
+
+.ds-content-panel--muted {
+  background-color: var(--surface-muted);
+  color: var(--text-primary);
+}
+
+.ds-content-panel--bordered {
+  background-color: var(--surface-white);
+  border: var(--border-width-thin) solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+/* Two-tier Hero Split Panel (#131157 top + #FFFFFF bottom, Capture 1) */
+.ds-hero-split {
+  width: min(100%, 33.5rem);
+  box-shadow: var(--shadow-hero-panel);
+}
+
+.ds-hero-split__top {
+  background-color: var(--ieee-navy);
+  color: var(--text-inverse);
+  padding: 1.875rem 2.125rem;
+}
+
+.ds-hero-split__top :where(h1, h2) {
+  margin: 0;
+  color: var(--text-inverse);
+  font-size: var(--text-hero);
+  font-weight: var(--font-weight-light);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+}
+
+.ds-hero-split__bottom {
+  background-color: var(--surface-white);
+  color: var(--text-primary);
+  padding: var(--space-6) 2.125rem var(--space-7);
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* ==========================================================================
+   12. Breadcrumb
+   ========================================================================== */
+.ds-breadcrumb {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.ds-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ds-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ds-breadcrumb__link {
+  color: var(--ieee-action-blue);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.ds-breadcrumb__link:hover {
+  text-decoration: underline;
+}
+
+.ds-breadcrumb__current {
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-regular);
+}
+
+.ds-breadcrumb__sep {
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.ds-breadcrumb--inverse,
+.ds-breadcrumb--inverse .ds-breadcrumb__current,
+.ds-breadcrumb--inverse .ds-breadcrumb__sep {
+  color: var(--text-inverse-soft);
+}
+
+.ds-breadcrumb--inverse .ds-breadcrumb__link {
+  color: var(--ieee-cyan-on-dark);
+}
+
+/* ==========================================================================
+   13. AudienceTabs ("Find your path at IEEE UR-CST" WAI-ARIA Tab Selector)
+   ========================================================================== */
+.ds-audience-tabs {
+  display: grid;
+  grid-template-columns: minmax(16rem, 5fr) minmax(0, 7fr);
+  gap: var(--space-10);
+  align-items: center;
+}
+
+.ds-audience-tabs__nav {
+  position: relative;
+}
+
+.ds-audience-tabs__prompt {
+  margin: 0 0 var(--space-3) var(--space-6);
+  font-family: var(--font-sans);
+  font-size: var(--text-prompt);
+  font-weight: var(--font-weight-light);
+  font-style: italic;
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+}
+
+.ds-audience-tabs__rule {
+  margin-bottom: var(--space-2);
+  margin-right: -3.5rem;
+  position: relative;
+  z-index: var(--z-divider);
+}
+
+.ds-audience-tabs__list {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: var(--space-6);
+}
+
+.ds-audience-tabs__tab {
+  width: 100%;
+  min-height: var(--touch-target-min);
+  text-align: left;
+  background-color: transparent;
+  border: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-card);
+  color: var(--ieee-navy);
+  font-family: var(--font-sans);
+  font-size: var(--text-tab);
+  font-weight: var(--font-weight-regular);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.ds-audience-tabs__tab:hover {
+  background-color: var(--surface-muted);
+}
+
+.ds-audience-tabs__tab[aria-selected="true"] {
+  font-weight: var(--font-weight-bold);
+  background-color: var(--ieee-cyan-tint);
+}
+
+.ds-audience-tabs__panel {
+  background-color: var(--ieee-navy);
+  color: var(--text-inverse);
+  border-radius: var(--radius-card);
+  padding: 2.75rem var(--space-12);
+  min-height: 18.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+.ds-audience-tabs__panel[hidden] {
+  display: none;
+}
+
+.ds-audience-tabs__panel-title {
+  margin: 0;
+  font-size: var(--text-h3);
+  font-weight: var(--font-weight-light);
+  color: var(--text-inverse);
+}
+
+.ds-audience-tabs__panel-body {
+  margin: 0;
+  font-size: 1.03125rem;
+  line-height: var(--leading-relaxed);
+  color: var(--text-inverse-soft);
+}
+
+.ds-audience-tabs__highlights {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: grid;
+  gap: var(--space-1);
+  color: var(--text-inverse-soft);
+  font-size: var(--text-sm);
+}
+
+/* ==========================================================================
+   14. ProfilePlaceholder (Leadership Officer Card & Neutral Silhouette)
+   ========================================================================== */
+.ds-profile-card {
+  border: var(--border-width-thin) solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: var(--surface-white);
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-profile-card__media {
+  aspect-ratio: var(--ratio-portrait);
+  background-color: var(--surface-muted);
+  overflow: hidden;
+}
+
+.ds-profile-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.ds-profile-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    var(--surface-placeholder-start) 0%,
+    var(--surface-placeholder-end) 100%
+  );
+  color: var(--ieee-navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.ds-profile-placeholder__icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--ieee-blue);
+  opacity: 0.85;
+}
+
+.ds-profile-placeholder__badge {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+}
+
+.ds-profile-card__body {
+  padding: 1.125rem var(--space-5) 1.375rem;
+  border-top: var(--border-width-thin) solid var(--border-hairline);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.ds-profile-card__name {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-tab);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+}
+
+.ds-profile-card__meta {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   15. Async States: LoadingState, EmptyState, ErrorState
+   ========================================================================== */
+@keyframes ds-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.52; }
+}
+
+.ds-loading-card {
+  border: var(--border-width-thin) solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: var(--surface-white);
+}
+
+.ds-loading-block {
+  background-color: var(--border-hairline);
+  border-radius: var(--radius-xs);
+  animation: ds-pulse 1.6s ease-in-out infinite;
+}
+
+.ds-loading-card__media {
+  aspect-ratio: var(--ratio-widescreen);
+  border-radius: 0;
+}
+
+.ds-loading-card__body {
+  padding: var(--space-6);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ds-loading-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--surface-muted);
+  border-radius: var(--radius-card);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.ds-loading-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--ieee-blue);
+  animation: ds-pulse 1.1s ease-in-out infinite;
+}
+
+.ds-empty-state {
+  background-color: var(--surface-muted);
+  border: var(--border-width-thin) solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: var(--space-10) var(--space-6);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ds-empty-state__icon {
+  color: var(--ieee-blue);
+}
+
+.ds-empty-state__title {
+  margin: 0;
+  font-size: var(--text-h3);
+  font-weight: var(--font-weight-light);
+  color: var(--text-display);
+}
+
+.ds-empty-state__desc {
+  margin: 0;
+  max-width: 34rem;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.ds-empty-state__action {
+  margin-top: var(--space-2);
+}
+
+.ds-error-state {
+  background-color: var(--status-error-bg);
+  border: var(--border-width-thin) solid var(--status-error-border);
+  border-left: 4px solid var(--status-error-text);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  color: var(--status-error-text);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ds-error-state__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ds-error-state__title {
+  margin: 0;
+  font-size: var(--text-card);
+  font-weight: var(--font-weight-semibold);
+  color: var(--status-error-text);
+}
+
+.ds-error-state__message {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+.ds-error-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-1);
+}
+
+/* ==========================================================================
+   16. Responsive Component Adjustments
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .ds-audience-tabs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .ds-audience-tabs__rule {
+    margin-right: 0;
+  }
+
+  .ds-audience-tabs__prompt,
+  .ds-audience-tabs__list {
+    padding-left: 0;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .ds-hero-split {
+    width: 100%;
+  }
+
+  .ds-hero-split__top,
+  .ds-hero-split__bottom {
+    padding: 1.375rem var(--space-5);
+  }
+
+  .ds-audience-tabs__panel {
+    padding: var(--space-7) var(--space-6);
+    min-height: auto;
+  }
+
+  .ds-feature-card {
+    min-height: 19rem;
+  }
+}

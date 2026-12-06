@@ -53,16 +53,16 @@ This project requires **Node.js `>=22.12.0`** and **`npm >=10.0.0`** (satisfied 
 
 ---
 
-## 4. Isolated Visual Design Specimen (`Phase 0 Gate`)
+## 4. Visual Specimen & Dev-Only Component Reference
 
-Before modifying `src/` or implementing Phase 1 components, an isolated, reference-derived visual design specimen is located at:
-
-- **Specimen file:** [`specimen/index.html`](specimen/index.html) & [`specimen/specimen.css`](specimen/specimen.css)
-- **Design documentation:** [`docs/VISUAL_SPECIMEN.md`](docs/VISUAL_SPECIMEN.md)
-
-How to inspect the specimen without altering the existing app:
-1. **Via Vite dev server:** Run `npm run dev` and open `http://localhost:5173/specimen/index.html`.
-2. **Direct file open:** Open `specimen/index.html` directly in Chrome or Firefox (`file://` relative paths load the existing branch photos from `../src/GALLERY/`).
+- **Locked Master Visual Specimen (`v1.0`):** [`specimen/index.html`](specimen/index.html) & [`specimen/specimen.css`](specimen/specimen.css) (frozen at commit `6d9b89a3b2850fe3c3176608c8396b6da760c7c1`, tag `visual-specimen-v1.0`; see [`docs/VISUAL_APPROVAL.md`](docs/VISUAL_APPROVAL.md)).
+- **Phase 1 Interactive Component Reference (Development Only):**
+  ```bash
+  nvm use
+  npm run dev
+  # Open: http://localhost:5173/?dev=design-system
+  ```
+  Renders the 19 live production components from `src/components/ui/` and is statically excluded from `npm run build` (`dist/`) via `import.meta.env.DEV`.
 
 ---
 
