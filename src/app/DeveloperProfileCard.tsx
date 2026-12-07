@@ -57,14 +57,14 @@ export function DeveloperProfileCard({
           </div>
           <p className="developer-card__bio">{profile.biography}</p>
           <p className="developer-card__contribution">{profile.contribution}</p>
-        </div>
 
-        <div className="developer-card__action">
-          <span className="ds-btn ds-btn--pill-outline developer-card__cta">
-            <span>Explore Portfolio</span>
-            <span className="sr-only"> (opens in a new tab)</span>
-            <span aria-hidden="true">&#8599;</span>
-          </span>
+          <div className="developer-card__action">
+            <span className="ds-btn ds-btn--pill-outline developer-card__cta">
+              <span>Explore Portfolio</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+              <span aria-hidden="true">&#8599;</span>
+            </span>
+          </div>
         </div>
       </a>
     </article>

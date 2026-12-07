@@ -75,3 +75,16 @@ The first commit's staged whitespace check reported four pre-existing Markdown h
 
 
 [EXECUTED-CHECK] Developer portrait follow-up: `npm run verify` and all three SSR suites passed on Node 22.23.2. Both Chromium runners passed, including seven widths with exact inner/client/scroll equality, 15/15 decoded images, three historical officer portraits, developer-photo hit area, focus styling and exact portfolio navigation. Screenshots are under `/tmp/iee-phase3-remediation-portrait-screenshots/`, including developer-profile-390-isolated.png and developer-profile-1440-isolated.png. Isolated section captures hide fixed overlays only during capture. New output: JS 380.39 kB / 117.08 kB gzip, CSS 43.42 kB / 7.97 kB gzip, developer JPEG 69.17 kB. Specimen remains unchanged. This supersedes the earlier 14-image/GT-only result for the final correction. Implementation verification only; Copilot’s focused independent recheck of both local correction commits remains required. Native zoom, screen readers, live external reachability and hosting rewrites remain unverified release requirements.
+
+
+## Owner-requested editorial profile correction — 2026-12-07
+
+Gilbert requested a larger, professional editorial portrait rather than the earlier 84px avatar. Desktop now uses 220×260px, tablet (769–1024px) 180×220px and mobile (≤768px) 160×200px. Copy and the portfolio action share the column beside the portrait on desktop/tablet; mobile stacks the portrait and copy. Padding is a consistent 24px, with the approved 4px radius, typography, palette and single-anchor architecture preserved.
+
+[SOURCE-OBSERVED] Both supplied authentic originals are 719×1080px, the highest resolution among the supplied files. The original light JPEG is retained unchanged; no thumbnail upscaling, facial reconstruction, sharpening, filtering or image generation was performed. `object-fit: cover` and `object-position: center 25%` preserve natural proportions and keep the full face visible.
+
+[EXECUTED-CHECK] Node 22.23.2: npm run verify (typecheck/lint/build), all three SSR suites and git diff --check passed. The extended Phase 3 Chromium runner passed all seven widths, now asserting exact portrait dimensions, intrinsic resolution, cover fit, 4px radius and beside/stacked placement. Existing card hit tests, keyboard focus ring, Enter portfolio navigation, ARIA, history, image decoding and overflow assertions passed. The Phase 2 browser runner was not repeated for this narrowly scoped card/CSS change; its prior completed result remains recorded above.
+
+[EXECUTED-CHECK] Updated desktop and mobile captures were inspected for facial framing and content layout. Artifacts: `/tmp/iee-phase3-editorial-profile-screenshots/developer-profile-1440-isolated.png` and `developer-profile-390-isolated.png`; full-page captures at all seven widths are in the same directory. Isolated captures hide fixed header/skip overlays during capture only. Build: JS 380.39 kB / 117.08 kB gzip; CSS 43.47 kB / 7.97 kB gzip.
+
+Implementation verification only. Copilot should include this owner-authorized visual correction in the focused independent Phase 3 recheck. Native zoom, screen readers, external reachability and hosting checks remain release requirements. Phase 4 remains unauthorized.

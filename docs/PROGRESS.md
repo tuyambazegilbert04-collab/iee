@@ -80,3 +80,8 @@ GPT recovered Carbon’s partial implementation at Gilbert’s direction. Three 
 ### Developer portrait follow-up
 
 Gilbert supplied two portraits after correction commit 1b488a3. The light variant now replaces the GT monogram through centralized developer.ts; the monogram remains a tested fallback. The portfolio URL is unchanged. See PHASE_3_REMEDIATION.md for final checks and the correction recheck request.
+
+
+### Editorial developer portrait correction
+
+Owner-requested portrait enlargement is implemented and verified at all seven widths; desktop/mobile screenshots are captured under `/tmp/iee-phase3-editorial-profile-screenshots/`. Original authentic 719×1080 image retained. Focused independent Copilot recheck remains pending; Phase 4 remains unauthorized.

@@ -128,3 +128,8 @@ Owner: Gilbert Tuyambaze. Supersedes the earlier homepage-only-placeholder and A
 ## Supplied developer portrait — 2026-12-07
 
 Gilbert supplied dark/light portrait URLs and reconfirmed his portfolio URL. Use the light portrait on the existing white developer card, keeping the image local for reliable loading and its intrinsic dimensions explicit. Preserve the existing layout and GT fallback. This is a continuation of the authorized developer recognition condition, not Phase 4 work.
+
+
+## Owner-authorized editorial developer portrait — 2026-12-07
+
+Gilbert explicitly requested larger 220×260 / 180×220 / 160×200 portrait geometry, desktop adjacent copy/action and mobile stacking. Apply this narrow visual amendment with existing IEEE tokens and a single clickable anchor. Retain the authentic supplied 719×1080 light original unchanged and use cover framing at center 25%. No specimen change or Phase 4 authorization. See PHASE_3_REMEDIATION.md for screenshots and executed verification.

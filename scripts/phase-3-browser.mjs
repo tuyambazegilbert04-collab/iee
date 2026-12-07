@@ -241,7 +241,18 @@ try {
       const leadershipImgs = [
         ...document.querySelectorAll('#leadership img'),
       ].filter((img) => img.complete && img.naturalWidth > 0).length
+      const portrait = document.querySelector('.developer-card__portrait')
+      const portraitRect = portrait.getBoundingClientRect()
+      const portraitStyle = getComputedStyle(portrait)
+      const bodyRect = document.querySelector('.developer-card__body').getBoundingClientRect()
       return {
+        portraitWidth: portraitRect.width,
+        portraitHeight: portraitRect.height,
+        naturalWidth: portrait.naturalWidth,
+        naturalHeight: portrait.naturalHeight,
+        portraitFit: portraitStyle.objectFit,
+        portraitRadius: portraitStyle.borderRadius,
+        portraitBeforeBody: window.innerWidth <= 768 ? bodyRect.top >= portraitRect.bottom : bodyRect.left >= portraitRect.right,
         innerWidth: window.innerWidth,
         scale: window.visualViewport?.scale ?? 1,
         clientWidth: document.documentElement.clientWidth,
@@ -252,6 +263,13 @@ try {
       }
     })
 
+    const expectedPortrait = width <= 768 ? [160, 200] : width <= 1024 ? [180, 220] : [220, 260]
+    assert.deepEqual([metrics.portraitWidth, metrics.portraitHeight], expectedPortrait)
+    assert.equal(metrics.naturalWidth, 719)
+    assert.equal(metrics.naturalHeight, 1080)
+    assert.equal(metrics.portraitFit, 'cover')
+    assert.equal(metrics.portraitRadius, '4px')
+    assert.equal(metrics.portraitBeforeBody, true)
     assert.equal(metrics.innerWidth, width)
     assert.equal(metrics.scale, 1)
     assert.ok(

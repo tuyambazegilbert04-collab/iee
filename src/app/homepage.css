@@ -226,10 +226,10 @@
 
 .developer-card__link {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: 220px minmax(0, 1fr);
   align-items: center;
   gap: var(--space-6);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: var(--space-6);
   border-radius: var(--radius-card);
   color: inherit;
   text-decoration: none;
@@ -241,14 +241,14 @@
 
 .developer-card__portrait,
 .developer-card__monogram {
-  width: 5.25rem;
-  height: 5.25rem;
+  width: 220px;
+  height: 260px;
   border-radius: var(--radius-card);
 }
 
 .developer-card__portrait {
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 25%;
   background-color: var(--surface-muted);
 }
 
@@ -301,6 +301,7 @@
 .developer-card__action {
   display: flex;
   align-items: center;
+  margin-block-start: var(--space-2);
 }
 
 .developer-card__link:is(:hover, :focus-visible) .developer-card__cta {
@@ -392,14 +393,14 @@
   }
 
   .developer-card__link {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
+    grid-template-columns: 180px minmax(0, 1fr);
+    align-items: center;
   }
 
-  .developer-card__action {
-    grid-column: 2;
-    justify-self: start;
-    margin-block-start: var(--space-1);
+  .developer-card__portrait,
+  .developer-card__monogram {
+    width: 180px;
+    height: 220px;
   }
 }
 
@@ -438,8 +439,13 @@
     gap: var(--space-4);
   }
 
+  .developer-card__portrait,
+  .developer-card__monogram {
+    width: 160px;
+    height: 200px;
+  }
+
   .developer-card__action {
-    grid-column: 1;
     width: 100%;
   }
 
