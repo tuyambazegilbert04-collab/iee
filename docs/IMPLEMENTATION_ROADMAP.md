@@ -84,4 +84,4 @@ All six remediation criteria are accepted by Gilbert at dafd17f. Final independe
 
 ## Phase 4 public-page milestone record
 
-Group A institutional pages: f4edb36. Group B activity archives/gallery: 733aa44. Group C innovation pages: f0868fa. Group D participation pages and utility-route integration are committed locally after final integration checks; the exact Group D hash is recorded in PHASE_4_IMPLEMENTATION.md. All twelve pages reuse the approved shell, design system and authentic assets. Phase 4 independent review and Gilbert's approval remain pending; this gate does not authorize Phase 5 or replace independent approval.
+Group A institutional pages: f4edb36. Group B activity archives/gallery: 733aa44. Group C innovation pages: f0868fa. Group D participation pages and utility-route integration: 758516c (local only). All twelve pages reuse the approved shell, design system and authentic assets. Phase 4 independent review and Gilbert's approval remain pending; this gate does not authorize Phase 5 or replace independent approval.
