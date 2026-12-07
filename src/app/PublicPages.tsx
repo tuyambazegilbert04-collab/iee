@@ -1,3 +1,4 @@
+import { ProjectsPage, ResearchPage, OpportunitiesPage } from './pages/InnovationPages'
 import { ActivityArchivePage, GalleryPage } from './pages/ActivityPages'
 import { AboutPage, LeadershipPage, CommunitiesPage } from './pages/InstitutionalPages'
 import { useLayoutEffect, useRef } from 'react'
@@ -38,64 +39,9 @@ export function PublicPageContent({ path }: { path: PublicPage['path'] }) {
     case '/events': return <ActivityArchivePage />
     case '/news': return <ActivityArchivePage news />
     case '/gallery': return <GalleryPage />
-    case '/projects':
-      return (
-        <div className="branch-prose">
-          <h2>Plan a student engineering project</h2>
-          <p>
-            Start with a problem you can observe, define how you’ll test a
-            solution and document what you learn. These IEEE programs provide
-            ideas and resources for practical work.
-          </p>
-          <ul>
-            <Resource href="https://sight.ieee.org/">
-              IEEE SIGHT humanitarian technology
-            </Resource>
-            <Resource href="https://ieeextreme.org/">
-              IEEEXtreme programming competition
-            </Resource>
-          </ul>
-          <Link to="/resources">Find technical resources</Link>
-        </div>
-      )
-    case '/research':
-      return (
-        <div className="branch-prose">
-          <h2>Find and use engineering literature</h2>
-          <p>
-            Search by topic in IEEE Xplore, then use IEEE Standards to find
-            technical requirements and terminology for your area of work.
-          </p>
-          <ul>
-            {ieeeLinks.slice(1, 3).map((link) => (
-              <Resource key={link.href} href={link.href}>
-                {link.label}
-              </Resource>
-            ))}
-          </ul>
-        </div>
-      )
-    case '/opportunities':
-      return (
-        <div className="branch-prose">
-          <h2>Programs for IEEE students</h2>
-          <p>
-            Find current eligibility, deadlines and application details on the
-            program sites.
-          </p>
-          <ul>
-            <Resource href="https://ieeextreme.org/">
-              IEEEXtreme programming competition
-            </Resource>
-            <Resource href="https://students.ieee.org/">
-              IEEE student programs and awards
-            </Resource>
-            <Resource href="https://wie.ieee.org/">
-              IEEE Women in Engineering
-            </Resource>
-          </ul>
-        </div>
-      )
+    case '/projects': return <ProjectsPage />
+    case '/research': return <ResearchPage />
+    case '/opportunities': return <OpportunitiesPage />
     case '/membership':
       return (
         <div className="branch-prose">

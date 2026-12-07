@@ -18,7 +18,7 @@ export function FilterCollection<T extends CollectionItem>({ items, children }: 
       if(q)next.set('q',q);if(c!=='all')next.set('category',c);setParams(next)
     }}>
       <label>Search this collection<input type="search" name="q" defaultValue={query} maxLength={160} /></label>
-      <label>Category<select name="category" defaultValue={categories.includes(category)?category:'all'}><option value="all">All categories</option>{categories.map(value=><option key={value} value={value}>{value}</option>)}</select></label>
+      <label>Category<select name="category" defaultValue={category}><option value="all">All categories</option>{category!=='all'&&!categories.includes(category)&&<option value={category}>Unavailable category</option>}{categories.map(value=><option key={value} value={value}>{value}</option>)}</select></label>
       <Button type="submit">Apply filters</Button>
       <Button type="button" onClick={()=>setParams({})}>Reset filters</Button>
     </form>

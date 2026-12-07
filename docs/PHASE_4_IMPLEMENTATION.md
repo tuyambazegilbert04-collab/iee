@@ -25,3 +25,11 @@ Independent verification handoff A: review the milestone A commit against d64581
 [EXECUTED-CHECK] npm run verify and Group B Phase 4 SSR checks passed. Independent verification handoff B: inspect static provenance/captions, archive status, detail fragment navigation, all gallery originals, full-image links, filter reset/reload and responsive image loading. Compare against milestone A f4edb36. Existing Phase 1–3 regressions will be rerun at integration.
 
 [EXECUTED-CHECK] Group B Chromium passed all 21 route/width combinations plus keyword empty results, category filtering, reset and reload. Gallery mobile capture inspection prompted removing browser-default figure margins for consistent grid alignment and refining two captions to the photographed scenes. No image files were modified. Independent review remains pending.
+
+## Milestone C — Projects, Research and Opportunities
+
+[SOURCE-OBSERVED] Projects explicitly distinguishes technical focus areas from completed projects, presents an honest verified-record empty state and provides a practical project framework with related research/resources. Research offers literature/standards entry points, a research-reading workflow and explicit limits on branch publication claims. Opportunities provides searchable global programs from the existing centralized catalog, without fabricated deadlines or eligibility claims. Invalid category URLs remain represented in the form and return an honest empty state rather than silently displaying All categories.
+
+Independent verification handoff C: compare against 733aa44; verify that focus tracks do not imply completed work, external programs are not local events or guaranteed awards, empty records and program filters behave honestly, and related navigation and reflow remain sound. No backend operation or external-link reachability is claimed.
+
+[EXECUTED-CHECK] Milestone C npm verify, SSR and Chromium passed all 21 route/width combinations, decoded images, landmarks, keyword/category empty/reset/reload behavior and no page errors. Desktop/mobile captures are under /tmp/iee-phase4-screenshots. Final integration reruns the unchanged Phase 1–3 suites and the combined Phase 4 suite.
