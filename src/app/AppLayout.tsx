@@ -21,6 +21,7 @@ import {
   IconButton,
   Section,
   SkipLink,
+  TextLink,
 } from '../components/ui'
 import { WORKING_BRANCH_IDENTITY as identity } from '../types/governance'
 import {
@@ -29,6 +30,7 @@ import {
   navigation,
   resolveLegacyLocation,
 } from './content'
+import { developer } from './developer'
 import { SearchResults } from './PublicPages'
 
 type Drawer = { kind: 'menu' | 'search'; group?: string }
@@ -271,6 +273,12 @@ function Footer() {
             </ul>
             <p>
               © {new Date().getFullYear()} {identity.shortName}
+            </p>
+            <p>
+              Designed &amp; developed by{' '}
+              <TextLink href={developer.portfolioUrl} variant="inline" external>
+                {developer.name}
+              </TextLink>
             </p>
           </div>
         </div>

@@ -42,3 +42,7 @@ The implementation commit is discoverable with `git log -1 --format=%h -- docs/P
 [EXECUTED-CHECK] The static commands above passed, including six Phase 1 regression groups and four Phase 2 groups. [EXECUTED-CHECK] A host Chrome smoke test through CDP verified all six legacy mappings and refreshes, back/forward, sticky header transition, Escape, search result routing and focus, the 320px expandable menu/scroll lock and the 404. Home, Events, Gallery and Search each met document scroll width ≤ client width at all six required widths.
 
 [UNVERIFIED-ENV] The committed Playwright runner is submitted for Copilot's independent environment. No Playwright run, independent visual comparison, native browser 200% zoom, screen-reader or deployed rewrite claim is made here.
+
+### Developer acknowledgment
+
+Gilbert Tuyambaze is the project’s Lead Developer & Web Architect. The shared footer links to his portfolio using the centralized developer record. The full About page profile remains scheduled for Phase 4. See [project contributors](../CONTRIBUTORS.md) for responsibilities and Git attribution policy.

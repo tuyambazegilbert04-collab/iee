@@ -2,6 +2,8 @@
 
 Web platform for the **IEEE University of Rwanda — College of Science and Technology Student Branch** (*working display name pending final institutional identifier confirmation*).
 
+Gilbert Tuyambaze leads the website redesign and engineering as **Lead Developer & Web Architect**. See the [project contributors](CONTRIBUTORS.md).
+
 ---
 
 ## 1. Prerequisites & Toolchain

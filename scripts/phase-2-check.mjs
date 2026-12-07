@@ -44,7 +44,13 @@ try {
       assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, page)
       assert.match(html, /<main id="main-content"/, page)
       assert.match(html, /href="#main-content"/, page)
-      assert.match(html, /<footer/, page)
+      const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? ''
+      assert.match(footer, /Designed &amp; developed by/, page)
+      assert.match(
+        footer,
+        /href="https:\/\/tuyambaze-gilbert\.vercel\.app\/" target="_blank" rel="noopener noreferrer"[^>]*><span>Gilbert Tuyambaze<\/span>/,
+        page,
+      )
       assert.doesNotMatch(
         html,
         /logo\.PNG|treasurer.*jpeg|secretary.*jpeg/i,
