@@ -1,7 +1,9 @@
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { createMemoryRouter, RouterProvider } from 'react-router'
+import { createMemoryRouter, matchRoutes, RouterProvider } from 'react-router'
 import { createServer } from 'vite'
 
 const groups = { a: ['/about','/leadership','/communities'], b: ['/events','/news','/gallery'], c: ['/projects','/research','/opportunities'], d: ['/membership','/resources','/contact'] }
@@ -27,6 +29,33 @@ try {
       }
       console.log(`PASS ${path} institutional content, shell, governance and image contracts`)
     }
+  }
+  const renderTarget=path=>{
+    const router=createMemoryRouter(routes,{initialEntries:[path]})
+    try{return renderToStaticMarkup(createElement(RouterProvider,{router}))}finally{router.dispose()}
+  }
+  for(const [path,html] of rendered) {
+    for(const [,href] of html.matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)) {
+      if(href.startsWith('/src/GALLERY/')&&href.endsWith('.jpg')) {
+        assert.ok(existsSync(resolve(process.cwd(),decodeURIComponent(href.slice(1)))),`Missing original photo: ${href}`)
+        continue
+      }
+      assert.notEqual(matchRoutes(routes,href)?.at(-1)?.route.path,'*',`${path}: ${href}`)
+      const [target,fragment]=href.split('#')
+      if(fragment)assert.ok(renderTarget(target).includes(`id="${fragment}"`),`${path}: missing ${href}`)
+    }
+  }
+  if(!process.env.PHASE4_GROUP) {
+    for(const path of ['/privacy','/terms','/search','/phase-four-missing']) {
+      const html=renderTarget(path)
+      assert.equal((html.match(/<h1[ >]/g)??[]).length,1)
+      assert.match(html,/<footer/)
+    }
+    for(const path of ['/events','/news','/gallery','/opportunities','/resources']) {
+      assert.match(renderTarget(path+'?q=not-a-real-result'),/No matching items/)
+      assert.match(renderTarget(path+'?category=unknown-category'),/No matching items/)
+    }
+    console.log('PASS all interior link/fragment destinations, notices, search, 404 and empty filter states')
   }
   if(rendered.has('/about')) {
     const html=rendered.get('/about')

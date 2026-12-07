@@ -163,6 +163,8 @@ const index = [
       'Advancing Technology. Empowering Students at the University of Rwanda College of Science and Technology Student Branch.',
   },
   ...pages,
+  { path: '/privacy', title: 'Website privacy', summary: 'Search, contact and external-service information.' },
+  { path: '/terms', title: 'Website information and terms', summary: 'Information scope and official IEEE terms.' },
   ...activities.flatMap((activity) => [
     { ...activity, path: `/events#${activity.id}` },
     {

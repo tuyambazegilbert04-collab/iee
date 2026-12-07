@@ -147,3 +147,8 @@ Correct only four Markdown trailing-space hard breaks in the earlier browser rev
 ## Phase 4 authorized public-page milestones — 2026-12-07
 
 Gilbert authorized four focused local milestones for the twelve routes after committed Phase 3 closure. Retain the existing stack, page hero/shell and design tokens. Split page content into institutional, activity, innovation and participation modules; reuse centralized homepage data where appropriate and the developer profile on About. Static filters use URL state; verified archival content can use fragment detail navigation without inventing article slugs or records. Live contact/database operations remain disabled. See PHASE_4_IMPLEMENTATION.md.
+
+
+## Phase 4 final integration decisions — 2026-12-07
+
+Retain synchronous curated content, honest absent-record states and archive fragment details rather than introducing fabricated slugs or a live backend. Reuse the shared route error state and existing loading primitive; do not simulate loading for synchronous content. Explicitly associate collection labels with useId-linked controls; require category presence and actual result counts in regression tests after the optional branch was found to skip coverage. Maintain URL-backed filter history, stable field focus and reset behavior. Local website notices explain current search/contact behavior and link to IEEE policies; release-stage privacy/hosting validation remains pending. The homepage and specimen remain unchanged. All four milestones require targeted independent review; passing implementation checks do not authorize Phase 5 or deployment.

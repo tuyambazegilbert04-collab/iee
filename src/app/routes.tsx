@@ -1,3 +1,5 @@
+import { WebsiteNoticePage } from './pages/ParticipationPages'
+import { ErrorState, TextLink } from '../components/ui'
 import type { RouteObject } from 'react-router'
 import { AppLayout } from './AppLayout'
 import { PublicPageContent, SearchPage } from './PublicPages'
@@ -25,9 +27,7 @@ const error = {
 
 const routeError = (
   <Page info={error}>
-    <p>
-      <a href="/">Return to the homepage</a>
-    </p>
+    <ErrorState message="Try the homepage or choose another section from the navigation." secondaryAction={<TextLink href="/">Return to the homepage</TextLink>} />
   </Page>
 )
 
@@ -56,6 +56,8 @@ export const routes: RouteObject[] = [
               </Page>
             ),
           })),
+          { path: '/privacy', element: <Page info={{title:'Website privacy',summary:'Search, contact and external-service information.'}}><WebsiteNoticePage privacy /></Page> },
+          { path: '/terms', element: <Page info={{title:'Website information',summary:'Information scope and official IEEE terms.'}}><WebsiteNoticePage /></Page> },
           {
             path: '/search',
             element: (
@@ -68,6 +70,8 @@ export const routes: RouteObject[] = [
             path: '*',
             element: (
               <Page info={notFound}>
+                <p>This address does not match a public page. Search the site or return to the homepage.</p>
+                <TextLink href="/">Return to the homepage</TextLink>
                 <SearchPage />
               </Page>
             ),

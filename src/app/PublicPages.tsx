@@ -1,3 +1,4 @@
+import { MembershipPage, ResourcesPage, ContactPage } from './pages/ParticipationPages'
 import { ProjectsPage, ResearchPage, OpportunitiesPage } from './pages/InnovationPages'
 import { ActivityArchivePage, GalleryPage } from './pages/ActivityPages'
 import { AboutPage, LeadershipPage, CommunitiesPage } from './pages/InstitutionalPages'
@@ -7,30 +8,10 @@ import {
   Button,
 } from '../components/ui'
 export { HomePage } from './HomePage'
-import { WORKING_BRANCH_IDENTITY as identity } from '../types/governance'
 import {
-  ieeeLinks,
-  joinUrl,
-  resourcePath,
   searchContent,
   type PublicPage,
 } from './content'
-function Resource({
-  href,
-  children,
-  id,
-}: {
-  href: string
-  children: string
-  id?: string
-}) {
-  return (
-    <li id={id}>
-      <a href={href}>{children}</a>
-    </li>
-  )
-}
-
 export function PublicPageContent({ path }: { path: PublicPage['path'] }) {
   switch (path) {
     case '/about': return <AboutPage />
@@ -42,62 +23,9 @@ export function PublicPageContent({ path }: { path: PublicPage['path'] }) {
     case '/projects': return <ProjectsPage />
     case '/research': return <ResearchPage />
     case '/opportunities': return <OpportunitiesPage />
-    case '/membership':
-      return (
-        <div className="branch-prose">
-          <h2>Take part in branch activities</h2>
-          <p>
-            Start with the branch events and technical communities to find
-            activities that match your interests.
-          </p>
-          <Link to="/events">Explore branch activities</Link>
-          <h2>Apply for IEEE Student Membership</h2>
-          <p>
-            IEEE handles membership eligibility, accounts and enrollment on its
-            official website.
-          </p>
-          <Button href={joinUrl} external>
-            Join IEEE
-          </Button>
-        </div>
-      )
-    case '/resources':
-      return (
-        <div className="branch-prose">
-          <h2>IEEE digital resources</h2>
-          <ul>
-            {ieeeLinks.map((link) => (
-              <Resource
-                key={link.href}
-                id={resourcePath(link.href).split('#')[1]}
-                href={link.href}
-              >
-                {link.label}
-              </Resource>
-            ))}
-          </ul>
-        </div>
-      )
-    case '/contact':
-      return (
-        <div className="branch-prose">
-          <h2>Campus</h2>
-          <p>{identity.universityLine}, Kigali, Rwanda.</p>
-          <h2>IEEE support</h2>
-          <p>
-            For IEEE membership, account or subscription questions, use IEEE’s
-            official support portal. For branch activities, see the events page.
-          </p>
-          <ul>
-            <Resource href="https://supportcenter.ieee.org/">
-              IEEE Support Center
-            </Resource>
-            <li>
-              <Link to="/events">Branch events</Link>
-            </li>
-          </ul>
-        </div>
-      )
+    case '/membership': return <MembershipPage />
+    case '/resources': return <ResourcesPage />
+    case '/contact': return <ContactPage />
   }
 }
 
