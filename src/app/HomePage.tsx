@@ -16,6 +16,7 @@ import {
 } from '../components/ui'
 import {
   communitiesSection,
+  developerRecognitionSection,
   gallerySection,
   happeningSection,
   heroContent,
@@ -25,6 +26,7 @@ import {
   membershipOpportunitiesSection,
   pathwaySection,
 } from './homepageData'
+import { DeveloperProfileCard } from './DeveloperProfileCard'
 
 export function HomePage() {
   const [slideIndex, setSlideIndex] = useState(0)
@@ -415,10 +417,31 @@ export function HomePage() {
               <ProfilePlaceholder
                 key={officer.role}
                 role={officer.role}
+                name={officer.name}
                 statusNote={officer.responsibility}
+                historicalPortrait={officer.historicalPortrait}
               />
             ))}
           </div>
+        </Container>
+      </Section>
+
+      {/* 7B. Website Design & Development (Distinct Developer Recognition) */}
+      <Section
+        id="developer-recognition"
+        aria-labelledby="developer-heading"
+        surface="white"
+        spacing="compact"
+        topDivider="overlap"
+      >
+        <Container>
+          <SectionHeading
+            kicker={developerRecognitionSection.kicker}
+            headingId="developer-heading"
+            title={developerRecognitionSection.title}
+            className="home-developer-heading"
+          />
+          <DeveloperProfileCard />
         </Container>
       </Section>
 
@@ -427,7 +450,7 @@ export function HomePage() {
         id="gallery"
         aria-labelledby="gallery-heading"
         surface="white"
-        topDivider="overlap"
+        topDivider="inset"
       >
         <Container>
           <SectionHeading

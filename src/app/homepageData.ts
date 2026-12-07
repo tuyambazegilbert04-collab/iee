@@ -1,4 +1,7 @@
-import type { AudienceTabItem, CardImageSpec } from '../types/design-system'
+import type {
+  AudienceTabItem,
+  CardImageSpec,
+} from '../types/design-system'
 import {
   WORKING_BRANCH_IDENTITY,
   type CommunityAffiliationTier,
@@ -15,6 +18,9 @@ import techx1 from '../GALLERY/TECHX1.jpg'
 import techx2 from '../GALLERY/TECHX2.jpg'
 import techx3 from '../GALLERY/TECHX3.jpg'
 import techx4 from '../GALLERY/TECHX4.jpg'
+import chairmanPortrait from '../team profile/chairman.png'
+import mediaLeadPortrait from '../team profile/media lead.jpeg'
+import webmasterPortrait from '../team profile/webmaster.jpeg'
 
 export interface HeroSlideSpec {
   readonly id: string
@@ -406,41 +412,74 @@ export const membershipOpportunitiesSection = {
 
 export interface ExecutiveRoleSpec {
   readonly role: string
+  readonly name?: string
   readonly responsibility: string
+  readonly historicalPortrait?: CardImageSpec & { readonly authorization: 'owner-authorized-historical' }
 }
+
+const executiveRoles: readonly ExecutiveRoleSpec[] = [
+  {
+    role: 'Chairman',
+    responsibility: 'Executive coordination & institutional representation',
+    historicalPortrait: {
+      src: chairmanPortrait,
+      width: 328,
+      height: 349,
+      focalPoint: 'center 20%',
+      alt: 'Historical branch portrait originally assigned to the Chairman role',
+      authorization: 'owner-authorized-historical',
+    },
+  },
+  {
+    role: 'Vice Chairman',
+    responsibility: 'Program continuity & inter-society collaboration',
+  },
+  {
+    role: 'Secretary',
+    responsibility: 'Branch records, notices & governance documentation',
+  },
+  {
+    role: 'Treasurer',
+    responsibility: 'Financial stewardship & activity resource planning',
+  },
+  {
+    role: 'Webmaster',
+    responsibility: 'Digital platform architecture & technical publishing',
+    historicalPortrait: {
+      src: webmasterPortrait,
+      width: 389,
+      height: 554,
+      focalPoint: 'center 18%',
+      alt: 'Historical branch portrait originally assigned to the Webmaster role',
+      authorization: 'owner-authorized-historical',
+    },
+  },
+  {
+    role: 'Media Lead',
+    responsibility: 'Event photography, visual archive & campus outreach',
+    historicalPortrait: {
+      src: mediaLeadPortrait,
+      width: 553,
+      height: 762,
+      focalPoint: 'center 10%',
+      alt: 'Historical branch portrait originally assigned to the Media Lead role',
+      authorization: 'owner-authorized-historical',
+    },
+  },
+]
 
 export const leadershipSection = {
   title: 'Student Branch Executive Leadership',
   subtitle:
-    'Student officers coordinate technical programming, campus outreach, documentation, and institutional governance. Neutral placeholders are displayed while current-term officer names and portrait consents are confirmed.',
+    'Student officers coordinate technical programming, campus outreach, documentation, and institutional governance. Original portraits are shown in their historical branch roles. Current-term identities and publication consent remain pending confirmation; unverified photographs retain neutral placeholders.',
   ctaLabel: 'View Leadership Structure',
   ctaHref: '/leadership',
-  roles: [
-    {
-      role: 'Chairman',
-      responsibility: 'Executive coordination & institutional representation',
-    },
-    {
-      role: 'Vice Chairman',
-      responsibility: 'Program continuity & inter-society collaboration',
-    },
-    {
-      role: 'Secretary',
-      responsibility: 'Branch records, notices & governance documentation',
-    },
-    {
-      role: 'Treasurer',
-      responsibility: 'Financial stewardship & activity resource planning',
-    },
-    {
-      role: 'Webmaster',
-      responsibility: 'Digital platform architecture & technical publishing',
-    },
-    {
-      role: 'Media Lead',
-      responsibility: 'Event photography, visual archive & campus outreach',
-    },
-  ] satisfies readonly ExecutiveRoleSpec[],
+  roles: executiveRoles,
+} as const
+
+export const developerRecognitionSection = {
+  kicker: 'Digital Platform Architecture & Engineering',
+  title: 'Website Design & Development',
 } as const
 
 export interface GalleryHighlightSpec {

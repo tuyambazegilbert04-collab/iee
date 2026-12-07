@@ -1,6 +1,8 @@
 # IEEE UR-CST Student Branch — Implementation Roadmap (`Phase 0 Remediated`)
 
-**Current Disposition:** Phases 0, 1, and 2 approved (`832a501`; [`docs/PHASE_2_FINAL_REVIEW.md`](PHASE_2_FINAL_REVIEW.md)). Phase 3 production homepage (`/`) is implemented under Gilbert's authorization and submitted for independent GPT review and Copilot browser verification ([`docs/PHASE_3_IMPLEMENTATION.md`](PHASE_3_IMPLEMENTATION.md)). Native 200% zoom, real screen-reader testing, and production rewrite verification remain release gates.
+**Current Disposition (updated 2026-12-07):** Phase 3 has engineering approval at 775c89a and Gilbert’s 100% visual acceptance with portrait/profile conditions. Corrections are implemented, pending focused independent Copilot recheck; Phase 4 is NOT AUTHORIZED. See [remediation](PHASE_3_REMEDIATION.md) and [visual acceptance](PHASE_3_VISUAL_ACCEPTANCE.md). The following earlier handoff describes the original submission.
+
+**Original disposition:** Phases 0, 1, and 2 approved (`832a501`; [`docs/PHASE_2_FINAL_REVIEW.md`](PHASE_2_FINAL_REVIEW.md)). Phase 3 production homepage (`/`) is implemented under Gilbert's authorization and submitted for independent GPT review and Copilot browser verification ([`docs/PHASE_3_IMPLEMENTATION.md`](PHASE_3_IMPLEMENTATION.md)). Native 200% zoom, real screen-reader testing, and production rewrite verification remain release gates.
 
 ---
 
@@ -35,7 +37,7 @@ Per `docs/INDEPENDENT_REVIEW.md` (§ *Correction order and Phase 1 gate*), engin
   3. Provide `public/_redirects` for compatible hosts and confirm the equivalent rewrite on the selected deployment platform.
 - **Exit Gate:** `npm run verify` passes; keyboard traversal, focus restoration, legacy hashes, and deep-link rewrites verified.
 
-### Phase 3 — Master Homepage Redesign (`/`) (`IMPLEMENTED — SUBMITTED FOR REVIEW`)
+### Phase 3 — Master Homepage Redesign (`/`) (`REMEDIATED — FOCUSED RECHECK PENDING`)
 - **Scope:**
   1. Implement all 10 approved homepage sections using Phase 1–2 components, `Master Visual Specimen v1.0` geometry/tokens, and verified UR-CST branch imagery/copy:
      - Static-first photographic Hero (`INDUSTRIAL VISIT1.jpg` / `TECHX1.jpg` manual switcher) with `#131157` + `#FFFFFF` split card & `45°` chamfer (`fetchPriority="high"` on first hero photo).
@@ -66,3 +68,8 @@ Per `docs/INDEPENDENT_REVIEW.md` (§ *Correction order and Phase 1 gate*), engin
 
 ### Phase 7 — Interactive Browser QA, Performance Measurement & Final Sign-Off
 - **Scope:** Execute full interactive browser protocol (`README.md` §5 & `QA_REPORT.md`) across desktop/mobile viewports, `200%` zoom, `320px` reflow, keyboard/screen-reader checks, and cold-cache Lighthouse / Core Web Vitals runs; submit final `QA_REPORT.md` for GPT review and Gilbert sign-off.
+
+
+## Phase 3 final authorized scope amendment
+
+Gilbert authorized restoring the three historically mapped original officer portraits without invented names and adding the reusable Website Design & Development card immediately after Leadership. Unverified/quarantined portraits remain placeholders. This brings homepage developer recognition into Phase 3; reuse on About remains Phase 4. No stack or specimen changes are authorized. Independent correction recheck remains pending.

@@ -223,3 +223,16 @@ The 2x CDP page-scale check at a 1280px physical viewport produced a 632.5px vis
   - `1920px`: `1920/1920/1920`
 - [EXECUTED-CHECK] **Visual specimen comparison:** Full-page Chromium screenshots of `/` (`320`, `390`, `768`, `1024`, `1440`, `1920px`) were visually compared against fresh `1440px` and `390px` captures of `/specimen/index.html`, verifying computed tokens (`Open Sans` weight `300`, `#131157` navy, `#FEEECC` cream, `#F4F4F5` muted, `#2AB5E8` 1px cyan lines, `9999px` outlined pill buttons), unobstructed hero photography, manual `Photo 1 / 2 · Switch` control, `AudienceTabs` keyboard roving focus, SPA navigation focus transfer to `#main-content`, and preserved footer developer attribution.
 - [UNVERIFIED-ENV] Native desktop browser menu `200%` zoom (`Ctrl/Cmd + +`), live screen-reader assistive-technology testing, external destination reachability, and production static-host SPA rewrite verification remain tracked release gates. See [`docs/PHASE_3_IMPLEMENTATION.md`](PHASE_3_IMPLEMENTATION.md).
+
+
+## Phase 3 final remediation implementation verification — 2026-12-07
+
+Implementers: Gemini Carbon, recovered/completed by GPT under Gilbert’s handover. This is **not an independent review** of the corrections. The earlier GPT/Copilot records for 775c89a are preserved.
+
+[EXECUTED-CHECK] Node 22.23.2: standalone typecheck, lint, build, combined verify, Phase 1/2/3 SSR scripts and whitespace checks passed. The Phase 3 Git subprocess required an approved sandbox retry. Both Chromium runners passed with sandbox enabled; exact width triples matched 320, 390, 640, 768, 1024, 1440 and 1920 at scale 1, with 14/14 decoded images and three historical leadership portraits at each width. Developer-card full-area hit testing, visible keyboard focus and Enter activation to the exact locally intercepted portfolio URL passed. Two initial new-browser-test races (CSS transition completion and initial blank popup URL) were corrected by waiting for the asserted states; no assertion was removed.
+
+[SOURCE-OBSERVED] Original role mapping is confirmed in ac0e171; all six assets are unchanged, only three historically authorized images render, and names/current-term identities/consent remain pending. No quarantined robot/watermarked/unverified portraits render. The developer profile remains separate, with one anchor and centralized information; footer, README and CONTRIBUTORS attribution are intact. P3-E01 wording and P3-E02 actual coverage are resolved.
+
+[EXECUTED-CHECK] Build emits 380.24 kB JS / 117.03 kB gzip and 43.42 kB CSS / 7.97 kB gzip. The specimen remains unchanged. Screenshots: `/tmp/iee-phase3-remediation-screenshots/` (all seven homepage widths, plus 390/1440 leadership and developer sections). See [the remediation report](PHASE_3_REMEDIATION.md) for exact scope, limitations and the focused independent Copilot recheck request.
+
+[UNVERIFIED-ENV] Native 200% browser zoom, screen readers, live external destinations, hosting rewrites and outstanding institutional confirmations remain release requirements. Gilbert’s [100% visual acceptance with two conditions](PHASE_3_VISUAL_ACCEPTANCE.md) does not authorize Phase 4.

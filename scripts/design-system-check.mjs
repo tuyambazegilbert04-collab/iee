@@ -48,6 +48,8 @@ try {
         assert.match(html, /srcSet="\/portrait.jpg 320w"/i)
         assert.equal((html.match(/<a /g) ?? []).length, 1)
       }
+      assert.doesNotMatch(render(h(ui.ProfilePlaceholder, { role: 'Chair', historicalPortrait: image })), /<img/)
+      assert.match(render(h(ui.ProfilePlaceholder, { role: 'Chair', historicalPortrait: { ...image, authorization: 'owner-authorized-historical' } })), /<img/)
       assert.doesNotMatch(render(h(ui.ProfilePlaceholder, { role: 'Chair', verifiedPortrait: image })), /<img/)
       assert.match(render(h(ui.ProfilePlaceholder, { role: 'Chair', verifiedPortrait: { ...image, verification: 'verified-with-consent' } })), /<img/)
     },

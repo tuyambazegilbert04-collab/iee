@@ -2,7 +2,7 @@
   --branch-header-height: 8rem;
 }
 
-.branch-app :is(main, section[id], article[id], li[id], .branch-actions a, .ds-btn, .ds-text-link, .ds-feature-card__link, .ds-editorial-card__link, .ds-audience-tabs__tab, .home-hero__switch) {
+.branch-app :is(main, section[id], article[id], li[id], .branch-actions a, .ds-btn, .ds-text-link, .ds-feature-card__link, .ds-editorial-card__link, .ds-audience-tabs__tab, .home-hero__switch, .developer-card__link) {
   scroll-margin-top: calc(var(--branch-header-height) + var(--space-3));
 }
 

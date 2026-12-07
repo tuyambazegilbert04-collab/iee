@@ -22,7 +22,7 @@
 | **Phase 0** | Audit, Remediation, Toolchain & Visual Specimen | **APPROVED** | Gilbert approved all ten v1.0 visual categories and the independent engineering gate passed. |
 | **Phase 1** | Master Design System Tokens & Accessible UI Primitives | **APPROVED** | Independent browser recheck resolved overflow and focus regressions; Phase 1 quality gate passed. |
 | **Phase 2** | Shared Institutional Shell, Semantic Routing & Host Rewrites | **APPROVED** | Independent final Chromium recheck passed dialog, focus, CTA and responsive-width gates at correction commit `832a501`. |
-| **Phase 3** | Master Homepage Redesign (`/`) | **IMPLEMENTED — IN REVIEW** | All 10 approved sections implemented & verified across `320px`–`1920px`; awaiting independent GPT review & Gilbert sign-off. |
+| **Phase 3** | Master Homepage Redesign (`/`) | **REMEDIATED — FOCUSED RECHECK PENDING** | Engineering approval at 775c89a; Gilbert records 100% visual acceptance with two conditions. Portrait/profile corrections implemented; Copilot correction recheck pending. |
 | **Phase 4** | Core Launch 4-Category Interior Pages | **PENDING** | Content-gated launch routes (`IR-02`, `IR-03`, `IR-10`). |
 | **Phase 5** | Staging Backend, Publication Lifecycle & Contact Hardening | **PENDING** | Server validation, Edge Function rate limiting & RLS `published` filter verified in staging (`IR-04`, `IR-05`). |
 | **Phase 6** | Technical SEO, Metadata & Asset Delivery Polish | **PENDING** | Canonical metadata, responsive images, external link checks (`IR-11`, `IR-12`). |
@@ -52,14 +52,14 @@
 - [`docs/QA_REPORT.md`](QA_REPORT.md) (historical baseline + verbatim independent verification + Phase 0–3 verification runs)
 
 ### Completed Phase 1 Production Files (`feat/ieee-redesign`)
-- **Stylesheets (`src/styles/`):** `tokens.css`, `foundations.css`, `layout.css`, `components.css`, `design-system.css` + non-blocking `Open Sans` `<link rel="preconnect">` in `index.html`.
+- **Stylesheets (`src/styles/`):** `tokens.css`, `foundations.css`, `layout.css`, `components.css`, `design-system.css` + `Open Sans` head stylesheet with preconnect hints in `index.html`.
 - **Shared Contracts (`src/types/`):** `governance.ts`, `design-system.ts`.
 - **19 Production UI Components (`src/components/ui/`):** `Container`, `Section`, `SectionHeading`, `ArchitecturalDivider`, `Button`, `IconButton`, `TextLink`, `EditorialCard`, `FeatureCard`, `ContentPanel`, `ImageFrame`, `CategoryLabel`, `Breadcrumb`, `AudienceTabs`, `SkipLink`, `ProfilePlaceholder`, `LoadingState`, `EmptyState`, `ErrorState`, `cx.ts`, `index.ts`.
 - **Dev-Only Component Reference (`src/dev/`):** `DesignSystemReference.tsx`, `dev-reference.css`, and `import.meta.env.DEV` gate in `src/main.tsx` (`?dev=design-system`, verified `0` bytes in production JS bundle).
 
 ### Completed Phase 2 & Phase 3 Production Files (`feat/ieee-redesign`)
 - **Institutional Shell, Routing & Attribution (`Phase 2`):** `src/app/AppLayout.tsx`, `src/app/RoutePages.tsx`, `src/app/PublicPages.tsx`, `src/app/routes.tsx`, `src/app/content.ts`, `src/app/shell.css`, `src/app/developer.ts`, `public/_redirects`, `CONTRIBUTORS.md`, `scripts/phase-2-check.mjs`, `scripts/phase-2-browser.mjs`, [`docs/PHASE_2_FINAL_REVIEW.md`](PHASE_2_FINAL_REVIEW.md).
-- **Production Homepage (`Phase 3`):** `src/app/HomePage.tsx`, `src/app/homepageData.ts`, `src/app/homepage.css`, internal router-aware `src/components/ui/SmartLink.tsx` (wired into `Button`, `TextLink`, `FeatureCard`, `EditorialCard`), non-blocking `Open Sans` `<link rel="preconnect">` in `index.html`, `scripts/phase-3-check.mjs`, `scripts/phase-3-browser.mjs`, and [`docs/PHASE_3_IMPLEMENTATION.md`](PHASE_3_IMPLEMENTATION.md).
+- **Production Homepage (`Phase 3`):** `src/app/HomePage.tsx`, `src/app/homepageData.ts`, `src/app/homepage.css`, internal router-aware `src/components/ui/SmartLink.tsx` (wired into `Button`, `TextLink`, `FeatureCard`, `EditorialCard`), `Open Sans` head stylesheet with preconnect hints in `index.html`, `scripts/phase-3-check.mjs`, `scripts/phase-3-browser.mjs`, and [`docs/PHASE_3_IMPLEMENTATION.md`](PHASE_3_IMPLEMENTATION.md).
 
 ---
 
@@ -70,3 +70,8 @@
 3. **Branch Facts, Mailbox & Officer Consents (`IR-02`, `IR-03`):** Confirm active monitoring of `ieeeursb@ur.ac.rw`, authoritative branch establishment date, officer full names + portrait consents (replacing quarantined `secretary.jpeg`, `treasurer (2).jpeg`, and unverified `vice chairman.png`), and any formally chartered UR-CST Student Branch Chapters/Affinity Groups.
 
 Phase 2 passed independent final Chromium recheck (`832a501`, [`docs/PHASE_2_FINAL_REVIEW.md`](PHASE_2_FINAL_REVIEW.md)). Phase 3 production homepage is implemented and submitted for independent review ([`docs/PHASE_3_IMPLEMENTATION.md`](PHASE_3_IMPLEMENTATION.md)); Phase 4 remains gated on Phase 3 approval.
+
+
+## Phase 3 final remediation — 2026-12-07
+
+GPT recovered Carbon’s partial implementation at Gilbert’s direction. Three original historical officer portraits and the separate full-card developer profile are implemented; current identities and consent remain pending. P3-E01/P3-E02 corrections and executed checks are recorded in [PHASE_3_REMEDIATION.md](PHASE_3_REMEDIATION.md). [Gilbert’s visual acceptance](PHASE_3_VISUAL_ACCEPTANCE.md) records the two conditions. Prior independent reviews apply to 775c89a; a focused Copilot recheck of the correction commit remains required. Phase 4 is **NOT AUTHORIZED**.

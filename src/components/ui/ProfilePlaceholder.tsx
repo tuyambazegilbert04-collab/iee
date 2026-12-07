@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from 'react'
-import type { VerifiedPortraitSpec, HeadingLevel } from '../../types/design-system'
+import type { CardImageSpec, VerifiedPortraitSpec, HeadingLevel } from '../../types/design-system'
 import { CategoryLabel } from './CategoryLabel'
 import { getResponsiveImageAttrs } from './imageAttrs'
 import { cx } from './cx'
@@ -10,6 +10,7 @@ export interface ProfilePlaceholderProps extends HTMLAttributes<HTMLElement> {
   readonly affiliation?: string
   readonly statusNote?: string
   readonly verifiedPortrait?: VerifiedPortraitSpec
+  readonly historicalPortrait?: CardImageSpec & { readonly authorization: 'owner-authorized-historical' }
   readonly placeholderLabel?: string
   readonly headingLevel?: HeadingLevel
 }
@@ -20,16 +21,23 @@ export function ProfilePlaceholder({
   affiliation = 'IEEE UR-CST Executive Committee',
   statusNote,
   verifiedPortrait,
+  historicalPortrait,
   placeholderLabel = 'Official Portrait Pending',
   headingLevel: HeadingTag = 'h3',
   className,
   ...rest
 }: ProfilePlaceholderProps) {
+  const portrait = verifiedPortrait?.verification === 'verified-with-consent'
+    ? verifiedPortrait
+    : historicalPortrait?.authorization === 'owner-authorized-historical'
+      ? historicalPortrait
+      : undefined
+
   return (
     <article data-surface="white" className={cx('ds-profile-card', className)} {...rest}>
       <div className="ds-profile-card__media">
-        {verifiedPortrait?.verification === 'verified-with-consent' ? (
-          <img {...getResponsiveImageAttrs(verifiedPortrait)} />
+        {portrait ? (
+          <img {...getResponsiveImageAttrs(portrait)} />
         ) : (
           <div
             role="img"

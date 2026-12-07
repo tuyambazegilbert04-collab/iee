@@ -53,7 +53,7 @@ try {
       )
       assert.doesNotMatch(
         html,
-        /logo\.PNG|treasurer.*jpeg|secretary.*jpeg/i,
+        /logo\.PNG|treasurer[^"'<>]*\.jpeg|secretary[^"'<>]*\.jpeg/i,
         page,
       )
       if (page === '/missing-page') assert.match(html, /Page not found/)

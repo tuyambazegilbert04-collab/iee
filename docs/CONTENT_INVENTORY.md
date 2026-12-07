@@ -76,3 +76,10 @@ All homepage content in [`src/app/homepageData.ts`](../src/app/homepageData.ts) 
 - **Technical Communities & Opportunities:** Categorizes `IEEE Computer Society`, `IEEE ComSoc`, `IEEE PES`, and `IEEE SIGHT` under `Global IEEE Community` / `Global IEEE Program`, lists documented `Regional Ecosystem Collaborations`, claims `0` unconfirmed local chapters/affinity groups, and routes official enrollment to `https://www.ieee.org/membership/join`.
 - **Executive Leadership (`6` roles):** Renders `ProfilePlaceholder` (`Official Portrait Pending` / `Officer Name Pending Verification`) for `Chairman`, `Vice Chairman`, `Secretary`, `Treasurer`, `Webmaster`, and `Media Lead` (`0` imports from `src/team profile/`).
 - **Community Gallery (`4` authentic photographs):** `TECHX2.jpg` (`800×640`), `TECHX3.jpg` (`800×640`), `START 2.jpg` (`800×600`), and `START5.jpg` (`800×450`) (`START3.jpg` `1536×2048` campus monument sign remains preserved for `/gallery`, `/about`, and `/contact`).
+
+
+## Phase 3 final historical portrait authorization — 2026-12-07
+
+[SOURCE-OBSERVED] Gilbert’s final handover authorizes restoring chairman.png, webmaster.jpeg and media lead.jpeg in their historical source roles, confirmed in ac0e171:src/App.tsx. All six original assets remain unchanged. This narrowly supersedes the earlier blanket homepage placeholder allocation: three historical photographs and three neutral placeholders now render. Individual names, current-term identities and publication consent are still pending Gilbert’s confirmation; no personal names are invented. Secretary/treasurer robot or watermarked assets and unverified Vice Chairman remain excluded. See the [provenance matrix](PHASE_3_REMEDIATION.md).
+
+Developer recognition now appears separately immediately after Leadership using centralized developer.ts and a neutral GT monogram. No supplied developer portrait is assumed, and no officer image is reused as the developer identity.
