@@ -1,0 +1,30 @@
+/* Phase 4 interiors: existing IEEE tokens and approved card/grid patterns. */
+.interior-page { display: grid; gap: var(--space-12); min-inline-size: 0; }
+.interior-section { min-inline-size: 0; }
+.interior-section > header { margin-block-end: var(--space-7); }
+.interior-panel { display: flex; flex-direction: column; gap: var(--space-3); min-inline-size: 0; }
+.interior-panel h3 { font-size: var(--text-h3); font-weight: var(--font-weight-light); line-height: var(--leading-snug); }
+.interior-panel p { line-height: var(--leading-normal); }
+.interior-panel > .ds-text-link:last-child { margin-block-start: auto; }
+.interior-list { padding-inline-start: var(--space-5); display: grid; gap: var(--space-3); margin-block-end: var(--space-5); }
+.interior-cta { display: grid; gap: var(--space-6); }
+.interior-cta h2 { font-size: var(--text-h2); font-weight: var(--font-weight-light); }
+.interior-cta p { margin-block-start: var(--space-3); max-inline-size: 48rem; }
+.interior-filter { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-4); padding: var(--space-5); background: var(--surface-muted); margin-block-end: var(--space-6); }
+.interior-filter label { display: grid; gap: var(--space-2); flex: 1 1 13rem; font-weight: var(--font-weight-semibold); }
+.interior-filter :is(input,select) { min-height: var(--touch-target-min); width: 100%; min-width: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); color: var(--text-primary); background: var(--surface-white); font: inherit; }
+.interior-results { margin-block-end: var(--space-5); }
+.interior-archive-card { display: grid; gap: var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: hidden; }
+.interior-archive-card__copy { padding: var(--space-6); display: grid; gap: var(--space-3); }
+.interior-archive-card h3 { font-size: var(--text-h3); font-weight: var(--font-weight-light); }
+.interior-photo-link { display: block; border-radius: var(--radius-card); }
+.interior-photo-link img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-card); }
+.interior-photo-caption { padding-block-start: var(--space-3); font-size: var(--text-sm); }
+.interior-steps { counter-reset: steps; list-style: none; padding: 0; display: grid; gap: var(--space-5); }
+.interior-steps li { padding: var(--space-5); background: var(--surface-muted); border-left: 2px solid var(--ieee-cyan); }
+.interior-steps h3 { font-weight: var(--font-weight-semibold); margin-block-end: var(--space-2); }
+@media (max-width: 768px) {
+  .interior-page { gap: var(--space-10); }
+  .interior-filter { align-items: stretch; flex-direction: column; }
+  .interior-filter label { flex-basis: auto; }
+}

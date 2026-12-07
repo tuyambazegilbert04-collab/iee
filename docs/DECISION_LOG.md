@@ -142,3 +142,8 @@ Authority: Gilbert Tuyambaze, official closure instruction. Accepted production 
 Correct only four Markdown trailing-space hard breaks in the earlier browser review using explicit hard-break syntax; retain review content and immutable historical commit checks. No production code or history changes. No push/deployment authorization.
 
 [UNVERIFIED-ENV] Release conditions remain open: current-term officer identities and names; individual portrait consent/publication permissions and verified replacement photos; official IEEE/University of Rwanda identity, lockup and co-branding authorization; active branch mailbox monitoring; native 200% browser zoom and live screen-reader testing; live external destinations (including membership, societies and portfolio); and production hosting rewrites/deep-link behavior. Historical portraits remain explicitly historical and unverified roles retain placeholders. Development progression does not waive these requirements or authorize production release.
+
+
+## Phase 4 authorized public-page milestones — 2026-12-07
+
+Gilbert authorized four focused local milestones for the twelve routes after committed Phase 3 closure. Retain the existing stack, page hero/shell and design tokens. Split page content into institutional, activity, innovation and participation modules; reuse centralized homepage data where appropriate and the developer profile on About. Static filters use URL state; verified archival content can use fragment detail navigation without inventing article slugs or records. Live contact/database operations remain disabled. See PHASE_4_IMPLEMENTATION.md.

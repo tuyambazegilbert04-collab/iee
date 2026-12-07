@@ -1,6 +1,6 @@
 # IEEE UR-CST Student Branch — Engineering Progress Tracker
 
-**Current Gate Disposition:** **Phases 0–3 CLOSED/APPROVED for development progression.** Phase 3 accepted at `dafd17f`; Gilbert's final visual acceptance is 100%, without conditions. Copilot's remaining conditions apply to release. Phase 4 is ready for development progression; no interior-page implementation was performed in this closure. See [final closure](PHASE_3_FINAL_REVIEW.md).
+**Current Gate Disposition:** **Phases 0–3 CLOSED/APPROVED for development progression.** Phase 3 accepted at `dafd17f`; Gilbert's final visual acceptance is 100%, without conditions. Copilot's remaining conditions apply to release. Phase 4 is now authorized and in implementation; see PHASE_4_IMPLEMENTATION.md. See [final closure](PHASE_3_FINAL_REVIEW.md).
 **Last Updated:** 2026-12-07
 
 ---
@@ -23,7 +23,7 @@
 | **Phase 1** | Master Design System Tokens & Accessible UI Primitives | **APPROVED** | Independent browser recheck resolved overflow and focus regressions; Phase 1 quality gate passed. |
 | **Phase 2** | Shared Institutional Shell, Semantic Routing & Host Rewrites | **APPROVED** | Independent final Chromium recheck passed dialog, focus, CTA and responsive-width gates at correction commit `832a501`. |
 | **Phase 3** | Master Homepage Redesign (`/`) | **CLOSED — DEVELOPMENT GATE PASSED** | Accepted revision dafd17f; GPT approved; Copilot approved with release conditions; Gilbert 100% visual acceptance without conditions. |
-| **Phase 4** | Core Launch 4-Category Interior Pages | **READY — NOT STARTED** | Content-gated launch routes (`IR-02`, `IR-03`, `IR-10`). |
+| **Phase 4** | Core Launch 4-Category Interior Pages | **IN IMPLEMENTATION** | Content-gated launch routes (`IR-02`, `IR-03`, `IR-10`). |
 | **Phase 5** | Staging Backend, Publication Lifecycle & Contact Hardening | **PENDING** | Server validation, Edge Function rate limiting & RLS `published` filter verified in staging (`IR-04`, `IR-05`). |
 | **Phase 6** | Technical SEO, Metadata & Asset Delivery Polish | **PENDING** | Canonical metadata, responsive images, external link checks (`IR-11`, `IR-12`). |
 | **Phase 7** | Interactive Browser QA, Reflow/Zoom & Performance Sign-Off | **PENDING** | Requires interactive host browser execution (`README.md` §5). |
@@ -92,3 +92,8 @@ Owner-requested portrait enlargement is implemented and verified at all seven wi
 Supersedes historical pending-review and Phase 4-blocked statuses above. All six remediation criteria accepted by Gilbert; no material defects reported. Phase 3 is closed for development progression at dafd17f. Phase 4 may proceed within the existing roadmap, design system and content governance; this documentation task does not implement it.
 
 [UNVERIFIED-ENV] Release conditions remain open: current-term officer identities and names; individual portrait consent/publication permissions and verified replacement photos; official IEEE/University of Rwanda identity, lockup and co-branding authorization; active branch mailbox monitoring; native 200% browser zoom and live screen-reader testing; live external destinations (including membership, societies and portfolio); and production hosting rewrites/deep-link behavior. Historical portraits remain explicitly historical and unverified roles retain placeholders. Development progression does not waive these requirements or authorize production release.
+
+
+## Phase 4 authorized implementation — 2026-12-07
+
+Gilbert authorized the twelve public pages. Group A implementation reuses existing tokens and governance; focused milestone evidence and independent-review handoffs are maintained in [PHASE_4_IMPLEMENTATION.md](PHASE_4_IMPLEMENTATION.md). Phase 5 operations, push and deployment remain gated.

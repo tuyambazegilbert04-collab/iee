@@ -1,9 +1,9 @@
+import { AboutPage, LeadershipPage, CommunitiesPage } from './pages/InstitutionalPages'
 import { useLayoutEffect, useRef } from 'react'
 import { useSearchParams, Link } from 'react-router'
 import {
   Button,
   ImageFrame,
-  ProfilePlaceholder,
 } from '../components/ui'
 export { HomePage } from './HomePage'
 import { WORKING_BRANCH_IDENTITY as identity } from '../types/governance'
@@ -68,76 +68,9 @@ function Resource({
 
 export function PublicPageContent({ path }: { path: PublicPage['path'] }) {
   switch (path) {
-    case '/about':
-      return (
-        <div className="branch-prose">
-          <p>
-            The {identity.fullName} connects students to engineering knowledge,
-            professional communities and hands-on practice.
-          </p>
-          <h2>Our mission</h2>
-          <p>
-            To develop the next generation of engineers who will build the
-            prosperity of Rwanda and contribute to advancing technology for
-            humanity, by giving University of Rwanda students a direct
-            connection to global engineering knowledge, professional
-            communities, and hands-on engineering practice.
-          </p>
-          <h2>Our vision</h2>
-          <p>
-            To be Rwanda’s leading student-driven engineering community,
-            recognised within IEEE Region 8 and by Rwanda’s engineering sector
-            for producing graduates who move seamlessly from classroom learning
-            to real-world innovation.
-          </p>
-          <h2>Our commitments</h2>
-          <ul>
-            <li>Connect students with IEEE engineering communities.</li>
-            <li>Put knowledge to work through technical activities.</li>
-            <li>Develop student leadership through practical projects.</li>
-          </ul>
-        </div>
-      )
-    case '/leadership':
-      return (
-        <div className="ds-grid-3">
-          {[
-            'Chairman',
-            'Vice Chairman',
-            'Secretary',
-            'Webmaster',
-            'Media Lead',
-            'Treasurer',
-          ].map((role) => (
-            <ProfilePlaceholder key={role} role={role} headingLevel="h2" />
-          ))}
-        </div>
-      )
-    case '/communities':
-      return (
-        <>
-          <h2>Global IEEE technical communities</h2>
-          <p>
-            Explore societies and technical communities available through IEEE.
-          </p>
-          <ul>
-            <Resource href="https://www.computer.org/">
-              IEEE Computer Society
-            </Resource>
-            <Resource href="https://www.comsoc.org/">
-              IEEE Communications Society
-            </Resource>
-            <Resource href="https://www.ieee-pes.org/">
-              IEEE Power &amp; Energy Society
-            </Resource>
-          </ul>
-          <h2>Regional activities</h2>
-          <p>
-            Our <Link to="/gallery">photo archive</Link> includes regional
-            technical events and joint student forums.
-          </p>
-        </>
-      )
+    case '/about': return <AboutPage />
+    case '/leadership': return <LeadershipPage />
+    case '/communities': return <CommunitiesPage />
     case '/events':
     case '/news': {
       const isNews = path === '/news'
