@@ -75,3 +75,8 @@ Phase 2 passed independent final Chromium recheck (`832a501`, [`docs/PHASE_2_FIN
 ## Phase 3 final remediation — 2026-12-07
 
 GPT recovered Carbon’s partial implementation at Gilbert’s direction. Three original historical officer portraits and the separate full-card developer profile are implemented; current identities and consent remain pending. P3-E01/P3-E02 corrections and executed checks are recorded in [PHASE_3_REMEDIATION.md](PHASE_3_REMEDIATION.md). [Gilbert’s visual acceptance](PHASE_3_VISUAL_ACCEPTANCE.md) records the two conditions. Prior independent reviews apply to 775c89a; a focused Copilot recheck of the correction commit remains required. Phase 4 is **NOT AUTHORIZED**.
+
+
+### Developer portrait follow-up
+
+Gilbert supplied two portraits after correction commit 1b488a3. The light variant now replaces the GT monogram through centralized developer.ts; the monogram remains a tested fallback. The portfolio URL is unchanged. See PHASE_3_REMEDIATION.md for final checks and the correction recheck request.

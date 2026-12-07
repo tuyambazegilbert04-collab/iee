@@ -1,3 +1,5 @@
+import gilbertPortrait from '../assets/developer/gilbert-tuyambaze-light.jpeg'
+
 export interface DeveloperAttribution {
   readonly name: string
   readonly role: string
@@ -29,4 +31,10 @@ export const developer: DeveloperAttribution = {
   contribution:
     'He led the redesign, software architecture and technical delivery of the IEEE UR-CST Student Branch digital platform.',
   portfolioUrl: 'https://tuyambaze-gilbert.vercel.app/',
+  portrait: {
+    src: gilbertPortrait,
+    alt: 'Gilbert Tuyambaze, Lead Developer & Web Architect',
+    width: 719,
+    height: 1080,
+  },
 }

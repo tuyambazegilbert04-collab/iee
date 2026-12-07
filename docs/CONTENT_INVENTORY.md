@@ -83,3 +83,8 @@ All homepage content in [`src/app/homepageData.ts`](../src/app/homepageData.ts) 
 [SOURCE-OBSERVED] Gilbert’s final handover authorizes restoring chairman.png, webmaster.jpeg and media lead.jpeg in their historical source roles, confirmed in ac0e171:src/App.tsx. All six original assets remain unchanged. This narrowly supersedes the earlier blanket homepage placeholder allocation: three historical photographs and three neutral placeholders now render. Individual names, current-term identities and publication consent are still pending Gilbert’s confirmation; no personal names are invented. Secretary/treasurer robot or watermarked assets and unverified Vice Chairman remain excluded. See the [provenance matrix](PHASE_3_REMEDIATION.md).
 
 Developer recognition now appears separately immediately after Leadership using centralized developer.ts and a neutral GT monogram. No supplied developer portrait is assumed, and no officer image is reused as the developer identity.
+
+
+## Developer portrait supplied by Gilbert — 2026-12-07
+
+[SOURCE-OBSERVED] Gilbert supplied portfolio `https://tuyambaze-gilbert.vercel.app/` and two portrait URLs under `/images/`: `gilbert-tuyambaze-dark.jpeg` and `gilbert-tuyambaze-light.jpeg`. Both were downloaded and inspected. The light variant (719×1080, 69,177 bytes) is stored unchanged at `src/assets/developer/gilbert-tuyambaze-light.jpeg` and selected for the white developer card through centralized developer.ts. The dark variant remains an alternative source, not an additional browser download. This supersedes the earlier GT-only presentation; GT remains the reusable component fallback. No officer portrait is reused as the developer image.

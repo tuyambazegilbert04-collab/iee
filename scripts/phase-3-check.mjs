@@ -150,7 +150,6 @@ try {
     /href="https:\/\/tuyambaze-gilbert\.vercel\.app\/" target="_blank" rel="noopener noreferrer"/,
   )
   for (const text of [
-    'GT',
     'Gilbert Tuyambaze',
     'Lead Developer &amp; Web Architect',
     'Applied Physics student and software developer',
@@ -160,6 +159,15 @@ try {
   ]) {
     assert.ok(devCardHtml.includes(text), `Developer card missing: ${text}`)
   }
+
+  assert.match(devCardHtml, /gilbert-tuyambaze-light/)
+  assert.match(devCardHtml, /alt="Gilbert Tuyambaze, Lead Developer &amp; Web Architect"/)
+  const { DeveloperProfileCard } = await server.ssrLoadModule('/src/app/DeveloperProfileCard.tsx')
+  const { developer } = await server.ssrLoadModule('/src/app/developer.ts')
+  const fallbackCard = renderToStaticMarkup(createElement(DeveloperProfileCard, { profile: { ...developer, portrait: undefined } }))
+  assert.match(fallbackCard, /developer-card__monogram/)
+  assert.match(fallbackCard, /GT/)
+  assert.doesNotMatch(fallbackCard, /<img\b/)
 
   const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? ''
   assert.match(footer, /Designed &amp; developed by/)
@@ -194,8 +202,8 @@ try {
   const imgTags = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0])
   assert.equal(
     imgTags.length,
-    14,
-    `Expected 14 homepage images (11 branch photos + 3 historical officer portraits), got ${imgTags.length}`,
+    15,
+    `Expected 15 homepage images (11 branch photos + 3 historical officer portraits + developer portrait), got ${imgTags.length}`,
   )
   for (const tag of imgTags) {
     assert.match(tag, /\bwidth="\d+"/, `Missing width on ${tag}`)
@@ -244,7 +252,7 @@ try {
   )
   assert.equal(specimenDiff, '', 'specimen/ baseline must remain unmodified')
   console.log(
-    'PASS reciprocal ARIA tabpanels, 14 image dimensions, internal route + fragment targets, and specimen lock',
+    'PASS reciprocal ARIA tabpanels, 15 image dimensions, internal route + fragment targets, and specimen lock',
   )
 } finally {
   await server.close()

@@ -65,3 +65,13 @@ The three restored portraits use a distinct `historicalPortrait` prop with `owne
 Review the final local correction commit on feat/ieee-redesign against 775c89a. Verify historical role/photo mapping and three remaining placeholders, the immediately following separate developer profile, one-anchor semantics, pointer hit areas, Enter activation/new-tab destination and focus ring. Repeat all seven widths (320, 390, 640, 768, 1024, 1440, 1920), inspect updated leadership/developer captures and rerun both browser suites. Confirm no specimen or attribution regression. Report independently before phase closure; do not begin Phase 4.
 
 This document is the handoff for relay to Copilot; no external message has been sent by the implementation agent.
+
+
+## Supplied developer portrait follow-up
+
+After local correction commit `1b488a3`, Gilbert supplied both portfolio portrait URLs and reconfirmed the destination. The light photograph (719×1080, 69,177 bytes) is now a local imported asset in developer.ts; no runtime request to the portfolio is required for the image. The single-anchor card, role, biography and contribution remain unchanged. The GT monogram remains covered by a separate fallback SSR assertion; rendered-image expectations increase from 14 to 15 to account for the developer photograph. All three historical officer portraits and their confirmation boundaries are unchanged.
+
+The first commit's staged whitespace check reported four pre-existing Markdown hard-break lines in the newly tracked Copilot review. They were preserved byte-for-byte rather than modifying an independent record. The normal working-tree whitespace check passed.
+
+
+[EXECUTED-CHECK] Developer portrait follow-up: `npm run verify` and all three SSR suites passed on Node 22.23.2. Both Chromium runners passed, including seven widths with exact inner/client/scroll equality, 15/15 decoded images, three historical officer portraits, developer-photo hit area, focus styling and exact portfolio navigation. Screenshots are under `/tmp/iee-phase3-remediation-portrait-screenshots/`, including developer-profile-390-isolated.png and developer-profile-1440-isolated.png. Isolated section captures hide fixed overlays only during capture. New output: JS 380.39 kB / 117.08 kB gzip, CSS 43.42 kB / 7.97 kB gzip, developer JPEG 69.17 kB. Specimen remains unchanged. This supersedes the earlier 14-image/GT-only result for the final correction. Implementation verification only; Copilot’s focused independent recheck of both local correction commits remains required. Native zoom, screen readers, live external reachability and hosting rewrites remain unverified release requirements.

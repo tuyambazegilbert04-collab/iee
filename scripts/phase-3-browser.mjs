@@ -36,7 +36,7 @@ try {
     const navyBanner = document.querySelector('.home-cta-banner')
     const cyanLine = document.querySelector('.ds-divider-vertical__line')
     const pillBtn = document.querySelector('#innovations .ds-btn')
-    const monogram = document.querySelector('.developer-card__monogram')
+    const portrait = document.querySelector('.developer-card__portrait')
 
     return {
       headerSolidAtTop: header?.getAttribute('data-solid'),
@@ -52,7 +52,7 @@ try {
         : '',
       cyanLineBg: cyanLine ? getComputedStyle(cyanLine).backgroundColor : '',
       pillRadius: pillBtn ? getComputedStyle(pillBtn).borderRadius : '',
-      monogramBg: monogram ? getComputedStyle(monogram).backgroundColor : '',
+      portraitSrc: portrait?.getAttribute('src') ?? '',
     }
   })
 
@@ -65,7 +65,7 @@ try {
   assert.equal(visualAudit.navyBannerBg, 'rgb(19, 17, 87)') // #131157
   assert.equal(visualAudit.cyanLineBg, 'rgb(42, 181, 232)') // #2AB5E8
   assert.equal(visualAudit.pillRadius, '9999px')
-  assert.equal(visualAudit.monogramBg, 'rgb(19, 17, 87)') // #131157
+  assert.match(visualAudit.portraitSrc, /gilbert-tuyambaze-light/)
   console.log('PASS desktop computed design-system tokens match approved specimen')
 
   // 2. Static-first Hero (zero unrequested autoplay) & manual photo switch
@@ -140,7 +140,7 @@ try {
     return cta && getComputedStyle(cta).backgroundColor === 'rgb(0, 98, 155)'
   })
   const devAudit = await devCardLink.evaluate((anchor) => {
-    const monogram = anchor.querySelector('.developer-card__monogram')
+    const portrait = anchor.querySelector('.developer-card__portrait')
     const body = anchor.querySelector('.developer-card__body')
     const cta = anchor.querySelector('.developer-card__cta')
     const cardRect = anchor.getBoundingClientRect()
@@ -162,7 +162,7 @@ try {
       rel: anchor.getAttribute('rel'),
       nestedInteractive: anchor.querySelectorAll('a, button, input, select, textarea').length,
       hitCorner: Boolean(topLeftHit && anchor.contains(topLeftHit)),
-      hitMonogram: hitsAnchor(monogram),
+      hitPortrait: hitsAnchor(portrait),
       hitBody: hitsAnchor(body),
       hitCta: hitsAnchor(cta),
       outlineStyle: style.outlineStyle,
@@ -176,7 +176,7 @@ try {
   assert.equal(devAudit.rel, 'noopener noreferrer')
   assert.equal(devAudit.nestedInteractive, 0)
   assert.equal(devAudit.hitCorner, true)
-  assert.equal(devAudit.hitMonogram, true)
+  assert.equal(devAudit.hitPortrait, true)
   assert.equal(devAudit.hitBody, true)
   assert.equal(devAudit.hitCta, true)
   assert.equal(devAudit.outlineStyle, 'solid')
@@ -204,7 +204,7 @@ try {
     'PASS DeveloperProfileCard full-area hit-test, keyboard focus ring, and exact portfolio navigation',
   )
 
-  // 6. Seven-viewport overflow, 14-image decode, CTA + DeveloperCard hit-test, and screenshot matrix
+  // 6. Seven-viewport overflow, 15-image decode, CTA + DeveloperCard hit-test, and screenshot matrix
   const widths = [320, 390, 640, 768, 1024, 1440, 1920]
   const screenshotTargets = new Map([
     [320, 'homepage-320-mobile-narrow.png'],
@@ -258,7 +258,7 @@ try {
       metrics.scrollWidth <= metrics.clientWidth,
       `Horizontal overflow at ${width}px: ${JSON.stringify(metrics)}`,
     )
-    assert.equal(metrics.totalImages, 14, `Expected 14 images at ${width}px`)
+    assert.equal(metrics.totalImages, 15, `Expected 15 images at ${width}px`)
     assert.equal(
       metrics.leadershipImgs,
       3,
@@ -307,7 +307,7 @@ try {
       })
     }
     console.log(
-      `PASS ${width}px (${metrics.innerWidth}/${metrics.clientWidth}/${metrics.scrollWidth}, 14/14 images decoded, 3/3 leadership portraits)`,
+      `PASS ${width}px (${metrics.innerWidth}/${metrics.clientWidth}/${metrics.scrollWidth}, 15/15 images decoded, 3/3 leadership portraits)`,
     )
   }
 

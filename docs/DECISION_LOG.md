@@ -123,3 +123,8 @@ Gilbert authorized Phase 3 after the independent [Phase 2 final review](PHASE_2_
 ## Phase 3 final remediation scope amendment — 2026-12-07
 
 Owner: Gilbert Tuyambaze. Supersedes the earlier homepage-only-placeholder and About-only developer-card scope for this narrow correction. Restore Chairman, Webmaster and Media Lead images in their original historical roles; preserve all six assets, pending names/term/consent and other placeholders. Distinguish owner-authorized historical display from verified consent. Add the separate full-card developer profile immediately after Leadership using existing tokens. Record 100% visual acceptance with these two conditions in [PHASE_3_VISUAL_ACCEPTANCE.md](PHASE_3_VISUAL_ACCEPTANCE.md). GPT completes implementation following Carbon’s quota interruption; its checks are not independent review. Submit corrections for Copilot recheck. Phase 4, push and deployment remain unauthorized.
+
+
+## Supplied developer portrait — 2026-12-07
+
+Gilbert supplied dark/light portrait URLs and reconfirmed his portfolio URL. Use the light portrait on the existing white developer card, keeping the image local for reliable loading and its intrinsic dimensions explicit. Preserve the existing layout and GT fallback. This is a continuation of the authorized developer recognition condition, not Phase 4 work.
