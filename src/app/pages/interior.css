@@ -17,6 +17,7 @@
 .interior-archive-card { display: grid; gap: var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: hidden; }
 .interior-archive-card__copy { padding: var(--space-6); display: grid; gap: var(--space-3); }
 .interior-archive-card h3 { font-size: var(--text-h3); font-weight: var(--font-weight-light); }
+.interior-gallery-figure { margin: 0; min-inline-size: 0; }
 .interior-photo-link { display: block; border-radius: var(--radius-card); }
 .interior-photo-link img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-card); }
 .interior-photo-caption { padding-block-start: var(--space-3); font-size: var(--text-sm); }

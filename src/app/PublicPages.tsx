@@ -1,55 +1,19 @@
+import { ActivityArchivePage, GalleryPage } from './pages/ActivityPages'
 import { AboutPage, LeadershipPage, CommunitiesPage } from './pages/InstitutionalPages'
 import { useLayoutEffect, useRef } from 'react'
 import { useSearchParams, Link } from 'react-router'
 import {
   Button,
-  ImageFrame,
 } from '../components/ui'
 export { HomePage } from './HomePage'
 import { WORKING_BRANCH_IDENTITY as identity } from '../types/governance'
 import {
-  activities,
   ieeeLinks,
   joinUrl,
   resourcePath,
   searchContent,
   type PublicPage,
 } from './content'
-import techx from '../GALLERY/TECHX1.jpg'
-import visit from '../GALLERY/INDUSTRIALVISIT2.jpg'
-import forum from '../GALLERY/START4.jpg'
-
-const photos = import.meta.glob('../GALLERY/*.jpg', {
-  eager: true,
-  import: 'default',
-  query: '?url',
-}) as Record<string, string>
-const reportPhotos = [techx, visit, forum]
-const sections = [
-  {
-    title: 'TechX Rwanda',
-    names: ['TECHX1.jpg', 'TECHX2.jpg', 'TECHX3.jpg', 'TECHX4.jpg'],
-  },
-  {
-    title: 'Zipline Muhanga visit',
-    names: [
-      'INDUSTRIAL VISIT1.jpg',
-      'INDUSTRIALVISIT2.jpg',
-      'INDUSTRIALVISIT3.jpg',
-    ],
-  },
-  {
-    title: 'Campus and joint forums',
-    names: [
-      'START1.jpg',
-      'START 2.jpg',
-      'START3.jpg',
-      'START4.jpg',
-      'START5.jpg',
-    ],
-  },
-]
-
 function Resource({
   href,
   children,
@@ -71,66 +35,9 @@ export function PublicPageContent({ path }: { path: PublicPage['path'] }) {
     case '/about': return <AboutPage />
     case '/leadership': return <LeadershipPage />
     case '/communities': return <CommunitiesPage />
-    case '/events':
-    case '/news': {
-      const isNews = path === '/news'
-      return (
-        <>
-          {!isNews && (
-            <>
-              <h2>Upcoming events</h2>
-              <p>No upcoming events are listed.</p>
-              <h2>Past activities</h2>
-            </>
-          )}
-          <div className="ds-grid-3">
-            {activities.map((entry, index) => (
-              <article id={entry.id} key={entry.id} className="branch-activity">
-                <ImageFrame
-                  src={reportPhotos[index]}
-                  width={800}
-                  height={index === 1 ? 607 : 500}
-                  alt=""
-                />
-                <h3>{entry.title}</h3>
-                <p>{entry.summary}</p>
-                <Link to={isNews ? '/gallery' : `/news#${entry.id}`}>
-                  {isNews ? 'Browse the gallery' : 'View photo report'}
-                </Link>
-              </article>
-            ))}
-          </div>
-        </>
-      )
-    }
-    case '/gallery':
-      return (
-        <>
-          {sections.map((group) => (
-            <section key={group.title} className="branch-gallery">
-              <h2>{group.title}</h2>
-              <div className="ds-grid-3">
-                {group.names.map((name, index) => (
-                  <a
-                    className="branch-gallery__photo"
-                    key={name}
-                    href={photos[`../GALLERY/${name}`]}
-                    aria-label={`${group.title}, photo ${index + 1}, open full image`}
-                  >
-                    <img
-                      src={photos[`../GALLERY/${name}`]}
-                      alt=""
-                      width={800}
-                      height={500}
-                      loading="lazy"
-                    />
-                  </a>
-                ))}
-              </div>
-            </section>
-          ))}
-        </>
-      )
+    case '/events': return <ActivityArchivePage />
+    case '/news': return <ActivityArchivePage news />
+    case '/gallery': return <GalleryPage />
     case '/projects':
       return (
         <div className="branch-prose">

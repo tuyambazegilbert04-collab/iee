@@ -17,3 +17,11 @@ Independent verification handoff A: review the milestone A commit against d64581
 [UNVERIFIED-ENV] Current-term identities/names and individual portrait consent, institutional branding permissions, branch mailbox monitoring, native 200% zoom, live screen readers, external destination availability and production-host rewrites remain release conditions. Live forms, database reads/writes and migrations remain gated by Phase 5. No push, merge or deployment is performed.
 
 [EXECUTED-CHECK] Milestone A Chromium passed at 320, 390, 640, 768, 1024, 1440 and 1920px (21 route/width combinations), with decoded images, no overflow, one H1/breadcrumb/footer and no page errors. About developer focus and single-anchor destination and leadership SPA navigation/main focus passed. Desktop/mobile screenshots: /tmp/iee-phase4-screenshots. The existing listener at 5174 was reused after a strict-port start reported it occupied; no server was stopped.
+
+## Milestone B — Events, News and Gallery
+
+[SOURCE-OBSERVED] Activity pages now use typed archival data and authentic images with measured intrinsic dimensions. Events distinguishes an honest upcoming empty state from documented activities; News adds photograph-based context, without fabricated dates or article claims. Gallery includes all 12 originals, descriptive captions, full-image links and accurate dimensions. A reusable accessible collection form provides submitted keyword/category filtering, result counts, empty results, reset and URL state. Existing /events#techx, #zipline, #campus-forums and corresponding News fragment targets remain intact.
+
+[EXECUTED-CHECK] npm run verify and Group B Phase 4 SSR checks passed. Independent verification handoff B: inspect static provenance/captions, archive status, detail fragment navigation, all gallery originals, full-image links, filter reset/reload and responsive image loading. Compare against milestone A f4edb36. Existing Phase 1–3 regressions will be rerun at integration.
+
+[EXECUTED-CHECK] Group B Chromium passed all 21 route/width combinations plus keyword empty results, category filtering, reset and reload. Gallery mobile capture inspection prompted removing browser-default figure margins for consistent grid alignment and refining two captions to the photographed scenes. No image files were modified. Independent review remains pending.
