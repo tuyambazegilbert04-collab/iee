@@ -160,6 +160,66 @@ The 2x CDP page-scale check at a 1280px physical viewport produced a 632.5px vis
 - [EXECUTED-CHECK] Chrome host implementation smoke used a temporary Vite listener and Chrome DevTools Protocol without disabling Chromium's sandbox. All six legacy redirects and refreshes, back/forward, solid header on scroll, Escape dismissal, search input focus and result navigation, route focus, the 320px expandable drawer with scroll lock, and 404 rendering passed. Home, Events, Gallery and Search had no horizontal overflow at 320, 390, 768, 1024, 1440 and 1920px (24 combinations).
 - [UNVERIFIED-ENV] The tracked Playwright runner is for Copilot's environment and was not run in this session. Independent visual fidelity, native 200% browser zoom, real screen readers, external redirects and the selected production host rewrite remain to be checked. See the [Phase 2 handoff](PHASE_2_IMPLEMENTATION.md).
 
+## Independent Phase 2 browser and engineering review (`2026-12-06`)
+
+**Target:** `0b1fc03` · Branch `feat/ieee-redesign` · `visual-specimen-v1.0`
+
+[EXECUTED-CHECK] Static verification passed: `npm run typecheck`, `npm run lint`, `npm run build`, `npm run verify`, `node scripts/design-system-check.mjs`, `node scripts/phase-2-check.mjs`, and `git diff --check`.
+
+[EXECUTED-CHECK] Chromium direct navigation passed for `/`, `/about`, `/leadership`, `/communities`, `/events`, `/news`, `/gallery`, `/projects`, `/research`, `/opportunities`, `/membership`, `/resources`, `/contact`, `/search`, and an unknown route. All pages had one H1 and a shared footer. All six legacy hashes redirected to their canonical routes and remained canonical after reload.
+
+[EXECUTED-CHECK] Search accepted valid, partial, case-insensitive and no-result input. The close button restored trigger focus and released body scroll. Escape-key dismissal failed for both search and navigation dialogs: each remained open with `body.style.overflow === "hidden"` and focus remained inside the dialog.
+
+[EXECUTED-CHECK] Browser Back/Forward changed `/` and `/events` correctly, but the active element was outside `#main-content` after each history traversal.
+
+[EXECUTED-CHECK] The specimen tag resolves to `6d9b89a3b2850fe3c3176608c8396b6da760c7c1`; specimen files remain unchanged. No Supabase or database migration diff was found in the Phase 2 implementation commit.
+
+[NOT EXECUTED]
+
+- The committed `scripts/phase-2-browser.mjs` runner could not execute because the workspace has no Playwright module and no dependency was installed.
+- Exact clean 320/390/768/1024/1440/1920px screenshot and overflow matrix could not be claimed after the shared browser session retained a non-100% scale state.
+- Native 200% zoom, real screen-reader behavior and deployed rewrite/redirect behavior remain unexecuted release requirements.
+
+**Independent disposition: CHANGES REQUIRED.** P2-01 Escape dismissal and P2-02 history-route focus are concrete shared-shell defects. Phase 3 is not ready.
+
+## Independent Phase 2 final browser recheck (`2026-12-06`)
+
+**Correction commit:** `832a501002b2f716d37af9402015c5f8b89e1a56`
+
+[EXECUTED-CHECK] A temporary Playwright 1.61.1 installation with system Google Chrome ran the committed `scripts/phase-2-browser.mjs` in a fresh Chromium context. The runner passed route refresh, legacy links, history, keyboard focus, repeated search/menu dismissal, scroll unlock, Escape and close-button handling, sticky header, CTA hit testing, 404 handling and responsive widths.
+
+[EXECUTED-CHECK] Fresh viewport measurements at visual scale 1 reported `innerWidth/clientWidth/scrollWidth` as:
+
+- 320: `320/320/320`
+- 390: `390/390/390`
+- 768: `768/768/768`
+- 1024: `1024/1024/1024`
+- 1440: `1440/1440/1440`
+- 1920: `1920/1920/1920`
+
+[EXECUTED-CHECK] `npm run verify`, `node scripts/design-system-check.mjs`, `node scripts/phase-2-check.mjs`, and `git diff --check` passed. The approved specimen remained unchanged. The footer attribution link resolved to Gilbert Tuyambaze's portfolio with `target="_blank"` and `rel="noopener noreferrer"`.
+
+[NOT EXECUTED] Native 200% browser zoom, real screen-reader testing and production hosting rewrite verification remain release requirements.
+
+**Final independent disposition: APPROVED.** Recommend immediate authorization of Phase 3.
+
 ## Phase 2 targeted shell remediation
 
 [EXECUTED-CHECK] The extended Playwright runner passed in clean Chrome at all six requested widths. It covered native Escape and close cleanup, trigger focus, resize, genuine SPA history focus and scroll restoration, and unforced and keyboard CTA activation. Sticky-header interception was reproduced before correction at widths 320–1024px. The archived original did not reproduce Copilot's Escape failure in the fresh comparison run. Typecheck, lint, build, Phase 1 and Phase 2 regression groups, and whitespace checks passed. See the [remediation and independent recheck handoff](PHASE_2_REMEDIATION.md). Phase 3 remains unauthorized.
+
+## Phase 3 production homepage verification (`2026-12-07`)
+
+**Branch:** `feat/ieee-redesign` · **Visual Baseline:** `visual-specimen-v1.0` (`6d9b89a3b2850fe3c3176608c8396b6da760c7c1`)
+
+- [EXECUTED-CHECK] **Static & production build gates (Node `v22.23.2`, `npm@10.9.8`):** `npm run typecheck` (`0` errors), `npm run lint` (`0` warnings, `0` errors across `39` files), `npm run build` (`40.93 kB` CSS / `7.64 kB` gzip; `377.52 kB` JS / `116.50 kB` gzip; `0` quarantined portraits/logos or `src/dev/` assets emitted), `npm run verify`, and `git diff --check` all passed.
+- [EXECUTED-CHECK] **SSR & governance regression suites:** `node scripts/design-system-check.mjs` (Phase 1 — 6 groups, 19 UI exports), `node scripts/phase-2-check.mjs` (Phase 2 — legacy hash mappings, all routes single `<h1>`, search catalog, developer footer attribution, router history), and `node scripts/phase-3-check.mjs` (Phase 3 — all 10 homepage sections in natural DOM order, portrait/seal quarantine, stale-event exclusion, 4-tier community classification, ARIA tab/panel reciprocity, explicit `width`/`height`/`alt` on all 11 homepage images, internal route resolution, and `0` diff against `visual-specimen-v1.0` under `specimen/`) all passed.
+- [EXECUTED-CHECK] **Chromium Playwright browser runners & six-viewport + 640px reflow matrix:** Host Google Chrome via Playwright `1.61.1` (`chromiumSandbox: true`, visual scale `1`) passed both `scripts/phase-2-browser.mjs` and `scripts/phase-3-browser.mjs`. Initial `320px` hero media `aspect-ratio` + `min-block-size` width expansion (`scrollWidth=410`) was caught and fixed (`width: 100%; height: clamp(15rem, 64vw, 25rem)`), yielding exact zero-overflow measurements (`innerWidth/clientWidth/scrollWidth`) with `0` broken images across all tested widths:
+  - `320px`: `320/320/320`
+  - `390px`: `390/390/390`
+  - `640px` (`1280px` @ `200%` reflow eq.): `640/640/640`
+  - `768px`: `768/768/768`
+  - `1024px`: `1024/1024/1024`
+  - `1440px`: `1440/1440/1440`
+  - `1920px`: `1920/1920/1920`
+- [EXECUTED-CHECK] **Visual specimen comparison:** Full-page Chromium screenshots of `/` (`320`, `390`, `768`, `1024`, `1440`, `1920px`) were visually compared against fresh `1440px` and `390px` captures of `/specimen/index.html`, verifying computed tokens (`Open Sans` weight `300`, `#131157` navy, `#FEEECC` cream, `#F4F4F5` muted, `#2AB5E8` 1px cyan lines, `9999px` outlined pill buttons), unobstructed hero photography, manual `Photo 1 / 2 · Switch` control, `AudienceTabs` keyboard roving focus, SPA navigation focus transfer to `#main-content`, and preserved footer developer attribution.
+- [UNVERIFIED-ENV] Native desktop browser menu `200%` zoom (`Ctrl/Cmd + +`), live screen-reader assistive-technology testing, external destination reachability, and production static-host SPA rewrite verification remain tracked release gates. See [`docs/PHASE_3_IMPLEMENTATION.md`](PHASE_3_IMPLEMENTATION.md).

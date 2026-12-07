@@ -160,7 +160,7 @@ const index = [
     path: '/',
     title: WORKING_BRANCH_IDENTITY.shortName,
     summary:
-      'University of Rwanda College of Science and Technology Student Branch home.',
+      'Advancing Technology. Empowering Students at the University of Rwanda College of Science and Technology Student Branch.',
   },
   ...pages,
   ...activities.flatMap((activity) => [
@@ -171,6 +171,18 @@ const index = [
       path: `/news#${activity.id}`,
     },
   ]),
+  {
+    path: '/communities',
+    title: 'IEEE Computer Society, ComSoc, PES and SIGHT',
+    summary:
+      'Global IEEE Technical Societies and documented IEEE Rwanda ecosystem collaborations.',
+  },
+  {
+    path: '/opportunities',
+    title: 'IEEEXtreme, IEEE Women in Engineering and Student Awards',
+    summary:
+      'Global IEEE student programming competitions, humanitarian initiatives and professional opportunities.',
+  },
   ...ieeeLinks.map((link) => ({
     path: resourcePath(link.href),
     title: link.label,

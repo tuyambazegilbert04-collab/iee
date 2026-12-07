@@ -2,6 +2,7 @@ import type { HTMLAttributes } from 'react'
 import type { CardImageSpec, HeadingLevel } from '../../types/design-system'
 import { CategoryLabel } from './CategoryLabel'
 import { getResponsiveImageAttrs } from './imageAttrs'
+import { SmartLink } from './SmartLink'
 import { cx } from './cx'
 
 export interface FeatureCardProps
@@ -41,7 +42,7 @@ export function FeatureCard({
         </div>
         <HeadingTag className="ds-feature-card__title">
           {href ? (
-            <a
+            <SmartLink
               href={href}
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener noreferrer' : undefined}
@@ -51,7 +52,7 @@ export function FeatureCard({
               {external && (
                 <span className="sr-only"> (opens in a new tab)</span>
               )}
-            </a>
+            </SmartLink>
           ) : (
             title
           )}

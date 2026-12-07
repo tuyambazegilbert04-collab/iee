@@ -63,3 +63,16 @@ Existing repository strings are distinguished strictly from externally verified 
 | `webmaster.jpeg` | `Webmaster` | `389×554` JPEG (`99.1 KB`) | Real student headshot; officer name & consent unrecorded in repo. | **HOLD PENDING NAME & CONSENT CONFIRMATION.** |
 | `media lead.jpeg` | `Media Lead` | `553×762` JPEG (`210.0 KB`) | Real student portrait taken at Zipline apron; officer name & consent unrecorded in repo. | **HOLD PENDING NAME & CONSENT CONFIRMATION.** |
 | `treasurer (2).jpeg` | `Treasurer` | `330×220` JPEG (`13.0 KB`) | **Vecteezy-watermarked AI cyborg/robot stock image.** | **QUARANTINED — NEVER RENDER PUBLICLY** (Preserve file on disk; render neutral SVG placeholder). |
+
+---
+
+## 4. Phase 3 Production Homepage Asset & Content Allocation (`2026-12-07`)
+
+All homepage content in [`src/app/homepageData.ts`](../src/app/homepageData.ts) and [`src/app/HomePage.tsx`](../src/app/HomePage.tsx) adheres strictly to Sections 1–3 above:
+
+- **Hero (`2` authentic branch photographs, static-first manual switcher):** `INDUSTRIAL VISIT1.jpg` (`2048×1366`, default slide, `fetchPriority="high"`) and `TECHX1.jpg` (`800×500`, manual toggle slide).
+- **Happening Across Our Student Branch (`3` documented activities):** `TECHX1.jpg` (`800×500`), `INDUSTRIALVISIT2.jpg` (`800×607`), and `START4.jpg` (`800×600`), labeled `Documented Activity` with `IEEE Region 8` / `UR-CST SB` scope markers (zero stale April/May 2026 `"Registration open"` fixtures).
+- **Latest Innovations & Technical Focus (`3` cream editorial cards):** `TECHX4.jpg` (`800×640`), `START1.jpg` (`799×534`), and `INDUSTRIALVISIT3.jpg` (`800×534`), illustrating verified UR-CST engineering focus domains without fabricating student project records.
+- **Technical Communities & Opportunities:** Categorizes `IEEE Computer Society`, `IEEE ComSoc`, `IEEE PES`, and `IEEE SIGHT` under `Global IEEE Community` / `Global IEEE Program`, lists documented `Regional Ecosystem Collaborations`, claims `0` unconfirmed local chapters/affinity groups, and routes official enrollment to `https://www.ieee.org/membership/join`.
+- **Executive Leadership (`6` roles):** Renders `ProfilePlaceholder` (`Official Portrait Pending` / `Officer Name Pending Verification`) for `Chairman`, `Vice Chairman`, `Secretary`, `Treasurer`, `Webmaster`, and `Media Lead` (`0` imports from `src/team profile/`).
+- **Community Gallery (`4` authentic photographs):** `TECHX2.jpg` (`800×640`), `TECHX3.jpg` (`800×640`), `START 2.jpg` (`800×600`), and `START5.jpg` (`800×450`) (`START3.jpg` `1536×2048` campus monument sign remains preserved for `/gallery`, `/about`, and `/contact`).

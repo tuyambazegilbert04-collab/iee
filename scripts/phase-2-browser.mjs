@@ -81,7 +81,7 @@ try {
   await heading('Events').waitFor()
   await mainHasFocus()
   await page.goBack()
-  await heading('Build what the future needs.').waitFor()
+  await heading('Advancing Technology. Empowering Students.').waitFor()
   await mainHasFocus()
   await page.goForward()
   await heading('Events').waitFor()

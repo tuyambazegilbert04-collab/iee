@@ -1,7 +1,7 @@
 # IEEE UR-CST Student Branch — Engineering Progress Tracker
 
-**Current Gate Disposition:** **Phase 1 approved. Phase 2 implemented under Gilbert’s authorization and submitted for independent QA.** See the [Phase 2 handoff](PHASE_2_IMPLEMENTATION.md).
-**Last Updated:** 2026-12-06
+**Current Gate Disposition:** **Phases 0, 1, and 2 approved. Phase 3 production homepage (`/`) implemented under Gilbert’s authorization and submitted for independent GPT review and Copilot browser verification.** See the [Phase 3 implementation and handoff](PHASE_3_IMPLEMENTATION.md).
+**Last Updated:** 2026-12-07
 
 ---
 
@@ -21,8 +21,8 @@
 | :--- | :--- | :--- | :--- |
 | **Phase 0** | Audit, Remediation, Toolchain & Visual Specimen | **APPROVED** | Gilbert approved all ten v1.0 visual categories and the independent engineering gate passed. |
 | **Phase 1** | Master Design System Tokens & Accessible UI Primitives | **APPROVED** | Independent browser recheck resolved overflow and focus regressions; Phase 1 quality gate passed. |
-| **Phase 2** | Shared Institutional Shell, Semantic Routing & Host Rewrites | **IMPLEMENTED · IN REVIEW** | Independent browser QA pending. Native 200% zoom and real screen-reader checks remain release gates. |
-| **Phase 3** | Master Homepage Redesign (`/`) | **PENDING** | Uses approved specimen layout & verified branch content. |
+| **Phase 2** | Shared Institutional Shell, Semantic Routing & Host Rewrites | **APPROVED** | Independent final Chromium recheck passed dialog, focus, CTA and responsive-width gates at correction commit `832a501`. |
+| **Phase 3** | Master Homepage Redesign (`/`) | **IMPLEMENTED — IN REVIEW** | All 10 approved sections implemented & verified across `320px`–`1920px`; awaiting independent GPT review & Gilbert sign-off. |
 | **Phase 4** | Core Launch 4-Category Interior Pages | **PENDING** | Content-gated launch routes (`IR-02`, `IR-03`, `IR-10`). |
 | **Phase 5** | Staging Backend, Publication Lifecycle & Contact Hardening | **PENDING** | Server validation, Edge Function rate limiting & RLS `published` filter verified in staging (`IR-04`, `IR-05`). |
 | **Phase 6** | Technical SEO, Metadata & Asset Delivery Polish | **PENDING** | Canonical metadata, responsive images, external link checks (`IR-11`, `IR-12`). |
@@ -30,9 +30,9 @@
 
 ---
 
-## 3. Completed Phase 0 Remediation Artifacts (`feat/ieee-redesign`)
+## 3. Completed Engineering Artifacts (`feat/ieee-redesign`)
 
-### New Governance, Remediation, Specimen & Toolchain Files
+### Phase 0 Governance, Remediation, Specimen & Toolchain Files
 - [`AGENTS.md`](../AGENTS.md) — Updated with shared Gemini Carbon / GPT / Gilbert coordination & evidence-tagging rules (preserving all 15 mandatory rules).
 - [`.gitignore`](../.gitignore), [`.nvmrc`](../.nvmrc), [`.npmrc`](../.npmrc), [`.oxlintrc.json`](../.oxlintrc.json), [`.env.example`](../.env.example), [`package.json`](../package.json), [`README.md`](../README.md) — Reproducible Node `22.23.2` build & scoped lint setup.
 - [`docs/PHASE_0_REMEDIATION.md`](PHASE_0_REMEDIATION.md) — Item-by-item register reconciling `IR-01` through `IR-13`.
@@ -49,7 +49,7 @@
 - [`docs/IMPLEMENTATION_ROADMAP.md`](IMPLEMENTATION_ROADMAP.md)
 - [`docs/CONTENT_INVENTORY.md`](CONTENT_INVENTORY.md)
 - [`docs/DECISION_LOG.md`](DECISION_LOG.md)
-- [`docs/QA_REPORT.md`](QA_REPORT.md) (historical baseline + verbatim independent verification + Phase 0 & Phase 1 verification runs)
+- [`docs/QA_REPORT.md`](QA_REPORT.md) (historical baseline + verbatim independent verification + Phase 0–3 verification runs)
 
 ### Completed Phase 1 Production Files (`feat/ieee-redesign`)
 - **Stylesheets (`src/styles/`):** `tokens.css`, `foundations.css`, `layout.css`, `components.css`, `design-system.css` + non-blocking `Open Sans` `<link rel="preconnect">` in `index.html`.
@@ -57,12 +57,16 @@
 - **19 Production UI Components (`src/components/ui/`):** `Container`, `Section`, `SectionHeading`, `ArchitecturalDivider`, `Button`, `IconButton`, `TextLink`, `EditorialCard`, `FeatureCard`, `ContentPanel`, `ImageFrame`, `CategoryLabel`, `Breadcrumb`, `AudienceTabs`, `SkipLink`, `ProfilePlaceholder`, `LoadingState`, `EmptyState`, `ErrorState`, `cx.ts`, `index.ts`.
 - **Dev-Only Component Reference (`src/dev/`):** `DesignSystemReference.tsx`, `dev-reference.css`, and `import.meta.env.DEV` gate in `src/main.tsx` (`?dev=design-system`, verified `0` bytes in production JS bundle).
 
+### Completed Phase 2 & Phase 3 Production Files (`feat/ieee-redesign`)
+- **Institutional Shell, Routing & Attribution (`Phase 2`):** `src/app/AppLayout.tsx`, `src/app/RoutePages.tsx`, `src/app/PublicPages.tsx`, `src/app/routes.tsx`, `src/app/content.ts`, `src/app/shell.css`, `src/app/developer.ts`, `public/_redirects`, `CONTRIBUTORS.md`, `scripts/phase-2-check.mjs`, `scripts/phase-2-browser.mjs`, [`docs/PHASE_2_FINAL_REVIEW.md`](PHASE_2_FINAL_REVIEW.md).
+- **Production Homepage (`Phase 3`):** `src/app/HomePage.tsx`, `src/app/homepageData.ts`, `src/app/homepage.css`, internal router-aware `src/components/ui/SmartLink.tsx` (wired into `Button`, `TextLink`, `FeatureCard`, `EditorialCard`), non-blocking `Open Sans` `<link rel="preconnect">` in `index.html`, `scripts/phase-3-check.mjs`, `scripts/phase-3-browser.mjs`, and [`docs/PHASE_3_IMPLEMENTATION.md`](PHASE_3_IMPLEMENTATION.md).
+
 ---
 
 ## 4. Remaining Approvals & Blockers Owned by Gilbert
 
-1. **Phase 0 gate closed:** The [final engineering review](PHASE_0_FINAL_REVIEW.md) records the visual approval, verification results, and authorized scope. Items below apply to publication and later implementation.
+1. **Phase 0–2 gates closed:** Phase 0, Phase 1, and Phase 2 passed independent review and visual sign-off. Items below apply to publication and later phases.
 2. **Official Brand Identifier & UR Seal Permission (`IR-03`):** Provide the approved IEEE Student Branch master vector/PNG lockup and confirm whether University of Rwanda seal co-branding permission is held (live text will be used safely in the interim).
 3. **Branch Facts, Mailbox & Officer Consents (`IR-02`, `IR-03`):** Confirm active monitoring of `ieeeursb@ur.ac.rw`, authoritative branch establishment date, officer full names + portrait consents (replacing quarantined `secretary.jpeg`, `treasurer (2).jpeg`, and unverified `vice chairman.png`), and any formally chartered UR-CST Student Branch Chapters/Affinity Groups.
 
-Phase 2 shell corrections are implemented and verified by the implementer. The [remediation handoff](PHASE_2_REMEDIATION.md) awaits independent recheck. Phase 3 remains unauthorized.
+Phase 2 passed independent final Chromium recheck (`832a501`, [`docs/PHASE_2_FINAL_REVIEW.md`](PHASE_2_FINAL_REVIEW.md)). Phase 3 production homepage is implemented and submitted for independent review ([`docs/PHASE_3_IMPLEMENTATION.md`](PHASE_3_IMPLEMENTATION.md)); Phase 4 remains gated on Phase 3 approval.

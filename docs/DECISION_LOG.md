@@ -1,7 +1,7 @@
 # IEEE UR-CST Student Branch — Engineering Decision Log (`ADR`)
 
 **Maintained By:** Gemini Carbon (Implementation) · GPT (Independent Review) · Gilbert (Decision Authority)
-**Last Updated:** 2026-12-06 (`Phase 0 Approved — Visual Baseline v1.0 Locked`)
+**Last Updated:** 2026-12-07 (`Phase 3 Production Homepage Implemented`)
 
 ---
 
@@ -106,3 +106,15 @@ On 2026-12-06 Codex took temporary implementation ownership at Gilbert's directi
 ## Phase 2 implementation decisions
 
 Gilbert authorized Phase 2 after the independent [Phase 1 final review](PHASE_1_FINAL_REVIEW.md). Adopt React Router v7 in browser data mode for semantic routes, history restoration, and recoverable error views. Keep searchable records static and content-gated until the publication policy is enforced in the backend. Use native modal dialogs for the shared menu and search. Preserve the approved working text identity and the approved specimen. Choose the compatible static host rewrite as the repository default and verify it on the actual host before release. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md).
+
+## Permanent developer recognition
+
+The project owner approved ongoing attribution to Gilbert Tuyambaze, Lead Developer & Web Architect. Public pages share a compact footer credit linking to his portfolio. Keep the developer information in `src/app/developer.ts` and preserve the attribution in maintenance and redesigns.
+
+During the About page development phase, add a reusable **Website Design & Development** card with the biography, project contribution and portfolio CTA. Use the approved IEEE design system and an approved portrait when supplied, with a neutral GT monogram in the meantime. Make the full card one semantic external link with visible focus and a non-interactive outlined **Explore Portfolio ↗** action. Keep the card outside the executive committee, homepage hero and primary navigation.
+
+Project leadership credit is recorded in [CONTRIBUTORS.md](../CONTRIBUTORS.md). It does not authorize reassignment or rewriting of individual Git authorship.
+
+## Phase 3 production homepage implementation decisions
+
+Gilbert authorized Phase 3 after the independent [Phase 2 final review](PHASE_2_FINAL_REVIEW.md) at commit `832a501`. Implement the 10-section production homepage in `src/app/HomePage.tsx`, `src/app/homepageData.ts`, and `src/app/homepage.css` against `Master Visual Specimen v1.0` without altering `specimen/` or the 19 Phase 1 `src/components/ui/index.ts` exports. Add an internal router-context link helper (`src/components/ui/SmartLink.tsx`) so `Button`, `TextLink`, `FeatureCard`, and `EditorialCard` perform SPA `<Link>` navigation inside `<RouterProvider>` (preserving `#main-content` route focus and `ScrollRestoration`) while remaining standalone `<a>` elements outside router context. Load `Open Sans` via non-blocking `<link rel="preconnect">` in `index.html`. Enforce strict content governance across all sections: static-first manual hero photo toggle (`IR-06`), documented-activity labels omitting stale April/May 2026 fixtures (`IR-02`), 4-tier technical community classification (`0` unverified local chapters claimed), canonical `ieee.org/membership/join` handoff (`IR-12`), and dignified neutral placeholders across all 6 Executive Committee roles pending portrait/name consents (`IR-03`). Preserve global developer attribution in the shared footer while keeping the full **Website Design & Development** profile card scoped to `/about` in Phase 4. See [Phase 3 implementation](PHASE_3_IMPLEMENTATION.md).

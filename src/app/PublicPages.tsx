@@ -2,12 +2,10 @@ import { useLayoutEffect, useRef } from 'react'
 import { useSearchParams, Link } from 'react-router'
 import {
   Button,
-  Container,
-  ContentPanel,
   ImageFrame,
   ProfilePlaceholder,
-  Section,
 } from '../components/ui'
+export { HomePage } from './HomePage'
 import { WORKING_BRANCH_IDENTITY as identity } from '../types/governance'
 import {
   activities,
@@ -65,52 +63,6 @@ function Resource({
     <li id={id}>
       <a href={href}>{children}</a>
     </li>
-  )
-}
-
-export function HomePage() {
-  return (
-    <>
-      <Section
-        surface="navy"
-        spacing="none"
-        chamfer
-        chamferBackdrop="muted"
-        className="branch-hero"
-      >
-        <img
-          className="branch-hero__image"
-          src={techx}
-          alt=""
-          fetchPriority="high"
-        />
-        <Container className="branch-hero__content">
-          <ContentPanel
-            variant="hero-split"
-            topSlot={<h1>Build what the future needs.</h1>}
-          >
-            <p>Learn, lead and create with the {identity.shortName}.</p>
-            <div className="branch-actions">
-              <Link to="/membership">Explore membership</Link>
-              <Link to="/events">Discover our activities</Link>
-            </div>
-          </ContentPanel>
-        </Container>
-      </Section>
-      <Section surface="muted" topDivider="overlap">
-        <Container className="branch-prose">
-          <h2>Engineering in action</h2>
-          <p>
-            Explore student engineering activities, connect with IEEE technical
-            communities and find resources for your next project.
-          </p>
-          <div className="branch-actions">
-            <Link to="/about">About the branch</Link>
-            <Link to="/gallery">See branch activities in photos</Link>
-          </div>
-        </Container>
-      </Section>
-    </>
   )
 }
 

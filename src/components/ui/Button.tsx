@@ -5,6 +5,7 @@ import type {
   ReactNode,
 } from 'react'
 import type { ButtonSize, ButtonVariant } from '../../types/design-system'
+import { SmartLink } from './SmartLink'
 import { cx } from './cx'
 
 interface SharedButtonProps {
@@ -87,7 +88,7 @@ export function Button(props: ButtonProps) {
     }
 
     return (
-      <a
+      <SmartLink
         href={disabled ? undefined : href}
         role={disabled ? 'link' : undefined}
         aria-disabled={disabled ? true : undefined}
@@ -104,7 +105,7 @@ export function Button(props: ButtonProps) {
         {(iconRight ?? (opensNewTab ? '↗' : null)) && (
           <span aria-hidden="true">{iconRight ?? '↗'}</span>
         )}
-      </a>
+      </SmartLink>
     )
   }
 

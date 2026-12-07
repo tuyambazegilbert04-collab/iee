@@ -2,6 +2,7 @@ import type { HTMLAttributes } from 'react'
 import type { CardImageSpec, HeadingLevel } from '../../types/design-system'
 import { CategoryLabel } from './CategoryLabel'
 import { ImageFrame } from './ImageFrame'
+import { SmartLink } from './SmartLink'
 import { cx } from './cx'
 
 export interface EditorialCardProps
@@ -51,7 +52,7 @@ export function EditorialCard({
         </div>
         <HeadingTag className="ds-editorial-card__title">
           {href ? (
-            <a
+            <SmartLink
               href={href}
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener noreferrer' : undefined}
@@ -61,7 +62,7 @@ export function EditorialCard({
               {external && (
                 <span className="sr-only"> (opens in a new tab)</span>
               )}
-            </a>
+            </SmartLink>
           ) : (
             title
           )}

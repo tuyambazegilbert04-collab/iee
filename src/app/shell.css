@@ -1,10 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap');
-
 .branch-app {
   --branch-header-height: 8rem;
 }
 
-.branch-app :is(main, article[id], li[id], .branch-actions a) {
+.branch-app :is(main, section[id], article[id], li[id], .branch-actions a, .ds-btn, .ds-text-link, .ds-feature-card__link, .ds-editorial-card__link, .ds-audience-tabs__tab, .home-hero__switch) {
   scroll-margin-top: calc(var(--branch-header-height) + var(--space-3));
 }
 

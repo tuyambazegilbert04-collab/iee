@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ReactNode } from 'react'
 import type { TextLinkVariant } from '../../types/design-system'
+import { SmartLink } from './SmartLink'
 import { cx } from './cx'
 
 export interface TextLinkProps
@@ -24,7 +25,7 @@ export function TextLink({
   const showChevron = variant !== 'inline'
 
   return (
-    <a
+    <SmartLink
       href={href}
       target={opensNewTab ? '_blank' : target}
       rel={opensNewTab ? 'noopener noreferrer' : rel}
@@ -49,6 +50,6 @@ export function TextLink({
           &#8599;
         </span>
       )}
-    </a>
+    </SmartLink>
   )
 }
