@@ -14,7 +14,7 @@ Independent verification handoff A: review the milestone A commit against d64581
 
 ## Release conditions
 
-[UNVERIFIED-ENV] Current-term identities/names and individual portrait consent, institutional branding permissions, branch mailbox monitoring, native 200% zoom, live screen readers, external destination availability and production-host rewrites remain release conditions. Live forms, database reads/writes and migrations remain gated by Phase 5. No push, merge or deployment is performed.
+[UNVERIFIED-ENV] Current-term identities/names and individual portrait consent, institutional branding permissions, branch mailbox monitoring, native 200% zoom, live screen readers, external destination availability and production-host rewrites remain release conditions. Live forms, database reads/writes and migrations remain gated by Phase 5. GitHub publication of `c7a60eb` is recorded in the owner closure below; no production deployment or merge is claimed.
 
 [EXECUTED-CHECK] Milestone A Chromium passed at 320, 390, 640, 768, 1024, 1440 and 1920px (21 route/width combinations), with decoded images, no overflow, one H1/breadcrumb/footer and no page errors. About developer focus and single-anchor destination and leadership SPA navigation/main focus passed. Desktop/mobile screenshots: /tmp/iee-phase4-screenshots. The existing listener at 5174 was reused after a strict-port start reported it occupied; no server was stopped.
 
@@ -66,9 +66,9 @@ The subsequent keyword test initially typed before the reset URL transition had 
 
 [EXECUTED-CHECK] Final production output: JS 404.19 kB / 123.27 kB gzip; CSS 45.94 kB / 8.34 kB gzip. No dependency changes. The accepted homepage source and approved specimen were confirmed unchanged by Git comparisons; no homepage or authentic asset files appear in the Group D worktree changes. The comprehensive SSR link assertion distinguishes original JPEG asset links (verified on disk) from SPA route/fragment destinations. Existing route, landmark, viewport, image and filter assertions were retained; category checks were made mandatory and strengthened with exact counts, reload, history, invalid-category, focus and draft-reset assertions.
 
-[EXECUTED-CHECK] Desktop/mobile screenshots for all twelve pages were captured in `/tmp/iee-phase4-delivery-recovery-final/phase4/` (`{about,leadership,communities,events,news,gallery,projects,research,opportunities,membership,resources,contact}-{390,1440}.png`). I inspected About desktop, Membership desktop/mobile, Resources mobile and Contact mobile; no material clipping, overflow or unreadable content was observed. The Phase 3 runner also recaptured homepage, leadership, specimen and developer-profile evidence in `/tmp/iee-phase4-delivery-recovery-final/phase3/`. Phase 4 independent review remains pending.
+[EXECUTED-CHECK] Desktop/mobile screenshots for all twelve pages were captured in `/tmp/iee-phase4-delivery-recovery-final/phase4/` (`{about,leadership,communities,events,news,gallery,projects,research,opportunities,membership,resources,contact}-{390,1440}.png`). I inspected About desktop, Membership desktop/mobile, Resources mobile and Contact mobile; no material clipping, overflow or unreadable content was observed. The Phase 3 runner also recaptured homepage, leadership, specimen and developer-profile evidence in `/tmp/iee-phase4-delivery-recovery-final/phase3/`. At this verification checkpoint, owner closure had not yet been issued; see the closure record below.
 
-Implementation verification is not independent approval. Focused milestone review handoffs are in PHASE_4_IMPLEMENTATION.md. Current-term identities/names, portrait and gallery publication permissions/credits, institutional branding authorization, mailbox confirmation, native 200% zoom, live screen readers, external reachability, hosting/privacy disclosures and deployed rewrites remain release conditions. No Phase 5 database operations, push, merge or deployment are authorized or performed.
+Implementation verification is not independent approval. Focused milestone review handoffs are retained in this record. Current-term identities/names, portrait and gallery publication permissions/credits, institutional branding authorization, mailbox confirmation, native 200% zoom, live screen readers, external reachability, hosting/privacy disclosures and deployed rewrites remain release conditions. No Phase 5 database operations or production deployment are claimed.
 
 
 ## Stable milestone review index
@@ -80,6 +80,15 @@ Implementation verification is not independent approval. Focused milestone revie
 | C | f0868fa | Honest project state, research guidance and global programs |
 | D | 758516c | Membership, resources, contact safety, explicit filter labels/history, notices/search/404 and complete regression confirmation |
 
-All four milestone handoffs are submitted here for targeted independent verification. No reviewer result is inferred and no external message was sent. Review the final integration against Phase 3 closure d64581b; the final correction also strengthens shared category-label behavior discovered during integration. Phase 4 is IMPLEMENTED — INDEPENDENT REVIEW REQUIRED. Gilbert's phase approval remains pending; Phase 5 is not authorized.
+The four milestone handoffs and executed verification evidence above remain the consolidated implementation record. The owner-closure decision below supersedes the earlier pending-review status. No results below imply a new test run or independent review.
 
 Repeatable commands: Node 22.23.2 `npm run verify`; `node scripts/design-system-check.mjs`; `node scripts/phase-2-check.mjs`; `node scripts/phase-3-check.mjs`; `node scripts/phase-4-check.mjs`; `git diff --check`. With the local server running, set PLAYWRIGHT_MODULE to the existing temporary Playwright module and BRANCH_TEST_URL to the local server, then run phase-2-browser.mjs, phase-3-browser.mjs and phase-4-browser.mjs. PHASE4_GROUP=a|b|c|d selects a targeted milestone; the default Phase 4 browser run includes the complete utility-route and integration checks. No package install is required when the existing temporary installation is available.
+
+
+## Owner closure and next-phase authorization — 2026-12-07
+
+Gilbert authorized Phase 4 closure for development progression at published implementation revision `c7a60eb`. This consolidates the verification evidence above; no comprehensive regression suite was repeated for this documentation update. The additional comprehensive Carbon review was deliberately waived by the project owner to conserve AI resources. The waiver is not represented as a completed independent review.
+
+No separate Phase 4 visual acceptance poll is recorded or claimed. Development closure does not certify full-page visual acceptance, institutional content, current-term leadership, portrait publication consent, accessibility, or production readiness. Outstanding requirements remain: confirmation of institutional facts and branding permissions; current officer names/terms and portrait consent; any separately required visual acceptance; native 200% zoom and live screen-reader testing; production-host rewrites, privacy disclosures and external destination checks.
+
+Gilbert authorized Phase 5 architecture development. This authorization is limited to architecture/specification work; backend implementation, database migrations, live Supabase operations, contact submissions and deployment are not authorized by this decision.

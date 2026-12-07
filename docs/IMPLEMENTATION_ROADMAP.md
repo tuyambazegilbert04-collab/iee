@@ -1,6 +1,6 @@
 # IEEE UR-CST Student Branch — Implementation Roadmap (`Phase 0 Remediated`)
 
-**Current Disposition (2026-12-07):** Phases 0–3 are closed for development progression. Gilbert authorized Phase 4; the twelve public pages are implemented in four controlled milestones and verified; targeted independent review and Gilbert approval remain pending. See [PHASE_4_IMPLEMENTATION.md](PHASE_4_IMPLEMENTATION.md) for evidence and targeted independent-review handoffs. Phase 4 independent approval is pending; Phase 5 live operations, push and deployment remain unauthorized.
+**Current Disposition (2026-12-07):** Phases 0–4 are closed for development progression. Gilbert closed Phase 4 at published revision `c7a60eb` and deliberately waived the additional comprehensive Carbon review; no separate Phase 4 visual acceptance poll is claimed. Existing verification evidence is consolidated in [PHASE_4_IMPLEMENTATION.md](PHASE_4_IMPLEMENTATION.md) and [QA_REPORT.md](QA_REPORT.md). Outstanding visual, content, portrait-consent, accessibility and production-release requirements remain open. Phase 5 architecture/specification development is authorized; backend implementation, live operations and deployment are not.
 
 **Original disposition:** Phases 0, 1, and 2 approved (`832a501`; [`docs/PHASE_2_FINAL_REVIEW.md`](PHASE_2_FINAL_REVIEW.md)). Phase 3 production homepage (`/`) is implemented under Gilbert's authorization and submitted for independent GPT review and Copilot browser verification ([`docs/PHASE_3_IMPLEMENTATION.md`](PHASE_3_IMPLEMENTATION.md)). Native 200% zoom, real screen-reader testing, and production rewrite verification remain release gates.
 
@@ -50,14 +50,15 @@ Per `docs/INDEPENDENT_REVIEW.md` (§ *Correction order and Phase 1 gate*), engin
      - *"Community Gallery"* (authentic branch photography grid with explicit dimensions) + Deep Navy Institutional CTA Banner + Shared Global Footer with developer attribution.
 - **Exit Gate:** Desktop, tablet, mobile (`320px`–`1920px`) reflow verification, Phase 1–3 regression suites, and independent GPT/Copilot sign-off ([`docs/PHASE_3_IMPLEMENTATION.md`](PHASE_3_IMPLEMENTATION.md)).
 
-### Phase 4 — Core Launch Interior Pages (`4-Category IA`; IMPLEMENTED — INDEPENDENT REVIEW REQUIRED)
+### Phase 4 — Core Launch Interior Pages (`4-Category IA`; CLOSED FOR DEVELOPMENT PROGRESSION)
 - **Scope:**
   1. Implement the core 4-category routes (`/about`, `/leadership`, `/communities`, `/events`, `/news`, `/gallery`, `/projects`, `/research`, `/opportunities`, `/membership`, `/resources`, `/contact`, `/search`, `/privacy`, `/terms`).
   2. Enforce `docs/CONTENT_GOVERNANCE.md`: remove public `.event-template`, archive past April/May 2026 events or omit unconfirmed entries, apply 4-tier technical community labels, and activate `:slug` detail routes **only** where verified full records exist.
   3. Use safe confirmed email/campus contact presentation on `/contact` until Phase 5 server controls are verified.
   4. Add the reusable **Website Design & Development** profile to `/about`, separate from leadership. Use the shared developer configuration and preserve the compact footer credit on every public page. The card is one accessible portfolio link with a visible outlined CTA and an approved portrait or neutral GT monogram.
 
-### Phase 5 — Staging Backend, Publication Lifecycle & Contact Hardening (`IR-04`, `IR-05`)
+### Phase 5 — Staging Backend, Publication Lifecycle & Contact Hardening (`IR-04`, `IR-05`; ARCHITECTURE DEVELOPMENT AUTHORIZED)
+- **Authorization boundary:** Architecture/specification work is authorized. Backend source implementation, migrations, live database operations, contact submissions and deployment require separate authorization.
 - **Scope:**
   1. Author non-destructive additive Supabase migrations (`publication_status` enum, backfilled non-null `UNIQUE` `slug`, RLS `publication_status = 'published'`, input length/format `CHECK` constraints) and rate-limited Edge Function gateway for `contact_messages` (`REVOKE` direct `anon` table access).
   2. Implement 4-state frontend data services (`unconfigured` | `loading` | `populated/empty` | `error`) so empty published tables never resurrect archived static fixtures.
@@ -84,4 +85,4 @@ All six remediation criteria are accepted by Gilbert at dafd17f. Final independe
 
 ## Phase 4 public-page milestone record
 
-Group A institutional pages: f4edb36. Group B activity archives/gallery: 733aa44. Group C innovation pages: f0868fa. Group D participation pages and utility-route integration: 758516c (local only). All twelve pages reuse the approved shell, design system and authentic assets. Phase 4 independent review and Gilbert's approval remain pending; this gate does not authorize Phase 5 or replace independent approval.
+Group A institutional pages: f4edb36. Group B activity archives/gallery: 733aa44. Group C innovation pages: f0868fa. Group D participation pages and utility-route integration: 758516c. All twelve pages reuse the approved shell, design system and authentic assets. Gilbert authorized Phase 4 closure for development progression at published revision c7a60eb and waived the additional comprehensive Carbon review. This does not constitute a visual acceptance poll or production release. Phase 5 architecture/specification development is authorized within the boundary above.

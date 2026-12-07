@@ -152,3 +152,8 @@ Gilbert authorized four focused local milestones for the twelve routes after com
 ## Phase 4 final integration decisions — 2026-12-07
 
 Retain synchronous curated content, honest absent-record states and archive fragment details rather than introducing fabricated slugs or a live backend. Reuse the shared route error state and existing loading primitive; do not simulate loading for synchronous content. Explicitly associate collection labels with useId-linked controls; require category presence and actual result counts in regression tests after the optional branch was found to skip coverage. Maintain URL-backed filter history, stable field focus and reset behavior. Local website notices explain current search/contact behavior and link to IEEE policies; release-stage privacy/hosting validation remains pending. The homepage and specimen remain unchanged. All four milestones require targeted independent review; passing implementation checks do not authorize Phase 5 or deployment.
+
+
+## Phase 4 closure and Phase 5 architecture authorization — 2026-12-07
+
+Gilbert authorized closure of Phase 4 for development progression at published revision `c7a60eb` and deliberately waived the additional comprehensive Carbon review to conserve AI resources. This waiver is not an independent-review result. No separate Phase 4 visual acceptance poll is claimed; visual acceptance, institutional content/branding verification, current leadership details, portrait consent, accessibility and production-release checks remain open. Gilbert authorized Phase 5 architecture/specification development only. Backend implementation, migrations, live database operations, contact submissions and deployment remain unauthorized.
