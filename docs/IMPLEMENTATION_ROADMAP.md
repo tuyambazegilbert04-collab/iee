@@ -1,6 +1,6 @@
 # IEEE UR-CST Student Branch — Implementation Roadmap (`Phase 0 Remediated`)
 
-**Current Disposition (updated 2026-12-07):** Phase 3 has engineering approval at 775c89a and Gilbert’s 100% visual acceptance with portrait/profile conditions. Corrections are implemented, pending focused independent Copilot recheck; Phase 4 is NOT AUTHORIZED. See [remediation](PHASE_3_REMEDIATION.md) and [visual acceptance](PHASE_3_VISUAL_ACCEPTANCE.md). The following earlier handoff describes the original submission.
+**Current Disposition (2026-12-07):** Phases 0–3 are closed for development progression. Phase 3 accepted implementation is `dafd17f`; GPT engineering approval, Copilot final approval with release conditions, and Gilbert's 100% unconditional final visual acceptance are consolidated in [PHASE_3_FINAL_REVIEW.md](PHASE_3_FINAL_REVIEW.md). Phase 4 is READY — NOT STARTED; proceed within the existing interior-page scope and governance. No push/deployment authorization is implied.
 
 **Original disposition:** Phases 0, 1, and 2 approved (`832a501`; [`docs/PHASE_2_FINAL_REVIEW.md`](PHASE_2_FINAL_REVIEW.md)). Phase 3 production homepage (`/`) is implemented under Gilbert's authorization and submitted for independent GPT review and Copilot browser verification ([`docs/PHASE_3_IMPLEMENTATION.md`](PHASE_3_IMPLEMENTATION.md)). Native 200% zoom, real screen-reader testing, and production rewrite verification remain release gates.
 
@@ -37,7 +37,7 @@ Per `docs/INDEPENDENT_REVIEW.md` (§ *Correction order and Phase 1 gate*), engin
   3. Provide `public/_redirects` for compatible hosts and confirm the equivalent rewrite on the selected deployment platform.
 - **Exit Gate:** `npm run verify` passes; keyboard traversal, focus restoration, legacy hashes, and deep-link rewrites verified.
 
-### Phase 3 — Master Homepage Redesign (`/`) (`REMEDIATED — FOCUSED RECHECK PENDING`)
+### Phase 3 — Master Homepage Redesign (`/`) (`CLOSED — DEVELOPMENT GATE PASSED`)
 - **Scope:**
   1. Implement all 10 approved homepage sections using Phase 1–2 components, `Master Visual Specimen v1.0` geometry/tokens, and verified UR-CST branch imagery/copy:
      - Static-first photographic Hero (`INDUSTRIAL VISIT1.jpg` / `TECHX1.jpg` manual switcher) with `#131157` + `#FFFFFF` split card & `45°` chamfer (`fetchPriority="high"` on first hero photo).
@@ -50,7 +50,7 @@ Per `docs/INDEPENDENT_REVIEW.md` (§ *Correction order and Phase 1 gate*), engin
      - *"Community Gallery"* (authentic branch photography grid with explicit dimensions) + Deep Navy Institutional CTA Banner + Shared Global Footer with developer attribution.
 - **Exit Gate:** Desktop, tablet, mobile (`320px`–`1920px`) reflow verification, Phase 1–3 regression suites, and independent GPT/Copilot sign-off ([`docs/PHASE_3_IMPLEMENTATION.md`](PHASE_3_IMPLEMENTATION.md)).
 
-### Phase 4 — Core Launch Interior Pages (`4-Category IA`)
+### Phase 4 — Core Launch Interior Pages (`4-Category IA`; READY — NOT STARTED)
 - **Scope:**
   1. Implement the core 4-category routes (`/about`, `/leadership`, `/communities`, `/events`, `/news`, `/gallery`, `/projects`, `/research`, `/opportunities`, `/membership`, `/resources`, `/contact`, `/search`, `/privacy`, `/terms`).
   2. Enforce `docs/CONTENT_GOVERNANCE.md`: remove public `.event-template`, archive past April/May 2026 events or omit unconfirmed entries, apply 4-tier technical community labels, and activate `:slug` detail routes **only** where verified full records exist.
@@ -73,3 +73,10 @@ Per `docs/INDEPENDENT_REVIEW.md` (§ *Correction order and Phase 1 gate*), engin
 ## Phase 3 final authorized scope amendment
 
 Gilbert authorized restoring the three historically mapped original officer portraits without invented names and adding the reusable Website Design & Development card immediately after Leadership. Unverified/quarantined portraits remain placeholders. This brings homepage developer recognition into Phase 3; reuse on About remains Phase 4. No stack or specimen changes are authorized. Independent correction recheck remains pending.
+
+
+## Phase 3 closure and Phase 4 handoff — 2026-12-07
+
+All six remediation criteria are accepted by Gilbert at dafd17f. Final independent recheck is complete, with no material defects. This supersedes earlier pending-review gates. Phase 4 starts from the accepted homepage and existing tokens/primitives; preserve the approved specimen, centralized developer profile and footer recognition. Reuse the existing DeveloperProfileCard on About; verify institutional copy and maintain portrait quarantine, community classification and safe contact behavior. No stack changes, backend activation, push or deployment are authorized by closure.
+
+[UNVERIFIED-ENV] Release conditions remain open: current-term officer identities and names; individual portrait consent/publication permissions and verified replacement photos; official IEEE/University of Rwanda identity, lockup and co-branding authorization; active branch mailbox monitoring; native 200% browser zoom and live screen-reader testing; live external destinations (including membership, societies and portfolio); and production hosting rewrites/deep-link behavior. Historical portraits remain explicitly historical and unverified roles retain placeholders. Development progression does not waive these requirements or authorize production release.

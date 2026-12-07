@@ -1,9 +1,9 @@
 # Phase 3 — Independent Browser and Visual Fidelity Review
 
-**Review date:** 2026-12-07  
-**Reviewed revision:** `775c89a5b60d690f4107abd1a529c89690bb2f4a`  
-**Branch:** `feat/ieee-redesign`  
-**Visual baseline:** `Master Visual Specimen v1.0` (`6d9b89a3b2850fe3c3176608c8396b6da760c7c1`)  
+**Review date:** 2026-12-07\
+**Reviewed revision:** `775c89a5b60d690f4107abd1a529c89690bb2f4a`\
+**Branch:** `feat/ieee-redesign`\
+**Visual baseline:** `Master Visual Specimen v1.0` (`6d9b89a3b2850fe3c3176608c8396b6da760c7c1`)\
 **Issue:** **APPROVED WITH CONDITIONS** — browser and visual review scope only
 
 ## Scope and environment
