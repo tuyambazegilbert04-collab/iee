@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>ADMIN-001 Visual Direction Concepts — IEEE University of Rwanda (Phase 5.3)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./concepts-shared.css" />
+    <style>
+      .ix-wrap { max-width: 82.5rem; margin-inline: auto; padding-inline: var(--gutter); }
+      .ix-band {
+        background: var(--ieee-navy); color: var(--text-inverse);
+        clip-path: var(--chamfer-clip-br);
+        padding-block: var(--space-12) calc(var(--space-10) + var(--chamfer-size));
+      }
+      .ix-band h1 { margin-top: var(--space-3); font-size: var(--text-h1); font-weight: 300; line-height: 1.2; letter-spacing: var(--tracking-display); }
+      .ix-band p { margin-top: var(--space-4); max-width: 46rem; color: var(--text-inverse-soft); font-size: 1.0625rem; }
+      .ix-section { padding-block: var(--space-12); }
+      .ix-section h2 { font-size: var(--text-h2); font-weight: 300; color: var(--text-display); padding-bottom: var(--space-3); border-bottom: 1px solid var(--text-display); }
+      .ix-concepts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .ix-concept { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-6) var(--space-6) var(--space-6) 0; }
+      .ix-concept + .ix-concept { padding-left: var(--space-6); border-left: 1px solid var(--border-hairline); }
+      .ix-concept h3 { font-size: var(--text-h3); font-weight: 600; color: var(--text-display); }
+      .ix-concept p { font-size: var(--text-sm); }
+      .ix-concept ul { display: grid; gap: var(--space-1); font-size: var(--text-sm); color: var(--text-secondary); }
+      .ix-concept li::before { content: '— '; color: var(--ieee-blue); }
+      .ix-concept .btn { justify-self: start; margin-top: var(--space-2); }
+      .ix-table-wrap { overflow-x: auto; margin-top: var(--space-4); }
+      .ix-table { font-size: var(--text-sm); min-width: 46rem; }
+      .ix-table th, .ix-table td { padding: var(--space-3) var(--space-4) var(--space-3) 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-hairline); }
+      .ix-table thead th { font-size: var(--text-xs); font-weight: 700; letter-spacing: var(--tracking-kicker); text-transform: uppercase; color: var(--text-secondary); border-bottom-color: var(--border-subtle); }
+      .ix-table tbody th { font-weight: 600; color: var(--text-display); width: 13rem; }
+      .ix-muted { background: var(--surface-muted); border-top: 1px solid var(--ieee-cyan); }
+      .ix-muted ol { margin-top: var(--space-4); padding-left: var(--space-5); list-style: decimal; display: grid; gap: var(--space-2); font-size: var(--text-sm); }
+      .ix-muted code { font-size: 0.8125rem; background: var(--surface-white); padding: 0 0.25rem; }
+      @media (max-width: 1023px) {
+        .ix-concepts { grid-template-columns: minmax(0, 1fr); }
+        .ix-concept, .ix-concept + .ix-concept { padding: var(--space-6) 0; border-left: 0; border-bottom: 1px solid var(--border-hairline); }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <main id="main" tabindex="-1">
+      <header class="ix-band on-dark">
+        <div class="ix-wrap">
+          <span class="kicker kicker--gold">Phase 5.3 · Owner visual direction selection gate</span>
+          <h1>ADMIN-001 Master Administration Dashboard — three visual directions</h1>
+          <p>
+            Each concept presents the same synthetic demonstration content for IEEE University of Rwanda, so the
+            comparison is about layout, navigation, hierarchy and composition only. Concept pages open at full width
+            with no specimen toolbar; a small dismissible switcher sits in the lower-right corner.
+          </p>
+        </div>
+      </header>
+
+      <section class="ix-section" aria-labelledby="ix-concepts-title">
+        <div class="ix-wrap">
+          <h2 id="ix-concepts-title">The three directions</h2>
+          <div class="ix-concepts">
+            <article class="ix-concept">
+              <span class="kicker">Concept A</span>
+              <h3>Editorial Masthead</h3>
+              <p>The closest extension of ieee.org and the public website: the administration feels like an officer-only section of the same site.</p>
+              <ul>
+                <li>Two-tier horizontal masthead; no sidebar</li>
+                <li>Navy chamfered header band with typographic ledger</li>
+                <li>Asymmetric editorial body with cream notice column</li>
+              </ul>
+              <a class="btn" href="./concept-a.html">Open Concept A</a>
+            </article>
+            <article class="ix-concept">
+              <span class="kicker">Concept B</span>
+              <h3>Find-Your-Path Index</h3>
+              <p>Guided and calm for occasional officers: a light editorial index and a "What needs your attention today?" selector adapted from the homepage.</p>
+              <ul>
+                <li>White index rail with cyan active tick</li>
+                <li>"Start a task" link list instead of button rows</li>
+                <li>45° cyan connector into a navy notice panel</li>
+              </ul>
+              <a class="btn" href="./concept-b.html">Open Concept B</a>
+            </article>
+            <article class="ix-concept">
+              <span class="kicker">Concept C</span>
+              <h3>Executive Workbench</h3>
+              <p>Compact and efficient for frequent officers: an indigo navigation spine with a split-panel header and dense hairline tables.</p>
+              <ul>
+                <li>Indigo icon-and-label spine (icon rail on tablet)</li>
+                <li>Navy and white split header with inline figures</li>
+                <li>Tabular schedule and log beside a notice ledger</li>
+              </ul>
+              <a class="btn" href="./concept-c.html">Open Concept C</a>
+            </article>
+          </div>
+
+          <div class="ix-table-wrap">
+            <table class="ix-table">
+              <caption class="visually-hidden">Side-by-side comparison of concepts A, B and C</caption>
+              <thead>
+                <tr><th scope="col">Aspect</th><th scope="col">A · Editorial Masthead</th><th scope="col">B · Find-Your-Path Index</th><th scope="col">C · Executive Workbench</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Navigation</th><td>Horizontal hubs in a white main bar under a dark utility strip; drawer below 1024px</td><td>White left index rail (256px); drawer below 1024px</td><td>Indigo spine (232px) → 72px icon rail on tablet → drawer on mobile</td></tr>
+                <tr><th scope="row">Header</th><td>Full-width navy band, 45° chamfer, light 300 greeting</td><td>White split heading with breadcrumb and search</td><td>Navy upper panel + white lower panel (Capture 1 split)</td></tr>
+                <tr><th scope="row">Metrics</th><td>Ledger inside the navy band, cyan top rule</td><td>Gray sub-bar ledger below the header</td><td>Compact inline figures in the lower header panel</td></tr>
+                <tr><th scope="row">Quick actions</th><td>Gold and outlined pills + chevron links in the band</td><td>"Start a task" list with one-line explanations</td><td>Four pill buttons in a single toolbar row</td></tr>
+                <tr><th scope="row">Notifications</th><td>Sticky cream column, always visible</td><td>Tabbed selector feeding a navy panel</td><td>Ledger with geometric status markers and a storage meter</td></tr>
+                <tr><th scope="row">Events &amp; activity</th><td>Editorial rows and a chronological stream</td><td>Table and timeline on a gray plane</td><td>Dense hairline tables</td></tr>
+                <tr><th scope="row">Best suited to</th><td>Strongest institutional identity and public-site continuity</td><td>Nontechnical or occasional officers</td><td>Frequent, high-volume operational sessions</td></tr>
+                <tr><th scope="row">Trade-off</th><td>Seven long hub labels need a second masthead row below 1440px</td><td>Only one notice visible at a time</td><td>Most dashboard-like; relies on icons when collapsed</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="ix-section ix-muted" aria-labelledby="ix-review-title">
+        <div class="ix-wrap">
+          <h2 id="ix-review-title">How to review</h2>
+          <ol>
+            <li>Run <code>npm run dev</code> and open <code>/specimen/admin-concepts/index.html</code>, or open the HTML files directly in a browser.</li>
+            <li>Open each concept at desktop width, then resize to tablet (about 900px) and mobile (360px and 320px).</li>
+            <li>Use the lower-right switcher to move between A, B and C, or select × to hide it.</li>
+            <li>Choose one direction (or name the elements to combine). The remaining 12 screens will be redesigned only after your approval.</li>
+          </ol>
+          <p class="demo-tag" style="margin-top: var(--space-6)">All figures are synthetic demonstration data · Specimen isolated from src/</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

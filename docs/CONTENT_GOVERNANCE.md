@@ -1,4 +1,4 @@
-# IEEE UR-CST Student Branch — Content, Brand & Data Governance Policy
+# IEEE Univ-Rwanda Student Branch — Content, Brand & Data Governance Policy
 
 **Status:** Phase 0 Governance Baseline (Mandatory Pre-Implementation Policy)  
 **Decision & Approval Authority:** Gilbert (Project Owner) & Branch Executive Leadership  
@@ -10,8 +10,8 @@
 
 ### 1.1 Working Display Identity
 Until official charter/brand artifacts are confirmed by Gilbert and Branch Leadership, all UI layouts, page titles, and legal notices must use:
-- **Proposed Full Display Name:** `IEEE University of Rwanda — College of Science and Technology Student Branch`
-- **Proposed Short Display Name:** `IEEE UR-CST Student Branch`
+- **Proposed Full Display Name:** `IEEE University of Rwanda Student Branch`
+- **Proposed Short Display Name:** `IEEE Univ-Rwanda Student Branch`
 
 ### 1.2 Logo & University Seal Restrictions
 1. **No Unapproved Emblem Modification (`[BRAND-RULE]`):** Per the official [IEEE Identity Guidelines — Student Branch Identifiers](https://enotice.vtools.ieee.org/attachments/download/26853#page=26), the IEEE Master Brand / Student Branch lockup must only appear in approved IEEE Master Brand Blue (`#00629B`), solid black (`#000000`), or solid white (`#FFFFFF`), with required clear space and zero redrawing, recoloring, or custom geometric modification.
@@ -23,9 +23,9 @@ Until official charter/brand artifacts are confirmed by Gilbert and Branch Leade
 ### 1.3 Pending Institutional Confirmations Register
 | Item | Current Status | Owner | Interim Safe Fallback |
 | :--- | :--- | :--- | :--- |
-| Official IEEE Student Branch Name & OU Code | Unverified in repo (`2023` press coverage vs `2024` IEEE vTools notice cite different establishment stages) | Gilbert / Branch Counselor | Use proposed working name `IEEE UR-CST Student Branch` without claiming an unverified OU code or charter date. |
+| Official IEEE Student Branch Name & OU Code | Unverified in repo (`2023` press coverage vs `2024` IEEE vTools notice cite different establishment stages) | Gilbert / Branch Counselor | Use proposed working name `IEEE Univ-Rwanda Student Branch` without claiming an unverified OU code or charter date. |
 | Official IEEE Student Branch Master Lockup | Pending asset delivery | Gilbert | Render live-text institutional typography (`#FFFFFF` over hero, `#00629B` on white). |
-| University of Rwanda Seal Co-Branding Permission | Unverified | Gilbert / UR-CST Administration | Do not deploy custom combined UR-seal lockups until confirmed. |
+| University of Rwanda Seal Co-Branding Permission | Unverified | Gilbert / Univ-Rwanda Administration | Do not deploy custom combined UR-seal lockups until confirmed. |
 | Official Branch Mailbox (`ieeeursb@ur.ac.rw`) | Present in `src/App.tsx`; active ownership/routing unverified | Gilbert / Webmaster | Verify active inbox monitoring before treating `mailto:` or notification routing as live support. |
 
 ---
@@ -44,8 +44,8 @@ Until official charter/brand artifacts are confirmed by Gilbert and Branch Leade
 
 ### 2.2 Technical Communities Taxonomy
 Every organizational unit mentioned on `/communities` or `/` must be explicitly categorized into one of four verified tiers so local charter status is never overstated:
-1. **Confirmed UR-CST Student Branch Chapters:** Published *only* after formal IEEE Student Branch Chapter charter confirmation is provided by Gilbert. *(Currently: `0` confirmed in repo — none claimed.)*
-2. **Confirmed UR-CST Student Branch Affinity Groups:** Published *only* after formal Affinity Group confirmation (e.g., WIE Student Branch Affinity Group if chartered). *(Currently: `0` confirmed in repo — none claimed.)*
+1. **Confirmed Univ-Rwanda Student Branch Chapters:** Published *only* after formal IEEE Student Branch Chapter charter confirmation is provided by Gilbert. *(Currently: `0` confirmed in repo — none claimed.)*
+2. **Confirmed Univ-Rwanda Student Branch Affinity Groups:** Published *only* after formal Affinity Group confirmation (e.g., WIE Student Branch Affinity Group if chartered). *(Currently: `0` confirmed in repo — none claimed.)*
 3. **Global IEEE Technical Societies & Programs:** Official IEEE-wide communities open to student members (e.g., IEEE Computer Society, IEEE Communications Society, IEEE PES, IEEE IES, IEEE SIGHT, IEEE Young Professionals), clearly labeled as **Global IEEE Communities** linking to official `ieee.org` destinations.
 4. **IEEE Rwanda Ecosystem & Academic Collaborators:** Documented regional activities visible in verified branch event photography (e.g., IEEE Rwanda Subsection, IEEE Computer Society SYP TechX Rwanda, IEEE ComSoc Rwanda sessions, joint student forums with CMU-Africa IEEE Student Branch), explicitly labeled as **Regional Ecosystem Collaborations**.
 
@@ -104,4 +104,4 @@ Because a client-side honeypot field can be bypassed by direct PostgREST `POST /
 ### 4.3 Access Control, Retention & Privacy Rules
 - **Restricted Read Access:** `public.contact_messages` contains PII (`name`, `email`, `message`, submission timestamp). `anon` and standard `authenticated` users must have **zero `SELECT`, `UPDATE`, or `DELETE` privileges**. Only verified Branch Officers (`Chairman`, `Secretary`, `Webmaster`) mapped in an admin policy or Supabase Dashboard with MFA enabled may read inquiries.
 - **Data Minimization & Retention:** Collect only name, email, inquiry category, and message (no phone numbers, student IDs, or IEEE account credentials). Retain inquiries for at most **12 months** for branch follow-up, with periodic scheduled purge of resolved messages older than 365 days.
-- **User Disclosure:** Display a concise privacy notice directly above the submit button stating what data is stored, who reviews it (IEEE UR-CST Student Branch Executive Committee), and how to request deletion, linking to `/privacy` and IEEE's global privacy policy.
+- **User Disclosure:** Display a concise privacy notice directly above the submit button stating what data is stored, who reviews it (IEEE Univ-Rwanda Student Branch Executive Committee), and how to request deletion, linking to `/privacy` and IEEE's global privacy policy.

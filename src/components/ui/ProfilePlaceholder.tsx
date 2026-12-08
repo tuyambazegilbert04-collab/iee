@@ -18,7 +18,7 @@ export interface ProfilePlaceholderProps extends HTMLAttributes<HTMLElement> {
 export function ProfilePlaceholder({
   role,
   name = 'Officer Name Pending Verification',
-  affiliation = 'IEEE UR-CST Executive Committee',
+  affiliation = 'IEEE Univ-Rwanda Executive Committee',
   statusNote,
   verifiedPortrait,
   historicalPortrait,

@@ -1,4 +1,4 @@
-# IEEE UR-CST Student Branch — Quality Assurance & Audit Report
+# IEEE Univ-Rwanda Student Branch — Quality Assurance & Audit Report
 
 **Stage:** Phase 0 Baseline, Independent Verification & Remediation Record\
 **Date:** 2026-12-06\

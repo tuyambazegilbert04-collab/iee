@@ -1,4 +1,4 @@
-# Official Visual Specimen Approval — IEEE UR-CST Student Branch
+# Official Visual Specimen Approval — IEEE Univ-Rwanda Student Branch
 
 **Document Status:** Authoritative Visual Baseline Record
 **Approval Authority:** Gilbert Tuyambaze (Project Owner & Phase Approval Authority)
@@ -38,7 +38,7 @@ Gilbert Tuyambaze reviewed `Master Visual Specimen v1.0` and approved all ten vi
 | 4 | **Colors and editorial content panels** | **APPROVED** | `#00629B` IEEE Master Brand Blue, `#131157` Deep Indigo-Navy panels, `#22509E` Action Blue, `#FFFFFF` & `#F4F4F5` alternating surfaces, `#FEEECC` warm cream innovation bodies, `#FAE043` gold kickers on dark blue overlays, `#2AB5E8` `1px` decorative cyan lines. |
 | 5 | **News and event card proportions** | **APPROVED** | `4px` border-radius photographic cards with bottom `rgba(29, 77, 143, 0.92)` (`#1D4D8F` base) translucent overlay panels, gold kickers, and `28px` desktop grid gaps. |
 | 6 | **Cyan dividers and angular section transitions** | **APPROVED** | Centered `1px` `#2AB5E8` vertical section-bridging hairlines, `45°` angled cyan rules, `45°` bottom-right section chamfers, and full-width `#2AB5E8` footer top hairline. |
-| 7 | **Interactive audience selection panels** | **APPROVED** | `5fr : 7fr` *"Find your path at IEEE UR-CST"* vertical tab list with inline SVG `45°` cyan connector extending into the `#131157` deep-navy content panel. |
+| 7 | **Interactive audience selection panels** | **APPROVED** | `5fr : 7fr` *"Find your path at IEEE Univ-Rwanda"* vertical tab list with inline SVG `45°` cyan connector extending into the `#131157` deep-navy content panel. |
 | 8 | **Buttons, spacing and content alignment** | **APPROVED** | `9999px` outlined pill buttons (`1.5px solid #22509E`, uppercase tracked `700` text, `#00629B` hover inversion), bold `> Action` chevron links, `1320px` max container width, and fluid `clamp(1.25rem, 4vw, 3.5rem)` gutters. |
 | 9 | **Footer design** | **APPROVED** | Clean `#FFFFFF` institutional footer beneath a vertical + full-width `#2AB5E8` cyan hairline, 4-category sitemap columns, working branch identity block, and IEEE policy links. |
 | 10 | **Mobile and tablet presentation** | **APPROVED** | Content-driven heights (zero `100vh` traps or pinned card links), `2×2` / `1fr` collapsible 4-category drawer, `2`-col (`lead` full-width) tablet innovation grid, and `1fr` mobile stacking with `16:10` hero media above the split card. |
@@ -47,7 +47,7 @@ Gilbert Tuyambaze reviewed `Master Visual Specimen v1.0` and approved all ten vi
 
 ## 3. Binding Design Lock & Change-Control Policy
 
-1. **Authoritative Local Reference:** `Master Visual Specimen v1.0` (`6d9b89a3b2850fe3c3176608c8396b6da760c7c1`) is now the binding local visual reference for the IEEE UR-CST Student Branch website redesign alongside `https://www.ieee.org/` and official IEEE brand guidelines.
+1. **Authoritative Local Reference:** `Master Visual Specimen v1.0` (`6d9b89a3b2850fe3c3176608c8396b6da760c7c1`) is now the binding local visual reference for the IEEE Univ-Rwanda Student Branch website redesign alongside `https://www.ieee.org/` and official IEEE brand guidelines.
 2. **No Unapproved Visual Deviations:** Neither Gemini Carbon nor GPT may introduce alternative typography, color palettes, component geometry, border radii, layout patterns, or decorative treatments during Phase 1–7 implementation without explicit approval from Gilbert Tuyambaze.
 3. **No Redundant Visual Re-Approval Requests:** Engineering must not request another visual approval unless a material design change is proposed and justified.
 4. **Baseline Preservation:** `specimen/index.html` and `specimen/specimen.css` must remain preserved intact in the repository as the versioned `v1.0` visual baseline (`0` unapproved modifications).

@@ -1,4 +1,4 @@
-# IEEE UR-CST Student Branch — Phase 0 final engineering review
+# IEEE Univ-Rwanda Student Branch — Phase 0 final engineering review
 
 **Date:** 2026-12-06
 

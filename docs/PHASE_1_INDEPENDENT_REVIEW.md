@@ -1,4 +1,4 @@
-# IEEE UR-CST — Independent Phase 1 implementation review
+# IEEE Univ-Rwanda — Independent Phase 1 implementation review
 
 **Date:** 2026-12-06
 **Decision: CHANGES REQUIRED. Phase 2 is not ready.**

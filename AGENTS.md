@@ -1,4 +1,4 @@
-# AGENTS.md — IEEE UR-CST Student Branch
+# AGENTS.md — IEEE Univ-Rwanda Student Branch
 
 ## Project mission
 
@@ -6,8 +6,8 @@ Develop and maintain a professional IEEE Student Branch website aligned with the
 
 ## Working institutional identity
 
-- Proposed full display name: **IEEE University of Rwanda — College of Science and Technology Student Branch**
-- Proposed short display name: **IEEE UR-CST Student Branch**
+- Proposed full display name: **IEEE University of Rwanda Student Branch**
+- Proposed short display name: **IEEE Univ-Rwanda Student Branch**
 - *Note:* Treat both display strings and any graphical lockup as proposed working identifiers until official IEEE Student Branch branding and University of Rwanda co-branding permissions are formally confirmed by Gilbert and Branch leadership.
 
 ## Source of truth

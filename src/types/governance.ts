@@ -1,13 +1,13 @@
 /**
- * IEEE UR-CST Student Branch — Shared Content, Publication & Brand Governance Contracts
+ * IEEE Univ-Rwanda Student Branch — Shared Content, Publication & Brand Governance Contracts
  * Enforces docs/CONTENT_GOVERNANCE.md and docs/WEBSITE_ARCHITECTURE.md across Phases 1-5.
  */
 
 export const WORKING_BRANCH_IDENTITY = {
   fullName:
-    'IEEE University of Rwanda — College of Science and Technology Student Branch',
-  shortName: 'IEEE UR-CST Student Branch',
-  universityLine: 'University of Rwanda — College of Science and Technology',
+    'IEEE University of Rwanda Student Branch',
+  shortName: 'IEEE Univ-Rwanda Student Branch',
+  universityLine: 'IEEE University of Rwanda',
   canonicalJoinUrl: 'https://www.ieee.org/membership/join',
   canonicalBenefitsUrl: 'https://www.ieee.org/membership/membership-benefits',
 } as const
@@ -37,7 +37,7 @@ export type CommunityAffiliationTier =
   | 'global-ieee-society'
   | 'regional-collaboration'
 
-export type EventScope = 'UR-CST SB' | 'IEEE Global' | 'IEEE Region 8'
+export type EventScope = 'Univ-Rwanda SB' | 'IEEE Global' | 'IEEE Region 8'
 
 export type PortraitVerificationStatus =
   | 'verified-with-consent'

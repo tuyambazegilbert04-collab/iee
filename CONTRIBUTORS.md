@@ -4,7 +4,7 @@
 
 [Portfolio](https://tuyambaze-gilbert.vercel.app/)
 
-Gilbert leads the IEEE UR-CST Student Branch website redesign and engineering delivery. His responsibilities include:
+Gilbert leads the IEEE Univ-Rwanda Student Branch website redesign and engineering delivery. His responsibilities include:
 
 - Website redesign leadership and visual design direction
 - Software architecture

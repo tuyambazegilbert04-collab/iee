@@ -13,7 +13,7 @@ export const joinUrl = WORKING_BRANCH_IDENTITY.canonicalJoinUrl
 
 export const navigation = [
   {
-    label: 'About IEEE UR-CST',
+    label: 'About IEEE Univ-Rwanda',
     id: 'about',
     pages: [
       {

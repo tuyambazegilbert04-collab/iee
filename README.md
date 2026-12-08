@@ -1,6 +1,6 @@
-# IEEE UR-CST Student Branch Website
+# IEEE Univ-Rwanda Student Branch Website
 
-Web platform for the **IEEE University of Rwanda — College of Science and Technology Student Branch** (*working display name pending final institutional identifier confirmation*).
+Web platform for the **IEEE University of Rwanda Student Branch** (*working display name pending final institutional identifier confirmation*).
 
 Gilbert Tuyambaze leads the website redesign and engineering as **Lead Developer & Web Architect**. See the [project contributors](CONTRIBUTORS.md).
 
@@ -90,7 +90,7 @@ When running in an environment with interactive browser access (outside restrict
 - [`AGENTS.md`](AGENTS.md) — Shared rules & coordination protocol for Gemini Carbon, GPT, and Gilbert.
 - [`docs/INDEPENDENT_REVIEW.md`](docs/INDEPENDENT_REVIEW.md) — Independent Phase 0 review findings & Phase 1 gate criteria.
 - [`docs/PHASE_0_REMEDIATION.md`](docs/PHASE_0_REMEDIATION.md) — Item-by-item remediation register (`IR-01`–`IR-13`).
-- [`docs/VISUAL_SPECIMEN.md`](docs/VISUAL_SPECIMEN.md) — Master IEEE UR-CST visual specimen documentation & token provenance.
+- [`docs/VISUAL_SPECIMEN.md`](docs/VISUAL_SPECIMEN.md) — Master IEEE Univ-Rwanda visual specimen documentation & token provenance.
 - [`docs/CONTENT_GOVERNANCE.md`](docs/CONTENT_GOVERNANCE.md) — Institutional naming, asset quarantine, publication lifecycle, and contact security policies.
 - [`docs/PROJECT_AUDIT.md`](docs/PROJECT_AUDIT.md) — Existing codebase & asset audit.
 - [`docs/IEEE_REFERENCE_ANALYSIS.md`](docs/IEEE_REFERENCE_ANALYSIS.md) — Official IEEE reference screenshot & brand analysis.

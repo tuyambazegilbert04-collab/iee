@@ -122,7 +122,7 @@ const AUDIENCE_ITEMS: readonly AudienceTabItem[] = [
     label: 'Undergraduate & Graduate Students',
     heading: 'Practical Engineering Beyond the Classroom',
     description:
-      'Connect UR-CST coursework with technical workshops, industrial engineering visits, peer mentorship, and IEEE Region 8 student activities.',
+      'Connect Univ-Rwanda coursework with technical workshops, industrial engineering visits, peer mentorship, and IEEE Region 8 student activities.',
     highlights: [
       'Hands-on technical sessions and collaborative forums',
       'Direct exposure to production engineering operations in Rwanda',
@@ -329,14 +329,14 @@ export default function DesignSystemReference() {
                       fontStyle: 'italic',
                     }}
                   >
-                    Find your path at IEEE UR-CST
+                    Find your path at IEEE Univ-Rwanda
                   </p>
                 </div>
 
                 <div className="dev-type-row">
                   <CategoryLabel tone="blue">--text-body · 400 Regular (16px / 1.62)</CategoryLabel>
                   <p style={{ maxWidth: 'var(--container-narrow)' }}>
-                    Connecting University of Rwanda — College of Science and Technology
+                    Connecting IEEE University of Rwanda
                     students to global engineering knowledge, technical communities, and
                     hands-on practice while maintaining strict institutional accuracy.
                   </p>
@@ -535,7 +535,7 @@ export default function DesignSystemReference() {
                 topSlot={<h2>Advancing Technology. Empowering Students.</h2>}
               >
                 <p>
-                  Connecting University of Rwanda — College of Science and Technology
+                  Connecting IEEE University of Rwanda
                   students to global engineering knowledge, professional communities,
                   and hands-on technical practice.
                 </p>
@@ -556,7 +556,7 @@ export default function DesignSystemReference() {
                 height={2048}
                 ratio="16/10"
                 focalPoint="center 38%"
-                caption="ImageFrame (16/10) — Authentic UR-CST campus monument photograph (START3.jpg)."
+                caption="ImageFrame (16/10) — Authentic Univ-Rwanda campus monument photograph (START3.jpg)."
               />
             </div>
 
@@ -615,7 +615,7 @@ export default function DesignSystemReference() {
                 category="Campus Forum · Documented Activity"
                 title="Inter-University Student Leadership & Engineering Dialogue"
                 href="#cards"
-                meta="UR-CST · Student Branch Forum"
+                meta="Univ-Rwanda · Student Branch Forum"
                 image={{
                   src: branchForum,
                   alt: 'Student presenter addressing an engineering panel alongside the University of Rwanda IEEE Student Branch banner.',

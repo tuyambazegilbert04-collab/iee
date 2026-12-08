@@ -12,7 +12,7 @@ export interface AudienceTabsProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 export function AudienceTabs({
-  prompt = 'Find your path at IEEE UR-CST',
+  prompt = 'Find your path at IEEE Univ-Rwanda',
   items,
   defaultActiveId,
   className,

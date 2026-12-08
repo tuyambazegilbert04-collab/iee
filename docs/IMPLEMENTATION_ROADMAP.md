@@ -1,4 +1,4 @@
-# IEEE UR-CST Student Branch — Implementation Roadmap (`Phase 0 Remediated`)
+# IEEE Univ-Rwanda Student Branch — Implementation Roadmap (`Phase 0 Remediated`)
 
 **Current Disposition (2026-12-07):** Phases 0–4 are closed for development progression. Gilbert closed Phase 4 at published revision `c7a60eb` and deliberately waived the additional comprehensive Carbon review; no separate Phase 4 visual acceptance poll is claimed. Existing verification evidence is consolidated in [PHASE_4_IMPLEMENTATION.md](PHASE_4_IMPLEMENTATION.md) and [QA_REPORT.md](QA_REPORT.md). Outstanding visual, content, portrait-consent, accessibility and production-release requirements remain open. Phase 5 architecture/specification development is authorized; backend implementation, live operations and deployment are not.
 
@@ -39,10 +39,10 @@ Per `docs/INDEPENDENT_REVIEW.md` (§ *Correction order and Phase 1 gate*), engin
 
 ### Phase 3 — Master Homepage Redesign (`/`) (`CLOSED — DEVELOPMENT GATE PASSED`)
 - **Scope:**
-  1. Implement all 10 approved homepage sections using Phase 1–2 components, `Master Visual Specimen v1.0` geometry/tokens, and verified UR-CST branch imagery/copy:
+  1. Implement all 10 approved homepage sections using Phase 1–2 components, `Master Visual Specimen v1.0` geometry/tokens, and verified Univ-Rwanda branch imagery/copy:
      - Static-first photographic Hero (`INDUSTRIAL VISIT1.jpg` / `TECHX1.jpg` manual switcher) with `#131157` + `#FFFFFF` split card & `45°` chamfer (`fetchPriority="high"` on first hero photo).
      - *"Happening Across Our Student Branch"* (`#F4F4F5` surface, 3-column blue overlay cards, accurate documented-activity labels).
-     - *"Find Your Path at IEEE UR-CST"* (`5fr : 7fr` WAI-ARIA `tablist` + `#131157` panel + `45°` cyan connector).
+     - *"Find Your Path at IEEE Univ-Rwanda"* (`5fr : 7fr` WAI-ARIA `tablist` + `#131157` panel + `45°` cyan connector).
      - *"Latest Innovations & Technical Focus"* (`1.5fr : 1fr : 1fr` asymmetric `#FEEECC` cream cards + outlined pill CTA).
      - *"Technical Communities & IEEE Ecosystem"* (4-tier taxonomy distinguishing Global IEEE Societies and Regional Collaborations from local charter status).
      - *"Together, We Make Progress Possible"* (Campus vs. Global IEEE Student Membership & Professional Opportunities + `ieee.org/membership/join` external handoff).

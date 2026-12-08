@@ -1,4 +1,4 @@
-# IEEE UR-CST Student Branch — Master Design System Specification (`Phase 1 Implemented`)
+# IEEE Univ-Rwanda Student Branch — Master Design System Specification (`Phase 1 Implemented`)
 
 **Status:** **IMPLEMENTED IN PHASE 1** (`src/styles/`, `src/types/`, `src/components/ui/`, and dev-only `src/dev/DesignSystemReference.tsx`)
 **Authoritative Specimen Baseline:** [`specimen/index.html`](../specimen/index.html) & [`specimen/specimen.css`](../specimen/specimen.css) at commit `6d9b89a3b2850fe3c3176608c8396b6da760c7c1` (tag: `visual-specimen-v1.0`; [`docs/VISUAL_APPROVAL.md`](VISUAL_APPROVAL.md))

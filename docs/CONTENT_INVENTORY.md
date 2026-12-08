@@ -1,4 +1,4 @@
-# IEEE UR-CST Student Branch — Content & Asset Inventory (`Phase 0 Remediated`)
+# IEEE Univ-Rwanda Student Branch — Content & Asset Inventory (`Phase 0 Remediated`)
 
 **Date:** 2026-12-06 (Reconciled post-Independent Review `IR-02`, `IR-03`, `IR-12`)  
 **Governance Reference:** See [`docs/CONTENT_GOVERNANCE.md`](CONTENT_GOVERNANCE.md) for binding quarantine, naming, and publication rules.
@@ -11,9 +11,9 @@ Existing repository strings are distinguished strictly from externally verified 
 
 | Attribute | Value in Repo / Public Sources | Evidence & Discrepancy Notes | Verification Status & Action Required |
 | :--- | :--- | :--- | :--- |
-| **Working Full Name** | `IEEE University of Rwanda — College of Science and Technology Student Branch` | Standardized working identity from Phase 0 remediation brief (§5); `src/App.tsx` previously mixed `IEEE URSB` and `IEEE University of Rwanda Student Branch`. | **PROPOSED WORKING NAME** (Pending formal OU name confirmation by Gilbert) |
-| **Working Short Name** | `IEEE UR-CST Student Branch` | Standardized short display name (§5). | **PROPOSED WORKING NAME** |
-| **Establishment Timeline** | March 2023 press report vs. 2024 IEEE vTools notice | Public press coverage ([Africa-Press / UR report, March 2023](https://www.africa-press.net/rwanda/culture-and-art/ur-empowers-future-innovators-with-launch-of-ieee-students-branch-stempower-center)) describes launching an IEEE Students Branch at UR-CST, whereas a later [2024 IEEE vTools public notice (#151505)](https://enotice.vtools.ieee.org/public/151505) references Student Branch establishment activities. | **UNVERIFIED MILESTONE DATE** — Do **not** publish a single hard charter/inauguration date until Gilbert confirms the official IEEE OU formation date. |
+| **Working Full Name** | `IEEE University of Rwanda Student Branch` | Standardized working identity from Phase 0 remediation brief (§5); `src/App.tsx` previously mixed `IEEE URSB` and `IEEE University of Rwanda Student Branch`. | **PROPOSED WORKING NAME** (Pending formal OU name confirmation by Gilbert) |
+| **Working Short Name** | `IEEE Univ-Rwanda Student Branch` | Standardized short display name (§5). | **PROPOSED WORKING NAME** |
+| **Establishment Timeline** | March 2023 press report vs. 2024 IEEE vTools notice | Public press coverage ([Africa-Press / UR report, March 2023](https://www.africa-press.net/rwanda/culture-and-art/ur-empowers-future-innovators-with-launch-of-ieee-students-branch-stempower-center)) describes launching an IEEE Students Branch at Univ-Rwanda, whereas a later [2024 IEEE vTools public notice (#151505)](https://enotice.vtools.ieee.org/public/151505) references Student Branch establishment activities. | **UNVERIFIED MILESTONE DATE** — Do **not** publish a single hard charter/inauguration date until Gilbert confirms the official IEEE OU formation date. |
 | **IEEE Geographic Unit** | IEEE Region 8 · IEEE Rwanda Subsection | Referenced in `src/App.tsx:123` and visible on `TECHX2.jpg` (`IEEE Rwanda` logo). | **PLAUSIBLE / PENDING FORMAL SIGN-OFF** |
 | **Contact Mailbox** | `ieeeursb@ur.ac.rw` | Hardcoded in `src/App.tsx:79, 96, 126, 135`. Active inbox routing and officer access have not been tested. | **UNVERIFIED MAILBOX OWNERSHIP** — Confirm active monitoring with Gilbert/Webmaster before relying on it in production (`IR-02`). |
 | **External Join URL** | `src/App.tsx:43` deep `createwebaccount` URL (`ShowMGAMarkeatbilityOptIn=true`) | Points to `ieee.org`, but query params/redirects and student grade selection were not tested in a live browser (`[UNVERIFIED-ENV]`). | **REPLACE WITH CANONICAL `https://www.ieee.org/membership/join`** & verify redirect manually before release (`IR-12`). |
@@ -39,7 +39,7 @@ Existing repository strings are distinguished strictly from externally verified 
 
 | File | Dimensions & Size | Source Findings | Governance Disposition (`IR-03`, `IR-11`) |
 | :--- | :--- | :--- | :--- |
-| `src/GALLERY/logo.PNG` | `1774×887` RGB (`861.1 KB`; `881.81 kB` built) | Combines circular **University of Rwanda** seal + `"University of Rwanda \| IEEE Student Branch"` on opaque white background; also used as `<link rel="icon">`. | **PRESERVE FILE ON DISK; DO NOT ASSUME APPROVED.** Use live-text working identity (`IEEE UR-CST Student Branch`) + lightweight favicon until official IEEE lockup & UR seal permission are confirmed. |
+| `src/GALLERY/logo.PNG` | `1774×887` RGB (`861.1 KB`; `881.81 kB` built) | Combines circular **University of Rwanda** seal + `"University of Rwanda \| IEEE Student Branch"` on opaque white background; also used as `<link rel="icon">`. | **PRESERVE FILE ON DISK; DO NOT ASSUME APPROVED.** Use live-text working identity (`IEEE Univ-Rwanda Student Branch`) + lightweight favicon until official IEEE lockup & UR seal permission are confirmed. |
 | `src/assets/*` & `public/*.svg` | 5 files (`hero.png`, `react.svg`, `vite.svg`, `favicon.svg`, `icons.svg`) | Unused Vite starter template files. | **PRESERVE ON DISK** until cleanup is authorized. |
 
 ### 3.2 `src/GALLERY/` Event & Campus Photographs (`12` JPEG files)
@@ -71,8 +71,8 @@ Existing repository strings are distinguished strictly from externally verified 
 All homepage content in [`src/app/homepageData.ts`](../src/app/homepageData.ts) and [`src/app/HomePage.tsx`](../src/app/HomePage.tsx) adheres strictly to Sections 1–3 above:
 
 - **Hero (`2` authentic branch photographs, static-first manual switcher):** `INDUSTRIAL VISIT1.jpg` (`2048×1366`, default slide, `fetchPriority="high"`) and `TECHX1.jpg` (`800×500`, manual toggle slide).
-- **Happening Across Our Student Branch (`3` documented activities):** `TECHX1.jpg` (`800×500`), `INDUSTRIALVISIT2.jpg` (`800×607`), and `START4.jpg` (`800×600`), labeled `Documented Activity` with `IEEE Region 8` / `UR-CST SB` scope markers (zero stale April/May 2026 `"Registration open"` fixtures).
-- **Latest Innovations & Technical Focus (`3` cream editorial cards):** `TECHX4.jpg` (`800×640`), `START1.jpg` (`799×534`), and `INDUSTRIALVISIT3.jpg` (`800×534`), illustrating verified UR-CST engineering focus domains without fabricating student project records.
+- **Happening Across Our Student Branch (`3` documented activities):** `TECHX1.jpg` (`800×500`), `INDUSTRIALVISIT2.jpg` (`800×607`), and `START4.jpg` (`800×600`), labeled `Documented Activity` with `IEEE Region 8` / `Univ-Rwanda SB` scope markers (zero stale April/May 2026 `"Registration open"` fixtures).
+- **Latest Innovations & Technical Focus (`3` cream editorial cards):** `TECHX4.jpg` (`800×640`), `START1.jpg` (`799×534`), and `INDUSTRIALVISIT3.jpg` (`800×534`), illustrating verified Univ-Rwanda engineering focus domains without fabricating student project records.
 - **Technical Communities & Opportunities:** Categorizes `IEEE Computer Society`, `IEEE ComSoc`, `IEEE PES`, and `IEEE SIGHT` under `Global IEEE Community` / `Global IEEE Program`, lists documented `Regional Ecosystem Collaborations`, claims `0` unconfirmed local chapters/affinity groups, and routes official enrollment to `https://www.ieee.org/membership/join`.
 - **Executive Leadership (`6` roles):** Renders `ProfilePlaceholder` (`Official Portrait Pending` / `Officer Name Pending Verification`) for `Chairman`, `Vice Chairman`, `Secretary`, `Treasurer`, `Webmaster`, and `Media Lead` (`0` imports from `src/team profile/`).
 - **Community Gallery (`4` authentic photographs):** `TECHX2.jpg` (`800×640`), `TECHX3.jpg` (`800×640`), `START 2.jpg` (`800×600`), and `START5.jpg` (`800×450`) (`START3.jpg` `1536×2048` campus monument sign remains preserved for `/gallery`, `/about`, and `/contact`).

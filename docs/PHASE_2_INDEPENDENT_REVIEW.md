@@ -1,4 +1,4 @@
-# IEEE UR-CST — Independent Phase 2 Engineering and Browser Review
+# IEEE Univ-Rwanda — Independent Phase 2 Engineering and Browser Review
 
 **Review date:** 2026-12-06
 **Implementation commit:** `0b1fc03`

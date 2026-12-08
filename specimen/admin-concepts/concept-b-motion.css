@@ -1,0 +1,186 @@
+/*
+ * Concept B · Motion v1.0 — layer on top of concept-b.css (visual design unchanged).
+ * Native CSS transitions handle hover, press, drawer and scrim; GSAP handles
+ * choreography (entrance, indicators, crossfades, connectors, count-up, meters).
+ */
+
+/* ---------- Navigation rail: hover + sliding active indicator ---------- */
+.b-hubs li { position: relative; }
+.b-hubs a {
+  position: relative; z-index: 1;
+  transition:
+    background-color var(--motion-micro) var(--motion-ease-out),
+    border-left-color var(--motion-micro) var(--motion-ease-out);
+}
+.b-hubs a:hover:not([aria-current='page']) { border-left-color: rgba(42, 181, 232, 0.45); }
+
+.b-hubs.has-indicator a[aria-current='page'],
+.b-hubs.has-indicator a[aria-current='page']:hover {
+  background: transparent;
+  border-left-color: transparent;
+}
+.b-hubs__indicator {
+  position: absolute; inset: 0; z-index: 0;
+  background: var(--ieee-cyan-tint);
+  border-left: 2px solid var(--ieee-cyan);
+  pointer-events: none;
+}
+
+/* ---------- Quick actions & links: arrow micro-interactions ---------- */
+.b-tasks a { transition: background-color var(--motion-micro) var(--motion-ease-out); }
+.b-tasks a::after { transition: transform var(--motion-micro) var(--motion-ease-out); }
+.b-tasks a:hover::after,
+.b-tasks a:focus-visible::after { transform: translateX(var(--motion-nudge)); }
+
+.chev::after {
+  display: inline-block;
+  transition: transform var(--motion-micro) var(--motion-ease-out);
+}
+.chev:hover::after,
+.chev:focus-visible::after { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) {
+  .chev:hover::after, .chev:focus-visible::after { transform: none; }
+}
+
+.b-search { transition: background-color var(--motion-micro) var(--motion-ease-out); }
+.b-rail__link .icon { transition: transform var(--motion-micro) var(--motion-ease-out); }
+.b-rail__link:hover .icon { transform: translate(1px, -1px); }
+
+/* ---------- Metrics: drawn cyan rule + capacity meter ---------- */
+.b-metrics { position: relative; border-top-color: transparent; }
+.b-metrics__rule {
+  position: absolute; left: 0; right: 0; top: -1px;
+  height: 1px; background: var(--ieee-cyan);
+  transform-origin: left center;
+}
+.b-metrics__meter { order: 4; margin-top: var(--space-2); max-width: 14rem; }
+
+/* ---------- Attention selector: SVG connector + sliding selection ---------- */
+.b-connector {
+  position: relative; z-index: 5;
+  height: 1px;
+  margin: 0 calc(-1 * var(--space-10) + 1.25rem) var(--space-2) 0;
+}
+.b-connector svg { position: absolute; overflow: visible; }
+.b-connector__run { left: 0; top: 0; width: 100%; height: 1px; }
+.b-connector__rise { right: -1.25rem; bottom: 0; width: 1.25rem; height: 1.25rem; }
+
+.b-paths__tabs [role='tab'] {
+  position: relative; isolation: isolate;
+  transition: background-color var(--motion-micro) var(--motion-ease-out);
+}
+.b-paths__tabs.has-indicator [role='tab'][aria-selected='true'] { background: transparent; }
+.b-tabs__indicator {
+  position: absolute; inset: 0; z-index: -1;
+  border-radius: var(--radius-card);
+  background: var(--ieee-cyan-tint);
+  pointer-events: none;
+}
+
+/* Panels share one grid cell: height = tallest panel, so switching never shifts layout */
+.js .b-paths__panels { display: grid; }
+.js .b-paths__panels > .b-panel { grid-area: 1 / 1; }
+.js .b-paths__panels > .b-panel[hidden] { display: flex; visibility: hidden; }
+.js .b-paths__panels:not(.is-ready) > .b-panel:not(:first-child) { visibility: hidden; }
+.b-panel__meter { width: min(100%, 20rem); }
+
+/* ---------- Modal dialogs ---------- */
+.m-dialog--wide { width: min(42rem, calc(100vw - 2rem)); }
+.m-dialog__head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) var(--space-3) var(--space-6);
+}
+.m-dialog__head > div { display: grid; gap: var(--space-1); }
+.m-dialog__head h2 { font-size: var(--text-h3); font-weight: 300; line-height: 1.3; color: var(--text-display); padding-top: 0.4rem; }
+.m-dialog__body { display: grid; gap: var(--space-5); padding: 0 var(--space-6) var(--space-6); }
+.m-dialog__desc { font-size: var(--text-sm); color: var(--text-secondary); }
+
+.m-field {
+  display: flex; align-items: center; gap: var(--space-3);
+  min-height: 3rem; padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--border-control);
+  color: var(--ieee-action-blue);
+}
+.m-field:focus-within { outline: var(--focus-light); outline-offset: 2px; }
+.m-field input {
+  flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+  font: inherit; font-size: var(--text-body); color: var(--text-primary);
+}
+.m-field input::placeholder { color: var(--text-secondary); }
+
+.m-empty { display: grid; justify-items: start; gap: var(--space-1); padding: var(--space-4) 0 0; font-size: var(--text-sm); color: var(--text-secondary); }
+.m-empty .icon { width: 1.5rem; height: 1.5rem; color: var(--ieee-blue); margin-bottom: var(--space-1); }
+.m-empty__title { font-weight: 600; color: var(--text-display); font-size: var(--text-body); }
+
+.m-segmented { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--border-subtle); }
+.m-segmented button {
+  min-height: var(--touch-target); padding: 0 var(--space-4);
+  border: 0; border-bottom: 2px solid transparent; background: transparent;
+  color: var(--ieee-navy); font-size: var(--text-sm); font-weight: 600;
+  transition: border-color var(--motion-micro) var(--motion-ease-out), background-color var(--motion-micro) var(--motion-ease-out);
+}
+.m-segmented button:hover { background: var(--surface-muted); }
+.m-segmented button[aria-pressed='true'] { border-bottom-color: var(--ieee-cyan); color: var(--ieee-blue); }
+
+.m-state {
+  display: grid; align-content: start; gap: var(--space-2);
+  min-height: 8.5rem; padding: var(--space-5);
+  background: var(--surface-muted);
+  border-left: 2px solid var(--border-subtle);
+  font-size: var(--text-sm);
+}
+.m-state .btn { justify-self: start; margin-top: var(--space-2); }
+.m-state__title { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-body); font-weight: 600; color: var(--text-display); }
+.m-state--error { border-left-color: var(--status-error-text); }
+.m-state--error .icon { color: var(--status-error-text); }
+.m-state--success { border-left-color: var(--status-success-text); }
+.m-state--success .icon { color: var(--status-success-text); }
+.m-state--empty .icon { color: var(--ieee-blue); }
+.m-skeleton { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
+.m-skeleton span { display: block; height: 0.625rem; background: var(--border-subtle); }
+.m-skeleton span:nth-child(1) { width: 78%; }
+.m-skeleton span:nth-child(2) { width: 92%; }
+.m-skeleton span:nth-child(3) { width: 54%; }
+
+/* Specimen pill action */
+.concept-pill .concept-pill__action {
+  margin: 0; padding: 0 0.25rem;
+  color: var(--text-inverse); font-size: var(--text-xs); font-weight: 600;
+}
+.concept-pill .concept-pill__action:hover { text-decoration: underline; }
+
+@media (max-width: 480px) {
+  body.concept-b-motion { min-width: 0; }
+}
+
+/* ---------- Drawer (tablet & mobile) ---------- */
+@media (max-width: 1023px) {
+  .js .b-rail {
+    transition: transform var(--motion-nav) var(--motion-ease-in), visibility 0s linear var(--motion-nav);
+  }
+  .js .b-rail.is-open {
+    transition: transform var(--motion-nav) var(--motion-ease-out), visibility 0s linear 0s;
+  }
+  .js .b-scrim {
+    display: block; position: fixed; inset: 0; z-index: 55;
+    background: rgba(12, 16, 24, 0.5);
+    opacity: 0; visibility: hidden;
+    transition: opacity var(--motion-nav) var(--motion-ease-out), visibility 0s linear var(--motion-nav);
+  }
+  .js.nav-open .b-scrim,
+  .js .nav-open .b-scrim {
+    opacity: 1; visibility: visible;
+    transition: opacity var(--motion-nav) var(--motion-ease-out), visibility 0s linear 0s;
+  }
+  .b-connector { margin-right: 0; }
+  .b-connector__rise { display: none; }
+
+  /* No-JS fallback: the rail renders inline above the dashboard */
+  html:not(.js) .b-topbar button { display: none; }
+  html:not(.js) .b-rail {
+    position: static; width: auto; height: auto;
+    transform: none; visibility: visible; box-shadow: none;
+    border-right: 0; border-bottom: 1px solid var(--border-subtle);
+  }
+  html:not(.js) .b-rail__foot { margin-top: 0; }
+}

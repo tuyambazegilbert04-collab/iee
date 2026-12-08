@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Overview — Administration · IEEE University of Rwanda (Concept B · Motion v1.0)</title>
+    <script>
+      /* Motion bootstrap: hide entrance targets only when JS + motion are available.
+         Failsafe reveals everything if the motion script never starts. */
+      (function (root) {
+        root.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('js-motion');
+          window.setTimeout(function () { root.classList.remove('js-motion'); }, 2000);
+        }
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="./vendor/open-sans/open-sans.css" />
+    <link rel="stylesheet" href="./concepts-shared.css" />
+    <link rel="stylesheet" href="./concept-b.css" />
+    <link rel="stylesheet" href="./motion/motion-tokens.css" />
+    <link rel="stylesheet" href="./concept-b-motion.css" />
+  </head>
+  <body class="concept-b concept-b-motion">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m8 12 3 3 5-6" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 7v6M12 17h.01" /></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="b-topbar">
+      <a class="b-topbar__brand" href="#">IEEE University of Rwanda</a>
+      <button class="b-iconbtn" type="button" data-drawer-toggle aria-controls="b-rail" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+        <span class="visually-hidden">Open navigation</span>
+      </button>
+    </div>
+    <div class="b-scrim" data-drawer-close aria-hidden="true"></div>
+
+    <div class="b-shell">
+      <!-- 1. Navigation rail -->
+      <aside class="b-rail" id="b-rail" aria-label="Administration navigation" data-enter>
+        <div class="b-rail__head">
+          <a class="b-rail__brand" href="#">
+            <strong>IEEE University of Rwanda</strong>
+            <span>Administration</span>
+          </a>
+          <button class="b-iconbtn b-rail__close" type="button" data-drawer-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close navigation</span>
+          </button>
+        </div>
+
+        <nav aria-label="Management hubs">
+          <ul class="b-hubs" id="b-hubs">
+            <li><a href="#" aria-current="page">Overview</a></li>
+            <li><a href="#">Public Website</a></li>
+            <li><a href="#">Events, Attendance &amp; Gallery</a></li>
+            <li><a href="#">Forms &amp; Submissions</a></li>
+            <li><a href="#">Communications</a></li>
+            <li><a href="#">People &amp; Access</a></li>
+            <li><a href="#">Analytics, Audit &amp; Settings</a></li>
+          </ul>
+        </nav>
+
+        <div class="b-rail__foot">
+          <p class="b-officer">
+            <span class="visually-hidden">Signed in as </span>
+            <strong>Claire Uwamahoro</strong>
+            <span>Branch Chair · Admin</span>
+          </p>
+          <a class="b-rail__link" href="#">View public website <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external" /></svg></a>
+          <a class="b-rail__link" href="#">Sign out</a>
+        </div>
+      </aside>
+
+      <main class="b-main" id="main" tabindex="-1">
+        <!-- 2 & 4. Header + quick actions -->
+        <header class="b-header">
+          <div class="b-header__copy">
+            <ol class="b-crumbs" aria-label="Breadcrumb" data-enter>
+              <li>Administration</li>
+              <li aria-current="page">Overview</li>
+            </ol>
+            <h1 class="b-title" data-enter>Good afternoon, Claire.</h1>
+            <p class="b-lede" data-enter>
+              Monday 7 December 2026. One event is checking in attendees today and three items are waiting for your approval.
+            </p>
+            <button class="b-search" type="button" data-enter data-dialog-open="m-search">
+              <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+              <span>Search events, pages, submissions…</span>
+            </button>
+          </div>
+
+          <nav class="b-tasks" aria-labelledby="b-tasks-title">
+            <h2 class="kicker" id="b-tasks-title" data-enter>Start a task</h2>
+            <ul>
+              <li data-enter><a href="#"><span>Create event</span><span class="b-tasks__hint">Draft, schedule and open registration</span></a></li>
+              <li data-enter><a href="#"><span>Open session check-in</span><span class="b-tasks__hint">Rotate the QR code for a live session</span></a></li>
+              <li data-enter><a href="#"><span>Publish news update</span><span class="b-tasks__hint">Write a report and submit for approval</span></a></li>
+              <li data-enter><a href="#"><span>Compose communication</span><span class="b-tasks__hint">Email members within today's capacity</span></a></li>
+            </ul>
+          </nav>
+        </header>
+
+        <!-- 3. Institutional metrics -->
+        <section class="b-metrics" aria-labelledby="b-metrics-title">
+          <span class="b-metrics__rule" aria-hidden="true"></span>
+          <h2 class="visually-hidden" id="b-metrics-title">Institutional overview</h2>
+          <dl>
+            <div data-enter>
+              <dt>Published content &amp; pages</dt>
+              <dd class="b-metrics__value"><span class="m-count" style="--digits: 2" data-count="18" aria-hidden="true">18</span><span class="visually-hidden">18</span></dd>
+              <dd class="b-metrics__note">3 awaiting approval</dd>
+            </div>
+            <div data-enter>
+              <dt>Active &amp; upcoming events</dt>
+              <dd class="b-metrics__value">2</dd>
+              <dd class="b-metrics__note">1 check-in open today · 48 registrations</dd>
+            </div>
+            <div data-enter>
+              <dt>Open submissions &amp; inquiries</dt>
+              <dd class="b-metrics__value">4</dd>
+              <dd class="b-metrics__note">2 contact inquiries · 2 project proposals</dd>
+            </div>
+            <div data-enter>
+              <dt>Email capacity today</dt>
+              <dd class="b-metrics__value"><span class="m-count" style="--digits: 3" data-count="188" aria-hidden="true">188</span><span class="visually-hidden">188</span> <span>remaining</span></dd>
+              <dd class="b-metrics__note">112 of 300 sent · resets 02:00 CAT</dd>
+              <dd class="b-metrics__meter">
+                <div class="m-meter" style="--fraction: 0.3733" role="meter" aria-valuemin="0" aria-valuemax="300" aria-valuenow="112" aria-valuetext="112 of 300 emails sent today" aria-label="Email capacity used today">
+                  <span class="m-meter__fill"></span>
+                </div>
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- 7. Operational notices: selector + animated cyan connector + navy panel -->
+        <section class="b-paths" aria-labelledby="b-paths-title">
+          <h2 class="visually-hidden" id="b-paths-title">Operational notices</h2>
+          <div class="b-paths__nav">
+            <p class="b-paths__prompt" data-enter>What needs your attention today?</p>
+            <div class="b-connector" aria-hidden="true">
+              <svg class="b-connector__run" focusable="false"><line class="m-line" x1="0" y1="0.5" x2="100%" y2="0.5" pathLength="1" /></svg>
+              <svg class="b-connector__rise" viewBox="0 0 20 20" focusable="false"><line class="m-line" x1="0" y1="20" x2="20" y2="0" pathLength="1" /></svg>
+            </div>
+            <div class="b-paths__tabs" role="tablist" aria-label="Operational notices" aria-orientation="vertical" data-enter>
+              <button type="button" role="tab" id="b-tab-1" aria-controls="b-panel-1" aria-selected="true">Approval needed <span>3</span></button>
+              <button type="button" role="tab" id="b-tab-2" aria-controls="b-panel-2" aria-selected="false" tabindex="-1">Media &amp; email capacity</button>
+              <button type="button" role="tab" id="b-tab-3" aria-controls="b-panel-3" aria-selected="false" tabindex="-1">Backup &amp; recovery</button>
+            </div>
+          </div>
+
+          <div class="b-paths__panels on-dark" data-enter>
+            <div class="b-panel" role="tabpanel" id="b-panel-1" aria-labelledby="b-tab-1" tabindex="0">
+              <span class="kicker kicker--gold">Approval needed</span>
+              <h3 class="b-panel__title">3 items awaiting publication approval</h3>
+              <p>2 news reports and 1 student project showcase are ready for review before they appear on the public website.</p>
+              <a class="btn btn--inverse" href="#">Review approvals</a>
+            </div>
+            <div class="b-panel" role="tabpanel" id="b-panel-2" aria-labelledby="b-tab-2" tabindex="0">
+              <span class="kicker kicker--gold">Media &amp; email capacity</span>
+              <h3 class="b-panel__title">Storage at 38% · 1.14 of 3.00 GB</h3>
+              <div class="m-meter b-panel__meter" style="--fraction: 0.38" role="meter" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1.14" aria-valuetext="1.14 of 3.00 GB used" aria-label="Media storage used">
+                <span class="m-meter__fill"></span>
+              </div>
+              <p>2 unreferenced items in the recycle bin (permanent deletion is manual). Email reserve healthy: 44 of 50 remaining.</p>
+              <a class="btn btn--inverse" href="#">Open media library</a>
+            </div>
+            <div class="b-panel" role="tabpanel" id="b-panel-3" aria-labelledby="b-tab-3" tabindex="0">
+              <span class="kicker kicker--gold">Backup &amp; recovery</span>
+              <h3 class="b-panel__title">Off-site backup verified 7 hours ago</h3>
+              <p>Within the 36-hour watchdog window. Erasure journal synced to entry #42.</p>
+              <a class="btn btn--inverse" href="#">Recovery settings</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5 & 6. Schedule + activity -->
+        <div class="b-lower">
+          <section class="b-block" aria-labelledby="b-events">
+            <div class="b-block__head">
+              <h2 id="b-events">Upcoming events</h2>
+              <a class="chev chev--sm chev--secondary" href="#">All events</a>
+            </div>
+            <table class="b-table">
+              <caption class="visually-hidden">Upcoming events with status and registrations</caption>
+              <thead>
+                <tr><th scope="col">When</th><th scope="col">Event</th><th scope="col">Status</th><th scope="col">Registered</th><th scope="col"><span class="visually-hidden">Action</span></th></tr>
+              </thead>
+              <tbody data-reveal>
+                <tr>
+                  <td data-label="When"><strong>Today</strong><br />09:00–16:30</td>
+                  <td data-label="Event"><a href="#">All-UR Engineering &amp; Applied Science Forum</a><span class="b-table__sub">Nyarugenge Campus (CST) &amp; online · hybrid</span></td>
+                  <td data-label="Status"><span class="status status--live">Check-in open</span></td>
+                  <td data-label="Registered">48 / 80</td>
+                  <td><a class="chev chev--sm" href="#">Manage check-in</a></td>
+                </tr>
+                <tr>
+                  <td data-label="When"><strong>22 Feb 2027</strong><br />14:00–17:00</td>
+                  <td data-label="Event"><a href="#">Huye Campus IEEE Standards &amp; Literature Clinic</a><span class="b-table__sub">Huye Campus Seminar Hall</span></td>
+                  <td data-label="Status"><span class="status status--published">Published</span></td>
+                  <td data-label="Registered">26 / 60</td>
+                  <td><a class="chev chev--sm" href="#">Manage event</a></td>
+                </tr>
+                <tr>
+                  <td data-label="When"><strong>08 Mar 2027</strong><br />10:00–13:00</td>
+                  <td data-label="Event"><a href="#">Inter-College Women in Engineering &amp; SIGHT Roundtable</a><span class="b-table__sub">Remera Campus</span></td>
+                  <td data-label="Status"><span class="status status--draft">Draft — in review</span></td>
+                  <td data-label="Registered" class="is-none">Registration not open</td>
+                  <td><a class="chev chev--sm" href="#">Review draft</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="b-block" aria-labelledby="b-activity">
+            <div class="b-block__head">
+              <h2 id="b-activity">Recent activity</h2>
+              <a class="chev chev--sm chev--secondary" href="#">Activity log</a>
+            </div>
+            <ol class="b-timeline" data-reveal>
+              <li>
+                <time datetime="2026-12-07T14:20+02:00">14:20</time>
+                <p><strong>QR check-in code rotated.</strong> Morning Embedded &amp; Power Systems Lab session code refreshed.</p>
+                <p class="b-timeline__actor">T. Mugabo · Coordinator</p>
+              </li>
+              <li>
+                <time datetime="2026-12-07T11:45+02:00">11:45</time>
+                <p><strong>Draft submitted for review.</strong> <em>Inter-College IEEE Research Reading Recap</em>, with 3 IEEE Rwanda Flickr photo references.</p>
+                <p class="b-timeline__actor">J. Habimana · Editor</p>
+              </li>
+              <li>
+                <time datetime="2026-12-07T09:30+02:00">09:30</time>
+                <p><strong>Project proposal received.</strong> <em>Smart Irrigation Telemetry Prototype</em>, submitted through the Unified Form Center.</p>
+                <p class="b-timeline__actor">UR — CAVM team</p>
+              </li>
+              <li>
+                <time datetime="2026-12-06">Yesterday</time>
+                <p><strong>Campaign scheduled.</strong> <em>All-UR Engineering Forum Call for Demos</em>, split across 2 daily batches: 140 today, 70 tomorrow at 08:00.</p>
+                <p class="b-timeline__actor">C. Uwamahoro · Branch Chair</p>
+              </li>
+            </ol>
+          </section>
+        </div>
+
+        <footer class="b-footer">
+          <p>IEEE University of Rwanda Student Branch · Administration</p>
+          <p class="demo-tag">All figures are synthetic demonstration data</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- 13. Accessible modal: administration search -->
+    <dialog class="m-dialog" id="m-search" aria-labelledby="m-search-title">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <h2 id="m-search-title">Search administration</h2>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close search</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <label class="m-field" for="m-search-input">
+            <span class="visually-hidden">Search events, pages, submissions and people</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+            <input id="m-search-input" type="search" placeholder="Search events, pages, submissions, people" autocomplete="off" autofocus />
+          </label>
+          <div class="m-empty" role="status">
+            <svg class="icon" aria-hidden="true"><use href="#i-inbox" /></svg>
+            <p class="m-empty__title">Search is not connected in this specimen</p>
+            <p>In the live workspace, matching events, pages, submissions and people appear here as you type.</p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 15. Specimen-only: interface state transitions (opened from the specimen switcher) -->
+    <dialog class="m-dialog m-dialog--wide" id="m-states" aria-labelledby="m-states-title" aria-describedby="m-states-desc">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Specimen control · not part of the product UI</span>
+            <h2 id="m-states-title">Interface state transitions</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close state preview</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <p id="m-states-desc" class="m-dialog__desc">Preview how the Recent activity area changes between loading, empty, error and success states. Every state uses the same crossfade.</p>
+          <div class="m-segmented" role="group" aria-label="Choose a state">
+            <button type="button" data-show-state="loading" aria-pressed="true">Loading</button>
+            <button type="button" data-show-state="empty" aria-pressed="false">Empty</button>
+            <button type="button" data-show-state="error" aria-pressed="false">Error</button>
+            <button type="button" data-show-state="success" aria-pressed="false">Success</button>
+          </div>
+
+          <div class="m-states" id="m-state-stage" aria-live="polite">
+            <div class="m-state m-state--loading" data-state="loading" aria-busy="true">
+              <p class="m-state__title">Loading recent activity…</p>
+              <div class="m-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <div class="m-state m-state--empty" data-state="empty" hidden>
+              <p class="m-state__title"><svg class="icon" aria-hidden="true"><use href="#i-inbox" /></svg>No activity recorded yet</p>
+              <p>Activity appears here when officers publish content, schedule events or open check-in.</p>
+            </div>
+            <div class="m-state m-state--error" data-state="error" hidden>
+              <p class="m-state__title"><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>Recent activity could not be loaded</p>
+              <p>Check your connection, then try again. Nothing has been changed.</p>
+              <button class="btn" type="button" data-show-state="loading">Try again</button>
+            </div>
+            <div class="m-state m-state--success" data-state="success" hidden>
+              <p class="m-state__title"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Recent activity is up to date</p>
+              <p>The activity list now reflects the latest changes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <aside class="concept-pill" aria-label="Specimen controls">
+      <a href="./index.html">All concepts</a>
+      <span class="concept-pill__sep" aria-hidden="true">|</span>
+      <a href="./concept-b.html">Original B</a>
+      <button class="concept-pill__action" type="button" data-dialog-open="m-states">States</button>
+      <button type="button" data-pill-hide aria-label="Hide specimen controls">×</button>
+    </aside>
+
+    <script src="./vendor/gsap/gsap.min.js"></script>
+    <script src="./vendor/gsap/Flip.min.js"></script>
+    <script src="./motion/motion-utils.js"></script>
+    <script src="./concept-b-motion.js"></script>
+  </body>
+</html>

@@ -32,7 +32,7 @@ export interface HeroSlideSpec {
 export const heroContent = {
   heading: 'Advancing Technology. Empowering Students.',
   description:
-    'Connecting University of Rwanda — College of Science and Technology students to global engineering knowledge, professional communities, and hands-on technical practice.',
+    'Connecting IEEE University of Rwanda students to global engineering knowledge, professional communities, and hands-on technical practice.',
   primaryCta: {
     label: 'Join Our Community',
     href: '/membership',
@@ -103,11 +103,11 @@ export const happeningSection = {
     {
       id: 'zipline',
       category: 'Industrial Visit · Documented Activity',
-      scope: 'UR-CST SB',
+      scope: 'Univ-Rwanda SB',
       title:
         'Autonomous Logistics & Flight Operations Visit at Zipline Muhanga',
       href: '/events#zipline',
-      meta: 'UR-CST SB · Muhanga, Rwanda',
+      meta: 'Univ-Rwanda SB · Muhanga, Rwanda',
       image: {
         src: industrialVisit2,
         width: 800,
@@ -118,10 +118,10 @@ export const happeningSection = {
     {
       id: 'campus-forums',
       category: 'Campus Forum · Documented Activity',
-      scope: 'UR-CST SB',
+      scope: 'Univ-Rwanda SB',
       title: 'Inter-University Student Leadership & Engineering Dialogue',
       href: '/events#campus-forums',
-      meta: 'UR-CST SB · Campus & Joint Forums',
+      meta: 'Univ-Rwanda SB · Campus & Joint Forums',
       image: {
         src: start4,
         width: 800,
@@ -136,13 +136,13 @@ export const pathwaySection = {
   title: 'Bridging Academic Theory and Global Engineering Practice',
   subtitle:
     'Select an engagement pathway to see how University of Rwanda coursework connects with IEEE technical resources, societies, and practical engineering.',
-  prompt: 'Find your path at IEEE UR-CST',
+  prompt: 'Find your path at IEEE Univ-Rwanda',
   items: [
     {
       id: 'students',
       label: 'Students & Aspiring Engineers',
       description:
-        'Move from classroom foundations at UR-CST into hands-on technical workshops, industrial site visits, peer mentorship, and IEEE Region 8 student programming while completing your degree.',
+        'Move from classroom foundations at Univ-Rwanda into hands-on technical workshops, industrial site visits, peer mentorship, and IEEE Region 8 student programming while completing your degree.',
       highlights: [
         'Open campus engineering sessions and documented industrial field visits',
         'Direct pathway to official IEEE Student Membership on ieee.org',
@@ -203,7 +203,7 @@ export interface InnovationHighlightSpec {
 export const innovationsSection = {
   title: 'Latest Innovations & Technical Focus',
   subtitle:
-    'Core engineering domains explored by UR-CST students through peer technical forums, regional society sessions, and field observation.',
+    'Core engineering domains explored by Univ-Rwanda students through peer technical forums, regional society sessions, and field observation.',
   ctaLabel: 'Explore Student Projects',
   ctaHref: '/projects',
   items: [
@@ -330,7 +330,7 @@ export const communitiesSection = {
   governanceNotice: {
     kicker: 'Local Charter Verification Policy',
     heading: 'Transparent Student Branch Chapter & Affinity Group Status',
-    body: 'Dedicated UR-CST Student Branch Chapters and Affinity Groups are listed separately only once formal IEEE charter documentation is confirmed. Students can join global IEEE Societies immediately and take part in documented regional activities.',
+    body: 'Dedicated Univ-Rwanda Student Branch Chapters and Affinity Groups are listed separately only once formal IEEE charter documentation is confirmed. Students can join global IEEE Societies immediately and take part in documented regional activities.',
     ctaLabel: 'Review community tiers',
     ctaHref: '/communities',
   },
@@ -346,9 +346,9 @@ export interface OpportunityProgramSpec {
 export const membershipOpportunitiesSection = {
   title: 'Together, We Make Progress Possible',
   subtitle:
-    'Local UR-CST Student Branch activities welcome interested campus students, while official IEEE Student Membership enrollment, dues, and global member benefits are completed directly on ieee.org.',
+    'Local Univ-Rwanda Student Branch activities welcome interested campus students, while official IEEE Student Membership enrollment, dues, and global member benefits are completed directly on ieee.org.',
   branchParticipation: {
-    kicker: 'Campus Participation · UR-CST',
+    kicker: 'Campus Participation · Univ-Rwanda',
     heading: 'Engage With the Student Branch on Campus',
     description:
       'Participate in campus engineering talks, documented field visits, peer technical study sessions, and collaborative student forums at the College of Science and Technology.',
@@ -548,15 +548,15 @@ export const gallerySection = {
 } as const
 
 export const institutionalCtaSection = {
-  heading: 'Collaborate With IEEE UR-CST Student Branch',
+  heading: 'Collaborate With IEEE Univ-Rwanda Student Branch',
   description:
-    'Connect with student leaders, propose a technical workshop, or inquire about campus engineering activities at the University of Rwanda — College of Science and Technology.',
+    'Connect with student leaders, propose a technical workshop, or inquire about campus engineering activities at the IEEE University of Rwanda.',
   primaryCta: {
     label: 'Get in Touch',
     href: '/contact',
   },
   secondaryCta: {
-    label: 'About IEEE UR-CST',
+    label: 'About IEEE Univ-Rwanda',
     href: '/about',
   },
 } as const

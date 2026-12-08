@@ -1,4 +1,4 @@
-# IEEE UR-CST Student Branch — Independent Phase 0 review
+# IEEE Univ-Rwanda Student Branch — Independent Phase 0 review
 
 **Review date:** 2026-12-06 · **Decision: Changes required. Phase 1 is not ready for approval.** Gilbert owns phase approval. The current app is the baseline. Proposed components and routes were reviewed as designs.
 

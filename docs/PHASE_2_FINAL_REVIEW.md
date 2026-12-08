@@ -1,4 +1,4 @@
-# IEEE UR-CST — Independent Phase 2 Final Browser Recheck
+# IEEE Univ-Rwanda — Independent Phase 2 Final Browser Recheck
 
 **Review date:** 2026-12-06
 **Correction commit:** `832a501002b2f716d37af9402015c5f8b89e1a56`

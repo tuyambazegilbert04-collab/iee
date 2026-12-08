@@ -14,7 +14,11 @@
     "lint": "oxlint -c .oxlintrc.json src vite.config.ts",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "verify": "npm run typecheck && npm run lint && npm run build"
+    "verify": "npm run typecheck && npm run lint && npm run build",
+    "db:verify:local": "node scripts/database/verify-local.mjs",
+    "db:verify:supabase": "node scripts/database/verify-supabase.mjs",
+    "db:verify:auth": "node scripts/database/verify-auth.mjs",
+    "supabase:local": "npx --yes supabase@3.5.0"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",

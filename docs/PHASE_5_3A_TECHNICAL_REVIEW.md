@@ -1,0 +1,17 @@
+# Phase 5.3A — Administration motion specimen technical review
+
+Date: December 8, 2026. Reviewer: Codex. Decision: **APPROVED for the isolated Concept B motion specimen**. No production dashboard or remaining administration screens are authorized by this review.
+
+Gilbert visually approved Concept B — Find-Your-Path Index and its GSAP motion system, conditional on this technical review. That condition is satisfied for the inspected specimen. This does not certify live screen-reader behavior or production integration.
+
+[SOURCE-OBSERVED] Reviewed the motion HTML/CSS/page wiring, motion utilities/tokens, vendored dependencies and master motion record. Copilot's reported Escape repair uses prevented native cancel, explicit key handling and a bounded animated-close fallback; focus returns after closure. The mobile repair removes the motion specimen's body minimum width only below 480px. Neither changes the approved visual composition.
+
+[EXECUTED-CHECK] Installed a temporary Playwright driver under `/tmp/ieee-motion-review`, using installed sandboxed Chrome and direct `file://` loading. `/tmp/ieee-motion-review/review.mjs` passed: no horizontal overflow at 320, 390, 640, 768, 1024, 1440 and 1920px; animation activity settles to zero; Escape closes dialogs and restores trigger focus; reduced-motion mode skips entrance/transform motion; keyboard tabs work; mobile drawer sets main inert and closes on Escape; interrupted dialog close/reopen remains functional; no JavaScript errors or external HTTP requests. Desktop/mobile captures: `/tmp/ieee-motion-review/screenshots/{desktop,mobile}.png`. These are temporary review artifacts, not committed baselines.
+
+[SOURCE-OBSERVED] Motion uses bounded tweens, completes prior panel transitions and kills prior Flip transitions. IntersectionObserver unobserves revealed containers. Listeners intentionally persist for this static page's lifetime; this utility is not certified as an SPA component with mount/unmount cleanup. Dynamic reduced-motion activation completes existing tweens; future interactions read the current preference. Short opacity transitions remain under reduced motion. No confirmed technical defect requiring a repair was found in this focused review, so no specimen source was changed.
+
+[EXECUTED-CHECK] Vendored GSAP Core and Flip exactly match `package/dist/gsap.min.js` and `package/dist/Flip.min.js` from `npm pack gsap@3.15.1`, fetched only into `/tmp`. Proprietary notices remain intact; Open Sans includes its SIL OFL license. The [GSAP Standard License](https://gsap.com/community/standard-license/) permits website/interface use subject to its restrictions; this specimen is not an animation-building product. Vendor dependencies remain isolated from production imports and dependency manifests.
+
+Attribution limitation: the entire admin-concepts tree is untracked, with no pre-Copilot snapshot available in Git. Therefore an exhaustive author-by-author diff cannot be established. The two reported repairs are present; the remaining inspected files implement the documented motion surface. No additional change can be reliably attributed as unauthorized from this checkout alone. Copilot's prior implementation activity is not retroactively granted authority: Copilot remains an independent reviewer only.
+
+Public visual specimen v1.0 and the original Concept B were not edited. No design exploration, ADMIN-002–013 redesign, production implementation, hosted operation, commit, push or deployment occurred.

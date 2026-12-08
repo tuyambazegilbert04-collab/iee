@@ -1,4 +1,4 @@
-# IEEE UR-CST — Independent Phase 1 Final Quality Gate
+# IEEE Univ-Rwanda — Independent Phase 1 Final Quality Gate
 
 **Review date:** 2026-12-06
 **Target:** `f4d972d` on `feat/ieee-redesign`

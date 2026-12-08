@@ -1,5 +1,5 @@
 /*
- * IEEE UR-CST Student Branch — Reusable UI Component Styles (Phase 1 Remediated)
+ * IEEE Univ-Rwanda Student Branch — Reusable UI Component Styles (Phase 1 Remediated)
  * Consumes semantic --surface-* tokens for foreground, focus, links, kickers, and actions.
  */
 
@@ -632,7 +632,7 @@
 }
 
 /* ==========================================================================
-   13. AudienceTabs ("Find your path at IEEE UR-CST" WAI-ARIA Tab Selector)
+   13. AudienceTabs ("Find your path at IEEE Univ-Rwanda" WAI-ARIA Tab Selector)
    ========================================================================== */
 .ds-audience-tabs {
   display: grid;

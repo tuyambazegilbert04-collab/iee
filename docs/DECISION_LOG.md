@@ -1,4 +1,4 @@
-# IEEE UR-CST Student Branch — Engineering Decision Log (`ADR`)
+# IEEE Univ-Rwanda Student Branch — Engineering Decision Log (`ADR`)
 
 **Maintained By:** Gemini Carbon (Implementation) · GPT (Independent Review) · Gilbert (Decision Authority)
 **Last Updated:** 2026-12-07 (`Phase 3 Production Homepage Implemented`)
@@ -18,7 +18,7 @@
 - **Approval State:** **Remediated per Brief §6 & `IR-01`/`IR-10` — Pending Gate Review**
 - **Evidence:** `src/App.css:90–95` broken hash selectors; `docs/INDEPENDENT_REVIEW.md` (`IR-01`, `IR-10`).
 - **Decision:**
-  1. Organize initial navigation around **four top-level categories**: *About IEEE UR-CST* (`About us`, `Leadership`, `Technical communities`), *Activities* (`Events`, `News and updates`, `Gallery`), *Innovation* (`Student projects`, `Research`, `Opportunities`), and *Get involved* (`Membership`, `Resources`, `Contact us`), plus `/`, `/search`, `/privacy`, `/terms`, and a `404` fallback.
+  1. Organize initial navigation around **four top-level categories**: *About IEEE Univ-Rwanda* (`About us`, `Leadership`, `Technical communities`), *Activities* (`Events`, `News and updates`, `Gallery`), *Innovation* (`Student projects`, `Research`, `Opportunities`), and *Get involved* (`Membership`, `Resources`, `Contact us`), plus `/`, `/search`, `/privacy`, `/terms`, and a `404` fallback.
   2. Defer `/partners` and gate `:slug` detail routes (`/events/:slug`, `/news/:slug`, `/projects/:slug`) strictly on verified full-content records with unique non-null slugs—zero empty placeholder pages.
   3. Map legacy hashes (`#home`, `#about`, `#team`, `#events`, `#updates`, `#contact`) via `replace` redirects in Phase 2, match DOM and visual order, manage route `<title>` and `<main>` focus, and ship static host SPA rewrite rules (`_redirects` / `vercel.json`).
 
@@ -33,11 +33,11 @@
 ---
 
 ## ADR-004: Working Live-Text Identity & Official Lockup Provenance Gate
-- **Owner:** Gilbert & UR-CST / IEEE Branch Leadership
+- **Owner:** Gilbert & Univ-Rwanda / IEEE Branch Leadership
 - **Approval State:** **Interim Live-Text Rule Active (`IR-03`) — Official Graphic Lockup Pending**
 - **Evidence:** `src/GALLERY/logo.PNG` (`861.1 KB` opaque white PNG combining UR seal + text without documented permission); [IEEE Identity Guidelines p. 26](https://enotice.vtools.ieee.org/attachments/download/26853#page=26).
 - **Decision:**
-  1. Use proposed working display strings: **`IEEE University of Rwanda — College of Science and Technology Student Branch`** (full) and **`IEEE UR-CST Student Branch`** (short).
+  1. Use proposed working display strings: **`IEEE University of Rwanda Student Branch`** (full) and **`IEEE Univ-Rwanda Student Branch`** (short).
   2. Never modify, redraw, or synthesize an unofficial IEEE kite logo, and do not assume `logo.PNG` is approved. Render the branch identity as clean **live HTML text** (`#FFFFFF` over dark hero, `#00629B` on white surfaces) paired with a lightweight (`<5 KB`) neutral favicon until Gilbert provides the official IEEE Student Branch master lockup and any required University of Rwanda seal permission.
 
 ---
@@ -62,7 +62,7 @@
 - **Owner:** Gilbert / Gemini Carbon
 - **Approval State:** **Accepted Mandatory Boundary (`IR-12`)**
 - **Evidence:** `src/App.tsx:43` (`JOIN_LINK`); Screenshot 11 (`Create an IEEE Account`).
-- **Decision:** Never collect IEEE credentials locally. Replace the legacy deep `createwebaccount` URL with canonical `https://www.ieee.org/membership/join` (`rel="noopener noreferrer"`), clearly distinguish local UR-CST Student Branch participation from global IEEE dues/membership, and verify redirect behavior manually in a fresh browser session before release.
+- **Decision:** Never collect IEEE credentials locally. Replace the legacy deep `createwebaccount` URL with canonical `https://www.ieee.org/membership/join` (`rel="noopener noreferrer"`), clearly distinguish local Univ-Rwanda Student Branch participation from global IEEE dues/membership, and verify redirect behavior manually in a fresh browser session before release.
 
 ---
 
@@ -157,3 +157,40 @@ Retain synchronous curated content, honest absent-record states and archive frag
 ## Phase 4 closure and Phase 5 architecture authorization — 2026-12-07
 
 Gilbert authorized closure of Phase 4 for development progression at published revision `c7a60eb` and deliberately waived the additional comprehensive Carbon review to conserve AI resources. This waiver is not an independent-review result. No separate Phase 4 visual acceptance poll is claimed; visual acceptance, institutional content/branding verification, current leadership details, portrait consent, accessibility and production-release checks remain open. Gilbert authorized Phase 5 architecture/specification development only. Backend implementation, migrations, live database operations, contact submissions and deployment remain unauthorized.
+
+
+## Phase 5.1 closure and Phase 5.2A local authorization — 2026-12-07
+
+Gilbert Tuyambaze, project owner and Lead Developer & Web Architect, formally approved and closed Phase 5.1 following Antigravity’s [final independent architecture verification](PHASE_5_FINAL_ARCHITECTURE_VERIFICATION.md). This supersedes historical pending architecture-review and implementation-blocked statuses. All approved owner decisions, security requirements and university-wide IEEE University of Rwanda scope remain binding.
+
+Gilbert authorized Codex to implement **Phase 5.2A only**, strictly local and disposable: migration infrastructure, legacy preservation/quarantine, foundational configuration and synthetic executable tests. No hosted connection/migration, live provider operation, push or deployment is authorized. Stop at the Phase 5.2A independent verification gate; implementation evidence is recorded in [PHASE_5_DATABASE_IMPLEMENTATION.md](PHASE_5_DATABASE_IMPLEMENTATION.md). This authorization does not approve subsequent platform modules or certify implementation tests in advance.
+
+
+## Phase 5.2A acceptance and Phase 5.2B authorization — December 7, 2026
+
+Gilbert accepts Phase 5.2A for local development with the remaining conditions in [Copilot’s final verification](PHASE_5_2A_INDEPENDENT_VERIFICATION.md), including its successful database-only Supabase PostgreSQL 17/CLI 3.5.0 rehearsal, and explicitly authorizes Phase 5.2B. This supersedes the historical pending 5.2A runtime/owner-acceptance gate. Preserve the 21 native checks and archive permission coverage, native PostgreSQL 16 compatibility, exact local Supabase CLI 3.5.0 and PostgreSQL 17 compatibility.
+
+Implement only the approved institutional/content schema and its real FK prerequisites, with synthetic tests, deny-by-default access and no public data activation. Dashboard redesign remains paused. No hosted connections, live provider operations, commits, pushes or deployments are authorized. Stop at Phase 5.2B independent verification; implementation evidence and scoped limitations are recorded in [PHASE_5_DATABASE_IMPLEMENTATION.md](PHASE_5_DATABASE_IMPLEMENTATION.md).
+
+## Phase 5.2C prerequisite retained — December 7, 2026
+
+The Phase 5.2C assignment requires Gilbert’s formal acceptance of Phase 5.2B and explicit progression authorization. Copilot’s approval with nonblocking conditions is independent evidence, not that owner authorization. Record checksums of migrations 0001–0006 now and prepare the focused sequence under the approved architecture; defer all new security migrations/Auth/API service activation until the prerequisite is satisfied. Preserve the attendance integration and other release gates. No implementation beyond preparation is authorized by this entry.
+
+
+## Official owner authorization — Phase 5.2C, December 7, 2026
+
+Gilbert Tuyambaze, Lead Developer & Web Architect, formally accepts and closes Phase 5.2B for local development with all recorded nonblocking conditions, and explicitly authorizes Phase 5.2C authentication, authorization and publication security. This supersedes the pending-owner gate. Preserve the 0001–0006 checksum inventory, 42 native/24 Supabase regressions, university-wide scope, Q1–Q9 and institution-owned Brevo-only email architecture without delivery activation. Use only disposable native PostgreSQL 16 and exact CLI 3.5.0/local PostgreSQL 17; distinguish synthetic claims from genuine local Auth/MFA integration. No hosted operations, live providers, dashboard work, unrelated frontend work, commits, pushes or deployments. Stop at independent Phase 5.2C security verification.
+
+## Phase 5.2C local implementation handoff — December 8, 2026
+
+[SOURCE-OBSERVED] Implemented new migrations 0007/0008: four approved identity/authorization/audit tables, five-role granular/scoped RBAC, mandatory privileged-operation MFA, invitation contracts, concurrent last-Admin protection, explicit RLS/grants, actor integrity and publication/R1 projection security. The six earlier migrations and their baseline checksums remain unchanged; new hashes are recorded separately in `supabase/security-migrations.sha256`. No dashboard, hosted services or live delivery is activated.
+
+[EXECUTED-CHECK] Native PostgreSQL 16: 51 groups pass (previous 42 preserved). Genuine disposable local Supabase Auth/API/TOTP: 9 groups pass, distinct from synthetic SQL claim tests. Final database-only Supabase PostgreSQL 17.12/CLI 3.5.0: **33 groups passed, exit 0**, preserving all previous 24; its owned disposable runtime stopped cleanly. All 0001–0006 checksums, the separate 0007/0008 checksums and final whitespace checks pass. Harness fixes address managed-role behavior rather than weakening authorization: actual restricted login is established, denied grants are followed by explicit no-membership assertions, and synthetic Auth adapters remain isolated from managed Auth tables.
+
+Stop at **independent Phase 5.2C security verification**; this implementation report grants no independent approval or next-phase authorization. Preserve all previous nonblocking/release conditions, Q1–Q9, the university-wide scope, and institution-owned Brevo-only email architecture. Actual email hooks/quota/delivery and hosted capabilities remain later verification gates. See [implementation evidence](PHASE_5_DATABASE_IMPLEMENTATION.md). No commits, pushes or deployments.
+
+## Official owner acceptance and progression — December 8, 2026
+
+Gilbert accepts and closes **Phase 5.2C for local development**, preserving Copilot’s independently recorded nonblocking hosted compatibility/JWT and authentication-email delivery conditions. After completing [Phase 5.3A technical review](PHASE_5_3A_TECHNICAL_REVIEW.md), both SHA-256 manifests were executed successfully: `migrations.sha256` covers 0001–0006; `security-migrations.sha256` covers 0007–0008. Copilot’s statement that the baseline manifest covered all eight was a reporting discrepancy only. No manifest or historical migration was changed to reconcile it.
+
+Gilbert authorizes **Phase 5.2D — Operational Integrity**, strictly local/disposable, under the approved architecture and Q1–Q9. Preserve 51 native/33 Supabase SQL/9 genuine Auth groups. Stop at independent 5.2D verification; no hosted/live provider operations, commits, pushes or deployments. Copilot remains an independent reviewer without implementation/design authority. Concept B and its motion system are owner visually approved following the focused technical review; remaining administration screens are not authorized.

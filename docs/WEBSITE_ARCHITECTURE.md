@@ -1,4 +1,4 @@
-# IEEE UR-CST Student Branch — Website & Data Architecture (`Phase 0 Remediated`)
+# IEEE Univ-Rwanda Student Branch — Website & Data Architecture (`Phase 0 Remediated`)
 
 **Status:** Remediated Phase 0 Proposal — Awaiting GPT Review & Gilbert Approval (`IR-01`, `IR-04`, `IR-05`, `IR-10`)
 
@@ -10,20 +10,20 @@ Per Section 6 of the remediation brief and Finding `IR-10`, the overly broad 19-
 
 ### 1.1 Primary Navigation Hierarchy (4 Categories)
 
-1. **About IEEE UR-CST**
+1. **About IEEE Univ-Rwanda**
    - **About us** (`/about`) — Branch purpose, IEEE & University of Rwanda relationship, Mission, Vision, and core commitments (`[SOURCE-OBSERVED]` in `src/App.tsx:123`, subject to leadership verification in `docs/CONTENT_GOVERNANCE.md`).
    - **Leadership** (`/leadership`) — Executive Committee roles and governance structure using verified portraits with consent or dignified neutral placeholders (`IR-03`).
    - **Technical communities** (`/communities`) — Strictly separated into Confirmed Student Branch Chapters, Affinity Groups, Global IEEE Technical Societies, and IEEE Rwanda Ecosystem Collaborations (`Section 7`).
 2. **Activities**
-   - **Events** (`/events`) — Clearly separated Upcoming vs. Archived Past events with `UR-CST SB` vs. `IEEE Global / Region 8` scope indicators (`IR-02`).
+   - **Events** (`/events`) — Clearly separated Upcoming vs. Archived Past events with `Univ-Rwanda SB` vs. `IEEE Global / Region 8` scope indicators (`IR-02`).
    - **News and updates** (`/news`) — Verified branch announcements and documented activity recaps.
    - **Gallery** (`/gallery`) — Categorized 12-photo branch archive (`TechX Rwanda`, `Zipline Muhanga Industrial Visit`, `Campus & Joint Forums`) with keyboard-accessible lightbox preview.
 3. **Innovation**
    - **Student projects** (`/projects`) — Verified student engineering initiatives and technical focus tracks (zero fabricated project entries).
-   - **Research** (`/research`) — Student research literacy, IEEE Xplore / Standards guidance, andUR-CST academic research pathways.
+   - **Research** (`/research`) — Student research literacy, IEEE Xplore / Standards guidance, andUniv-Rwanda academic research pathways.
    - **Opportunities** (`/opportunities`) — Official IEEE student competitions, awards, scholarships, fellowships, and humanitarian grants (linking to official `ieee.org` portals).
 4. **Get involved**
-   - **Membership** (`/membership`) — Clear side-by-side explanation of local UR-CST Student Branch participation vs. official IEEE Student Membership enrollment on `https://www.ieee.org/membership/join` (`IR-12`).
+   - **Membership** (`/membership`) — Clear side-by-side explanation of local Univ-Rwanda Student Branch participation vs. official IEEE Student Membership enrollment on `https://www.ieee.org/membership/join` (`IR-12`).
    - **Resources** (`/resources`) — Official IEEE digital tools (`IEEE Xplore®`, `IEEE Spectrum`, `IEEE Standards`, `IEEE Learning Network`, `vTools`, `CLE`).
    - **Contact us** (`/contact`) — Verified branch contact channels and inquiry workflow governed by `docs/CONTENT_GOVERNANCE.md` §4 (`IR-04`).
 
@@ -33,7 +33,7 @@ No empty or thin placeholder pages will be shipped. Detail routes (`:slug`) and 
 
 | Route | Launch Tier | Content Gate & Launch Rule | Legacy Compatibility |
 | :--- | :--- | :--- | :--- |
-| `/` | **Core Launch (M1/Phase 3)** | Focused homepage built around verified UR-CST content & IEEE editorial sections (Hero, Happening, Find Your Path, Technical Focus/Innovations, Leadership preview, Membership CTA, Footer). | `#home` → `/` |
+| `/` | **Core Launch (M1/Phase 3)** | Focused homepage built around verified Univ-Rwanda content & IEEE editorial sections (Hero, Happening, Find Your Path, Technical Focus/Innovations, Leadership preview, Membership CTA, Footer). | `#home` → `/` |
 | `/about` | **Core Launch (Phase 4)** | Preserves & refines existing About, Mission, Vision & Commitments copy. | `#about` → `/about` |
 | `/leadership` | **Core Launch (Phase 4)** | 6 Executive Committee roles with neutral placeholders for unverified photos/names. | `#team` → `/leadership` |
 | `/communities` | **Core Launch (Phase 4)** | Uses 4-tier taxonomy (zero unverified local chapter claims). | — |
@@ -41,7 +41,7 @@ No empty or thin placeholder pages will be shipped. Detail routes (`:slug`) and 
 | `/news` | **Core Launch (Phase 4)** | Displays verified branch updates and documented photo recaps. | `#updates` → `/news` |
 | `/gallery` | **Core Launch (Phase 4)** | Backed immediately by the 12 existing branch photographs in `src/GALLERY/`. | — |
 | `/projects` | **Core Launch (Phase 4)** | Presents verified engineering focus tracks & project submission call until individual student project records are approved by leadership. | — |
-| `/research` | **Core Launch (Phase 4)** | Guides UR-CST students to IEEE publication/standards resources & campus research workshops. | — |
+| `/research` | **Core Launch (Phase 4)** | Guides Univ-Rwanda students to IEEE publication/standards resources & campus research workshops. | — |
 | `/opportunities` | **Core Launch (Phase 4)** | Curated official IEEE student programs (`IEEEXtreme`, scholarships, SIGHT, WIE) with verified external links. | — |
 | `/membership` | **Core Launch (Phase 4)** | Local vs. global IEEE membership guide + canonical `ieee.org/membership/join` handoff. | — |
 | `/resources` | **Core Launch (Phase 4)** | Curated IEEE student & branch resource directory. | — |
@@ -62,7 +62,7 @@ No empty or thin placeholder pages will be shipped. Detail routes (`:slug`) and 
 2. **Legacy Hash Compatibility (`#home`, `#about`, `#team`, `#events`, `#updates`, `#contact`):**
    - On initial entry or `hashchange` at `/`, known legacy hashes redirect via `navigate(targetPath, { replace: true })` so `Back`/`Forward` history is never trapped in a redirect loop. Unknown hashes on `/` either scroll to a matching in-page `id` or surface a non-destructive notice / fallback rather than hiding sections.
 3. **Accessible Route Transitions:**
-   - On route change: update `document.title` (`<Page Title> | IEEE UR-CST Student Branch`), move programmatic focus to `<main id="main-content" tabIndex={-1}>` (or `<h1>` wrapper without visible outline clutter on mouse click) so screen-reader and keyboard users start at the new view, and reset scroll position (`window.scrollTo(0, 0)` unless navigating `Back`/`Forward` or targeting a valid `#section-id`).
+   - On route change: update `document.title` (`<Page Title> | IEEE Univ-Rwanda Student Branch`), move programmatic focus to `<main id="main-content" tabIndex={-1}>` (or `<h1>` wrapper without visible outline clutter on mouse click) so screen-reader and keyboard users start at the new view, and reset scroll position (`window.scrollTo(0, 0)` unless navigating `Back`/`Forward` or targeting a valid `#section-id`).
 4. **Deployment Host SPA Rewrites (Mandatory for Deep Links):**
    - Because `BrowserRouter` requires the static host to serve `/index.html` (`HTTP 200`) for client routes (`/about`, `/events`, etc.), Phase 2 will include host rewrite configuration matching Gilbert's chosen deployment target (e.g., `public/_redirects` `/* /index.html 200` for Netlify/Cloudflare Pages, or `vercel.json` `rewrites` for Vercel) and verify deep-link refresh + `404` rendering before release.
 5. **State Management Discipline (`IR-10`):**

@@ -29,7 +29,7 @@ export const developer: DeveloperAttribution = {
   biography:
     'Gilbert Tuyambaze is an Applied Physics student and software developer passionate about building meaningful digital solutions at the intersection of science, engineering and technology.',
   contribution:
-    'He led the redesign, software architecture and technical delivery of the IEEE UR-CST Student Branch digital platform.',
+    'He led the redesign, software architecture and technical delivery of the IEEE Univ-Rwanda Student Branch digital platform.',
   portfolioUrl: 'https://tuyambaze-gilbert.vercel.app/',
   portrait: {
     src: gilbertPortrait,

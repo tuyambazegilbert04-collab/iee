@@ -1,4 +1,4 @@
-# IEEE UR-CST Student Branch — Existing Project Audit (`Phase 0 Remediated`)
+# IEEE Univ-Rwanda Student Branch — Existing Project Audit (`Phase 0 Remediated`)
 
 **Audit Date:** 2026-12-06 (Updated post-Independent Review)  
 **Workspace:** `/home/gilbert/Documents/Project/iee`  
@@ -72,7 +72,7 @@ The baseline workspace (`ieeeursb`) is a single-file React + TypeScript + Vite p
 | :--- | :--- | :--- |
 | **Typography** | `Space Grotesk` (`-0.075em` tight tracking, `600`–`700`) + `DM Sans` via blocking CSS `@import` | `Open Sans` (`[PROVISIONAL-DECISION]`: `300` Light display headings, `400` body, `600`/`700` uppercase kickers) via `<link rel="preconnect">` |
 | **Palette** | `#102b3f` ink, `#0878a8` blue, `#f7f8f3` paper, `#e7dd55` acid yellow | `#00629B` IEEE Blue (`[BRAND-RULE]`), `#131157` Indigo-Navy, `#22509E` Action Blue, `#FFFFFF`/`#F4F4F5` surfaces, `#FEEECC` cream (`[SCREENSHOT-SAMPLED]`) |
-| **Header & Nav** | Single `78px` dark bar, 5 hash buttons, opaque white-box `logo.PNG` | IEEE Global Utility Bar (`45°` cyan underline) + Transparent Main Header, live-text `IEEE UR-CST Student Branch` identity, 4-category IA drawer & Search |
+| **Header & Nav** | Single `78px` dark bar, 5 hash buttons, opaque white-box `logo.PNG` | IEEE Global Utility Bar (`45°` cyan underline) + Transparent Main Header, live-text `IEEE Univ-Rwanda Student Branch` identity, 4-category IA drawer & Search |
 | **Hero** | `5.5s` autoplay without pause, 3D perspective grid & `.orbit` ellipses, zero CTAs | Static-by-default authentic branch photography, `#131157` + `#FFFFFF` split card, chevron CTAs, manual photo switcher, `36px` `45°` bottom-right chamfer |
 | **Editorial Grids** | Equal 3-col tinted update blocks + `12px`-gap text event cards with pinned bottom links | Equal 3-col `28px`-gap royal-blue overlay cards (`Happening`), `5fr:7fr` ARIA audience selector (`Find your path`), and `1.5fr:1fr:1fr` `#FEEECC` cream cards (`Innovations`) |
 | **Leadership & Footer** | Stock/watermarked robots; dark `#102b3f` 2-group footer (`© 2025`) | Verified portraits + neutral SVG silhouette placeholders; `#FFFFFF` 4-column institutional footer under full-width `#2AB5E8` cyan hairline |

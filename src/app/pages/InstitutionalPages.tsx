@@ -39,14 +39,14 @@ export function LeadershipPage() {
 
 export function CommunitiesPage() {
   return <div className="interior-page" data-page-group="a">
-    <EditorialSection title="Global IEEE technical communities" id="global-communities" intro="Explore global societies and programs. These listings do not imply a chartered UR-CST chapter or affinity group.">
+    <EditorialSection title="Global IEEE technical communities" id="global-communities" intro="Explore global societies and programs. These listings do not imply a chartered Univ-Rwanda chapter or affinity group.">
       <div className="ds-grid-2">{communitiesSection.globalSocieties.map(society => <InfoPanel key={society.id} kicker={society.tierLabel} title={society.name}><p>{society.summary}</p><TextLink href={society.href} external>{society.ctaLabel}</TextLink></InfoPanel>)}</div>
     </EditorialSection>
     <EditorialSection title="Regional Ecosystem Collaborations" id="regional-communities" intro="Documented sessions and inter-university activities in the branch photo archive.">
       <ContentPanel variant="muted"><ul className="interior-list">{communitiesSection.regionalCollaborations.map(entry => <li key={entry}>{entry}</li>)}</ul><TextLink href="/gallery">View documented photography</TextLink></ContentPanel>
     </EditorialSection>
     <EditorialSection title="Local chapter and affinity group status" id="local-status">
-      <div className="ds-grid-2"><InfoPanel kicker="Local chapters" title="No confirmed local chapters listed"><p>A global society listing is not confirmation of a Student Branch Chapter. Local chapter listings require formal IEEE charter documentation.</p></InfoPanel><InfoPanel kicker="Local affinity groups" title="No confirmed local affinity groups listed"><p>Global affinity networks and humanitarian programs are distinct from a chartered UR-CST Student Branch group. Confirmed local status will be listed separately.</p></InfoPanel></div>
+      <div className="ds-grid-2"><InfoPanel kicker="Local chapters" title="No confirmed local chapters listed"><p>A global society listing is not confirmation of a Student Branch Chapter. Local chapter listings require formal IEEE charter documentation.</p></InfoPanel><InfoPanel kicker="Local affinity groups" title="No confirmed local affinity groups listed"><p>Global affinity networks and humanitarian programs are distinct from a chartered Univ-Rwanda Student Branch group. Confirmed local status will be listed separately.</p></InfoPanel></div>
     </EditorialSection>
     <InstitutionalCta title="Find your place in the IEEE community" />
   </div>
