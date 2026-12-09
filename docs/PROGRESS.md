@@ -1,7 +1,7 @@
 # IEEE Univ-Rwanda Student Branch — Engineering Progress Tracker
 
-**Current Gate Disposition:** **Phases 0–4 CLOSED FOR DEVELOPMENT PROGRESSION.** Phase 4 closure is Gilbert-authorized at published revision `c7a60eb`; the additional comprehensive Carbon review was deliberately waived. No Phase 4 visual acceptance poll is claimed, and visual, content, portrait-consent, accessibility and production-release conditions remain open. Phase 5.1 is approved/closed; Phase 5.2A is owner-accepted for local development; Phase 5.2B is owner-accepted with nonblocking conditions; Phase 5.2C is owner-accepted and closed for local development with recorded conditions; Phase 5.2D operational integrity is authorized and in progress. Dashboard redesign is paused. Hosted/live operations remain unauthorized.
-**Last Updated:** 2026-12-08
+**Current Gate Disposition:** **Phases 0–4 CLOSED FOR DEVELOPMENT PROGRESSION.** Phase 4 closure is Gilbert-authorized at published revision `c7a60eb`; the additional comprehensive Carbon review was deliberately waived. No Phase 4 visual acceptance poll is claimed, and visual, content, portrait-consent, accessibility and production-release conditions remain open. Phase 5.1 and all Phase 5.2A–F database engineering are owner-accepted and CLOSED FOR LOCAL DEVELOPMENT with all recorded conditions preserved. Accepted baseline: 45/45 active tables, 15 migrations, six manifests, 110/92/11 independently passing groups. Phase 5.3B checkpoint/component-plan preparation only is authorized; production component implementation awaits Gilbert's approval. Approved Concept B and motion system remain binding; no redesign is authorized. Hosted/live operations remain unauthorized.
+**Last Updated:** 2026-12-09
 
 ---
 
@@ -24,7 +24,7 @@
 | **Phase 2** | Shared Institutional Shell, Semantic Routing & Host Rewrites | **APPROVED** | Independent final Chromium recheck passed dialog, focus, CTA and responsive-width gates at correction commit `832a501`. |
 | **Phase 3** | Master Homepage Redesign (`/`) | **CLOSED — DEVELOPMENT GATE PASSED** | Accepted revision dafd17f; GPT approved; Copilot approved with release conditions; Gilbert 100% visual acceptance without conditions. |
 | **Phase 4** | Core Launch 4-Category Interior Pages | **CLOSED — DEVELOPMENT PROGRESSION AUTHORIZED** | Owner closure at `c7a60eb`; additional comprehensive Carbon review waived. This is not visual acceptance or production approval. |
-| **Phase 5** | Staging Backend, Publication Lifecycle & Contact Hardening | **5.2D LOCAL OPERATIONAL INTEGRITY — IMPLEMENTATION IN PROGRESS** | Phase 5.1 closed; 5.2A accepted with conditions. Institutional SQL/tests are local and disposable; scoped authorization, public-data activation, later features and production release remain gated. |
+| **Phase 5** | Staging Backend, Publication Lifecycle & Contact Hardening | **5.2E LOCAL MIGRATION / RECOVERY — IMPLEMENTATION IN PROGRESS** | Phase 5.1 closed; 5.2A accepted with conditions. Institutional SQL/tests are local and disposable; scoped authorization, public-data activation, later features and production release remain gated. |
 | **Phase 6** | Technical SEO, Metadata & Asset Delivery Polish | **PENDING** | Canonical metadata, responsive images, external link checks (`IR-11`, `IR-12`). |
 | **Phase 7** | Interactive Browser QA, Reflow/Zoom & Performance Sign-Off | **PENDING** | Requires interactive host browser execution (`README.md` §5). |
 
@@ -139,3 +139,71 @@ Stop at **independent Phase 5.2C security verification**; this implementation re
 Gilbert accepts and closes **Phase 5.2C for local development**, preserving Copilot’s independently recorded nonblocking hosted compatibility/JWT and authentication-email delivery conditions. After completing [Phase 5.3A technical review](PHASE_5_3A_TECHNICAL_REVIEW.md), both SHA-256 manifests were executed successfully: `migrations.sha256` covers 0001–0006; `security-migrations.sha256` covers 0007–0008. Copilot’s statement that the baseline manifest covered all eight was a reporting discrepancy only. No manifest or historical migration was changed to reconcile it.
 
 Gilbert authorizes **Phase 5.2D — Operational Integrity**, strictly local/disposable, under the approved architecture and Q1–Q9. Preserve 51 native/33 Supabase SQL/9 genuine Auth groups. Stop at independent 5.2D verification; no hosted/live provider operations, commits, pushes or deployments. Copilot remains an independent reviewer without implementation/design authority. Concept B and its motion system are owner visually approved following the focused technical review; remaining administration screens are not authorized.
+
+## Phase 5.2D local implementation — December 8, 2026
+
+[SOURCE-OBSERVED] Completed operational migrations 0009–0012 and synthetic verification contracts; 13 approved operational/FK-prerequisite tables bring the public inventory to 40/45. Existing 0001–0008 migrations and their two frozen manifests remain unchanged. The separate new `supabase/operational-migrations.sha256` records this milestone. Phase 5.2C closure and the original owner authority remain recorded; the Phase 5.3A review was not repeated during resumption.
+
+[EXECUTED-CHECK] Final native PostgreSQL 16.15 suite: **69 groups passed**, preserving all 51. Database-only Supabase PostgreSQL 17.12/exact CLI 3.5.0: **51 groups passed**, preserving all 33. Both include operational rollback/retry, form/attendance/media/delivery constraints, idempotency and two-connection races. Genuine local Auth/API/TOTP: **10 groups passed, exit 0**, preserving all prior nine and verifying the full twelve-migration CLI replay plus real operational RPC authorization. Both original checksum manifests and the separate operational manifest pass.
+
+Remain at the **Phase 5.2D independent verification gate**; implementation evidence is not independent approval. Hosted compatibility, live Auth-email Hook/template/Brevo verification, trusted Edge integration, provider execution and all earlier nonblocking/release conditions remain gated. Copilot remains an independent reviewer only. No hosted operation, live provider operation, dashboard/frontend change, commit, push or deployment. See [database implementation record](PHASE_5_DATABASE_IMPLEMENTATION.md).
+
+## Phase 5.2D D1/D2 corrective implementation — December 8, 2026
+
+Copilot's independent rejection is preserved. Owner-authorized remediation adds migration **0013 only**, without rewriting migrations 0001–0012 or their three manifests. Corrections now enforce authoritative session/event scope as well as permission/MFA; Admin retains branch-wide privileges. Registration-pass replay binds ciphertext and encryption-key version through an immutable protected digest, including after normal ciphertext removal. Separate generations require new delivery identities.
+
+[EXECUTED-CHECK] Both defects reproduced before local application of 0013. Native PostgreSQL 16: **77 groups pass**, retaining all 69. Targeted rollback/retry, scoped positive/negative audit checks and concurrent ciphertext/key-version conflicts are automated. Final PostgreSQL 17.12/exact CLI 3.5.0: **59 groups passed**, preserving all 51; genuine local Auth/API/TOTP: **10 groups passed**, preserving all ten and verifying all thirteen migrations. Both exited 0. All four checksum checks pass; owned disposable services cleaned up. Migration 0013 has its own checksum manifest; earlier manifests remain unchanged.
+
+Await **targeted independent Phase 5.2D re-verification**, not implementer self-approval. No Phase 5.2E, hosted/live provider operations, commits, pushes or deployments. All owner decisions and recorded nonblocking release conditions remain binding. See [implementation evidence](PHASE_5_DATABASE_IMPLEMENTATION.md).
+
+## Official owner acceptance — Phase 5.2D / Phase 5.2E authorization, December 8, 2026
+
+Gilbert Tuyambaze, Lead Developer & Web Architect, accepts and closes Phase 5.2D for local development following Copilot's [targeted independent approval](PHASE_5_2D_INDEPENDENT_REVERIFICATION.md), preserving all nonblocking conditions. All four existing checksum manifests passed before work; migrations 0001–0013 remain immutable.
+
+Gilbert authorizes Phase 5.2E — Migration, Backup and Recovery under approved R5, strictly local/disposable with synthetic data. Preserve 77 native / 59 PG17 / 10 genuine Auth groups. Local journal/monitor transports are simulations, not provisioned offsite custody or hosted capability. Stop at independent Phase 5.2E verification. Copilot remains independent QA without implementation/design authority. No hosted/live provider operations, production data, commits, pushes, deployments, unrelated frontend or Phase 5.2F work.
+
+## Phase 5.2E local implementation delivery — December 9, 2026
+
+[SOURCE-OBSERVED] Migration 0014 adds the approved recovery ledger, communication contacts and internal notifications, isolated recovery capabilities, controlled legacy reconciliation and journal-bound erasure. Local tooling implements encrypted backups, signed append-only journal/CAS, current-journal restore replay, retention, proof invalidation and independent non-email monitoring contracts. Migrations 0001–0013 and their four manifests are preserved; 0014 has a separate manifest.
+
+[EXECUTED-CHECK] Final native PostgreSQL 16: **99 groups passed**; database-only Supabase PostgreSQL 17 / CLI 3.5.0: **81 groups passed**; genuine local Auth/API/TOTP: **10 groups passed**, all exit 0. Earlier 77/59/10 groups remain passing. Local-only restore platform differences were corrected and full SQL suites rerun. See [implementation evidence and limitations](PHASE_5_DATABASE_IMPLEMENTATION.md#phase-52e--local-migration-backup-and-recovery-implementation-record-december-9-2026) and [reproduction runbook](../ops/recovery/RUNBOOK.md).
+
+Disposition: **await independent Phase 5.2E verification**, not implementer approval. Offsite custody, actual journal provider/CAS, independent monitor host/alarm, hosted/Auth restoration, provider quotas and live erasure linkage verification remain activation gates. No hosted/live operations, production data, commits, pushes, deployments, unrelated frontend or Phase 5.2F work.
+
+[EXECUTED-CHECK] Final five checksum manifests, syntax checks for eleven recovery/runner modules, affected new-file whitespace and `git diff --check` passed. Read-only Docker listing confirmed no running containers after cleanup. Temporary fixed-path pg_restore diagnostic logging was removed after diagnosis; this logging-only cleanup passed syntax/whitespace checks. No test process remains running.
+
+## Official owner acceptance — Phase 5.2E / Phase 5.2F authorization, December 9, 2026
+
+Gilbert Tuyambaze, Lead Developer & Web Architect, formally accepts Phase 5.2E and authorizes Phase 5.2F final local database acceptance and engineering handover. [Copilot's independent recovery review](PHASE_5_2E_INDEPENDENT_VERIFICATION.md) is preserved, including all offsite, hosted, provider, custody and monitoring conditions. Acceptance closes Phase 5.2E for local development only; it does not authorize live recovery, erasure, email delivery or deployment.
+
+Phase 5.2F preserves migrations 0001–0014 and five manifests, reruns the 99/81/10 baseline, reconciles the approved 45-table inventory and consolidates R1–R5/Q1–Q9 traceability. Stop at the independent database acceptance gate. No scope expansion, frontend work, hosted/live operations, commits, pushes or deployments.
+
+## Phase 5.2F acceptance evidence delivered — December 9, 2026
+
+[EXECUTED-CHECK] Complete rerun passed **99 native PostgreSQL 16.16 / 81 Supabase PostgreSQL 17.12 / 10 genuine Auth/API/TOTP groups**, all exit 0. All 14 migrations and five manifests remain byte-for-byte unchanged. Fresh Auth catalog confirms 43 active public tables with forced RLS, four canonical archive tables and private recovery-control metadata.
+
+**F1 completeness blocker:** approved `provider_quota_snapshots` and `external_api_cache` are absent. No waiver or implementation was made. The [final acceptance/handover](PHASE_5_2F_DATABASE_ACCEPTANCE_AND_HANDOVER.md) consolidates R1–R5/Q1–Q9 traceability, trusted integration contracts and remaining release gates. Stop at independent final acceptance; unconditional 45-table completion is not claimed. No production source, migrations, tests or provider configuration changed in this milestone.
+
+## Phase 5.2F targeted completeness remediation authorization — December 9, 2026
+
+Gilbert authorizes migration 0015 to implement approved `provider_quota_snapshots` and `external_api_cache`, closing F1 without scope expansion or waiver. Preserve migrations 0001–0014 and five existing manifests; record 0015 separately. Trusted-server writes, Admin aal2 quota reads, safe public metadata caching, expiration, restored-state invalidation and executable regression verification are in progress. No hosted/provider operations or frontend work; stop at independent final acceptance. Copilot remains an independent reviewer only. No commits, pushes or deployments.
+
+## Phase 5.2F targeted remediation delivered — December 9, 2026
+
+[EXECUTED-CHECK] Migration 0015 closes the local F1 inventory gap: **45/45** approved public tables, four canonical archives (plus preserved originals where present), and private recovery-control metadata. Native PostgreSQL 16.16: **110 groups passed**; Supabase PostgreSQL 17.12 / CLI 3.5.0: **92 groups passed**; genuine local Auth/API/TOTP: **11 groups passed**, all exit 0. Original 99/81/10 coverage remains. All 14 earlier migrations and five manifests are byte-preserved; 0015 has its own sixth manifest.
+
+Trusted-server-only writes/cache RPCs, Admin aal2 quota reads, no secret/participant payload caching, explicit expiration/pruning, ledger independence, migration rollback/retry and concurrent provider/recovery fencing are tested. No provider figures are seeded. [Acceptance/handover evidence](PHASE_5_2F_DATABASE_ACCEPTANCE_AND_HANDOVER.md#targeted-f1-remediation--migration-0015-december-9-2026) records exact contracts and limitations.
+
+F1 is locally remediated; **await final independent database acceptance**, not self-approval. All previously recorded hosted/provider/custody/monitor/release conditions remain. No scope expansion, frontend work, external provider operation, commit, push or deployment.
+
+## Official owner closure — Phase 5.2 / Phase 5.3B preparation, December 9, 2026
+
+Gilbert Tuyambaze, Lead Developer & Web Architect, officially accepts Phase 5.2F and closes **the entire Phase 5.2 database engineering milestone for local development**. [Copilot's final independent acceptance](PHASE_5_2F_FINAL_INDEPENDENT_ACCEPTANCE.md) is APPROVED WITH NONBLOCKING CONDITIONS. F1 is resolved and accepted; historical pending-gate statements above are superseded by this owner closure.
+
+The independently verified accepted baseline is **45/45 active public tables; 15 migrations; six checksum manifests; PostgreSQL 16: 110 groups; Supabase PostgreSQL 17: 92 groups; genuine Auth/API/TOTP: 11 groups — all passed**. Four canonical legacy archives and retained originals where present remain separate. Preserve accepted migration bytes, RBAC/RLS/MFA, scoped RPCs, publication timestamps, media fences, quota/idempotency and erasure-safe recovery guarantees.
+
+All nonblocking hosted/production conditions remain binding: hosted role/ownership/Auth compatibility; institution-owned Brevo templates, sender/DNS/Reply-To and all-channel accounting; ImageKit/Flickr validation/lifecycle; HMAC/proxy custody; private journal/CAS/offsite artifacts; independent monitor and custodian release; privacy/linkage/consent, branding, native zoom/screen-reader/accessibility, external destinations and hosting. Local acceptance does not enable traffic, provider workers, live erasure or migrations.
+
+Gilbert authorizes **preparation only** of the [GitHub checkpoint](PHASE_5_2_GITHUB_CHECKPOINT_PREPARATION.md) and [Phase 5.3B reusable component plan](PHASE_5_3B_ADMIN_COMPONENT_IMPLEMENTATION_PLAN.md), using approved Concept B and its GSAP motion system. No code, dependency, accepted migration, staging, commit, push, hosted/live provider operation or deployment is authorized. Copilot remains independent QA only. Stop at **Gilbert's checkpoint and implementation-plan approval gate**.
+
+[EXECUTED-CHECK] Closure preparation delivered: [54-path checkpoint proposal](PHASE_5_2_GITHUB_CHECKPOINT_PREPARATION.md) with two groups and exact unexecuted staging commands; [Phase 5.3B component plan](PHASE_5_3B_ADMIN_COMPONENT_IMPLEMENTATION_PLAN.md) grounded in approved Concept B. Six manifests pass, source/review bytes remain unchanged, index empty and HEAD unchanged. Await Gilbert's checkpoint and plan approval; no implementation or Git write action was taken.

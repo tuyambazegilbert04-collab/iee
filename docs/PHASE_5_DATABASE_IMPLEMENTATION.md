@@ -294,3 +294,175 @@ New migrations 0007/0008; `supabase/tests/{native-auth-shim,security-fixture,ass
 Gilbert accepts and closes **Phase 5.2C for local development**, preserving Copilot’s independently recorded nonblocking hosted compatibility/JWT and authentication-email delivery conditions. After completing [Phase 5.3A technical review](PHASE_5_3A_TECHNICAL_REVIEW.md), both SHA-256 manifests were executed successfully: `migrations.sha256` covers 0001–0006; `security-migrations.sha256` covers 0007–0008. Copilot’s statement that the baseline manifest covered all eight was a reporting discrepancy only. No manifest or historical migration was changed to reconcile it.
 
 Gilbert authorizes **Phase 5.2D — Operational Integrity**, strictly local/disposable, under the approved architecture and Q1–Q9. Preserve 51 native/33 Supabase SQL/9 genuine Auth groups. Stop at independent 5.2D verification; no hosted/live provider operations, commits, pushes or deployments. Copilot remains an independent reviewer without implementation/design authority. Concept B and its motion system are owner visually approved following the focused technical review; remaining administration screens are not authorized.
+
+## Phase 5.2D — Operational integrity implementation (December 8, 2026)
+
+[SOURCE-OBSERVED] Resumed the interrupted working tree without restarting completed work. Migration 0012 ended after the phone-policy trigger and lacked remaining operational contracts, grants and its final COMMIT. Completed it; migrations 0001–0008 and both earlier manifests are unchanged. Phase 5.2C owner acceptance/closure is recorded above and in the decision/progress logs. The independently approved nonblocking hosted/Auth-email conditions remain open. Phase 5.3A was not repeated during this resumption.
+
+### Implemented database scope
+
+- `20261208000900_operational_tables.sql`: 13 approved tables, bringing the public inventory to **40/45**. Attendance: session_qr_tokens, event_registrations, attendance_email_challenges, attendance_records, attendance_corrections. Delivery/operations: email_suppressions, email_daily_quota_ledger, email_outbox_queue, media_deletion_queue, api_rate_limits. Real FK prerequisites: communication_campaigns, automation_workflows, automation_executions. These prerequisite tables retain their approved columns/relationships but do not activate campaign/automation execution. The remaining five tables (communication_contacts, internal_notifications, provider_quota_snapshots, external_api_cache, pii_erasure_ledger) remain outside this milestone.
+- `20261208001000_operational_media.sql`: exact additional owner branches; immutable version activation; configured retention (current plus one previous by default), protected/current/pinned version preservation; manual-only trash purge; eligible orphan/expired-upload preparation; durable whole-asset/version fences; leased deletion completion with mocked 204/404 idempotency. Flickr/static/brand assets are excluded from remote deletion. No provider request occurs in SQL.
+- `20261208001100_delivery_integrity.sql`: one serialized account-wide recipient-unit ledger for Auth, OTP, transactions, campaigns and tests; atomic whole-envelope reservation; P0/P1 reserves and P2/P3 limits; idempotency payload matching; conservative unknown outcomes and UTC carry; inline-only Auth/OTP dispatch; lease/result contracts and idempotent delivery events. Auth/OTP database rows forbid recipient addresses, rendered bodies and credential ciphertext. Only fixed allowlisted provider metadata is retained. No raw error/provider payload is stored.
+- `20261208001200_form_attendance_integrity.sql`: shared schema/answer validation, bounded identity-bearing form submission with capacity/duplicate/idempotency locks, session/QR window checks, registration ownership/capacity/pass bounds, mandatory proof before linking a registered email, durable OTP attempts and cumulative issue/verify rate scopes, challenge generations/expiry/consumption, conditional phone uniqueness, history preservation, scoped officer entry and MFA correction contracts. Attendance, immutable-version answers, OTP consumption and confirmation enqueue commit together. P1 quota exhaustion delays confirmation dispatch; it does not reject a valid attendance admission.
+
+All new tables force RLS and deny raw reads/writes to API roles, including service_role; bounded RPCs grant only required server/staff execution. Internal helpers have no PUBLIC/browser grants. Existing protected actor/RBAC/MFA/public projection/archive behavior is preserved. No real institutional/participant records are seeded.
+
+### Verification design and reproduction
+
+```sh
+export PATH=/home/gilbert/.nvm/versions/node/v22.23.2/bin:$PATH
+sha256sum --check supabase/migrations.sha256
+sha256sum --check supabase/security-migrations.sha256
+npm run db:verify:local
+npm run db:verify:supabase
+npm run db:verify:auth
+git diff --check
+```
+
+`operational-checks.mjs` extends both existing SQL runners, preserving their original groups. Each new explicitly transactional migration receives a before-COMMIT injected exception followed by rollback/retry. Synthetic media/delivery/attendance/access assertions run in rolled-back transactions. Two real connections exercise quota/form serialization, competing duplicate admission and media attachment after a deletion fence commits. `attendance-proof.mjs` is a pure trusted-runtime primitive module: unbiased CSPRNG six-digit OTP, 256-bit capabilities, context/purpose/generation-bound HMAC and constant-time verification. Test peppers stay in process memory; they are never database fixtures. SQL claim tests remain synthetic; genuine JWT/Auth/TOTP tests remain separately reported.
+
+Intermediate native execution reached **69 passing groups**, retaining all previous 51. Subsequent checks add abuse/expiry/pass-rotation/capacity cases and deferred confirmation behavior; final executed results are recorded below after completion. No intermediate passing count is substituted for an unexecuted final run.
+
+Confirmed issues corrected during execution: invalid underscore slugs in synthetic fixtures; PostgreSQL's bounded-regex repetition limit in provider metadata validation (replaced with separate length validation); ambiguous fixture variable names; challenge expiry using statement time against transaction-time creation (creation/expiry now use the same statement timestamp). These failures were local and disposable, not hosted observations.
+
+### Implementation boundary and remaining acceptance gates
+
+This is a **local operational database foundation**, not production workflow/provider activation or independent approval. A future trusted Edge adapter must validate request signatures, derive identity/IP HMAC scopes, perform actual constant-time OTP verification with versioned external peppers, normalize phone input, map generic public 202/denial responses, enforce unlisted-form capability access and execute bounded serialization/deadlock retries with the same idempotency key. Direct browser calls to server proof RPCs remain denied. Rotating-projector rendering/encrypted rotation-secret custody, live ImageKit private URLs/uploads/quota reconciliation, actual Brevo Hook/template coverage and provider outcome reconciliation remain separately gated. No SMTP, hosted Auth or provider fallback is enabled. Later automation/UI/privacy-recovery modules remain unimplemented here.
+
+Stop at **Phase 5.2D independent verification**. Preserve Q1–Q9, university-wide scope and all nonblocking 5.2B/5.2C conditions. No hosted operations, live provider operations, dashboard/frontend changes, commits, pushes or deployments are authorized or performed by this implementation.
+
+### Final executed results — December 8, 2026
+
+[EXECUTED-CHECK] Node **22.23.2**, native PostgreSQL **16.15**: `npm run db:verify:local` **exit 0, 69 aggregate groups passed** (all original 51 preserved). Final log `/tmp/ieee-52d-native.log`.
+
+[EXECUTED-CHECK] Database-only Supabase PostgreSQL **17.12**, exact CLI **3.5.0**: `npm run db:verify:supabase` **exit 0, 51 aggregate groups passed** (all original 33 preserved). Final log `/tmp/ieee-52d-pg17.log`. Owned disposable database project stopped with no backup. Security/operational SQL claims use the isolated synthetic clone, not genuine JWT issuance.
+
+[EXECUTED-CHECK] Genuine local GoTrue/PostgREST/Auth/TOTP: `npm run db:verify:auth` **exit 0, 10 groups passed** (all original nine preserved). Added real browser-JWT denial of server admission RPCs, positive bounded service invocation, and exact full **twelve-migration CLI history** verification. Only DB/Auth/gateway/REST services ran; no mail service or email delivery. Owned project `ieee-auth-906e91bf` stopped and temporary directory removed. Final log `/tmp/ieee-52d-auth.log`.
+
+[EXECUTED-CHECK] Both earlier checksum manifests passed; their files and migrations 0001–0008 are unchanged. Added `supabase/operational-migrations.sha256` for 0009–0012. All twelve hashes, JavaScript syntax checks, direct affected-file whitespace scan and `git diff --check` passed. No verification process remains active. No unrelated frontend suites were repeated.
+
+The final assertion fix separated a mutating dispatch RPC from its subsequent SQL check: evaluating both in one boolean expression could observe a pre-mutation snapshot. The final native and PG17 runs execute the corrected assertion. Added positive own-session officer QR tests and a Viewer denial; scoped access derives actual session/event ownership. Both public and officer attendance use the same private confirmation enqueue contract.
+
+Changed files: migrations 0009–0012; the operational checksum manifest; `attendance-proof.mjs`/`operational-checks.mjs`; existing three verification runners and the two-manifest checksum helper; synthetic operational fixture plus four assertion files; this implementation record and progress/decision logs. Earlier migrations, manifests, independent reviews, approved public visuals and Phase 5.3A review are preserved.
+
+Recommended next action: independent Phase 5.2D verification using the three commands above, review of transaction/locking/assurance contracts, followed by Gilbert's explicit acceptance. Do not progress to later implementation or provider activation on this implementer's evidence alone.
+
+## Phase 5.2D targeted D1/D2 remediation — December 8, 2026
+
+Copilot's [independent verification](PHASE_5_2D_INDEPENDENT_VERIFICATION.md) rejected Phase 5.2D despite passing 69/51/10 suites. This section is an implementer's remediation record, not independent approval. Only D1/D2 and directly related regression tests are changed. Phase 5.2E is not started.
+
+### Reproduction and correction
+
+[EXECUTED-CHECK] `reproduce-52d-defects.sql` executes after the original 69 native / 51 PG17 groups, **before migration 0013**. Its rolled-back transactions prove that an unassigned AAL2 Approver could correct the stored attendance record and that a registration-pass envelope with changed ciphertext/key version returned the original reservation IDs. Both reproductions passed on native PostgreSQL before the corrective migration was applied locally.
+
+[SOURCE-OBSERVED] New `20261208001300_correction_scope_and_pass_replay.sql` preserves migrations 0001–0012. D1 resolves the authoritative record and session under the existing attendance gate; privileged identity changes serialize through the existing identity gate. The approved `attendance.override` permission and AAL2 remain mandatory. Admin retains branch-wide correction authority. Approver corrections require actual session/event ownership or an explicit matching session/event assignment; matching assignment rows are locked FOR SHARE so deletion cannot invalidate authorization before commit. The broad existing `op_can_access_session` helper alone cannot close D1 because it grants Approvers broad access. Its unrelated read/QR semantics and the general RBAC map remain unchanged. Out-of-scope, missing/revoked assignment, forged IDs/claims, Editor/Coordinator/Viewer and AAL1 paths reject without attendance, correction-history or audit mutation. Successful corrections derive actor/audit identity from trusted database identity.
+
+[SOURCE-OBSERVED] D2 checks the registration-pass ciphertext/key-version tuple on each replay. A new private queue column, `credential_payload_fingerprint`, stores SHA-256 of its canonical JSON representation; an immutable-identity trigger derives it and rejects in-place credential replacement. This is necessary because the approved delivery lifecycle removes ciphertext on acceptance. The digest permits identical replay after scrubbing without retaining ciphertext or storing decryption keys. Errors are fixed codes and never include credential material. A separately authorized new delivery generation uses a new envelope/recipient key and its own quota reservation; it cannot overwrite the previous delivery identity.
+
+Migration backfills fingerprints only where reviewed rows still contain ciphertext. **Already-scrubbed pre-0013 rows cannot be fingerprinted retrospectively**: their ordinary accepted-delivery lookup remains valid, but encrypted-payload replay fails closed until reconciled or a separately authorized new generation is issued. The migration never invents an original payload digest. Existing rows, identifiers and lifecycle state are preserved. No hosted dataset is inspected or modified.
+
+### Executable evidence
+
+`remediation-52d-checks.mjs` extends the two existing SQL runners after their unchanged groups. It reproduces both defects on the old schema, injects failure before 0013 COMMIT, verifies both function definitions and queue schema roll back, retries the migration, then runs the new assertions. Two live connections exercise concurrent ciphertext and key-version conflicts: the second transaction first blocks on the reservation gate, then rejects after the winner commits; exactly one row/unit and the original encrypted identity remain. No provider is called.
+
+`assert-52d-correction-scope.sql` covers assigned session/event scope, outside/missing/revoked scope, forged scope claims/resource identifiers, all relevant roles, MFA, preserved Admin authority and audit/attendance snapshots on rejection. `assert-52d-pass-replay.sql` covers identical/conflicting ciphertext and key-version replay, replay after successful ciphertext scrubbing, and separate-envelope generation. Synthetic fixture failures (a missing JSON-to-text cast, mandatory assigned_by and mutation/assertion evaluation ordering) were corrected without relaxing assertions or changing reviewed migrations.
+
+[EXECUTED-CHECK] Final native PostgreSQL 16.15 run: **77 groups passed, exit 0**, preserving all 69 original groups. Log: `/tmp/ieee-52d-remediation-native.log`. PostgreSQL 17 and genuine Auth final results follow below after collection.
+
+Reproduce with Node 22.23.2 from repository root:
+
+```sh
+npm run db:verify:local
+npm run db:verify:supabase
+npm run db:verify:auth
+sha256sum --check supabase/migrations.sha256
+sha256sum --check supabase/security-migrations.sha256
+sha256sum --check supabase/operational-migrations.sha256
+sha256sum --check supabase/remediation-0013.sha256
+git diff --check
+```
+
+The original three manifests remain unmodified (baseline 0001–0006, security 0007–0008, operational 0009–0012). The new checksum is recorded separately in `remediation-0013.sha256`. New files: migration 0013, that manifest, targeted verification module and three SQL reproduction/assertion files; the two SQL runners and implementation/progress/decision records are updated. The independent review is preserved unchanged. No frontend, unrelated module, provider or production functionality is added.
+
+Stop at **targeted independent Phase 5.2D re-verification**. All earlier nonblocking hosted/Auth/email/HMAC/Edge/provider conditions remain. No hosted operations, live provider operations, commits, pushes or deployments were performed. Copilot remains an independent reviewer only.
+
+[EXECUTED-CHECK] Genuine local Auth/API/TOTP: **10 groups passed, exit 0**, preserving all ten pre-remediation groups and verifying exact CLI history for all **thirteen** migrations. No SMTP/Brevo delivery occurred; owned Auth/API project cleanup completed. Log `/tmp/ieee-52d-remediation-auth.log`. This is genuine Auth boundary/regression evidence; the new D1/D2 claim-based SQL cases remain separately labeled synthetic.
+
+[EXECUTED-CHECK] Final database-only Supabase PostgreSQL **17.12**, exact CLI **3.5.0**: **59 groups passed, exit 0**, preserving all 51 original groups. The old-schema counterexamples, 0013 rollback/retry, all D1/D2 assertions and both concurrent conflicts passed. Log `/tmp/ieee-52d-remediation-pg17.log`. The owned disposable project stopped cleanly.
+
+Final disposition: **77 native / 59 Supabase SQL / 10 genuine Auth groups passed**. All four checksum checks (three preserved manifests plus 0013), syntax/targeted whitespace and `git diff --check` passed. No verification process remains running. This is targeted remediation evidence awaiting independent re-verification, not approval or Phase 5.2E authorization. Already-scrubbed historical registration-pass rows retain the explicit fail-closed limitation above.
+
+## Official owner acceptance — Phase 5.2D / Phase 5.2E authorization, December 8, 2026
+
+Gilbert Tuyambaze, Lead Developer & Web Architect, accepts and closes Phase 5.2D for local development following Copilot's [targeted independent approval](PHASE_5_2D_INDEPENDENT_REVERIFICATION.md), preserving all nonblocking conditions. All four existing checksum manifests passed before work; migrations 0001–0013 remain immutable.
+
+Gilbert authorizes Phase 5.2E — Migration, Backup and Recovery under approved R5, strictly local/disposable with synthetic data. Preserve 77 native / 59 PG17 / 10 genuine Auth groups. Local journal/monitor transports are simulations, not provisioned offsite custody or hosted capability. Stop at independent Phase 5.2E verification. Copilot remains independent QA without implementation/design authority. No hosted/live provider operations, production data, commits, pushes, deployments, unrelated frontend or Phase 5.2F work.
+
+## Phase 5.2E — Local migration, backup and recovery (implementation record, December 9, 2026)
+
+Gilbert's December 8 acceptance closes Phase 5.2D with its nonblocking conditions and authorizes Phase 5.2E only. Copilot's independent re-verification is preserved. No Phase 5.2F work or hosted/provider activation is authorized.
+
+[SOURCE-OBSERVED] New migration `20261208001400_recovery_foundation.sql` adds the approved `communication_contacts`, `internal_notifications` and `pii_erasure_ledger` tables: **43/45 public tables** are now implemented. Provider snapshots/cache remain outside this milestone. Dedicated NOLOGIN migration/privacy/recovery capabilities are not granted to API roles. The ledger's auxiliary `scope_sha256` binds preparation retries after redaction. An internal `recovery_runtime.control` singleton is operational isolation metadata, not another public-domain table. It replaces a per-database custom-GUC design after executed PostgreSQL 17 evidence showed the managed postgres role cannot set that parameter; no superuser/parameter privilege was granted to work around it. API CONNECT is revoked before import, and the private isolation control is set before restored data can be released.
+
+Implemented controlled, idempotent contact backfill into a supplied verified contact-form version, explicit classification and validation of officer-normalized draft editorial targets, and reconciliation of legacy IDs/counts/raw digests/retained originals. Unknown/missing facts remain quarantined; no event venue, name, officer or achievement is fabricated. Initially preserved rows remain intact until a later explicit journaled erasure. Four canonical archive tables and additional retained originals are not silently dropped.
+
+R5 preparation expands bounded primary scopes into allowlisted row/mask targets, including linked submissions, registrations, attendance, corrections, proof challenges, contacts, declared notification links, mail and legacy copies. Pending targets block staff PII reads, relevant writes and dispatch. No deletion/anonymization may run without an applicable journaled context. Import/replay accepts verified current-journal intents even when absent from an older dump. Application is atomic, idempotent and auditable. Automatic retention uses the same write-ahead protocol; mail-body-only 30-day masks remain separate from 90-day address scrubbing. Unknown policies, scope kinds or unsupported legacy shapes fail closed.
+
+`LocalJournal` uses actual age X25519 ciphertext, Ed25519 signatures, a sequence/hash chain, immutable content-addressed objects and conditional head updates; file and parent-directory fsync precede acknowledgement. Two independent processes exercise CAS conflict/retry. A separately signed custody checkpoint rejects rollback. This is a **local transport simulation** of the approved separate private journal, not a GitHub repository implementation or offsite durability certification. No Git command/commit or journal provider request is executed. Keys stay outside DB dumps/artifacts. An interrupted append is reconciled by operation ID; authoritative intents are not canceled.
+
+The trusted driver verifies cryptographic signatures, full chain, current head/custody checkpoint and encrypted intent **outside SQL**, then passes a bounded verified receipt through restricted SQL capabilities. SQL validates manifest/digest/receipt binding and state, not Ed25519 cryptography. Private connector custody and a sole trusted receipt-verifying service are required infrastructure gates; no public/staff RPC can submit a receipt or arbitrary mask.
+
+Real custom-format pg_dump/pg_restore rehearsals encrypt and sign snapshots, including a snapshot completed **before 0014 DDL**. Restoration addresses only fresh owned random targets, revokes API CONNECT first, restores transactionally, sets private isolation, replays the current independent journal, re-evaluates retention, invalidates proofs/leases and prevents blind mail retries. Charged uncertain jobs remain charged. Schema/function/RLS/canonical effective ACL checks and legacy reconciliation precede a signed `ready_for_custodian` checkpoint. This is readiness evidence, **not traffic/worker activation or custodian release**. Targets remain isolated and are dropped after the synthetic run.
+
+Independent-monitor contracts verify signed upload receipts and journal heads, preserve signed checkpoint/pulse/incident/acknowledgement records, and invoke only a host/on-call non-email alarm. Simultaneous DB/backup/journal outages, rollback, restart, >36h backup age, overdue pending erasure and missing pulse are exercised with controlled probes/clocks. The hourly systemd timer/service are **uninstalled templates**; no independent always-on host or scheduled backup service is claimed.
+
+### Final executed evidence
+
+[EXECUTED-CHECK] Native PostgreSQL **16.15**, Node **22.23.2**: **99 groups passed, exit 0**, preserving all 77 earlier groups. Actual age encryption/decryption, SQL migration rollback/retry, encrypted pre-migration snapshot, journal CAS/tampering/stale-head checks, erasure interruption/rollback/retry, older-dump replay and erased-canary absence passed. A synthetically dated 40-day on-demand export still replays current tombstones beyond the ordinary 14-day artifact window. A truncated real pg_restore rolls back schema/data; an interrupted restore retains isolation with API reads denied. Final native log: `/tmp/ieee-52e-native.log`.
+
+[EXECUTED-CHECK] Genuine local Auth/API/TOTP: **10 groups passed, exit 0**, preserving all ten and verifying exact history for fourteen migrations. This verifies fresh local managed Auth/API integration, **not managed Auth backup/restoration**. No mail/provider delivery occurred. Log: `/tmp/ieee-52e-auth.log`.
+
+[EXECUTED-CHECK] Final database-only Supabase PostgreSQL **17.12**, exact CLI **3.5.0**: **81 aggregate groups passed, exit 0**, preserving all 59 earlier groups. All 22 recovery groups passed, including real encrypted dump/restore, concurrent journal updates, rollback/retry, tampering, stale-head rejection and erased-data resurrection prevention. The owned disposable project stopped cleanly. Log: `/tmp/ieee-52e-pg17.log`.
+
+Corrected local failures included a misplaced void-function return, JSON operator grouping, a fixture variable/column collision and missing synthetic archive fixtures. PostgreSQL 17 restore exposed three platform differences: unsupported database custom-GUC changes (replaced by private isolation control), fresh-target DROP POLICY failures with --clean (removed; standard transactional restore retains every policy/grant), and projection function ownership requiring temporary target-schema CREATE (granted only during restore, revoked in finally, with final ownership/privilege assertions). Canonical effective ACL comparison handles array ordering without weakening permission checks. These were failed checks followed by successful full reruns, not hidden passes.
+
+Native rehearsal encrypted 656,020 bytes and took 7,918 ms for combined restore/failure checks; PostgreSQL 17 encrypted 666,722 bytes and took 19,721 ms. These are synthetic aggregate measurements, not production RTO evidence. Existing **77/59/10** regression groups remain passing; final totals are **99/81/10**. No unrelated frontend suites were repeated because no frontend files changed.
+
+### Reproduction and infrastructure boundary
+
+See [the local runbook](../ops/recovery/RUNBOOK.md) and [pinned test-tool instructions](../ops/recovery/TOOLS.md). Use `node scripts/recovery/install-test-tools.mjs`, then the existing three `npm run db:verify:*` commands. No new application dependency or system package is installed. age v1.2.1 was downloaded from its official release into `/tmp`; archive/executable hashes are pinned, without claiming independent upstream-signature verification or production tool approval.
+
+G-R5-JOURNAL/G-R5-MONITOR, actual private artifact upload/access/retention, provider quotas, supported hosted/Auth export/restore privileges, institution key custody/rotation and a maintained independent host/alarm remain unverified activation gates. Media files/static assets and secrets are not recovered by pg_dump; the DB contains their metadata only. Supported subject scopes are explicit; unknown identity/consent/content surfaces require a reviewed policy and complete linkage inventory before live erasure. RPO 24h/RTO 2h remain targets, not guarantees or production measurements. Local printed timings cover combined synthetic restore/failure checks and are not single-restore RTO claims.
+
+Migrations 0001–0013 and all four existing manifests remain unchanged. Migration 0014 is recorded separately in `supabase/recovery-0014.sha256`. No frontend changes, real participant data, hosted operations, live provider operations, commits, pushes, deployments or Phase 5.2F implementation occurred. Stop at the independent Phase 5.2E verification gate; this record is not independent approval.
+
+[EXECUTED-CHECK] Final five checksum manifests, syntax checks for eleven recovery/runner modules, affected new-file whitespace and `git diff --check` passed. Read-only Docker listing confirmed no running containers after cleanup. Temporary fixed-path pg_restore diagnostic logging was removed after diagnosis; this logging-only cleanup passed syntax/whitespace checks. No test process remains running.
+
+## Phase 5.2F handover — December 9, 2026
+
+Gilbert accepted Phase 5.2E for local development and authorized final acceptance. See [final handover](PHASE_5_2F_DATABASE_ACCEPTANCE_AND_HANDOVER.md) for fresh 99/81/10 passing runs, preserved fourteen-migration/five-manifest evidence, R1–R5/Q1–Q9 traceability and F1: two approved public tables remain absent (43/45 implemented). No SQL changes or waiver were made; await independent final acceptance. All recorded hosted/provider/custody conditions remain.
+
+## Phase 5.2F targeted completeness remediation — December 9, 2026
+
+Gilbert authorizes additive `20261209001500_provider_observations_and_cache.sql` for the two approved missing tables. All columns/types/defaults in D §2.8 are implemented, with provider/status constraints, PK uniqueness, cache expiry index and forced RLS. No FK is specified for these provider-keyed records. Both tables deny raw API access. Trusted service RPCs validate bounded numeric observations/public Flickr metadata; quota reads require ADMIN `system.manage` + aal2. No row/provider figure is seeded. Snapshots do not change or replace the authoritative email reservation ledger.
+
+Cache entries require explicit finite future expiration, never serve after expiry and are eligible for idempotent pruning. No numerical TTL or snapshot history/retention period is invented. Unknown cache payloads/providers remain closed pending a reviewed allowlist. Recovery-control row locks serialize provider operations with isolation; restoration clears cache and invalidates observations before release. This is a database contract, not live Flickr ingestion, provider monitoring or production scheduling.
+
+New `completeness-checks.mjs` runs after all previous SQL groups and verifies byte-preserved five manifests/14 migrations, separate `completeness-0015.sha256`, injected migration rollback/retry, exact 45 active table names, archive inventory, columns/indexes/forced RLS, unauthorized role/MFA boundaries, safe payload/expiration behavior, ledger independence and four two-connection races. New synthetic assertion files are `assert-provider-security.sql` and `assert-provider-lifecycle.sql`. The genuine Auth runner adds real server/staff JWT verification without weakening its original ten groups.
+
+[EXECUTED-CHECK] Native PostgreSQL 16.16: **110 groups passed, exit 0**, preserving all 99. Final log `/tmp/ieee-52f15-native.log`. Earlier failed checks exposed a retained synthetic FK probe in public (moved intact to the private harness schema after original regressions) and an incorrectly ordered stale-date fixture (corrected without changing enforcement). Final PostgreSQL 17/Auth results follow after collection.
+
+All previous owner decisions and offsite/hosted/provider/security conditions remain. See the [updated acceptance and handover](PHASE_5_2F_DATABASE_ACCEPTANCE_AND_HANDOVER.md#targeted-f1-remediation--migration-0015-december-9-2026) for exact contracts, traceability and reproduction commands. No approved migrations/manifests were rewritten; no frontend changes, live operations, commits, pushes or deployments. Stop at final independent database acceptance.
+
+[EXECUTED-CHECK] Final PostgreSQL 17.12/exact CLI 3.5.0: **92 groups passed, exit 0**; genuine local Auth/API/TOTP: **11 groups passed, exit 0**. Logs `/tmp/ieee-52f15-pg17.log` and `/tmp/ieee-52f15-auth.log`. Combined with native **110**, all original **99/81/10** groups remain. Fresh Auth CLI applies all 15 migrations and confirms exact 45 active public tables plus four canonical archives; all public tables have forced RLS. All six manifests pass and original fourteen migrations/five manifests remain byte-preserved. F1 is locally resolved; await independent final acceptance. No live operations, commits, pushes or deployments.
+
+## Official owner closure — Phase 5.2 / Phase 5.3B preparation, December 9, 2026
+
+Gilbert Tuyambaze, Lead Developer & Web Architect, officially accepts Phase 5.2F and closes **the entire Phase 5.2 database engineering milestone for local development**. [Copilot's final independent acceptance](PHASE_5_2F_FINAL_INDEPENDENT_ACCEPTANCE.md) is APPROVED WITH NONBLOCKING CONDITIONS. F1 is resolved and accepted; historical pending-gate statements above are superseded by this owner closure.
+
+The independently verified accepted baseline is **45/45 active public tables; 15 migrations; six checksum manifests; PostgreSQL 16: 110 groups; Supabase PostgreSQL 17: 92 groups; genuine Auth/API/TOTP: 11 groups — all passed**. Four canonical legacy archives and retained originals where present remain separate. Preserve accepted migration bytes, RBAC/RLS/MFA, scoped RPCs, publication timestamps, media fences, quota/idempotency and erasure-safe recovery guarantees.
+
+All nonblocking hosted/production conditions remain binding: hosted role/ownership/Auth compatibility; institution-owned Brevo templates, sender/DNS/Reply-To and all-channel accounting; ImageKit/Flickr validation/lifecycle; HMAC/proxy custody; private journal/CAS/offsite artifacts; independent monitor and custodian release; privacy/linkage/consent, branding, native zoom/screen-reader/accessibility, external destinations and hosting. Local acceptance does not enable traffic, provider workers, live erasure or migrations.
+
+Gilbert authorizes **preparation only** of the [GitHub checkpoint](PHASE_5_2_GITHUB_CHECKPOINT_PREPARATION.md) and [Phase 5.3B reusable component plan](PHASE_5_3B_ADMIN_COMPONENT_IMPLEMENTATION_PLAN.md), using approved Concept B and its GSAP motion system. No code, dependency, accepted migration, staging, commit, push, hosted/live provider operation or deployment is authorized. Copilot remains independent QA only. Stop at **Gilbert's checkpoint and implementation-plan approval gate**.
