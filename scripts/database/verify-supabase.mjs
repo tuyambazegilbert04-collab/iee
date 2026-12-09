@@ -1,3 +1,8 @@
+import {verifyCompleteness} from './completeness-checks.mjs';
+import { disposableRecoveryDB } from '../recovery/disposable-db.mjs';
+import { verifyRecovery } from './recovery-checks.mjs';
+import { verify52dRemediation } from './remediation-52d-checks.mjs';
+import { verifyOperational } from './operational-checks.mjs';
 // Exact CLI 3.5.0, new unlinked temporary project, database-only local Docker.
 // No caller connection URL, .env, remote flag or shared-project reset/stop.
 import {spawnSync,spawn} from 'node:child_process';
@@ -105,6 +110,15 @@ try {
  };
  await verifySecurity({root,sql:unitSql,sqlAsAuthenticator,file:unitFile,spawnSQL:()=>spawn('/usr/bin/docker',['-H','unix:///var/run/docker.sock',...unitArgs],{env,stdio:['pipe','pipe','pipe']}),pass});
 
+ await verifyOperational({root,sql:unitSql,file:unitFile,spawnSQL:()=>spawn('/usr/bin/docker',['-H','unix:///var/run/docker.sock',...unitArgs],{env,stdio:['pipe','pipe','pipe']}),pass});
+ await verify52dRemediation({root,sql:unitSql,file:unitFile,spawnSQL:()=>spawn('/usr/bin/docker',['-H','unix:///var/run/docker.sock',...unitArgs],{env,stdio:['pipe','pipe','pipe']}),pass});
+ const rawDocker=(args,input)=>{const result=spawnSync('/usr/bin/docker',['-H','unix:///var/run/docker.sock',...args],{env,input,encoding:null,timeout:60000,maxBuffer:16*1024*1024});if(result.error||result.status!==0){throw new Error('LOCAL_RECOVERY_DB_TOOL_FAILED')}return result.stdout};
+ await verifyRecovery({root,sql:unitSql,file:unitFile,pass,transport:disposableRecoveryDB({sqlAdmin:sql,
+  sqlTarget:(db,q)=>exec('/usr/bin/docker',['-H','unix:///var/run/docker.sock','exec','-i',container,'psql','-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-U','postgres','-d',db],`SET timezone='UTC'; ${q}`),
+  dump:()=>rawDocker(['exec',container,'pg_dump','-U','postgres','-Fc','-d',unitDb]),
+  restore:(db,bytes)=>{const target=q=>exec('/usr/bin/docker',['-H','unix:///var/run/docker.sock','exec','-i',container,'psql','-X','-q','-v','ON_ERROR_STOP=1','-U','postgres','-d',db],q);target('GRANT USAGE,CREATE ON SCHEMA public TO projection_owner');try{return rawDocker(['exec','-i',container,'pg_restore','-U','postgres','--exit-on-error','--single-transaction','-d',db],bytes)}finally{target('REVOKE CREATE ON SCHEMA public FROM projection_owner')}}
+ })});
+ await verifyCompleteness({root,sql:unitSql,file:unitFile,spawnSQL:()=>spawn('/usr/bin/docker',['-H','unix:///var/run/docker.sock',...unitArgs],{env,stdio:['pipe','pipe','pipe']}),pass});
  sql(`DROP DATABASE ${unitDb}`);
  console.log(`Supabase SQL security: ${checks} aggregate groups passed (synthetic claims only).`);
 } finally {

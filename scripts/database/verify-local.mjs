@@ -1,3 +1,8 @@
+import {verifyCompleteness} from './completeness-checks.mjs';
+import { disposableRecoveryDB } from '../recovery/disposable-db.mjs';
+import { verifyRecovery } from './recovery-checks.mjs';
+import { verify52dRemediation } from './remediation-52d-checks.mjs';
+import { verifyOperational } from './operational-checks.mjs';
 // No connection argument, environment URL, .env loading, remote service or shared
 // database. Creates/owns a private /tmp cluster with TCP listening disabled.
 import { spawnSync, spawn } from 'node:child_process';
@@ -210,6 +215,20 @@ try {
   file('institutional','supabase/tests/native-auth-shim.sql');
   await verifySecurity({root,sql:q=>sql('institutional',q),sqlAsAuthenticator:q=>run('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-U','authenticator','-d','institutional'],{input:q}),file:p=>file('institutional',p),spawnSQL:()=>spawn(join(bin,'psql'),['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-d','institutional'],{env,stdio:['pipe','pipe','pipe']}),pass});
   console.log(`Native security: ${checks} aggregate groups passed (synthetic claims only).`);
+  await verifyOperational({root,sql:q=>sql('institutional',q),file:p=>file('institutional',p),spawnSQL:()=>spawn(join(bin,'psql'),['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-d','institutional'],{env,stdio:['pipe','pipe','pipe']}),pass});
+  console.log(`Native operational integrity: ${checks} aggregate groups passed.`);
+  await verify52dRemediation({root,sql:q=>sql('institutional',q),file:p=>file('institutional',p),spawnSQL:()=>spawn(join(bin,'psql'),['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-d','institutional'],{env,stdio:['pipe','pipe','pipe']}),pass});
+  console.log(`Native targeted remediation: ${checks} aggregate groups passed.`);
+  await verifyRecovery({root,sql:q=>sql('institutional',q),file:p=>file('institutional',p),pass,transport:disposableRecoveryDB({
+   sqlAdmin:q=>sql('postgres',q),sqlTarget:(db,q)=>sql(db,q),dump:()=>run('pg_dump',['-Fc','-d','institutional'],{encoding:null}),
+   restore:(db,bytes)=>run('pg_restore',['--exit-on-error','--single-transaction','-d',db],{input:bytes,encoding:null})
+  })});
+  console.log(`Native recovery: ${checks} aggregate groups passed.`);
+  // Legacy FK probe is harness data, not a 46th application table. Preserve it
+  // and its FK in the existing private harness schema after all 99 regressions.
+  sql('institutional','ALTER TABLE public.synthetic_event_links SET SCHEMA phase52a_harness');
+  await verifyCompleteness({root,sql:q=>sql('institutional',q),file:p=>file('institutional',p),spawnSQL:()=>spawn(join(bin,'psql'),['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','-d','institutional'],{env,stdio:['pipe','pipe','pipe']}),pass});
+  console.log(`Native final completeness: ${checks} aggregate groups passed.`);
 
 } finally {
   if (started || existsSync(join(data, 'postmaster.pid'))) run('pg_ctl', ['-D', data, '-m', 'fast', '-w', 'stop']);

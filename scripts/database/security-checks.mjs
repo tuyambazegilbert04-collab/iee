@@ -2,7 +2,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 export function verifyBaselineChecksums(root) {
- for(const line of readFileSync(join(root,'supabase/migrations.sha256'),'utf8').trim().split('\n')) {
+ for(const manifest of ['supabase/migrations.sha256','supabase/security-migrations.sha256']) for(const line of readFileSync(join(root,manifest),'utf8').trim().split('\n')) {
   const [expected,path]=line.split(/\s+/);if(createHash('sha256').update(readFileSync(join(root,path))).digest('hex')!==expected) throw new Error(`Frozen migration changed: ${path}`);
  }
 }

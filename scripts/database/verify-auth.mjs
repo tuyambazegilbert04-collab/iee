@@ -1,3 +1,4 @@
+import {verifyCompletenessFrozen} from './completeness-checks.mjs';
 // Genuine local GoTrue + PostgREST JWT/TOTP tests. No injected SQL JWT claims.
 import {spawnSync} from 'node:child_process';
 import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,copyFileSync,readdirSync,rmSync} from 'node:fs';
@@ -8,7 +9,7 @@ import {createClient} from '@supabase/supabase-js';
 import {verifyBaselineChecksums} from './security-checks.mjs';
 if(process.argv.length!==2)throw new Error('No connection arguments');
 const root=resolve(fileURLToPath(new URL('../..',import.meta.url)));
-verifyBaselineChecksums(root);
+verifyBaselineChecksums(root);verifyCompletenessFrozen(root);
 const temp=mkdtempSync('/tmp/ieee-security-auth-'),project=`ieee-auth-${randomBytes(4).toString('hex')}`,container=`supabase_db_${project}`;
 const env={PATH:`${dirname(process.execPath)}:/usr/local/bin:/usr/bin:/bin`,LANG:'C',LC_ALL:'C',TZ:'UTC',TMPDIR:temp,DOCKER_HOST:'unix:///var/run/docker.sock'};
 let started=false,checks=0;
@@ -73,6 +74,7 @@ try {
  assert(ok(await people.editor.client.rpc('current_active_role'),'metadata role check')==='EDITOR','Metadata elevated role');
  assert(ok(await people.editor.client.rpc('has_admin_permission',{p_perm:'content.publish'}),'metadata aal check')===false,'Metadata elevated aal');
  pass('real editor JWT scope, publication denial and writable metadata cannot elevate roles/MFA');
+ denied(await people.admin.client.rpc('get_provider_quota_snapshots'),'Actual aal1 quota access');
  for(const label of ['admin','approver']) {
   const p=people[label];
   const enrolled=ok(await p.client.auth.mfa.enroll({factorType:'totp',friendlyName:'Synthetic local factor'}),'TOTP enroll');
@@ -146,5 +148,28 @@ try {
  assert(sql(`SELECT created_by IS NULL FROM public.events WHERE id=${lit(other)}`).trim()==='t','Auth cascade failed to clear removed author safely');
  assert(sql("SELECT count(*) FROM public.user_profiles p JOIN public.user_role_assignments r ON r.user_id=p.id WHERE p.is_active AND r.role='ADMIN'").trim()==='1','Nonlast deletion lost surviving administrator');
  pass('actual Auth cascade protects the last administrator and permits nonlast deletion');
- verifyBaselineChecksums(root);console.log(`Genuine local Auth/API: ${checks} groups passed. No SMTP/Brevo/email actions performed.`);
+
+ const operationalArgs={p_session:randomUUID(),p_qr_hash:'a'.repeat(64),p_answers:{full_name:'Synthetic Person',email:'synthetic@example.invalid'},p_idempotency:randomUUID(),p_email_scope_hash:'e'.repeat(64),p_ip_hash:'f'.repeat(64)};
+ for(const person of [publicClient,people.admin.client,people.approver.client,people.editor.client,people.coordinator.client,people.viewer.client])denied(await person.rpc('op_admit_attendance',operationalArgs),'Browser reached server admission');
+ const unavailable=await service.rpc('op_submit_form',{p_form:randomUUID(),p_version:1,p_answers:{full_name:'Synthetic Person',email:'synthetic@example.invalid'},p_idempotency:randomUUID()});
+ assert(unavailable.error?.code==='23514'&&unavailable.error.message.includes('FORM_UNAVAILABLE'),'Trusted service failed operational boundary');
+ assert(sql('SELECT version FROM supabase_migrations.schema_migrations ORDER BY version').trim().split('\n').join(',')===names.map(n=>n.split('_')[0]).join(','),'Full migration history mismatch');
+ pass('operational RPCs deny real browser JWTs, allow bounded service contract and replay all migrations');
+ // New contracts use real service/staff JWTs and actual PostgREST execution privileges.
+ for(const client of [publicClient,people.admin.client,people.approver.client,people.editor.client,people.coordinator.client,people.viewer.client]){
+  denied(await client.from('provider_quota_snapshots').select('*'),'Raw snapshot exposed');
+  denied(await client.from('external_api_cache').select('*'),'Raw cache exposed');
+  denied(await client.rpc('op_get_external_cache',{p_key:'unknown'}),'Browser cache access');
+ }
+ const observedAt=new Date().toISOString();
+ assert(ok(await service.rpc('op_store_provider_snapshot',{p_provider:'brevo',p_metrics:{},p_allowance:{},p_status:'unconfigured',p_error:'UNCONFIGURED',p_observed_at:observedAt}),'service snapshot write')===true,'Service snapshot rejected');
+ const summary=ok(await people.admin.client.rpc('get_provider_quota_snapshots'),'Admin MFA snapshot read');assert(summary.length===1&&summary[0].sync_status==='unconfigured','Admin snapshot projection absent');
+ for(const client of [publicClient,people.approver.client,people.editor.client,people.coordinator.client,people.viewer.client,people.outsider.client]) denied(await client.rpc('get_provider_quota_snapshots'),'Unauthorized quota summary access');
+ const cacheKey='flickr:oembed:'+'d'.repeat(64),cachePayload={type:'photo',source_url:'https://www.flickr.com/photos/ieeerwanda/123/',author_url:'https://www.flickr.com/photos/ieeerwanda/'};
+ ok(await service.rpc('op_store_external_cache',{p_key:cacheKey,p_provider:'flickr',p_payload:cachePayload,p_expires_at:new Date(Date.now()+60000).toISOString()}),'service cache write');
+ assert(ok(await service.rpc('op_get_external_cache',{p_key:cacheKey}),'service cache read').type==='photo','Cache projection absent');
+ denied(await service.rpc('op_store_external_cache',{p_key:cacheKey,p_provider:'flickr',p_payload:{...cachePayload,token:'synthetic-forbidden'},p_expires_at:new Date(Date.now()+60000).toISOString()}),'Unsafe cache accepted');
+ assert(sql("SELECT count(*) FROM pg_tables WHERE schemaname='public'").trim()==='45','Actual Auth table inventory incomplete');
+ pass('provider contracts: real service writes, Admin aal2 reads, browser/raw denials, safe cache and exact 45-table inventory');
+ verifyBaselineChecksums(root);verifyCompletenessFrozen(root);console.log(`Genuine local Auth/API: ${checks} groups passed. No SMTP/Brevo/email actions performed.`);
 } finally {if(started)cli('stop','--no-backup');rmSync(temp,{recursive:true,force:true});}

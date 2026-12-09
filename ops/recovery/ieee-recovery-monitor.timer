@@ -1,0 +1,9 @@
+# Provisioning template only. Not installed/enabled by local verification.
+[Unit]
+Description=Independent hourly IEEE recovery health probe
+[Timer]
+OnCalendar=hourly
+Persistent=true
+AccuracySec=1min
+[Install]
+WantedBy=timers.target

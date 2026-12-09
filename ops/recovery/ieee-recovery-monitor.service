@@ -1,0 +1,13 @@
+# Activation requires G-R5-MONITOR and a maintained independent operations host.
+[Unit]
+Description=IEEE recovery health probe (no email fallback)
+[Service]
+Type=oneshot
+User=ieee-recovery
+ExecStart=/usr/local/libexec/ieee-recovery-probe
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/ieee-recovery-monitor
+UMask=0077
