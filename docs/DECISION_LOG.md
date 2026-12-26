@@ -258,3 +258,56 @@ The independently verified accepted baseline is **45/45 active public tables; 15
 All nonblocking hosted/production conditions remain binding: hosted role/ownership/Auth compatibility; institution-owned Brevo templates, sender/DNS/Reply-To and all-channel accounting; ImageKit/Flickr validation/lifecycle; HMAC/proxy custody; private journal/CAS/offsite artifacts; independent monitor and custodian release; privacy/linkage/consent, branding, native zoom/screen-reader/accessibility, external destinations and hosting. Local acceptance does not enable traffic, provider workers, live erasure or migrations.
 
 Gilbert authorizes **preparation only** of the [GitHub checkpoint](PHASE_5_2_GITHUB_CHECKPOINT_PREPARATION.md) and [Phase 5.3B reusable component plan](PHASE_5_3B_ADMIN_COMPONENT_IMPLEMENTATION_PLAN.md), using approved Concept B and its GSAP motion system. No code, dependency, accepted migration, staging, commit, push, hosted/live provider operation or deployment is authorized. Copilot remains independent QA only. Stop at **Gilbert's checkpoint and implementation-plan approval gate**.
+
+## Phase 5.3B execution and checkpoint — December 10, 2026
+
+Gilbert's official execution authorization supersedes the preparation-only gate. Exactly the two approved checkpoint commits were created: **ae14ed13f4c00654288e16818d8194bd108feb19** (44 database/tooling files) and **c734dbf040a0db2191792653278e199fe5a7da14** (10 governance/preparation files). Branch/baseline/inventory, staged blobs, credentials and whitespace were checked for each; the tree/index were clean after commit B. No push occurred and no further commits are authorized.
+
+B1–B6 reusable administration foundations now exist locally under `src/admin`, with the exact authorized GSAP 3.15.1 dependency, separate development-only synthetic harness, scoped Concept B styling, shell/navigation, tables/forms/dialogs/notices and cleaned-up motion/access/data adapters. No complete management screens, live Auth/Edge/provider operations or database changes were added. Phase 5.3B source/evidence remains uncommitted for independent QA. Copilot has no implementation or repair authority.
+
+[EXECUTED-CHECK] See [implementation and acceptance matrix](PHASE_5_3B_IMPLEMENTATION.md) for actual commands, captures, repaired defects and limitations. npm verify and component SSR checks pass; public Phase 2/3/4 Chromium suites pass. The existing Phase 3 SSR specimen-lock assertion fails on wording/header drift already present at c734dbf relative to visual-specimen-v1.0; no assertion, tag or specimen was changed to conceal it. Existing npm audit findings in unchanged Vite/source-map-js require separate follow-up. The accepted 15-migration/six-manifest/110–92–11 database baseline is preserved, not newly rerun for injected frontend adapters.
+
+Stop at **Phase 5.3B independent QA**, retaining all database/hosted/provider/security/privacy/accessibility/branding/production conditions. No additional commit, push, deployment or later full-screen workflow is authorized.
+
+## Official owner closure — Phase 5.3B, December 10, 2026 (recorded December 11)
+
+Gilbert Tuyambaze, Lead Developer & Web Architect, accepts and closes Phase 5.3B for local development with all recorded conditions preserved. **B1–B6 completed; ADM-B01–ADM-B10 independently accepted; eight responsive viewport tests passed; Concept B and exact GSAP component foundation accepted.** The [independent QA report](PHASE_5_3B_INDEPENDENT_VERIFICATION.md) remains unchanged. All fifteen database migrations and six checksum manifests, security guarantees and prior 110/92/11 database acceptance remain intact. **Final production-screen visual acceptance remains pending.**
+
+Owner-authorized targeted remediation restores the exact historical public specimen from its original annotated tag without rewriting tags/history, while keeping current proposed university-wide application identity and accurate CST attribution separate. Targeted Vite/source-map security maintenance preserves GSAP 3.15.1 and localhost-only servers. [Closure/remediation evidence](PHASE_5_3B_CLOSURE_AND_REMEDIATION.md) records exact outcomes; remediation still requires independent re-verification, not implementer self-approval.
+
+[Phase 5.3C master plan](PHASE_5_3C_ADMIN_SCREEN_IMPLEMENTATION_PLAN.md) is prepared for owner review only. Proposed C.1 specifications/design → C.2 implementation → C.3 independent acceptance does not bypass approved 5.4–5.7 backend/provider/release gates. No twelve-screen implementation, database change, tag rewrite, commit, push, hosted/provider operation or deployment is authorized here. Copilot remains strictly read-only QA.
+
+[EXECUTED-CHECK — December 11] Targeted remediation verification completed: all 16 recorded entries returned 0, including the original Phase 3 frozen-specimen assertion, exact tag object/type/commit checks, dependency audit/build, public/component SSR and Chromium suites, six manifests and whitespace. Audit changed from two high-severity dependency entries to zero reported vulnerabilities. QA report bytes, 15 migrations/six manifests, current university-wide application identity and actual CST attribution remain preserved. Vite is 8.3.8, source-map-js 1.2.4 and GSAP remains exactly 3.15.1. No new commits/push/deployment or screen implementation occurred. Await independent remediation verification and owner review of the completed twelve-screen plan; all other production conditions remain open.
+
+## ADMIN-001 completion — December 26, 2026
+
+GPT Sol's interrupted Overview is completed for local development, preserving Concept B and B1–B6. Five focus, mobile-account and touch-target defects are fixed with new regression tests, and builds now fail if `src/dev` code reaches them. See the [implementation report](ADMIN_001_IMPLEMENTATION_REPORT.md), including the network-dependent photography-suite failure, and the proposed [integration direction](ADMIN_ENGINEERING_INTEGRATION_DIRECTION.md). No migration, hosted, provider, commit, push or deployment operation occurred. **Stop at independent QA and Gilbert's approval gate.**
+
+## 26 December 2026 — Batch 01 implementation decisions (Claude Opus; pending review)
+
+- Administration is excluded from production builds unless `VITE_ADMIN_ENABLED=true`.
+- Where a specimen and the accepted database differ, the screen follows the database. Differences are listed in `docs/PHASE_5_3C2_BATCH_01_IMPLEMENTATION.md`.
+- An operation without a database contract is disabled with a stated reason. No RPC or schema change was made.
+- Open Sans is self-hosted, as Gilbert approved.
+
+## 26 December 2026 — Batch 01 conditional acceptance and live integration authorization (Gilbert Tuyambaze)
+
+Gilbert accepted Batch 01 as a **conditional pass** and authorized its live integration. Accepted screens are reopened only for a reproducible defect.
+
+**Authorized:** local backend and frontend implementation; new additive SQL migrations and functions; development Supabase integration; applying approved migrations to the verified development project; deploying the necessary development Edge Functions; testing against development tables and permitted real records.
+
+**Scope:** (1) staff sign-in, TOTP MFA and sign-out; (2) invitation creation, delivery, listing, acceptance, expiry and revocation; (3) officer scope removal; (4) participant directory, consent access and CSV export; (5) institutional and media-policy settings; (6) other officers' MFA status and erasure-journal status.
+
+**Superseded:** the earlier statement that hosted development integration has not been authorized is no longer correct. Earlier "no hosted operation" gates in this log still describe the phases they were written for.
+
+**Still not authorized:** database resets, destructive cleanup, rewriting accepted migrations, production database changes, commits, pushes, a Vercel production deployment, and any Batch 02 implementation before this integration is verified and closed.
+
+**Required before any hosted write:** confirm the exact project reference and that it is the development project, inspect both migration histories, confirm backup and recovery, and review the additive SQL.
+
+## 26 December 2026 — Hosted project confirmed and initialization authorized (Gilbert Tuyambaze)
+
+- **Project:** `tghxmaaelmhurkzxozgp`, "tuyambazegilbert04-collab's Project". Supabase labels its only branch `main` as **PRODUCTION**, and it is not a development project. Gilbert confirmed it is the intended IEEE project and authorized initializing it.
+- This replaces the earlier description of the hosted target as a "development project", and the local-only note in `supabase/config.toml` for this project only.
+- **Authorized:** linking the repository, applying the sixteen migrations, deploying the required Edge Functions, setting backend secrets, first-Admin setup, live tests, and one controlled invitation email to a named recipient. Names and addresses are not recorded here because the repository is public.
+- **Website URL:** `https://ieee-univ-rwanda.vercel.app/`, for Auth redirects, invitation links and email callbacks.
+- **Not authorized:** resets or destructive changes, commits, pushes, Vercel deployment or configuration, unapproved emails, Batch 02.

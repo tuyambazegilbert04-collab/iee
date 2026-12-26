@@ -2,6 +2,8 @@
 
 Date: December 9, 2026. Status: **PREPARATION ONLY — awaiting Gilbert's plan and implementation authorization.** Copilot remains an independent QA reviewer with no implementation or design authority.
 
+> Current owner disposition: Gilbert approved this plan, exact dependency/lock changes and B1–B6 execution. The preparation-only wording below records the original planning gate. See [the implementation record](PHASE_5_3B_IMPLEMENTATION.md); all work now stops at independent QA, with no further commits/push/deployment authorized.
+
 ## Binding scope and references
 
 Gilbert closed all of Phase 5.2 for local development after [final independent acceptance](PHASE_5_2F_FINAL_INDEPENDENT_ACCEPTANCE.md): 45/45 active tables, 15 migrations, six manifests, 110 native / 92 Supabase SQL / 11 genuine Auth groups. Preserve that baseline and all release conditions. Consume the [database handover](PHASE_5_2F_DATABASE_ACCEPTANCE_AND_HANDOVER.md); do not redesign accepted database contracts.

@@ -206,3 +206,7 @@ Before any separately authorized push, Gilbert must confirm destination branch a
 Gilbert is asked to review the two proposed groups, exact file inventory/staging lists, exposure review, deployment uncertainty and [Phase 5.3B plan](PHASE_5_3B_ADMIN_COMPONENT_IMPLEMENTATION_PLAN.md). **Stop before staging, commits, pushes, deployment or component implementation.** All previous nonblocking conditions persist.
 
 [EXECUTED-CHECK] Final preparation validation: 54-path inventory exactly matches Git's modified/untracked union; both proposed staging lists parse to their exact 44/10 groups; sensitive-pattern review has no matches; documentation links/whitespace and `git diff --check` pass. All non-documentation files and independent review records match their pre-task byte hashes. HEAD remains c813688 and the index is empty. No database/browser suites were repeated; closure test totals are attributed to the independent acceptance record.
+
+## Authorized local execution — December 9–10, 2026
+
+Gilbert subsequently authorized the exact two groups and selective staging. Group A committed as `ae14ed13f4c00654288e16818d8194bd108feb19`; Group B as `c734dbf040a0db2191792653278e199fe5a7da14`. Preflight/staged credentials/whitespace checks passed, and the tree/index were clean after Group B. No push occurred. Original preparation restrictions above are historical; only these two commits were authorized. Phase 5.3B changes remain uncommitted. See [execution evidence](PHASE_5_3B_IMPLEMENTATION.md).
