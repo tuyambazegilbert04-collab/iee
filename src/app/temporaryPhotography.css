@@ -1,0 +1,7 @@
+/* Temporary media only: existing institutional tokens and image geometry. */
+.temporary-photograph { inline-size: 100%; margin: 0; min-inline-size: 0; }
+.temporary-photograph > img { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius-card); }
+.temporary-photograph__caption { padding: var(--space-3); font-size: var(--text-sm); line-height: var(--leading-normal); color: var(--text-secondary); }
+.temporary-photograph__caption a { color: var(--ieee-blue); text-decoration: underline; }
+.temporary-photograph__caption a:focus-visible { outline: 2px solid var(--ieee-blue); outline-offset: 3px; }
+.temporary-photograph__fallback { display: grid; place-items: center; padding: var(--space-4); background: var(--surface-muted); color: var(--text-primary); border-radius: var(--radius-card); }

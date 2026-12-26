@@ -1,3 +1,5 @@
+import { TemporaryPhotograph } from './TemporaryPhotograph'
+import { temporaryPhotoPlacements } from './temporaryPhotography'
 import { useState } from 'react'
 import {
   ArchitecturalDivider,
@@ -472,19 +474,19 @@ export function HomePage() {
                 data-surface="white"
                 className="home-gallery-card"
               >
-                <ImageFrame
+                {item.id === 'gallery-campus-banner' ? <TemporaryPhotograph photoKey={temporaryPhotoPlacements.homeGallery} ratio="16/10" /> : <ImageFrame
                   src={item.image.src}
                   alt={item.image.alt}
                   width={item.image.width}
                   height={item.image.height}
                   ratio="16/10"
                   flush
-                />
+                />}
                 <div className="home-gallery-card__body">
                   <div>
                     <CategoryLabel tone="blue">{item.group}</CategoryLabel>
                   </div>
-                  <p className="home-gallery-card__caption">{item.caption}</p>
+                  {item.id !== 'gallery-campus-banner' && <p className="home-gallery-card__caption">{item.caption}</p>}
                 </div>
               </article>
             ))}

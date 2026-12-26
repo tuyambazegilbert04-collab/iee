@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Common Component Refinement Sheet — Phase 5.3C.1 Batch 01 · IEEE University of Rwanda</title>
+    <script>
+      (function (root) {
+        root.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('js-motion');
+          window.setTimeout(function () { root.classList.remove('js-motion'); }, 2000);
+        }
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="../admin-concepts/vendor/open-sans/open-sans.css" />
+    <link rel="stylesheet" href="../admin-concepts/concepts-shared.css" />
+    <link rel="stylesheet" href="../admin-concepts/concept-b.css" />
+    <link rel="stylesheet" href="../admin-concepts/motion/motion-tokens.css" />
+    <link rel="stylesheet" href="../admin-concepts/concept-b-motion.css" />
+    <link rel="stylesheet" href="./batch01.css" />
+  </head>
+  <body class="concept-b concept-b-motion c1-page">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m8 12 3 3 5-6" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 7v6M12 17h.01" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Tablet/mobile top bar -->
+    <div class="b-topbar">
+      <a class="b-topbar__brand" href="./index.html">IEEE University of Rwanda</a>
+      <button class="b-iconbtn" type="button" data-drawer-toggle aria-controls="b-rail" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+        <span class="visually-hidden">Open navigation</span>
+      </button>
+    </div>
+    <div class="b-scrim" data-drawer-close aria-hidden="true"></div>
+
+    <div class="b-shell">
+      <!-- Approved Concept B 16rem Light Editorial Index Rail -->
+      <aside class="b-rail" id="b-rail" aria-label="Administration navigation" data-enter>
+        <div class="b-rail__head">
+          <a class="b-rail__brand" href="./index.html">
+            <strong>IEEE University of Rwanda</strong>
+            <span>Administration</span>
+          </a>
+          <button class="b-iconbtn b-rail__close" type="button" data-drawer-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close navigation</span>
+          </button>
+        </div>
+
+        <nav aria-label="Batch 01 visual specimens">
+          <ul class="b-hubs" id="b-hubs">
+            <li><a href="./index.html">Batch 01 Index</a></li>
+            <li><a href="./refinement-sheet.html" aria-current="page">1 · Component Refinements</a></li>
+            <li><a href="./admin-011-people.html">2 · ADMIN-011 People &amp; Access</a></li>
+            <li><a href="./admin-013-settings.html">3 · ADMIN-013 System Settings</a></li>
+          </ul>
+        </nav>
+
+        <div class="b-rail__foot">
+          <p class="b-officer">
+            <span class="visually-hidden">Signed in as </span>
+            <strong>Claire Uwamahoro</strong>
+            <span>Branch Chair · Admin</span>
+            <span class="c1-aal-tag" id="c1-rail-aal">MFA verified (aal2)</span>
+          </p>
+          <a class="b-rail__link" href="../admin-concepts/concept-b-motion.html">ADMIN-001 Motion baseline <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external" /></svg></a>
+        </div>
+      </aside>
+
+      <main class="b-main" id="main" tabindex="-1">
+        <!-- Split Editorial Header -->
+        <header class="b-header">
+          <div class="b-header__copy">
+            <ol class="b-crumbs" aria-label="Breadcrumb" data-enter>
+              <li>Phase 5.3C.1</li>
+              <li>Batch 01</li>
+              <li aria-current="page">Common Component Refinements</li>
+            </ol>
+            <h1 class="b-title" data-enter>Common component refinement sheet</h1>
+            <p class="b-lede" data-enter>
+              Binding visual, typographic, form, filter, mobile-record, state-boundary and overlay rules shared across all twelve Phase 5.3C administration screens on the approved Concept B + GSAP Motion v1.0 foundation.
+            </p>
+          </div>
+
+          <nav class="b-tasks" aria-labelledby="rs-jump-title">
+            <h2 class="kicker" id="rs-jump-title" data-enter>Specification sections</h2>
+            <ul>
+              <li data-enter><a href="#sec-typography"><span>1 · Typography &amp; colour roles</span><span class="b-tasks__hint">Open Sans weights 300 / 400 / 600 / 700 and cyan line rule</span></a></li>
+              <li data-enter><a href="#sec-forms"><span>2 · Forms, validation &amp; action hierarchy</span><span class="b-tasks__hint">Bounded 46rem width, error summary, dirty drafts &amp; confirm</span></a></li>
+              <li data-enter><a href="#sec-filters-tables"><span>3 · Filters, tables &amp; mobile records</span><span class="b-tasks__hint">Mobile filter disclosure, 44px hit areas &amp; masked PII</span></a></li>
+              <li data-enter><a href="#sec-states-overlays"><span>4 · States, access boundaries &amp; overlays</span><span class="b-tasks__hint">5 resource states vs 4 access gates + open modal/drawer tests</span></a></li>
+            </ul>
+          </nav>
+        </header>
+
+        <!-- Gray Sub-Bar Token Summary -->
+        <section class="b-metrics" aria-labelledby="rs-tokens-title">
+          <span class="b-metrics__rule" aria-hidden="true"></span>
+          <h2 class="visually-hidden" id="rs-tokens-title">Core design system invariants</h2>
+          <dl>
+            <div data-enter>
+              <dt>Minimum hit target</dt>
+              <dd class="b-metrics__value">44 <span>px</span></dd>
+              <dd class="b-metrics__note">Inputs, buttons, tabs, row menus &amp; close icons</dd>
+            </div>
+            <div data-enter>
+              <dt>Bounded prose / form track</dt>
+              <dd class="b-metrics__value">46 <span>rem</span></dd>
+              <dd class="b-metrics__note">Readable forms beside contextual status rails</dd>
+            </div>
+            <div data-enter>
+              <dt>GSAP motion envelope</dt>
+              <dd class="b-metrics__value">180–320 <span>ms</span></dd>
+              <dd class="b-metrics__note">Micro 180ms · Nav/Flip 260ms · Content 320ms · Exit 200ms</dd>
+            </div>
+            <div data-enter>
+              <dt>Responsive verification matrix</dt>
+              <dd class="b-metrics__value">8 <span>widths</span></dd>
+              <dd class="b-metrics__note">320 · 390 · 640 · 768 · 1023 · 1024 · 1440 · 1920px</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- SECTION 1: TYPOGRAPHY & COLOUR ROLES -->
+        <section class="c1-workspace c1-workspace--white" id="sec-typography" aria-labelledby="h-typography">
+          <div class="c1-container">
+            <div class="c1-section-head">
+              <div>
+                <span class="kicker">Section 01 · Editorial hierarchy</span>
+                <h2 id="h-typography">Typography scale &amp; IEEE surface discipline</h2>
+              </div>
+              <p>Headings, labels, filters and body copy maintain distinct weights. IEEE Cyan (#2AB5E8) is reserved strictly for 1px/2px architectural hairlines—never low-contrast text on light surfaces.</p>
+            </div>
+
+            <div class="c1-table-card">
+              <div class="c1-table-wrap">
+                <table class="c1-table">
+                  <caption class="visually-hidden">Approved Open Sans typography roles for Phase 5.3C screens</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Element role</th>
+                      <th scope="col">Scale &amp; weight</th>
+                      <th scope="col">Live specimen</th>
+                      <th scope="col">Contract rule</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-primary="true"><span class="c1-record-title">Screen H1 (single per route)</span></td>
+                      <td data-label="Scale">clamp(1.75rem, 2.6vw, 2.5rem) · 300</td>
+                      <td data-label="Specimen"><span style="font-size: 1.65rem; font-weight: 300; letter-spacing: -0.01em; color: var(--text-display)">People, teams &amp; access</span></td>
+                      <td data-label="Rule">Light humanist display weight; wraps cleanly at 320px</td>
+                    </tr>
+                    <tr>
+                      <td data-primary="true"><span class="c1-record-title">Section H2</span></td>
+                      <td data-label="Scale">clamp(1.375rem, 1.9vw, 1.75rem) · 300</td>
+                      <td data-label="Specimen"><span style="font-size: 1.35rem; font-weight: 300; color: var(--text-display)">Officer team &amp; assignments</span></td>
+                      <td data-label="Rule">Paired with 1px solid #000000 bottom rule</td>
+                    </tr>
+                    <tr>
+                      <td data-primary="true"><span class="c1-record-title">Subsection H3 / Legend</span></td>
+                      <td data-label="Scale">1.125rem–1.25rem · 600</td>
+                      <td data-label="Specimen"><span style="font-size: 1.125rem; font-weight: 600; color: var(--text-display)">Operational retention policy</span></td>
+                      <td data-label="Rule">Anchors fieldsets, detail panes and modal headers</td>
+                    </tr>
+                    <tr>
+                      <td data-primary="true"><span class="c1-record-title">Form label &amp; task title</span></td>
+                      <td data-label="Scale">0.875rem–0.9375rem · 600</td>
+                      <td data-label="Specimen"><span style="font-size: 0.875rem; font-weight: 600; color: var(--text-display)">Abandoned upload cleanup window (hours)</span></td>
+                      <td data-label="Rule">Always visible &amp; programmatically linked; never placeholder-only</td>
+                    </tr>
+                    <tr>
+                      <td data-primary="true"><span class="c1-record-title">Active nav / Kicker / Critical emphasis</span></td>
+                      <td data-label="Scale">0.75rem–0.9375rem · 700</td>
+                      <td data-label="Specimen"><span class="kicker">People &amp; Access · MFA verified</span></td>
+                      <td data-label="Rule">700 bold reserved for current nav, tracked kickers &amp; alerts</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: FORMS, FIELDSETS, VALIDATION & ACTION HIERARCHY -->
+        <section class="c1-workspace" id="sec-forms" aria-labelledby="h-forms">
+          <div class="c1-container">
+            <div class="c1-section-head">
+              <div>
+                <span class="kicker">Section 02 · Forms &amp; editing lifecycle</span>
+                <h2 id="h-forms">Bounded forms, validation summary &amp; action hierarchy</h2>
+              </div>
+              <p>One primary action per editing context; dirty drafts, server validation errors and destructive confirmations are explicit and recoverable without losing entered values.</p>
+            </div>
+
+            <div class="c1-settings-grid">
+              <div class="c1-settings-main">
+                <!-- Focusable Validation Error Summary -->
+                <div class="c1-error-summary" role="alert" tabindex="-1" id="rs-err-summary">
+                  <h3><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>2 fields require correction before saving</h3>
+                  <p>Your changes were preserved. Select an item below to jump directly to the field:</p>
+                  <ul>
+                    <li><a href="#rs-email">Institutional email address must be a valid domain address.</a></li>
+                    <li><a href="#rs-reserve">Emergency transactional email reserve cannot exceed the 300/day verified limit.</a></li>
+                  </ul>
+                </div>
+
+                <form class="c1-form-block" action="#" onsubmit="return false" novalidate>
+                  <fieldset class="c1-fieldset">
+                    <legend class="c1-legend">Officer invitation &amp; quota guardrails (demonstration)</legend>
+                    <p class="c1-fieldset__desc">Related controls share a semantic legend, 44px minimum height and 4.83:1 control border contrast (#6B7280).</p>
+
+                    <div class="c1-field-row">
+                      <div class="c1-field">
+                        <label class="c1-label" for="rs-name">Full name <span>Required</span></label>
+                        <input class="c1-input" id="rs-name" type="text" value="Jean-Paul Habimana" />
+                        <p class="c1-help" id="rs-name-help">Displayed in audit records and editorial attribution.</p>
+                      </div>
+
+                      <div class="c1-field">
+                        <label class="c1-label" for="rs-email">Institutional email <span>Required</span></label>
+                        <input class="c1-input" id="rs-email" type="email" value="j.habimana@" aria-invalid="true" aria-describedby="rs-email-help rs-email-err" />
+                        <p class="c1-help" id="rs-email-help">Invitation token is cryptographically bound to this address.</p>
+                        <p class="c1-field-error" id="rs-email-err"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert" /></svg>Enter a complete email address (for example, name@ur.ac.rw).</p>
+                      </div>
+                    </div>
+
+                    <div class="c1-field-row">
+                      <div class="c1-field">
+                        <label class="c1-label" for="rs-role">Assigned staff role</label>
+                        <select class="c1-select" id="rs-role">
+                          <option>COORDINATOR — Scoped events &amp; check-in</option>
+                          <option>EDITOR — Scoped content &amp; forms</option>
+                          <option>APPROVER — Branch review &amp; publication</option>
+                          <option>VIEWER — Authorized read-only summaries</option>
+                          <option>ADMIN — Full branch governance (MFA required)</option>
+                        </select>
+                      </div>
+
+                      <div class="c1-field">
+                        <label class="c1-label" for="rs-reserve">Emergency email reserve <span class="c1-label__hint">Units / UTC day</span></label>
+                        <input class="c1-input" id="rs-reserve" type="number" value="340" aria-invalid="true" aria-describedby="rs-reserve-err" />
+                        <p class="c1-field-error" id="rs-reserve-err"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert" /></svg>Must be between 20 and 150 units (verified daily limit is 300).</p>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <div class="c1-savebar">
+                    <span class="c1-dirty-flag">Unsaved draft changes · 2 validation errors</span>
+                    <div class="c1-savebar__actions">
+                      <button class="btn btn--solid" type="submit">Save changes</button>
+                      <button class="btn" type="button">Discard draft</button>
+                      <button class="btn btn--danger" type="button" data-dialog-open="rs-confirm-dialog">Revoke invitation…</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+              <aside class="c1-settings-aside" aria-label="Form action rules">
+                <div class="c1-context-box">
+                  <span class="kicker">Action hierarchy rule</span>
+                  <h3>Single primary commitment</h3>
+                  <p>Each editing surface exposes exactly one solid primary pill button (<strong>Save changes</strong>). Cancel/reset stays outlined or link-level, and destructive actions sit separated and open an explicit policy-explaining confirmation dialog.</p>
+                </div>
+                <div class="c1-context-box">
+                  <span class="kicker">Disabled destructive controls</span>
+                  <h3>Explain why an action is locked</h3>
+                  <p class="c1-guard-note"><strong>Last-Admin protection active:</strong> Deactivating the sole active MFA-verified Admin is disabled at both UI and PostgreSQL RPC layers.</p>
+                  <button class="btn btn--danger" type="button" disabled>Deactivate sole Admin</button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: FILTERS, TABLES & MOBILE RECORDS -->
+        <section class="c1-workspace c1-workspace--white" id="sec-filters-tables" aria-labelledby="h-filters">
+          <div class="c1-container">
+            <div class="c1-section-head">
+              <div>
+                <span class="kicker">Section 03 · Data collections</span>
+                <h2 id="h-filters">Filter disclosure, split detail &amp; compact mobile records</h2>
+              </div>
+              <p>Unapplied filter inputs stay separate from committed query state. Below 768px, dense filters collapse into a single labelled disclosure and records present 1 primary action plus an accessible Actions menu.</p>
+            </div>
+
+            <div class="c1-split">
+              <div class="c1-list-pane">
+                <!-- Filter shell with mobile disclosure -->
+                <div class="c1-filter-shell" data-collapsible="true">
+                  <button class="c1-filter-toggle" type="button" data-filter-toggle aria-expanded="false">
+                    <span>Filters · 2 active</span>
+                    <span>Show / hide ▾</span>
+                  </button>
+                  <form class="c1-filter-grid" action="#" onsubmit="return false">
+                    <div class="c1-field c1-field--search">
+                      <label class="c1-label" for="rs-q">Search officers</label>
+                      <input class="c1-input" id="rs-q" type="search" placeholder="Name or scope…" value="" />
+                    </div>
+                    <div class="c1-field">
+                      <label class="c1-label" for="rs-f-role">Role</label>
+                      <select class="c1-select" id="rs-f-role">
+                        <option>All roles</option>
+                        <option selected>COORDINATOR</option>
+                        <option>ADMIN</option>
+                      </select>
+                    </div>
+                    <div class="c1-field">
+                      <label class="c1-label" for="rs-f-mfa">MFA status</label>
+                      <select class="c1-select" id="rs-f-mfa">
+                        <option selected>MFA verified (aal2)</option>
+                        <option>All statuses</option>
+                      </select>
+                    </div>
+                    <button class="btn btn--solid" type="submit">Apply filters</button>
+                  </form>
+                  <div class="c1-active-filters" aria-label="Applied filters">
+                    <span>Applied:</span>
+                    <span class="c1-chip">Role: COORDINATOR</span>
+                    <span class="c1-chip">MFA: Verified (aal2)</span>
+                    <button class="c1-link-btn" type="button">Reset filters</button>
+                  </div>
+                </div>
+
+                <!-- Responsive Data Table / Mobile Record List -->
+                <div class="c1-table-card">
+                  <div class="c1-table-wrap">
+                    <table class="c1-table">
+                      <caption class="visually-hidden">Sample responsive record anatomy</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Officer</th>
+                          <th scope="col">Role &amp; MFA</th>
+                          <th scope="col">Assigned scope</th>
+                          <th scope="col">Status</th>
+                          <th scope="col"><span class="visually-hidden">Actions</span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="is-selected">
+                          <td data-primary="true">
+                            <span class="c1-record-title">Thierry Mugabo</span>
+                            <span class="c1-record-sub">UR — CST · Nyarugenge Campus</span>
+                          </td>
+                          <td data-label="Role"><span class="c1-role-badge">COORDINATOR</span> <span class="c1-record-sub">MFA verified</span></td>
+                          <td data-label="Scope">All-UR Engineering Forum (2 sessions)</td>
+                          <td data-label="Status"><span class="status status--live">Active</span></td>
+                          <td>
+                            <div class="c1-row-actions">
+                              <button class="chev chev--sm c1-select-btn" type="button" data-dialog-open="rs-detail-drawer">Inspect</button>
+                              <details class="c1-menu">
+                                <summary aria-label="More actions for Thierry Mugabo">Actions ▾</summary>
+                                <div class="c1-menu__list">
+                                  <button type="button" data-dialog-open="rs-standard-dialog">Edit resource scope</button>
+                                  <button type="button" class="is-danger" data-dialog-open="rs-confirm-dialog">Revoke assignment…</button>
+                                </div>
+                              </details>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td data-primary="true">
+                            <span class="c1-record-title">Aline Uwase <span class="demo-tag">[Participant]</span></span>
+                            <span class="c1-record-sub">a.u***@ur.ac.rw · Masked by default</span>
+                          </td>
+                          <td data-label="Role"><span class="c1-role-badge c1-role-badge--muted">ACCOUNT-FREE</span></td>
+                          <td data-label="Scope">UR — CAVM · Events opted in</td>
+                          <td data-label="Status"><span class="status status--published">Verified email</span></td>
+                          <td>
+                            <div class="c1-row-actions">
+                              <button class="chev chev--sm c1-select-btn" type="button" data-dialog-open="rs-detail-drawer">Consent detail</button>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bounded Detail Pane -->
+              <aside class="c1-detail" aria-labelledby="rs-detail-title">
+                <div class="c1-detail__head">
+                  <div>
+                    <span class="kicker">Selected record · Bounded detail</span>
+                    <h3 class="c1-detail__title" id="rs-detail-title">Thierry Mugabo</h3>
+                  </div>
+                  <span class="c1-role-badge">COORDINATOR</span>
+                </div>
+                <dl class="c1-kv">
+                  <div><dt>Authentication assurance</dt><dd>Active · TOTP MFA verified (aal2)</dd></div>
+                  <div><dt>Resource grants</dt><dd>Event: All-UR Engineering &amp; Applied Science Forum (<code>attendance.checkin</code>, <code>events.manage</code>)</dd></div>
+                  <div><dt>PII exposure rule</dt><dd>Expanding or selecting a row never auto-fetches raw participant PII without <code>contact.view_pii</code> + aal2.</dd></div>
+                </dl>
+                <div class="c1-savebar__actions">
+                  <button class="btn" type="button" data-dialog-open="rs-standard-dialog">Edit scope</button>
+                  <button class="btn" type="button" data-dialog-open="rs-detail-drawer">Preview mobile drawer</button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: RESOURCE STATES VS ACCESS BOUNDARIES & OVERLAYS -->
+        <section class="c1-workspace" id="sec-states-overlays" aria-labelledby="h-states">
+          <div class="c1-container">
+            <div class="c1-section-head">
+              <div>
+                <span class="kicker">Section 04 · Canonical states &amp; overlays</span>
+                <h2 id="h-states">Resource states vs access boundaries &amp; modal lifecycle</h2>
+              </div>
+              <p>Resource status (<code>unconfigured</code>, <code>loading</code>, <code>empty</code>, <code>populated</code>, <code>error</code>) never conflates with access gates (<code>signed-out</code>, <code>restricted</code>, <code>inactive</code>, <code>MFA required</code>). Unknown figures remain <code>—</code>, never fabricated zeroes.</p>
+            </div>
+
+            <!-- Interactive Tablist comparing Resource States and Access Boundaries -->
+            <div>
+              <div class="c1-tabs" role="tablist" aria-label="State and boundary categories" data-c1-tablist>
+                <button type="button" role="tab" id="rs-t-res" aria-controls="rs-p-res" aria-selected="true">5 AsyncResourceStatus states</button>
+                <button type="button" role="tab" id="rs-t-acc" aria-controls="rs-p-acc" aria-selected="false" tabindex="-1">4 AccessBoundary gates</button>
+                <button type="button" role="tab" id="rs-t-ovl" aria-controls="rs-p-ovl" aria-selected="false" tabindex="-1">Dialogs, drawers &amp; notifications</button>
+              </div>
+
+              <div id="rs-p-res" role="tabpanel" aria-labelledby="rs-t-res">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--space-4)">
+                  <div class="c1-resource-box c1-resource-box--unconfigured">
+                    <span class="kicker">1 · unconfigured</span>
+                    <h3>Data adapter unconfigured</h3>
+                    <p>Provider observation: <strong>— (Unknown)</strong>. No live service is connected; zero counts are never fabricated.</p>
+                  </div>
+                  <div class="c1-resource-box">
+                    <span class="kicker">2 · loading</span>
+                    <h3>Loading collection…</h3>
+                    <div class="m-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+                  </div>
+                  <div class="c1-resource-box">
+                    <span class="kicker">3 · empty</span>
+                    <h3>No matching invitations</h3>
+                    <p>Distinguishes an empty table from zero filter matches, offering a single clear reset or creation path.</p>
+                  </div>
+                  <div class="c1-resource-box c1-resource-box--error">
+                    <span class="kicker" style="color: var(--status-error-text)">4 · error (no fixture fallback)</span>
+                    <h3>Collection unavailable</h3>
+                    <p>The server request failed. Synthetic specimen fixtures are never substituted when configured reads fail.</p>
+                    <button class="btn" type="button" style="justify-self: start; margin-top: 0.25rem">Try again</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="rs-p-acc" role="tabpanel" aria-labelledby="rs-t-acc" hidden>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: var(--space-5)">
+                  <div class="c1-boundary c1-boundary--mfa" style="margin: 0">
+                    <span class="kicker" style="color: var(--status-warning-text)">Access gate · aal1 session</span>
+                    <h2>MFA verification required</h2>
+                    <p>Privileged hubs (<strong>People &amp; Access</strong>, <strong>System Settings</strong>) and sensitive mutations require TOTP multi-factor assurance (<code>aal2</code>).</p>
+                    <div class="c1-boundary__actions"><button class="btn btn--solid" type="button">Verify TOTP code</button></div>
+                  </div>
+                  <div class="c1-boundary c1-boundary--restricted" style="margin: 0">
+                    <span class="kicker" style="color: var(--status-error-text)">Access gate · role / scope</span>
+                    <h2>Restricted access</h2>
+                    <p>Navigation visibility or direct URL entry does not grant access. Protected records were not requested from the database.</p>
+                    <div class="c1-boundary__actions"><a class="btn" href="./index.html">Return to Overview</a></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="rs-p-ovl" role="tabpanel" aria-labelledby="rs-t-ovl" hidden>
+                <div class="c1-form-block">
+                  <p>Open each overlay below to inspect native <code><dialog><code> focus containment, </code>2px solid #2AB5E8<code> top border, </code>Escape</code> dismissal, focus return, and restrained status notifications:</p>
+                  <div class="c1-savebar__actions">
+                    <button class="btn btn--solid" type="button" data-dialog-open="rs-standard-dialog">Open standard form modal</button>
+                    <button class="btn btn--danger" type="button" data-dialog-open="rs-confirm-dialog">Open destructive confirmation</button>
+                    <button class="btn" type="button" data-dialog-open="rs-detail-drawer">Open mobile/tablet detail drawer</button>
+                  </div>
+                  <div class="c1-toast c1-toast--success" role="status">
+                    <div class="c1-toast__body">
+                      <span class="c1-toast__title">Scope assignment saved</span>
+                      <span>Coordinator access updated for All-UR Engineering &amp; Applied Science Forum. (No raw participant PII in toast notifications.)</span>
+                    </div>
+                    <button class="c1-toast__close" type="button" data-toast-close aria-label="Dismiss notification">×</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="b-footer">
+          <p>IEEE University of Rwanda Student Branch · Phase 5.3C.1 Common Component Refinement Sheet</p>
+          <p class="demo-tag">Synthetic demonstration specification · Isolated from src/</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Standard Modal Dialog -->
+    <dialog class="m-dialog" id="rs-standard-dialog" aria-labelledby="rs-std-title">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Scoped assignment · team.manage + aal2</span>
+            <h2 id="rs-std-title">Edit officer resource scope</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close dialog</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <div class="c1-field">
+            <label class="c1-label" for="rs-dlg-res">Authorized event or form resource</label>
+            <select class="c1-select" id="rs-dlg-res" autofocus>
+              <option>Event · All-UR Engineering &amp; Applied Science Forum</option>
+              <option>Event · Huye Campus IEEE Standards &amp; Literature Clinic</option>
+              <option>Form · Student Project Proposal Intake (UR-wide)</option>
+            </select>
+          </div>
+          <div class="c1-savebar">
+            <span class="c1-help">Changes write to immutable audit history.</span>
+            <div class="c1-savebar__actions">
+              <button class="btn btn--solid" type="button" data-dialog-close>Save scope</button>
+              <button class="btn" type="button" data-dialog-close>Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Destructive Confirmation Dialog -->
+    <dialog class="m-dialog" id="rs-confirm-dialog" aria-labelledby="rs-cnf-title">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker" style="color: var(--status-error-text)">Destructive confirmation · Audit logged</span>
+            <h2 id="rs-cnf-title">Revoke officer assignment?</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close confirmation</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <p class="m-dialog__desc">Revoking this assignment immediately terminates check-in and event editing permissions for <strong>Thierry Mugabo</strong> on <em>All-UR Engineering &amp; Applied Science Forum</em>. Active requests with stale scope tokens are rejected by PostgreSQL RLS.</p>
+          <div class="c1-savebar">
+            <span class="c1-help">Requires MFA-verified Admin (<code>aal2</code>).</span>
+            <div class="c1-savebar__actions">
+              <button class="btn btn--danger" type="button" data-dialog-close>Revoke assignment</button>
+              <button class="btn" type="button" data-dialog-close autofocus>Keep assignment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Slide-Over Detail Drawer -->
+    <dialog class="m-dialog m-dialog--drawer" id="rs-detail-drawer" aria-labelledby="rs-drw-title">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Mobile / tablet record detail</span>
+            <h2 id="rs-drw-title">Thierry Mugabo</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close autofocus>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close detail drawer</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <dl class="c1-kv">
+            <div><dt>Role</dt><dd>COORDINATOR · Active</dd></div>
+            <div><dt>MFA assurance</dt><dd>TOTP verified (aal2)</dd></div>
+            <div><dt>Campus affiliation</dt><dd>University of Rwanda — CST (Nyarugenge)</dd></div>
+            <div><dt>Scoped resources</dt><dd>All-UR Engineering &amp; Applied Science Forum</dd></div>
+          </dl>
+          <div class="c1-savebar__actions">
+            <button class="btn btn--solid" type="button" data-dialog-close>Done</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <aside class="concept-pill" aria-label="Batch 01 specimen switcher">
+      <a href="./index.html">Batch 01</a>
+      <span class="concept-pill__sep" aria-hidden="true">|</span>
+      <a href="./refinement-sheet.html" aria-current="page">Refinements</a>
+      <a href="./admin-011-people.html">ADMIN-011</a>
+      <a href="./admin-013-settings.html">ADMIN-013</a>
+      <button type="button" data-pill-hide aria-label="Hide switcher">×</button>
+    </aside>
+
+    <script src="../admin-concepts/vendor/gsap/gsap.min.js"></script>
+    <script src="../admin-concepts/vendor/gsap/Flip.min.js"></script>
+    <script src="../admin-concepts/motion/motion-utils.js"></script>
+    <script src="./batch01.js"></script>
+  </body>
+</html>

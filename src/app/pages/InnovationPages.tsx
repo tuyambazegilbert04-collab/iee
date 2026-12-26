@@ -1,3 +1,5 @@
+import { TemporaryPhotograph } from '../TemporaryPhotograph'
+import { temporaryPhotoPlacements } from '../temporaryPhotography'
 import { EditorialCard, EmptyState, TextLink } from '../../components/ui'
 import { innovationsSection, membershipOpportunitiesSection } from '../homepageData'
 import { FilterCollection } from './FilterCollection'
@@ -30,7 +32,7 @@ export function ResearchPage() {
       <li><h3>Compare sources</h3><p>Read methods and limitations alongside conclusions. Keep publication dates and source references with your notes.</p></li>
       <li><h3>Plan an evaluation</h3><p>Choose a comparison method, explain assumptions and document results so others can assess the evidence.</p></li>
     </ol></EditorialSection>
-    <EditorialSection title="Learning in context" id="research-context"><InfoPanel title="Documented activity, not a research publication claim"><p>The branch archive records technical discussions, regional sessions and field observation. It does not establish a catalog of branch-authored papers, research grants or completed studies.</p><TextLink href="/news">Read activity photo reports</TextLink></InfoPanel></EditorialSection>
+    <EditorialSection title="Learning in context" id="research-context"><TemporaryPhotograph photoKey={temporaryPhotoPlacements.research} /><InfoPanel title="Documented activity, not a research publication claim"><p>The branch archive records technical discussions, regional sessions and field observation. It does not establish a catalog of branch-authored papers, research grants or completed studies.</p><TextLink href="/news">Read activity photo reports</TextLink></InfoPanel></EditorialSection>
     <InstitutionalCta />
   </div>
 }

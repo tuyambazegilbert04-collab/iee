@@ -1,3 +1,4 @@
+import { temporaryPhotography, temporaryPhotoPlacements } from '../temporaryPhotography'
 import { activities } from '../content'
 import { happeningSection } from '../homepageData'
 
@@ -26,4 +27,10 @@ const photoMetadata=[
   ['START4.jpg','Campus & joint forums',800,600,'Campus presenter beside a University of Rwanda IEEE Student Branch banner.'],
   ['START5.jpg','Campus & joint forums',800,450,'Campus seminar participants beside the University of Rwanda IEEE Student Branch banner.'],
 ] as const
-export const galleryPhotos=photoMetadata.map(([file,category,width,height,summary],index)=>({id:`photo-${index+1}`,title:file,summary,category,image:{src:photoUrls[`../../GALLERY/${file}`],width,height,alt:summary}}))
+export const galleryPhotos=photoMetadata.map(([file,category,width,height,summary],index)=>{
+  const temporaryPhotoKey = file === 'START4.jpg' ? temporaryPhotoPlacements.galleryCampus : undefined
+  const photo = temporaryPhotoKey ? temporaryPhotography[temporaryPhotoKey] : undefined
+  return {id:`photo-${index+1}`,title:photo ? 'Tartan Synergy — UR-CST presentation' : file,
+    summary:photo?.caption ?? summary, category, temporaryPhotoKey,
+    image:photo ?? {src:photoUrls[`../../GALLERY/${file}`],width,height,alt:summary}}
+})

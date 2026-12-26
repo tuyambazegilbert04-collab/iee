@@ -1,3 +1,5 @@
+import { TemporaryPhotograph } from '../TemporaryPhotograph'
+import { temporaryPhotoPlacements } from '../temporaryPhotography'
 import { ContentPanel, ProfilePlaceholder, TextLink } from '../../components/ui'
 import { DeveloperProfileCard } from '../DeveloperProfileCard'
 import { communitiesSection, leadershipSection } from '../homepageData'
@@ -12,6 +14,7 @@ export function AboutPage() {
         <InfoPanel title="Our vision" kicker="Aspiration" navy><p>To be Rwanda’s leading student-driven engineering community, recognised within IEEE Region 8 and by Rwanda’s engineering sector for producing graduates who move seamlessly from classroom learning to real-world innovation.</p></InfoPanel>
       </div>
     </EditorialSection>
+    <EditorialSection title="From our campus archive" id="campus-photography"><TemporaryPhotograph photoKey={temporaryPhotoPlacements.about} /></EditorialSection>
     <EditorialSection title="Our commitments" id="commitments" intro="A shared direction for learning, participation and student leadership.">
       <div className="ds-grid-3">
         <InfoPanel kicker="01 · Connect" title="Find your technical community"><p>Connect with IEEE engineering knowledge, global societies and documented regional student activities.</p><TextLink href="/communities">Discover communities</TextLink></InfoPanel>
@@ -43,6 +46,7 @@ export function CommunitiesPage() {
       <div className="ds-grid-2">{communitiesSection.globalSocieties.map(society => <InfoPanel key={society.id} kicker={society.tierLabel} title={society.name}><p>{society.summary}</p><TextLink href={society.href} external>{society.ctaLabel}</TextLink></InfoPanel>)}</div>
     </EditorialSection>
     <EditorialSection title="Regional Ecosystem Collaborations" id="regional-communities" intro="Documented sessions and inter-university activities in the branch photo archive.">
+      <TemporaryPhotograph photoKey={temporaryPhotoPlacements.communities} />
       <ContentPanel variant="muted"><ul className="interior-list">{communitiesSection.regionalCollaborations.map(entry => <li key={entry}>{entry}</li>)}</ul><TextLink href="/gallery">View documented photography</TextLink></ContentPanel>
     </EditorialSection>
     <EditorialSection title="Local chapter and affinity group status" id="local-status">

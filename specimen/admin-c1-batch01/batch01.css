@@ -1,0 +1,1093 @@
+/*
+ * Phase 5.3C.1 — Batch 01 Shared Component Refinements & Screen Layouts
+ * Builds strictly on Concept B (Master Visual Specimen v1.0 tokens) + Master Motion System v1.0.
+ * Isolated specimen stylesheet: never imported by src/.
+ */
+
+/* Prevent 320px scrollbar-gutter overflow across all Batch 01 pages */
+body.c1-page {
+  min-width: 0;
+  overflow-x: clip;
+}
+body.nav-open .concept-pill {
+  display: none;
+}
+
+/* Preserve weight-300 display numeral scale on mode-switched & count-up wrappers inside .b-metrics */
+.b-metrics__value > [data-when-mode],
+.b-metrics__value .m-count {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+/* Allow long status labels (e.g. provider diagnostics) to wrap cleanly on narrow viewports */
+.c1-page .status {
+  white-space: normal;
+  text-align: left;
+}
+.c1-page .status::before {
+  margin-top: 0.1rem;
+}
+/* Ensure [hidden] always wins over display utilities unless inside a .m-states crossfade stack */
+.c1-page [hidden]:not([data-state]):not(.b-panel) {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. Rail Identity & Officer MFA Badge Refinement
+   ========================================================================== */
+.c1-aal-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  width: fit-content;
+  border: 1px solid var(--status-success-text);
+  border-radius: var(--radius-card);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--status-success-text);
+}
+.c1-aal-tag::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.c1-aal-tag--aal1 {
+  border-color: var(--status-warning-text);
+  color: var(--status-warning-text);
+}
+.c1-aal-tag--aal1::before {
+  background: transparent;
+  border: 1.5px solid currentColor;
+  transform: none;
+}
+
+/* ==========================================================================
+   2. Hub Sub-Navigation & Section Tabs (2px IEEE Cyan Active Rule + Flip)
+   ========================================================================== */
+.c1-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-white);
+}
+.c1-subnav a,
+.c1-tabs [role='tab'] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: var(--space-2) 0.25rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ieee-navy);
+  font-size: var(--text-action);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--motion-micro) var(--motion-ease-out),
+              background-color var(--motion-micro) var(--motion-ease-out);
+}
+.c1-subnav a:hover,
+.c1-tabs [role='tab']:hover {
+  color: var(--ieee-blue);
+}
+.c1-subnav a[aria-current='page'],
+.c1-tabs [role='tab'][aria-selected='true'] {
+  color: var(--ieee-blue);
+  font-weight: 700;
+  border-bottom-color: var(--ieee-cyan);
+}
+.c1-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: var(--space-6);
+}
+.c1-tabs.has-indicator [role='tab'][aria-selected='true'] {
+  border-bottom-color: transparent;
+}
+.c1-tabs__indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--ieee-cyan);
+  pointer-events: none;
+}
+.c1-count-pill {
+  display: inline-block;
+  padding: 0 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-card);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   3. Institutional Governance & Notice Callouts
+   ========================================================================== */
+.c1-callout {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface-cream);
+  border-top: 2px solid var(--ieee-cyan);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  max-width: 64rem;
+}
+.c1-callout__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-action);
+  font-weight: 700;
+  color: var(--text-display);
+}
+.c1-callout--muted {
+  background: var(--surface-muted);
+  border-top: 0;
+  border-left: 2px solid var(--ieee-blue);
+}
+
+.c1-toast {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--ieee-blue);
+  border-radius: var(--radius-card);
+  background: var(--surface-white);
+  font-size: var(--text-sm);
+  max-width: 64rem;
+}
+.c1-toast--success {
+  border-color: #6ee7b7;
+  border-left-color: var(--status-success-text);
+  background: #ecfdf5;
+  color: var(--text-display);
+}
+.c1-toast--error {
+  border-color: #fca5a5;
+  border-left-color: var(--status-error-text);
+  background: #fef2f2;
+  color: var(--text-display);
+}
+.c1-toast--warning {
+  border-color: #fcd34d;
+  border-left-color: var(--status-warning-text);
+  background: #fffbeb;
+  color: var(--text-display);
+}
+.c1-toast__body {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.35rem;
+}
+.c1-toast__title {
+  font-weight: 700;
+  color: var(--text-display);
+}
+.c1-toast__close {
+  flex: none;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.c1-toast__close:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   4. Workspace Canvas, Split List/Detail & Settings Grid
+   ========================================================================== */
+/* Let mode-wrapper inside .b-main pass Concept B full-bleed plane padding to its section children */
+.b-main > [data-when-mode] {
+  padding-inline: 0;
+}
+.b-main > [data-when-mode] > * {
+  padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
+}
+
+.c1-workspace {
+  background: var(--surface-muted);
+  border-top: 1px solid var(--border-hairline);
+  padding-block: var(--space-8) var(--space-12);
+}
+.c1-workspace--white {
+  background: var(--surface-white);
+}
+.c1-container {
+  max-width: 96rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  min-width: 0;
+}
+.c1-container > *,
+.c1-page [role='tabpanel'] {
+  min-width: 0;
+}
+
+.c1-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--text-display);
+}
+.c1-section-head h2 {
+  font-size: var(--text-h2);
+  font-weight: 300;
+  line-height: 1.22;
+  letter-spacing: var(--tracking-display);
+  color: var(--text-display);
+}
+.c1-section-head p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: 44rem;
+}
+
+/* Split list + bounded detail pane (ADMIN-011) */
+.c1-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(19rem, 23.5rem);
+  gap: var(--space-6);
+  align-items: start;
+}
+.c1-list-pane {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.c1-detail {
+  position: sticky;
+  top: var(--space-5);
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--ieee-cyan);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  display: grid;
+  gap: var(--space-4);
+}
+.c1-detail__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-hairline);
+}
+.c1-detail__title {
+  font-size: var(--text-h3);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-display);
+}
+.c1-detail__close {
+  display: none;
+}
+.c1-kv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  min-width: 0;
+}
+.c1-kv > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-hairline);
+  min-width: 0;
+}
+.c1-kv dt {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-kicker);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.c1-kv dd {
+  color: var(--text-display);
+  overflow-wrap: anywhere;
+}
+
+/* Bounded settings form + right-hand contextual rail (ADMIN-013) */
+.c1-settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem) minmax(18rem, 24rem);
+  gap: var(--space-10);
+  align-items: start;
+}
+.c1-settings-main {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+.c1-settings-aside {
+  position: sticky;
+  top: var(--space-5);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  min-width: 0;
+}
+.c1-context-box {
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--ieee-navy);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.c1-context-box h3 {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--text-display);
+}
+
+/* ==========================================================================
+   5. Forms, Fieldsets, Validation Summary & Action Hierarchy
+   ========================================================================== */
+.c1-form-block {
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  display: grid;
+  gap: var(--space-5);
+}
+.c1-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.c1-fieldset + .c1-fieldset {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-hairline);
+}
+.c1-legend {
+  padding: 0;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-h3);
+  font-weight: 600;
+  color: var(--text-display);
+}
+.c1-fieldset__desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-top: -0.25rem;
+}
+
+.c1-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+.c1-field {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+.c1-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-display);
+}
+.c1-label__hint {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+.c1-input,
+.c1-select,
+.c1-textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--touch-target);
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-card);
+  background: var(--surface-white);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--text-sm);
+  transition: border-color var(--motion-micro) var(--motion-ease-out);
+}
+.c1-textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+.c1-input[readonly],
+.c1-input:disabled,
+.c1-select:disabled {
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+.c1-input[aria-invalid='true'],
+.c1-select[aria-invalid='true'],
+.c1-textarea[aria-invalid='true'] {
+  border-color: var(--status-error-text);
+  border-width: 1.5px;
+  background: #fffafa;
+}
+.c1-help {
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+.c1-field-error {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--status-error-text);
+}
+
+.c1-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding-block: 0.35rem;
+  font-size: var(--text-sm);
+}
+.c1-check input[type='checkbox'],
+.c1-check input[type='radio'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+  flex: none;
+  accent-color: var(--ieee-blue);
+}
+.c1-check__copy {
+  display: grid;
+  gap: 0.15rem;
+}
+.c1-check__copy strong {
+  font-weight: 600;
+  color: var(--text-display);
+}
+.c1-check__copy span {
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+}
+
+/* Validation Error Summary */
+.c1-error-summary {
+  padding: var(--space-4) var(--space-5);
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-left: 4px solid var(--status-error-text);
+  border-radius: var(--radius-card);
+  display: grid;
+  gap: var(--space-2);
+}
+.c1-error-summary h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--status-error-text);
+}
+.c1-error-summary ul {
+  display: grid;
+  gap: 0.25rem;
+  padding-left: var(--space-5);
+  list-style: disc;
+  font-size: var(--text-sm);
+}
+.c1-error-summary a {
+  color: var(--status-error-text);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Contextual Save Bar & Disabled Destructive Explanation */
+.c1-savebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-hairline);
+}
+.c1-savebar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.c1-dirty-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--status-warning-text);
+}
+.c1-dirty-flag::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 1.5px solid currentColor;
+}
+
+.btn--danger {
+  border-color: var(--status-error-text);
+  color: var(--status-error-text);
+}
+.btn--danger:hover:not(:disabled) {
+  background: var(--status-error-text);
+  border-color: var(--status-error-text);
+  color: var(--text-inverse);
+}
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.52;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.c1-guard-note {
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-muted);
+  border-left: 2px solid var(--status-warning-text);
+  font-size: var(--text-caption);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+.c1-guard-note strong {
+  color: var(--text-display);
+}
+
+/* ==========================================================================
+   6. Filter Bar, Active Filter Strip & Mobile Disclosure
+   ========================================================================== */
+.c1-filter-shell {
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.c1-filter-toggle {
+  display: none;
+}
+.c1-filter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+.c1-filter-grid .c1-field {
+  flex: 1 1 11rem;
+}
+.c1-filter-grid .c1-field--search {
+  flex: 2 1 15rem;
+}
+.c1-active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-hairline);
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+}
+.c1-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--text-display);
+}
+.c1-link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--ieee-action-blue);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   7. Data Tables, Role Badges, Action Menus & Mobile Record Cards
+   ========================================================================== */
+.c1-table-card {
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 0 var(--space-5) var(--space-3);
+  min-width: 0;
+}
+.c1-table-wrap {
+  position: relative;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.c1-table {
+  position: relative;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.c1-table th {
+  position: relative;
+  padding: var(--space-3) 0.625rem var(--space-2) 0;
+  text-align: left;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: var(--tracking-kicker);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: normal;
+}
+.c1-table td {
+  padding: var(--space-4) 0.625rem var(--space-4) 0;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+}
+.c1-table td:last-child,
+.c1-table th:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+.c1-table tr.is-selected td {
+  background: var(--ieee-cyan-tint);
+}
+.c1-table tr.is-selected td:first-child {
+  box-shadow: inset 2px 0 0 var(--ieee-cyan);
+  padding-left: var(--space-3);
+}
+.c1-record-title {
+  font-weight: 600;
+  color: var(--text-display);
+  display: block;
+}
+.c1-record-sub {
+  display: block;
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+  margin-top: 0.1rem;
+}
+.c1-role-badge {
+  display: inline-block;
+  padding: 0.125rem 0.45rem;
+  border: 1px solid var(--ieee-navy);
+  border-radius: var(--radius-card);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ieee-navy);
+  white-space: nowrap;
+}
+.c1-role-badge--muted {
+  border-color: var(--border-control);
+  color: var(--text-secondary);
+}
+.c1-row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.c1-select-btn {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--ieee-navy);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+.c1-select-btn:hover {
+  color: var(--ieee-action-blue);
+  text-decoration: underline;
+}
+
+/* Accessible ActionMenu disclosure */
+.c1-menu {
+  position: relative;
+  display: inline-block;
+  text-align: left;
+}
+.c1-menu[open] {
+  z-index: 45;
+}
+.c1-table tr:has(.c1-menu[open]) {
+  position: relative;
+  z-index: 45;
+}
+@media (min-width: 1024px) {
+  .c1-table-wrap:has(.c1-menu[open]) {
+    overflow: visible;
+  }
+}
+.c1-menu summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0 0.55rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-white);
+  color: var(--ieee-action-blue);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.c1-menu summary::-webkit-details-marker {
+  display: none;
+}
+.c1-menu summary:hover {
+  background: var(--surface-muted);
+}
+.c1-menu__list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 35;
+  min-width: 13.5rem;
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--ieee-cyan);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-drawer);
+  padding: 0.25rem 0;
+  display: grid;
+}
+.c1-menu__list button,
+.c1-menu__list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--text-display);
+  font-size: var(--text-sm);
+  text-align: left;
+  text-decoration: none;
+}
+.c1-menu__list button:hover,
+.c1-menu__list a:hover {
+  background: var(--surface-muted);
+}
+.c1-menu__list .is-danger {
+  color: var(--status-error-text);
+  border-top: 1px solid var(--border-hairline);
+}
+.c1-menu__list button:disabled {
+  color: var(--text-secondary);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   8. Access Boundaries & Canonical Resource States
+   ========================================================================== */
+.c1-boundary {
+  max-width: 44rem;
+  margin-block: var(--space-6);
+  padding: var(--space-8);
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--ieee-navy);
+  border-radius: var(--radius-card);
+  display: grid;
+  gap: var(--space-3);
+}
+.c1-boundary--mfa {
+  border-top-color: var(--status-warning-text);
+}
+.c1-boundary--restricted {
+  border-top-color: var(--status-error-text);
+}
+.c1-boundary h2 {
+  font-size: var(--text-h2);
+  font-weight: 300;
+  color: var(--text-display);
+}
+.c1-boundary p {
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+}
+.c1-boundary__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.c1-resource-box {
+  padding: var(--space-6);
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid var(--ieee-blue);
+  border-radius: var(--radius-card);
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+.c1-resource-box--unconfigured {
+  border-left-color: var(--border-control);
+  background: var(--surface-muted);
+}
+.c1-resource-box--error {
+  border-left-width: 4px;
+  border-left-color: var(--status-error-text);
+  background: #fef2f2;
+}
+.c1-resource-box h3 {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--text-display);
+}
+
+/* Mobile grouped disclosures for ADMIN-013 */
+.c1-fold {
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+}
+.c1-fold > summary {
+  display: none;
+}
+.c1-fold__body {
+  padding: var(--space-6);
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Slide-over detail drawer for <=1023px */
+.m-dialog--drawer {
+  margin: 0 0 0 auto;
+  width: min(26rem, 100vw);
+  height: 100dvh;
+  max-height: 100dvh;
+}
+.m-dialog--drawer .m-dialog__panel {
+  height: 100dvh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   9. Responsive Reflow (1920 -> 1440 -> 1024 -> 1023 -> 768 -> 640 -> 390 -> 320)
+   ========================================================================== */
+@media (max-width: 1279px) {
+  .c1-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .c1-detail {
+    position: static;
+  }
+  .c1-settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .c1-settings-aside {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .c1-settings-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .c1-field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Dense filters collapse into labelled mobile disclosure */
+  .c1-filter-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: var(--touch-target);
+    padding: 0 var(--space-2);
+    border: 0;
+    background: transparent;
+    color: var(--ieee-navy);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+  .c1-filter-shell[data-collapsible='true']:not(.is-expanded) .c1-filter-grid {
+    display: none;
+  }
+
+  /* Mobile records: concise title, status, 2-3 labelled fields, 1 primary action + menu */
+  .c1-table thead {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .c1-table,
+  .c1-table tbody,
+  .c1-table tr,
+  .c1-table td {
+    display: block;
+  }
+  .c1-table tr {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .c1-table td {
+    padding: 0.2rem 0;
+    border: 0;
+    text-align: left !important;
+  }
+  .c1-table td[data-label]::before {
+    content: attr(data-label) ': ';
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: var(--text-caption);
+  }
+  .c1-table td[data-primary='true']::before {
+    content: none;
+  }
+  .c1-table td:last-child {
+    margin-top: var(--space-2);
+  }
+  .c1-row-actions {
+    justify-content: flex-start;
+  }
+
+  /* Mobile grouped settings disclosures */
+  .c1-fold > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 3.25rem;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--text-display);
+    cursor: pointer;
+  }
+  .c1-fold > summary::-webkit-details-marker {
+    display: none;
+  }
+  .c1-fold > summary::after {
+    content: '\25BE';
+    color: var(--ieee-action-blue);
+    font-size: 1rem;
+  }
+  .c1-fold:not([open]) > summary::after {
+    transform: rotate(-90deg);
+  }
+  .c1-fold__body {
+    padding: 0 var(--space-4) var(--space-5);
+    border-top: 1px solid var(--border-hairline);
+  }
+  .c1-fold .c1-legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .c1-table-card,
+  .c1-form-block,
+  .c1-detail {
+    padding-inline: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .c1-savebar__actions {
+    width: 100%;
+  }
+  .c1-savebar__actions .btn {
+    flex: 1 1 100%;
+  }
+  .c1-boundary {
+    padding: var(--space-5) var(--space-4);
+  }
+  .concept-pill {
+    left: var(--space-3);
+    right: var(--space-3);
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border-radius: var(--radius-card);
+  }
+}

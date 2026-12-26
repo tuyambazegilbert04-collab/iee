@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { createBrowserRouter } from 'react-router'
 import { resolveLegacyLocation } from './app/content'
 import { routes } from './app/routes'
+import './styles/fonts.css'
 import './index.css'
 import App from './App.tsx'
 
@@ -18,7 +19,12 @@ function createAppRouter() {
   const { pathname, hash, search } = window.location
   const legacy = resolveLegacyLocation(pathname, hash, search)
   if (legacy) window.history.replaceState(window.history.state, '', legacy)
-  return createBrowserRouter(routes)
+  return createBrowserRouter([
+    ...(import.meta.env.DEV ? [{ path: '/__dev/admin/*', hydrateFallbackElement: <p role="status">Loading development component workspace…</p>, lazy: () => import('./dev/AdminHarness.tsx') }] : []),
+    // Administration ships only when a build opts in; without the flag the module graph excludes it entirely.
+    ...(import.meta.env.VITE_ADMIN_ENABLED === 'true' ? [{ path: '/admin/*', hydrateFallbackElement: <p role="status">Loading administration…</p>, lazy: () => import('./adminEntry.tsx') }] : []),
+    ...routes,
+  ])
 }
 
 createRoot(document.getElementById('root')!).render(

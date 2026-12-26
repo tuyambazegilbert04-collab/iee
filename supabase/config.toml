@@ -1,4 +1,4 @@
-# Phase 5.2A local project only. Never link this workspace to a hosted project.
+# Local stack settings only. Never push this file to a hosted project: its Auth settings differ (see docs/DECISION_LOG.md, 26 December 2026).
 project_id = "ieee-ur-local"
 
 [api]
