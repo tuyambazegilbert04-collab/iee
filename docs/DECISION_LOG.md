@@ -311,3 +311,12 @@ Gilbert accepted Batch 01 as a **conditional pass** and authorized its live inte
 - **Authorized:** linking the repository, applying the sixteen migrations, deploying the required Edge Functions, setting backend secrets, first-Admin setup, live tests, and one controlled invitation email to a named recipient. Names and addresses are not recorded here because the repository is public.
 - **Website URL:** `https://ieee-univ-rwanda.vercel.app/`, for Auth redirects, invitation links and email callbacks.
 - **Not authorized:** resets or destructive changes, commits, pushes, Vercel deployment or configuration, unapproved emails, Batch 02.
+
+## 27 December 2026 — Publication approved, then Batch 01 closed (Gilbert Tuyambaze)
+
+- **Publication:** Gilbert approved committing Batch 01, pushing four commits to the public repository, including four temporary photographs, and deploying to Vercel with the administration pages switched on. This replaces the earlier "no commits, pushes or Vercel deployment" limits for that release only.
+- **Closure:** Batch 01 is **CLOSED — CONDITIONAL ACCEPTANCE, FOLLOW-UP DEFERRED**.
+- **Basis:** the implementation, migrations and executed tests are complete. Live invitation acceptance and full production screen verification have **not** passed and are not claimed.
+- **Freeze:** no further implementation, redesign or refactoring of Batch 01, and no reopening unless Gilbert explicitly asks.
+- **Kept open:** twelve deferred items, B01-F1 to B01-F12, in [PROGRESS.md](PROGRESS.md#batch-01-closure). They include the administrator email discrepancy (F5) and the credential-rotation requirement (F6).
+- **Effect on Batch 02:** the earlier rule that Batch 02 waits until the live integration is "verified and closed" is replaced by this conditional closure. Preparation is authorized. Batch 02 design and implementation still need Gilbert's go-ahead.
