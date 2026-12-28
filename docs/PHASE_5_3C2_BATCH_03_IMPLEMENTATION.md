@@ -2,7 +2,7 @@
 
 28 December 2026 · Claude Opus · **Built and tested locally. Waiting for independent QA by Codex and Copilot.**
 
-**Release:** on 28 December 2026 Gilbert approved merging this work into `main` and deploying the website. Migrations 0017, 0018 and 0019 are **not** on the hosted database, so these screens cannot work against the live project yet.
+**Release:** on 28 December 2026 Gilbert approved merging this work into `main` and deploying the website. Migrations 0017, 0018 and 0019 were then applied to the hosted database with Gilbert's approval. The administration pages are still switched off on the live site, and the new screens have not been used there while signed in.
 
 ## What works
 

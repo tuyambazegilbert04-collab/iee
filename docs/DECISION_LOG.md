@@ -346,3 +346,11 @@ Gilbert accepted Batch 01 as a **conditional pass** and authorized its live inte
 
 - **Authorized:** committing, pushing, merging everything into `main`, and deploying the website. This replaces the earlier "no commit, push or deployment" limits for this release.
 - **Not included:** hosted migrations 0017 to 0019 need a separate decision. `docs/evidence/` stays out of the public repository, because it is large and includes portraits whose publication consent is still open.
+
+## 28 December 2026 — Migrations 0017 to 0019 applied to the hosted database (Gilbert Tuyambaze)
+
+- **Authorized and done** `[EXECUTED-CHECK]`: all 19 migrations are now on the hosted project. The three added 39 functions and one trigger. A before-and-after comparison found no change to 438 existing functions, tables, views, policies and triggers.
+- **Access:** signed-out visitors and the service role can call none of the new functions; 27 are for staff and 12 are internal.
+- **Backup:** the project has no provider backups. The stored rows were saved privately on Gilbert's computer first. The structure can be rebuilt from the migrations.
+- **0017, 0018 and 0019 are now frozen.** Any later change needs a new migration.
+- **Still off:** the production website was built without `VITE_ADMIN_ENABLED`, so `/admin` is not available there yet.
