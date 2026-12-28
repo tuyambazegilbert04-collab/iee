@@ -1,0 +1,7 @@
+.admin-lab-tools { padding:1rem; font: .8125rem/1.5 'Open Sans',sans-serif; color:#222; background:#feeecc; border-bottom:1px solid #6b7280; }
+.admin-lab-tools > div { display:flex; flex-wrap:wrap; align-items:end; gap:.75rem; margin-top:.75rem; }
+.admin-lab-tools label { display:grid; gap:.25rem; }
+.admin-lab-tools select,.admin-lab-tools button { min-height:44px; max-width:100%; font:inherit; background:white; color:#222; border:1px solid #6b7280; border-radius:4px; padding:.5rem; }
+.admin-lab-tools :focus-visible { outline:2px solid #00629b; outline-offset:3px; }
+.admin-lab-tools details > div { display:flex; flex-wrap:wrap; align-items:end; gap:.75rem; padding-top:.75rem; }
+.admin-lab-tools summary { cursor:pointer; min-height:44px; display:list-item; align-content:center; font-weight:600; }

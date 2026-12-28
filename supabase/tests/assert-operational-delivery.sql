@@ -1,0 +1,45 @@
+BEGIN;
+DO $$ DECLARE v uuid:=(SELECT id FROM operational_fixture.ids WHERE k='template_version'); r jsonb; recipients jsonb; q public.email_daily_quota_ledger; again jsonb;
+BEGIN
+ SELECT jsonb_agg(jsonb_build_object('key',encode(extensions.digest('campaign-'||n,'sha256'),'hex'),'email','person'||n||'@example.invalid') ORDER BY n) INTO recipients FROM generate_series(1,140)n;
+ r:=public.op_reserve_delivery_envelope(repeat('1',64),'campaign',v,recipients,'P3_CAMPAIGN_NEWSLETTER','none');
+ IF r->>'status'<>'RESERVED' OR jsonb_array_length(r->'ids')<>140 THEN RAISE EXCEPTION 'P3 allocation failed'; END IF;
+ again:=public.op_reserve_delivery_envelope(repeat('1',64),'campaign',v,recipients,'P3_CAMPAIGN_NEWSLETTER','none');
+ IF again->'ids'<>r->'ids' THEN RAISE EXCEPTION 'retry not idempotent'; END IF;
+ r:=public.op_reserve_delivery_envelope(repeat('2',64),'campaign',v,jsonb_build_array(jsonb_build_object('key',repeat('2',64),'email','spill@example.invalid')),'P3_CAMPAIGN_NEWSLETTER','none');IF r->>'status'<>'QUOTA_EXHAUSTED' THEN RAISE EXCEPTION 'campaign stole reserves'; END IF;
+ SELECT jsonb_agg(jsonb_build_object('key',encode(extensions.digest('txn-'||n,'sha256'),'hex'),'email','txn'||n||'@example.invalid')) INTO recipients FROM generate_series(1,100)n;
+ r:=public.op_reserve_delivery_envelope(repeat('3',64),'application_transaction',v,recipients,'P1_TRANSACTIONAL','none');IF r->>'status'<>'RESERVED' THEN RAISE EXCEPTION 'P1 allocation failed'; END IF;
+ SELECT jsonb_agg(jsonb_build_object('key',encode(extensions.digest('auth-'||n,'sha256'),'hex'))) INTO recipients FROM generate_series(1,60)n;
+ r:=public.op_reserve_delivery_envelope(repeat('4',64),'recovery',v,recipients,'P0_CRITICAL','auth',now()+interval '10 minutes','auth_hook_audit');IF r->>'status'<>'RESERVED' THEN RAISE EXCEPTION 'auth allocation failed'; END IF;
+ SELECT * INTO q FROM public.email_daily_quota_ledger WHERE quota_date_utc=current_date;
+ IF q.p0_claimed<>60 OR q.p1_claimed<>100 OR q.p2_p3_claimed<>140 THEN RAISE EXCEPTION 'quota overcount/undercount'; END IF;
+ IF EXISTS(SELECT 1 FROM public.email_outbox_queue WHERE credential_class='auth' AND(recipient_email IS NOT NULL OR rendered_html IS NOT NULL OR credential_payload_ciphertext IS NOT NULL)) THEN RAISE EXCEPTION 'auth secret storage'; END IF;
+END $$;
+ROLLBACK;
+BEGIN;
+DO $$ DECLARE v uuid:=(SELECT id FROM operational_fixture.ids WHERE k='template_version'); r jsonb; delivery_id uuid; send jsonb; failed boolean:=false;
+BEGIN
+ INSERT INTO public.email_daily_quota_ledger(quota_date_utc,p0_claimed) VALUES(current_date,299);
+ r:=public.op_reserve_delivery_envelope(repeat('5',64),'email_change',v,jsonb_build_array(jsonb_build_object('key',repeat('6',64)),jsonb_build_object('key',repeat('7',64))),'P0_CRITICAL','auth',now()+interval '10 minutes','auth_hook_audit');
+ IF r->>'status'<>'QUOTA_EXHAUSTED' OR EXISTS(SELECT 1 FROM public.email_outbox_queue WHERE envelope_key=repeat('5',64)) OR(SELECT p0_claimed<>299 FROM public.email_daily_quota_ledger WHERE quota_date_utc=current_date) THEN RAISE EXCEPTION 'partial secure email-change reservation'; END IF;
+ r:=public.op_reserve_delivery_envelope(repeat('8',64),'recovery',v,jsonb_build_array(jsonb_build_object('key',repeat('9',64))),'P0_CRITICAL','auth',now()+interval '10 minutes','auth_hook_audit');delivery_id:=(r#>>'{ids,0}')::uuid;
+ IF public.op_begin_delivery(delivery_id)->>'status'<>'INLINE_REQUIRED' THEN RAISE EXCEPTION 'generic worker took auth'; END IF;
+ send:=public.op_begin_delivery(delivery_id,true);IF send->>'status'<>'SEND' THEN RAISE EXCEPTION 'inline claim failed'; END IF;
+ PERFORM public.op_record_delivery(delivery_id,(send->>'lease')::uuid,'unknown');IF public.op_begin_delivery(delivery_id,true)->>'status'<>'PENDING_RECONCILIATION' THEN RAISE EXCEPTION 'unknown blind resend'; END IF;
+ PERFORM public.op_record_delivery(delivery_id,(send->>'lease')::uuid,'accepted','synthetic@provider.invalid');IF public.op_begin_delivery(delivery_id,true)->>'status'<>'ACCEPTED' THEN RAISE EXCEPTION 'accepted resent'; END IF;
+ PERFORM public.op_delivery_webhook(delivery_id,'synthetic@provider.invalid','delivered');PERFORM public.op_delivery_webhook(delivery_id,'synthetic@provider.invalid','delivered');
+ BEGIN PERFORM public.op_reserve_delivery_envelope(repeat('8',64),'recovery',v,jsonb_build_array(jsonb_build_object('key',repeat('a',64))),'P0_CRITICAL','auth',now()+interval '10 minutes','auth_hook_audit');EXCEPTION WHEN check_violation THEN failed:=true;END;IF NOT failed THEN RAISE EXCEPTION 'idempotency mismatch accepted'; END IF;
+END $$;
+ROLLBACK;
+BEGIN;
+DO $$ DECLARE v uuid:=(SELECT id FROM operational_fixture.ids WHERE k='template_version'); r jsonb; delivery_id uuid; q public.email_daily_quota_ledger;
+BEGIN
+ r:=public.op_reserve_delivery_envelope(repeat('b',64),'application_transaction',v,jsonb_build_array(jsonb_build_object('key',repeat('c',64),'email','midnight@example.invalid')),'P1_TRANSACTIONAL','none');delivery_id:=(r#>>'{ids,0}')::uuid;
+ INSERT INTO public.email_daily_quota_ledger(quota_date_utc,p1_claimed) VALUES(current_date-1,1);
+ UPDATE public.email_outbox_queue SET quota_date_claimed=current_date-1,reservation_state='unknown' WHERE id=delivery_id;
+ DELETE FROM public.email_daily_quota_ledger WHERE quota_date_utc=current_date;
+ PERFORM public.op_mail_gate();SELECT * INTO q FROM public.email_daily_quota_ledger WHERE quota_date_utc=current_date;
+ IF q.p1_claimed<>1 OR q.unknown_in_flight<>1 THEN RAISE EXCEPTION 'rollover lost unresolved unit'; END IF;
+ IF public.op_begin_delivery(delivery_id)->>'status'<>'PENDING_RECONCILIATION' THEN RAISE EXCEPTION 'rollover resent unknown'; END IF;
+END $$;
+ROLLBACK;

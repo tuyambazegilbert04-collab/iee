@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>IEEE UR-CST Student Branch — Master Visual Design Specimen (Phase 0 Gate)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./specimen.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- NON-PRODUCTION SPECIMEN REVIEW BANNER -->
+    <aside class="specimen-banner" aria-label="Design specimen status and controls">
+      <div class="specimen-banner__inner">
+        <div>
+          <span class="specimen-badge">PHASE 0 GATE SPECIMEN · ISOLATED FROM src/</span>
+          <span>
+            Provisional working identity &amp; IEEE editorial tokens awaiting GPT review &amp; Gilbert approval.
+          </span>
+        </div>
+        <div class="specimen-controls">
+          <button
+            type="button"
+            class="specimen-toggle"
+            id="toggle-header-mode"
+            aria-pressed="false"
+          >
+            Preview Scrolled Sticky Header
+          </button>
+          <a class="specimen-jump" href="#specimen-tokens">Jump to Token &amp; Contrast Matrix</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- HEADER + FULL-BLEED HERO WRAPPER -->
+    <div class="header-hero-wrapper">
+      <header class="site-chrome dark-surface" id="site-chrome">
+        <!-- Tier 1: Global IEEE Utility Navigation -->
+        <nav class="utility-bar" aria-label="IEEE global network links">
+          <div class="utility-bar__inner">
+            <ul class="utility-links">
+              <li><a href="https://www.ieee.org/" target="_blank" rel="noopener noreferrer">IEEE.org</a></li>
+              <li><a href="https://ieeexplore.ieee.org/" target="_blank" rel="noopener noreferrer">IEEE Xplore®</a></li>
+              <li><a href="https://standards.ieee.org/" target="_blank" rel="noopener noreferrer">IEEE Standards</a></li>
+              <li><a href="https://spectrum.ieee.org/" target="_blank" rel="noopener noreferrer">IEEE Spectrum</a></li>
+              <li><a href="https://students.ieee.org/" target="_blank" rel="noopener noreferrer">IEEE Students</a></li>
+              <li><a href="https://www.ieeer8.org/" target="_blank" rel="noopener noreferrer">IEEE Region 8</a></li>
+            </ul>
+            <div class="utility-actions-wrap">
+              <ul class="utility-links">
+                <li>
+                  <a
+                    class="utility-join"
+                    href="https://www.ieee.org/membership/join"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Join IEEE
+                  </a>
+                </li>
+                <li><a href="#footer-contact">Contact Branch</a></li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Tier 2: Transparent Main Institutional Header -->
+        <div class="main-header">
+          <div class="main-header__inner">
+            <a class="brand-identity" href="#main-content">
+              <span class="brand-identity__primary">IEEE UR-CST Student Branch</span>
+              <span class="brand-identity__secondary">
+                University of Rwanda — College of Science and Technology
+              </span>
+            </a>
+
+            <div class="header-nav-group">
+              <ul class="primary-pillars" aria-label="Primary categories">
+                <li><a href="#about-pathways">About IEEE UR-CST</a></li>
+                <li><a href="#happening">Activities</a></li>
+                <li><a href="#innovations">Innovation</a></li>
+                <li><a href="#membership">Get Involved</a></li>
+              </ul>
+
+              <div class="header-tools">
+                <button
+                  type="button"
+                  class="icon-btn"
+                  id="search-trigger"
+                  aria-expanded="false"
+                  aria-controls="search-drawer"
+                  aria-label="Toggle site search"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  id="menu-trigger"
+                  aria-expanded="false"
+                  aria-controls="nav-drawer"
+                  aria-label="Toggle navigation menu"
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Drawer -->
+        <div class="drawer-panel" id="search-drawer" hidden>
+          <div class="drawer-panel__inner">
+            <form class="search-bar-form" action="#specimen-tokens" onsubmit="return false;">
+              <label for="specimen-search-input" style="font-weight: 600;">Search IEEE UR-CST:</label>
+              <input
+                id="specimen-search-input"
+                type="search"
+                placeholder="Search branch events, updates, projects, or IEEE resources..."
+              />
+              <button type="submit" class="pill-btn">Search</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Simplified 4-Pillar Navigation Drawer (Section 6 IA) -->
+        <nav class="drawer-panel" id="nav-drawer" aria-label="Full site navigation" hidden>
+          <div class="drawer-panel__inner">
+            <div class="ia-drawer-grid">
+              <div class="ia-col">
+                <h3>About IEEE UR-CST</h3>
+                <ul>
+                  <li><a href="#about-pathways">About us</a></li>
+                  <li><a href="#leadership">Leadership</a></li>
+                  <li><a href="#about-pathways">Technical communities</a></li>
+                </ul>
+              </div>
+              <div class="ia-col">
+                <h3>Activities</h3>
+                <ul>
+                  <li><a href="#happening">Events</a></li>
+                  <li><a href="#happening">News and updates</a></li>
+                  <li><a href="#innovations">Gallery</a></li>
+                </ul>
+              </div>
+              <div class="ia-col">
+                <h3>Innovation</h3>
+                <ul>
+                  <li><a href="#innovations">Student projects</a></li>
+                  <li><a href="#innovations">Research</a></li>
+                  <li><a href="#membership">Opportunities</a></li>
+                </ul>
+              </div>
+              <div class="ia-col">
+                <h3>Get involved</h3>
+                <ul>
+                  <li><a href="#membership">Membership</a></li>
+                  <li><a href="#membership">Resources</a></li>
+                  <li><a href="#footer-contact">Contact us</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Full-Width Photographic Hero with Lower-Left Split Panel & 45° Chamfer -->
+      <div class="hero-backdrop-wrap">
+        <section class="hero-specimen" id="main-content" aria-label="Featured branch highlight">
+          <div class="hero-media">
+            <img
+              id="hero-photo"
+              src="../src/GALLERY/INDUSTRIAL VISIT1.jpg"
+              width="2048"
+              height="1366"
+              fetchpriority="high"
+              alt="University of Rwanda IEEE Student Branch members gathered at the Zipline Muhanga Flight Operations facility during an engineering field visit."
+            />
+          </div>
+
+          <div class="hero-specimen__content">
+            <div class="hero-split-card">
+              <div class="hero-split-card__top">
+                <h1>Advancing Technology. Empowering Students.</h1>
+              </div>
+              <div class="hero-split-card__bottom">
+                <p>
+                  Connecting University of Rwanda — College of Science and Technology students to
+                  global engineering knowledge, professional communities, and hands-on technical
+                  practice.
+                </p>
+                <div class="hero-cta-list">
+                  <a class="chevron-cta" href="#membership">
+                    <span aria-hidden="true">&rsaquo;</span> Join Our Community
+                  </a>
+                  <a class="chevron-cta chevron-cta--secondary" href="#happening">
+                    <span aria-hidden="true">&rsaquo;</span> Discover Our Activities
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-media-controls dark-surface" aria-label="Hero image selection">
+              <button
+                type="button"
+                class="hero-control-btn"
+                id="hero-swap-btn"
+                aria-label="Switch hero photograph between Zipline industrial visit and TechX Rwanda"
+              >
+                Photo 1 / 2 · Switch
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <main>
+      <!-- SECTION: HAPPENING ACROSS OUR STUDENT BRANCH (Gray Surface + Blue Overlay Cards + 45° Chamfer) -->
+      <section class="section section--gray" id="happening" aria-labelledby="happening-heading">
+        <div class="cyan-connector cyan-connector--overlap" aria-hidden="true">
+          <span class="cyan-connector__line"></span>
+        </div>
+
+        <div class="container">
+          <header class="section-header--centered">
+            <h2 class="editorial-h2" id="happening-heading">Happening Across Our Student Branch</h2>
+            <p class="editorial-subtitle">
+              Verified technical forums, industrial field visits, and campus engineering sessions
+              documented across our Student Branch archive.
+            </p>
+          </header>
+
+          <div class="grid-3-equal">
+            <article class="overlay-card">
+              <div class="overlay-card__media">
+                <img
+                  src="../src/GALLERY/TECHX1.jpg"
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Participants and speakers gathered beneath the IEEE Computer Society SYP TechX Rwanda 2026 banner."
+                />
+              </div>
+              <div class="overlay-card__body">
+                <span class="card-kicker--gold">Symposium · Documented Activity</span>
+                <h3 class="overlay-card__title">
+                  <a href="#happening">IEEE Computer Society SYP TechX Rwanda: Career Growth in a Digital Age</a>
+                </h3>
+              </div>
+            </article>
+
+            <article class="overlay-card">
+              <div class="overlay-card__media">
+                <img
+                  src="../src/GALLERY/INDUSTRIALVISIT2.jpg"
+                  width="800"
+                  height="607"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Students in IEEE shirts discussing autonomous flight operations at Zipline Muhanga."
+                />
+              </div>
+              <div class="overlay-card__body">
+                <span class="card-kicker--gold">Industrial Visit · Documented Activity</span>
+                <h3 class="overlay-card__title">
+                  <a href="#happening">Autonomous Logistics &amp; Flight Operations Visit at Zipline Muhanga</a>
+                </h3>
+              </div>
+            </article>
+
+            <article class="overlay-card">
+              <div class="overlay-card__media">
+                <img
+                  src="../src/GALLERY/START4.jpg"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Student presenter addressing an engineering panel alongside the University of Rwanda IEEE Student Branch banner."
+                />
+              </div>
+              <div class="overlay-card__body">
+                <span class="card-kicker--gold">Campus Forum · Documented Activity</span>
+                <h3 class="overlay-card__title">
+                  <a href="#happening">Inter-University Student Leadership &amp; Engineering Dialogue</a>
+                </h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: INTERACTIVE AUDIENCE SELECTION PANEL ("Find your path at IEEE UR-CST") -->
+      <section class="section section--white" id="about-pathways" aria-labelledby="community-heading">
+        <div class="cyan-connector cyan-connector--overlap" aria-hidden="true">
+          <span class="cyan-connector__line"></span>
+        </div>
+
+        <div class="container">
+          <header class="section-header--centered">
+            <h2 class="editorial-h2" id="community-heading">
+              Bridging Academic Theory and Global Engineering Practice
+            </h2>
+          </header>
+
+          <div class="path-selector">
+            <div class="path-selector__nav">
+              <p class="path-prompt" id="path-tablist-label">Find your path at IEEE UR-CST</p>
+
+              <!-- Signature 45-degree downward-left cyan rule extending toward the navy panel -->
+              <div class="angled-cyan-rule" aria-hidden="true">
+                <svg viewBox="0 0 500 24" preserveAspectRatio="none">
+                  <polyline
+                    points="0,23 22,1 500,1"
+                    fill="none"
+                    stroke="#2AB5E8"
+                    stroke-width="1.25"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+              </div>
+
+              <div class="path-tablist" role="tablist" aria-labelledby="path-tablist-label">
+                <button
+                  type="button"
+                  class="path-tab"
+                  role="tab"
+                  id="tab-students"
+                  aria-selected="true"
+                  aria-controls="panel-students"
+                >
+                  Students &amp; Aspiring Engineers
+                </button>
+                <button
+                  type="button"
+                  class="path-tab"
+                  role="tab"
+                  id="tab-researchers"
+                  aria-selected="false"
+                  aria-controls="panel-researchers"
+                  tabindex="-1"
+                >
+                  Student Researchers &amp; Innovators
+                </button>
+                <button
+                  type="button"
+                  class="path-tab"
+                  role="tab"
+                  id="tab-communities"
+                  aria-selected="false"
+                  aria-controls="panel-communities"
+                  tabindex="-1"
+                >
+                  Technical Communities &amp; Chapters
+                </button>
+                <button
+                  type="button"
+                  class="path-tab"
+                  role="tab"
+                  id="tab-partners"
+                  aria-selected="false"
+                  aria-controls="panel-partners"
+                  tabindex="-1"
+                >
+                  Faculty &amp; Industry Collaborators
+                </button>
+              </div>
+            </div>
+
+            <div class="dark-surface">
+              <div class="path-panel" role="tabpanel" id="panel-students" aria-labelledby="tab-students">
+                <p>
+                  Move from classroom foundations at UR-CST into hands-on workshops, industrial
+                  site visits, peer mentorship, and IEEE Region 8 student activities while still
+                  completing your degree.
+                </p>
+                <a class="chevron-cta chevron-cta--inverse" href="#membership">
+                  <span aria-hidden="true">&rsaquo;</span> Explore student participation
+                </a>
+              </div>
+
+              <div class="path-panel" role="tabpanel" id="panel-researchers" aria-labelledby="tab-researchers" hidden>
+                <p>
+                  Engage with IEEE technical literature, standards literacy, and practical
+                  prototyping across connectivity, power systems, embedded hardware, and computing
+                  disciplines.
+                </p>
+                <a class="chevron-cta chevron-cta--inverse" href="#innovations">
+                  <span aria-hidden="true">&rsaquo;</span> Explore projects &amp; research focus
+                </a>
+              </div>
+
+              <div class="path-panel" role="tabpanel" id="panel-communities" aria-labelledby="tab-communities" hidden>
+                <p>
+                  Collaborate with global IEEE Technical Societies and regional IEEE Rwanda
+                  ecosystem chapters—distinguishing confirmed branch units from partner societies
+                  and joint student forums.
+                </p>
+                <a class="chevron-cta chevron-cta--inverse" href="#innovations">
+                  <span aria-hidden="true">&rsaquo;</span> View technical communities governance
+                </a>
+              </div>
+
+              <div class="path-panel" role="tabpanel" id="panel-partners" aria-labelledby="tab-partners" hidden>
+                <p>
+                  Partner with student engineers on technical talks, laboratory mentorship, and
+                  industrial field visits that connect Rwanda’s engineering sector with university
+                  talent.
+                </p>
+                <a class="chevron-cta chevron-cta--inverse" href="#footer-contact">
+                  <span aria-hidden="true">&rsaquo;</span> Coordinate with the Student Branch
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: ASYMMETRIC EDITORIAL GRID + CREAM INNOVATION CARDS -->
+      <section class="section section--white" id="innovations" aria-labelledby="innovations-heading">
+        <div class="cyan-connector" aria-hidden="true" style="margin-bottom: 2.5rem;">
+          <span class="cyan-connector__line"></span>
+        </div>
+
+        <div class="container">
+          <header class="section-header--split">
+            <h2 class="editorial-h2" id="innovations-heading">Technical Focus &amp; Branch Highlights</h2>
+            <a class="pill-btn" href="#innovations">
+              Explore Innovation <span aria-hidden="true">&#8599;</span>
+            </a>
+          </header>
+
+          <div class="grid-asymmetric-innovations">
+            <article class="cream-card cream-card--lead">
+              <div class="cream-card__media">
+                <img
+                  src="../src/GALLERY/TECHX4.jpg"
+                  width="800"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Student speaker presenting at microphone with an IEEE desk flag in the foreground."
+                />
+              </div>
+              <div class="cream-card__body">
+                <span class="card-kicker--black">Computing &amp; AI Systems</span>
+                <h3 class="cream-card__title">
+                  Building Practical Engineering Competence Through Peer Technical Forums
+                </h3>
+                <span class="cream-card__meta">Documented Branch Activity · Kigali, Rwanda</span>
+              </div>
+            </article>
+
+            <article class="cream-card">
+              <div class="cream-card__media">
+                <img
+                  src="../src/GALLERY/START1.jpg"
+                  width="799"
+                  height="534"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Student speaker presenting in front of an IEEE Communications Society Rwanda banner."
+                />
+              </div>
+              <div class="cream-card__body">
+                <span class="card-kicker--black">Communications &amp; IoT</span>
+                <h3 class="cream-card__title">
+                  Connecting Students With Regional Communications Society Sessions
+                </h3>
+                <span class="cream-card__meta">IEEE Rwanda Ecosystem Collaboration</span>
+              </div>
+            </article>
+
+            <article class="cream-card">
+              <div class="cream-card__media">
+                <img
+                  src="../src/GALLERY/INDUSTRIALVISIT3.jpg"
+                  width="800"
+                  height="534"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Three student branch participants inside an engineering bay during the Zipline visit."
+                />
+              </div>
+              <div class="cream-card__body">
+                <span class="card-kicker--black">Embedded &amp; Aerial Systems</span>
+                <h3 class="cream-card__title">
+                  Observing Production Hardware and Safety Operations in the Field
+                </h3>
+                <span class="cream-card__meta">Industrial Engineering Exposure</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: LEADERSHIP SPECIMEN (Demonstrating Dignified Placeholder Policy) -->
+      <section class="section section--white" id="leadership" aria-labelledby="leadership-heading">
+        <div class="cyan-connector" aria-hidden="true" style="margin-bottom: 2.5rem;">
+          <span class="cyan-connector__line"></span>
+        </div>
+
+        <div class="container">
+          <header class="section-header--centered">
+            <h2 class="editorial-h2" id="leadership-heading">Executive Committee Presentation Pattern</h2>
+            <p class="editorial-subtitle">
+              Specimen demonstrating verified student portraits alongside dignified neutral
+              placeholders where officer portraits or names await official confirmation (replacing
+              stock robot graphics).
+            </p>
+          </header>
+
+          <div class="leadership-specimen-grid">
+            <article class="officer-card">
+              <div class="officer-card__media">
+                <img
+                  src="../src/team profile/chairman.png"
+                  width="328"
+                  height="349"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Portrait of the Student Branch Chairman"
+                />
+              </div>
+              <div class="officer-card__body">
+                <p class="officer-role">Chairman</p>
+                <h3 class="officer-name">Officer Name Pending Verification</h3>
+                <p class="officer-note">IEEE UR-CST Executive Committee</p>
+              </div>
+            </article>
+
+            <article class="officer-card">
+              <div class="officer-card__media">
+                <div class="officer-placeholder" role="img" aria-label="Neutral profile placeholder for Secretary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"></path>
+                  </svg>
+                  <span>Official Portrait Pending</span>
+                </div>
+              </div>
+              <div class="officer-card__body">
+                <p class="officer-role">Secretary</p>
+                <h3 class="officer-name">Officer Name Pending Verification</h3>
+                <p class="officer-note">Replaces unapproved robot illustration</p>
+              </div>
+            </article>
+
+            <article class="officer-card">
+              <div class="officer-card__media">
+                <div class="officer-placeholder" role="img" aria-label="Neutral profile placeholder for Treasurer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"></path>
+                  </svg>
+                  <span>Official Portrait Pending</span>
+                </div>
+              </div>
+              <div class="officer-card__body">
+                <p class="officer-role">Treasurer</p>
+                <h3 class="officer-name">Officer Name Pending Verification</h3>
+                <p class="officer-note">Replaces watermarked stock graphic</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: MEMBERSHIP PATHWAYS & NAVY EDITORIAL CTA PANEL -->
+      <section class="section section--white" id="membership" aria-labelledby="membership-heading">
+        <div class="cyan-connector" aria-hidden="true" style="margin-bottom: 2.5rem;">
+          <span class="cyan-connector__line"></span>
+        </div>
+
+        <div class="container">
+          <header class="section-header--centered">
+            <h2 class="editorial-h2" id="membership-heading">Together, We Make Progress Possible</h2>
+            <p class="editorial-subtitle">
+              Local UR-CST Student Branch activities welcome interested campus students, while
+              official IEEE Student Membership enrollment and dues are completed directly on
+              <strong>ieee.org</strong>.
+            </p>
+            <div class="pill-row">
+              <a
+                class="pill-btn"
+                href="https://www.ieee.org/membership/join"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Join IEEE on IEEE.org <span aria-hidden="true">&#8599;</span>
+              </a>
+              <a
+                class="pill-btn"
+                href="https://www.ieee.org/membership/membership-benefits"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Explore Member Benefits <span aria-hidden="true">&#8599;</span>
+              </a>
+              <a class="pill-btn" href="#footer-contact">Contact UR-CST Branch</a>
+            </div>
+          </header>
+
+          <div class="navy-cta-banner dark-surface" style="margin-top: 4rem;">
+            <div>
+              <h2>Collaborate With IEEE UR-CST Student Branch</h2>
+              <p>
+                Connect with student leaders, propose a technical workshop, or inquire about
+                campus activities at the College of Science and Technology.
+              </p>
+            </div>
+            <div class="navy-cta-actions">
+              <a class="pill-btn pill-btn--inverse" href="#footer-contact">Get in Touch</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Vertical Cyan Line Meeting Full-Width Horizontal Cyan Footer Rule -->
+    <div class="cyan-connector" aria-hidden="true">
+      <span class="cyan-connector__line"></span>
+    </div>
+
+    <!-- GLOBAL INSTITUTIONAL FOOTER -->
+    <footer class="site-footer" id="footer-contact">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-col">
+            <h3>About IEEE UR-CST</h3>
+            <ul>
+              <li><a href="#about-pathways">About us</a></li>
+              <li><a href="#leadership">Leadership</a></li>
+              <li><a href="#about-pathways">Technical communities</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Activities</h3>
+            <ul>
+              <li><a href="#happening">Events</a></li>
+              <li><a href="#happening">News and updates</a></li>
+              <li><a href="#innovations">Gallery</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Innovation</h3>
+            <ul>
+              <li><a href="#innovations">Student projects</a></li>
+              <li><a href="#innovations">Research</a></li>
+              <li><a href="#membership">Opportunities</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Get Involved &amp; IEEE</h3>
+            <ul>
+              <li><a href="#membership">Membership &amp; Resources</a></li>
+              <li>
+                <a href="mailto:ieeeursb@ur.ac.rw">
+                  ieeeursb@ur.ac.rw (Provisional — Pending Confirmation)
+                </a>
+              </li>
+              <li><a href="https://www.ieee.org/" target="_blank" rel="noopener noreferrer">IEEE.org</a></li>
+              <li><a href="https://www.ieeer8.org/" target="_blank" rel="noopener noreferrer">IEEE Region 8</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-brand-block">
+            <strong>IEEE UR-CST Student Branch</strong>
+            <span>
+              Proposed working identity: IEEE University of Rwanda — College of Science and Technology Student Branch
+            </span>
+          </div>
+          <div class="footer-legal">
+            <ul class="footer-legal-links">
+              <li><a href="#main-content">Home</a></li>
+              <li><a href="https://www.ieee.org/accessibility-statement" target="_blank" rel="noopener noreferrer">Accessibility</a></li>
+              <li><a href="https://www.ieee.org/about/corporate/governance/p9-26" target="_blank" rel="noopener noreferrer">Nondiscrimination Policy</a></li>
+              <li><a href="https://www.ieee.org/security-privacy.html" target="_blank" rel="noopener noreferrer">IEEE Privacy Policy</a></li>
+              <li><a href="#specimen-tokens">Site Terms &amp; Specimen Notes</a></li>
+            </ul>
+            <p style="margin: 0;">
+              © 2026 IEEE UR-CST Student Branch (Working Draft Specimen). IEEE is the world’s largest
+              technical professional organization dedicated to advancing technology for the benefit
+              of humanity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SPECIMEN REFERENCE APPENDIX: TOKENS, CONTRAST & PROVISIONAL LABELS -->
+    <section class="specimen-appendix" id="specimen-tokens" aria-labelledby="appendix-heading">
+      <div class="container">
+        <h2 class="editorial-h2" id="appendix-heading" style="font-size: 1.75rem;">
+          Specimen Token Provenance &amp; Computed WCAG 2.2 Contrast Reference
+        </h2>
+        <p class="editorial-subtitle">
+          Every color, typographic choice, and layout rule below distinguishes official IEEE brand
+          rules, screenshot-sampled values, and provisional engineering proposals requiring approval
+          before Phase 1 implementation.
+        </p>
+
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-chip" style="background: #00629B;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-tag">[BRAND-RULE]</span>
+              <strong>IEEE Master Brand Blue · #00629B</strong>
+              <span>Contrast vs #FFFFFF: <strong>6.52:1</strong> (AA Normal &amp; Large)</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-chip" style="background: #131157;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-tag">[SCREENSHOT-SAMPLED]</span>
+              <strong>Deep Indigo-Navy · #131157</strong>
+              <span>Contrast vs #FFFFFF: <strong>16.86:1</strong> (AAA)</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-chip" style="background: #22509E;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-tag">[SCREENSHOT-SAMPLED]</span>
+              <strong>Action Pill Blue · #22509E</strong>
+              <span>Contrast vs #FFFFFF: <strong>7.75:1</strong> (AAA)</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-chip" style="background: #1D4D8F;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-tag">[SCREENSHOT-SAMPLED]</span>
+              <strong>Overlay Card Blue · #1D4D8F (92% α)</strong>
+              <span>#FAE043 kicker vs #1D4D8F: <strong>6.30:1</strong>; #FFFFFF: <strong>8.37:1</strong></span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-chip" style="background: #2AB5E8;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-tag">[SCREENSHOT-SAMPLED]</span>
+              <strong>Architectural Cyan · #2AB5E8</strong>
+              <span>Decorative 1px dividers only (never body text on white)</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-chip" style="background: #FEEECC;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-tag">[SCREENSHOT-SAMPLED]</span>
+              <strong>Innovation Card Cream · #FEEECC</strong>
+              <span>#000000 text vs #FEEECC: <strong>18.32:1</strong> (AAA)</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-chip" style="background: #F4F4F5;"></div>
+            <div class="swatch-meta">
+              <span class="swatch-tag">[SCREENSHOT-SAMPLED]</span>
+              <strong>Section Cool Gray · #F4F4F5</strong>
+              <span>#222222 text vs #F4F4F5: <strong>14.47:1</strong> (AAA)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Design Decision</th>
+                <th>Status Label</th>
+                <th>Evidence &amp; Responsive Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Typeface: <code>Open Sans</code> (300, 400, 600, 700)</td>
+                <td><code>[PROVISIONAL-DECISION]</code></td>
+                <td>Matches light humanist editorial aesthetic in reference captures; live <code>getComputedStyle</code> on ieee.org could not be queried offline.</td>
+              </tr>
+              <tr>
+                <td>Working Live-Text Identifier (<code>IEEE UR-CST Student Branch</code>)</td>
+                <td><code>[PROVISIONAL-DECISION]</code></td>
+                <td>Used until official IEEE Student Branch lockup &amp; UR seal co-branding permission are confirmed.</td>
+              </tr>
+              <tr>
+                <td>Asymmetric Innovation Grid (<code>1.5fr : 1fr : 1fr</code>)</td>
+                <td><code>[SCREENSHOT-SAMPLED]</code></td>
+                <td>Derived from <code>506:337:338</code> / <code>382:253:256</code> desktop capture; collapses to 2-col (lead full-width) at <code>&lt;=1024px</code> and 1-col at <code>&lt;=768px</code>.</td>
+              </tr>
+              <tr>
+                <td>Scrolled White Sticky Header &amp; White Institutional Footer</td>
+                <td><code>[PROVISIONAL-DECISION]</code></td>
+                <td>Derived from session captures 04 &amp; 07; marked provisional where outside the 7 primary review captures.</td>
+              </tr>
+              <tr>
+                <td>Reflow &amp; Zoom Safety (<code>320px</code>–<code>1920px</code>, <code>200%</code> zoom)</td>
+                <td><code>[SOURCE-IMPLEMENTED]</code></td>
+                <td>Zero <code>100vh</code> section minimums, zero absolute-pinned card CTAs; mobile hero stacks split card cleanly below <code>16:10</code> image.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Minimal progressive enhancement for Specimen review interactions
+      (function () {
+        const chrome = document.getElementById('site-chrome');
+        const headerModeBtn = document.getElementById('toggle-header-mode');
+        const menuTrigger = document.getElementById('menu-trigger');
+        const navDrawer = document.getElementById('nav-drawer');
+        const searchTrigger = document.getElementById('search-trigger');
+        const searchDrawer = document.getElementById('search-drawer');
+
+        headerModeBtn.addEventListener('click', function () {
+          const next = !chrome.classList.contains('is-scrolled-preview');
+          chrome.classList.toggle('is-scrolled-preview', next);
+          chrome.classList.toggle('dark-surface', !next);
+          headerModeBtn.setAttribute('aria-pressed', String(next));
+          headerModeBtn.textContent = next
+            ? 'Preview Over-Hero Transparent Header'
+            : 'Preview Scrolled Sticky Header';
+        });
+
+        function toggleDrawer(trigger, drawer, otherTrigger, otherDrawer) {
+          const open = trigger.getAttribute('aria-expanded') !== 'true';
+          trigger.setAttribute('aria-expanded', String(open));
+          drawer.hidden = !open;
+          if (open) {
+            otherTrigger.setAttribute('aria-expanded', 'false');
+            otherDrawer.hidden = true;
+          }
+        }
+
+        menuTrigger.addEventListener('click', function () {
+          toggleDrawer(menuTrigger, navDrawer, searchTrigger, searchDrawer);
+        });
+        searchTrigger.addEventListener('click', function () {
+          toggleDrawer(searchTrigger, searchDrawer, menuTrigger, navDrawer);
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            menuTrigger.setAttribute('aria-expanded', 'false');
+            navDrawer.hidden = true;
+            searchTrigger.setAttribute('aria-expanded', 'false');
+            searchDrawer.hidden = true;
+          }
+        });
+
+        // Accessible WAI-ARIA Tabs for "Find your path at IEEE UR-CST"
+        const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+        function activateTab(selectedTab, moveFocus) {
+          tabs.forEach(function (tab, idx) {
+            const active = tab === selectedTab;
+            tab.setAttribute('aria-selected', String(active));
+            tab.tabIndex = active ? 0 : -1;
+            panels[idx].hidden = !active;
+          });
+          if (moveFocus) selectedTab.focus();
+        }
+
+        tabs.forEach(function (tab, index) {
+          tab.addEventListener('click', function () {
+            activateTab(tab, false);
+          });
+          tab.addEventListener('keydown', function (e) {
+            let targetIndex = null;
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+              targetIndex = (index + 1) % tabs.length;
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+              targetIndex = (index - 1 + tabs.length) % tabs.length;
+            } else if (e.key === 'Home') {
+              targetIndex = 0;
+            } else if (e.key === 'End') {
+              targetIndex = tabs.length - 1;
+            }
+            if (targetIndex !== null) {
+              e.preventDefault();
+              activateTab(tabs[targetIndex], true);
+            }
+          });
+        });
+
+        // Static-by-default Hero Photo Switcher (no unrequested autoplay movement — IR-06)
+        const heroSlides = [
+          {
+            src: '../src/GALLERY/INDUSTRIAL VISIT1.jpg',
+            alt: 'University of Rwanda IEEE Student Branch members gathered at the Zipline Muhanga Flight Operations facility during an engineering field visit.',
+            label: 'Photo 1 / 2 · Switch'
+          },
+          {
+            src: '../src/GALLERY/TECHX1.jpg',
+            alt: 'Student participants, speakers, and mentors gathered beneath the IEEE Computer Society SYP TechX Rwanda 2026 banner.',
+            label: 'Photo 2 / 2 · Switch'
+          }
+        ];
+        let currentSlide = 0;
+        const heroPhoto = document.getElementById('hero-photo');
+        const heroSwapBtn = document.getElementById('hero-swap-btn');
+        heroSwapBtn.addEventListener('click', function () {
+          currentSlide = (currentSlide + 1) % heroSlides.length;
+          heroPhoto.src = heroSlides[currentSlide].src;
+          heroPhoto.alt = heroSlides[currentSlide].alt;
+          heroSwapBtn.textContent = heroSlides[currentSlide].label;
+        });
+      })();
+    </script>
+  </body>
+</html>

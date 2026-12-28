@@ -1,0 +1,95 @@
+# Targeted Independent QA — Interrupted Administration Tasks
+
+**Review date:** 2026-12-15  
+**Scope:** Carbon Batch 01 and GPT Sol ADMIN-001 / Phase 5.3B  
+**Disposition:** Read-only verification; stop at Gilbert's review gate.
+
+## Scope and method
+
+[SOURCE-OBSERVED] Inspected the requested Batch 01 files: `specimen/admin-c1-batch01/refinement-sheet.html`, `admin-011-people.html`, `admin-013-settings.html`, `batch01.css`, and `batch01.js`. The requested `verify-batch01-pipe.mjs` was not present in the repository or its immediate Project parent, so that script could not be executed.
+
+[EXECUTED-CHECK] Since the Batch 01 script was unavailable, directly exercised the three pages in Chromium at 320, 390, 640, 768, 1023, 1024, 1440, and 1920 CSS px, and checked the requested interactions. No test or source file was created or changed. The development and preview servers were already running at `127.0.0.1:5186` and `:5187`; they were not started or stopped for this review.
+
+[EXECUTED-CHECK] Ran the existing ADMIN-001 and Phase 5.3B browser and static verification scripts using Node 22.23.2. Browser screenshots from this run were written under `/tmp`, not into implementation or evidence directories. Also built a fresh production bundle into `/tmp/ieee-independent-admin-dist-20261215` and checked it for development/admin markers.
+
+## Executive result
+
+| Area | Result |
+|---|---|
+| Carbon Batch 01 | **FAIL — two responsive overflows remain.** The requested verification script is **UNEXECUTED** because it is absent. Other directly exercised typography, drawer, dialog, validation, and demo access-boundary checks passed. |
+| GPT Sol ADMIN-001 | **PASS** — browser verification completed, including all eight widths, drawer focus containment/restoration, resource retry, role/MFA restrictions, interrupted requests, and motion teardown. |
+| Phase 5.3B | **PASS** — browser and SSR/static verification completed; the fresh production bundle and the existing production preview excluded the development admin surface. |
+| Owner gate | **Not an approval to proceed.** No repair, design approval, or phase authorization is made by this report. Gilbert's review remains required. |
+
+## Task A — Carbon Batch 01
+
+### Results
+
+| Check | Result | Evidence |
+|---|---|---|
+| 1024px table-track/page containment | **FAIL** | On `admin-011-people.html`, viewport `innerWidth=1024`, document `clientWidth=1009`, `scrollWidth=1106`. `#p-officer-table` extended to x=1106. Its `.c1-table-wrap` was 639px wide with `scrollWidth=793`, while the main track ended at x=1009. The table wrapper is declared `overflow-x:auto`, but the document still overflows. |
+| Display-numeral typography inheritance | **PASS** | On ADMIN-011, `.m-count` and its `.b-metrics__value` parent both computed to `32px`, weight `300`. The relevant inheritance rule is present in `batch01.css`. |
+| Mobile drawer pill clearance | **PASS** | At 390px, opening the navigation set the rail as a modal dialog, made `#main` inert, and changed `.concept-pill` to `display:none`. Shift+Tab remained within the drawer; Escape restored focus to the toggle and released `inert`. |
+| Eight responsive widths | **FAIL overall** | Refinement Sheet: no document overflow at all eight widths. ADMIN-011: overflow at **1024px only**. ADMIN-013: overflow at **320px only**. All other tested page/width combinations had no document overflow. |
+| Dialogs and drawers | **PASS** | The ADMIN-011 invitation dialog and participant detail drawer opened and closed with Escape; invitation-trigger focus was restored. The navigation drawer's focus containment and restoration also passed. |
+| Validation | **PASS** | Refinement Sheet and ADMIN-013 error summaries were visible; activating the first summary link focused `rs-email` and `s-abandoned-hours`, respectively. |
+| Access boundaries | **PASS — demonstration states only** | ADMIN-011 restricted state and ADMIN-013 MFA/restricted states displayed their boundary notices and hid the corresponding authorized content. This verifies specimen presentation behavior, **not** server-side authorization or live RLS. |
+| `verify-batch01-pipe.mjs` | **UNEXECUTED** | File not found in the repository or immediate Project tree. No substitute test file was created. |
+
+### Remaining defects
+
+1. **ADMIN-011 horizontal overflow at 1024px.** The officer table's scrollable track does not contain its overflow at document level: document scroll width is 1106px against a 1009px layout viewport; the table reaches x=1106. This is a measurable failure of the 1024px containment correction.
+2. **ADMIN-013 horizontal overflow at 320px.** Document client width is 305px and scroll width is 372px. The provider context content, including `#s-prov-title` (“External integrations (read-only)”), extends to x=372 from x=41 (331px wide). This leaves 67px of document overflow beyond the layout viewport.
+
+No existing Batch 01 screenshots were found under `docs/evidence/`; none were generated by this verification.
+
+## Task B — GPT Sol ADMIN-001 and Phase 5.3B
+
+### Executed checks
+
+| Command/check | Result |
+|---|---|
+| `node scripts/admin-001-browser.mjs` against dev `:5186` and production preview `:5187` | **PASS, exit 0.** All widths 320/390/640/768/1023/1024/1440/1920; shell landmarks; tabs/anchors; dialogs; drawer containment and Escape focus restoration; loading/empty/error/unconfigured states; retry; role/MFA restrictions; lost access; interrupted requests; normal/unavailable/initialization-failure motion; reduced motion; repeated teardown; zero console/page errors or external requests; production development route absent. |
+| `node scripts/phase-5-3b-browser.mjs` against dev `:5186` and production preview `:5187` | **PASS, exit 0.** Navigation and focus, tabs/dialogs, data-table interactions, validation/rejected-save behavior, access/resource states, stale requests, reduced motion and repeated cleanup, eight widths plus the 1023/1024 boundary, no-JavaScript boundary, and production route absence. |
+| `node scripts/phase-5-3b-check.mjs` | **PASS, exit 0.** Access/MFA/scope SSR checks, shell/resource states, package pin, production artifact markers, frozen specimen and migration/checksum preservation. |
+| Fresh Vite production build to `/tmp/ieee-independent-admin-dist-20261215` | **PASS.** `vite v8.3.8`; 1,966 modules transformed. The fresh JS/CSS/HTML output contained none of the checked development/admin/GSAP markers (`__dev/admin`, `__ADMIN_COMPONENT_LAB`, synthetic fixture marker, `admin-shell`, `gsapVersion`, `Find a hub`, `gsap`/`GSAP`). |
+| Production preview route at `http://127.0.0.1:5187/__dev/admin` | **PASS.** HTTP 200 SPA fallback, with no `.admin-root`, `.admin-lab-tools`, `__ADMIN_COMPONENT_LAB`, or synthetic-fixture markers in its response. |
+
+The drawer correction passed in the fresh ADMIN-001 run: repeated Tab presses stayed inside the modal drawer, Escape restored focus to “Open navigation,” and the main region's `inert` state was removed. Motion checks completed without retained active animations/controllers after repeated teardown.
+
+**Existing-log note:** [`docs/evidence/admin-001/browser.log`](./evidence/admin-001/browser.log) is an older partial run that ends at a retry-load assertion. The current unmodified `admin-001-browser.mjs` rerun passed that retry check and completed with exit 0; the old log was left intact.
+
+### Preview URLs
+
+- [ADMIN-001 development Overview](http://127.0.0.1:5186/__dev/admin)
+- [Batch 01 index](http://127.0.0.1:5186/specimen/admin-c1-batch01/index.html)
+- [Batch 01 refinement sheet](http://127.0.0.1:5186/specimen/admin-c1-batch01/refinement-sheet.html)
+- [ADMIN-011 People & Access](http://127.0.0.1:5186/specimen/admin-c1-batch01/admin-011-people.html)
+- [ADMIN-013 Settings](http://127.0.0.1:5186/specimen/admin-c1-batch01/admin-013-settings.html)
+- [Existing production preview](http://127.0.0.1:5187/)
+
+These are local loopback URLs and require the corresponding existing local servers to remain available.
+
+### Screenshot locations
+
+Existing repository screenshots:
+
+- [ADMIN-001 Overview captures](./evidence/admin-001/) — `overview-{320,390,640,768,1023,1024,1440,1920}.png`; also includes `mobile-drawer.png`, `task-dialog.png`, `search-dialog.png`, and state captures.
+- [ADMIN-001 component captures](./evidence/admin-001/components/) — eight widths.
+- [Phase 5.3B captures](./evidence/phase-5-3b/) — eight widths.
+- [Phase 5.3B remediation captures](./evidence/phase-5-3b-remediation/screenshots/) — eight widths.
+
+Fresh screenshots from this run, kept outside the repository:
+
+- `/tmp/ieee-independent-admin001/` — Overview widths, drawer, dialogs, state captures, and reduced-motion capture.
+- `/tmp/ieee-independent-phase53b/` — eight component-workbench viewport captures.
+- **Batch 01:** no screenshot captures exist in the repository or were generated during this review.
+
+## Unexecuted boundaries and stop condition
+
+- The absent `verify-batch01-pipe.mjs` could not be run.
+- Batch 01 access-boundary checks exercise visible specimen states only; no real authentication, server authorization, or hosted database access was tested.
+- Native zoom and assistive-technology testing were not performed.
+- No database/architecture review was repeated.
+
+No source, CSS, test, dependency, configuration, migration, or implementation file was changed. The only intended repository addition is this independent report. **Stop here for Gilbert's review; no remediation or next-phase work is authorized by this QA.**

@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>System Settings (ADMIN-013) — Administration · IEEE University of Rwanda</title>
+    <script>
+      (function (root) {
+        root.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('js-motion');
+          window.setTimeout(function () { root.classList.remove('js-motion'); }, 2000);
+        }
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="../admin-concepts/vendor/open-sans/open-sans.css" />
+    <link rel="stylesheet" href="../admin-concepts/concepts-shared.css" />
+    <link rel="stylesheet" href="../admin-concepts/concept-b.css" />
+    <link rel="stylesheet" href="../admin-concepts/motion/motion-tokens.css" />
+    <link rel="stylesheet" href="../admin-concepts/concept-b-motion.css" />
+    <link rel="stylesheet" href="./batch01.css" />
+  </head>
+  <body class="concept-b concept-b-motion c1-page">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 7v6M12 17h.01" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m8 12 3 3 5-6" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Tablet/mobile top bar -->
+    <div class="b-topbar">
+      <a class="b-topbar__brand" href="./index.html">IEEE University of Rwanda</a>
+      <button class="b-iconbtn" type="button" data-drawer-toggle aria-controls="b-rail" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+        <span class="visually-hidden">Open navigation</span>
+      </button>
+    </div>
+    <div class="b-scrim" data-drawer-close aria-hidden="true"></div>
+
+    <div class="b-shell">
+      <!-- 1. MASTER NAVIGATION SHELL — 7 Approved Management Hubs -->
+      <aside class="b-rail" id="b-rail" aria-label="Administration navigation" data-enter>
+        <div class="b-rail__head">
+          <a class="b-rail__brand" href="./index.html">
+            <strong>IEEE University of Rwanda</strong>
+            <span>Administration</span>
+          </a>
+          <button class="b-iconbtn b-rail__close" type="button" data-drawer-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close navigation</span>
+          </button>
+        </div>
+
+        <nav aria-label="Management hubs">
+          <ul class="b-hubs" id="b-hubs">
+            <li><a href="../admin-concepts/concept-b-motion.html">Overview</a></li>
+            <li><a href="#website-pending" data-hub-demo>Public Website</a></li>
+            <li><a href="#events-pending" data-hub-demo>Events, Attendance &amp; Gallery</a></li>
+            <li><a href="#forms-pending" data-hub-demo>Forms &amp; Submissions</a></li>
+            <li><a href="#comms-pending" data-hub-demo>Communications</a></li>
+            <li><a href="./admin-011-people.html">People &amp; Access</a></li>
+            <li><a href="./admin-013-settings.html" aria-current="page">Analytics, Audit &amp; Settings</a></li>
+          </ul>
+        </nav>
+
+        <div class="b-rail__foot">
+          <p class="b-officer">
+            <span class="visually-hidden">Signed in as </span>
+            <strong>Claire Uwamahoro</strong>
+            <span>Branch Chair · Admin</span>
+            <span class="c1-aal-tag" id="c1-rail-aal">MFA verified (aal2)</span>
+          </p>
+          <a class="b-rail__link" href="#">View public website <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external" /></svg></a>
+          <a class="b-rail__link" href="#">Sign out</a>
+        </div>
+      </aside>
+
+      <main class="b-main" id="main" tabindex="-1">
+        <!-- Hub 7 Sub-Navigation Bar -->
+        <nav class="c1-subnav" aria-label="Analytics, Audit and Settings sections" data-enter>
+          <a href="#analytics-pending" onclick="event.preventDefault()">Analytics &amp; Audit Activity <span class="demo-tag">(Batch 05)</span></a>
+          <a href="./admin-013-settings.html" aria-current="page">System Settings</a>
+        </nav>
+
+        <!-- 2. SPLIT EDITORIAL HEADER & GOVERNANCE SUMMARY -->
+        <header class="b-header">
+          <div class="b-header__copy">
+            <ol class="b-crumbs" aria-label="Breadcrumb" data-enter>
+              <li>Administration</li>
+              <li>Analytics, Audit &amp; Settings</li>
+              <li aria-current="page">System Settings</li>
+            </ol>
+            <h1 class="b-title" data-enter>System settings</h1>
+            <p class="b-lede" data-enter>
+              Configure allowlisted institutional identity fields, media and email quota policies, and inspect read-only provider verification and off-site recovery custody. Provider secrets and SQL recovery keys are never exposed in the browser.
+            </p>
+          </div>
+
+          <nav class="b-tasks" aria-labelledby="s-tasks-title" data-when-mode="populated errors unconfigured">
+            <h2 class="kicker" id="s-tasks-title" data-enter>Settings &amp; diagnostics · system.manage + MFA</h2>
+            <ul>
+              <li data-enter><a href="#sec-identity"><span>Institutional identity &amp; contact</span><span class="b-tasks__hint">Working university-wide display names &amp; public routing</span></a></li>
+              <li data-enter><a href="#sec-policy"><span>Operational &amp; media retention policy</span><span class="b-tasks__hint">Current+1 image versions, 168h cleanup &amp; Brevo reserve</span></a></li>
+              <li data-enter><a href="#sec-providers"><span>Verified sender &amp; provider presence</span><span class="b-tasks__hint">Read-only Brevo, ImageKit &amp; Flickr status (no secret fields)</span></a></li>
+              <li data-enter><a href="#sec-custody"><span>Privacy retention &amp; recovery custody</span><span class="b-tasks__hint">Read-only R5 backup watchdog &amp; erasure journal posture</span></a></li>
+            </ul>
+          </nav>
+        </header>
+
+        <!-- ACCESS BOUNDARY: MFA REQUIRED (aal1) -->
+        <section class="c1-workspace" data-when-mode="mfa" hidden aria-labelledby="s-mfa-title">
+          <div class="c1-container">
+            <div class="c1-boundary c1-boundary--mfa" role="status">
+              <span class="kicker" style="color: var(--status-warning-text)">Access boundary · Session assurance aal1</span>
+              <h2 id="s-mfa-title">MFA verification required</h2>
+              <p>
+                <strong>System Settings</strong> (<code>/admin/system/settings</code>) requires an active <code>ADMIN</code> session with <code>system.manage</code> and verified TOTP multi-factor assurance (<code>aal2</code>). No settings schema or diagnostic snapshots were loaded.
+              </p>
+              <div class="c1-boundary__actions">
+                <button class="btn btn--solid" type="button" data-view-mode="populated">Verify TOTP code (demo)</button>
+                <a class="btn" href="../admin-concepts/concept-b-motion.html">Return to Overview</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACCESS BOUNDARY: RESTRICTED ACCESS -->
+        <section class="c1-workspace" data-when-mode="restricted" hidden aria-labelledby="s-rest-title">
+          <div class="c1-container">
+            <div class="c1-boundary c1-boundary--restricted" role="status">
+              <span class="kicker" style="color: var(--status-error-text)">Access boundary · ADMIN only</span>
+              <h2 id="s-rest-title">Restricted access</h2>
+              <p>
+                Only authorized <code>ADMIN</code> officers with <code>system.manage</code> + <code>aal2</code> may view or modify system settings and provider diagnostic snapshots.
+              </p>
+              <div class="c1-boundary__actions">
+                <a class="btn btn--solid" href="../admin-concepts/concept-b-motion.html">Return to Overview</a>
+                <button class="btn" type="button" data-view-mode="populated">Restore Admin view (demo)</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AUTHORIZED BODY -->
+        <div data-when-mode="populated errors unconfigured">
+          <!-- 3. DIAGNOSTIC POSTURE LEDGER -->
+          <section class="b-metrics" aria-labelledby="s-metrics-title">
+            <span class="b-metrics__rule" aria-hidden="true"></span>
+            <h2 class="visually-hidden" id="s-metrics-title">System configuration summary</h2>
+            <dl>
+              <div data-enter>
+                <dt>Branding authorization</dt>
+                <dd class="b-metrics__value" style="font-size: 1.45rem">Working draft</dd>
+                <dd class="b-metrics__note">Pending formal IEEE &amp; UR co-branding sign-off</dd>
+              </div>
+              <div data-enter>
+                <dt>Media retention target</dt>
+                <dd class="b-metrics__value">2 <span>versions</span></dd>
+                <dd class="b-metrics__note">Current + 1 previous · 168h abandoned cleanup</dd>
+              </div>
+              <div data-enter>
+                <dt>Brevo sender &amp; Auth hook</dt>
+                <dd class="b-metrics__value" style="font-size: 1.45rem">
+                  <span data-when-mode="populated errors">Verified [Demo]</span>
+                  <span data-when-mode="unconfigured" hidden>— Unknown</span>
+                </dd>
+                <dd class="b-metrics__note">
+                  <span data-when-mode="populated errors">50 / 300 UTC daily units reserved for critical mail</span>
+                  <span data-when-mode="unconfigured" hidden>Provider diagnostic snapshot unconfigured</span>
+                </dd>
+              </div>
+              <div data-enter>
+                <dt>Off-site backup custody</dt>
+                <dd class="b-metrics__value" style="font-size: 1.45rem">
+                  <span data-when-mode="populated errors">7h ago [Demo]</span>
+                  <span data-when-mode="unconfigured" hidden style="color: var(--status-warning-text)">Stale / unverified</span>
+                </dd>
+                <dd class="b-metrics__note">
+                  <span data-when-mode="populated errors">Within 36h watchdog · Journal #42 [Synthetic]</span>
+                  <span data-when-mode="unconfigured" hidden>No verified observation within 36h window</span>
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- 4. BOUNDED SETTINGS WORKSPACE -->
+          <section class="c1-workspace" aria-label="System settings workspace">
+            <div class="c1-container">
+              <!-- Institutional Proposed-Name & Branding Authorization Caveat -->
+              <div class="c1-callout" role="note">
+                <span class="c1-callout__title">Institutional identity &amp; branding governance caveat</span>
+                <p>
+                  <strong>IEEE University of Rwanda Student Branch</strong> and <strong>IEEE Univ-Rwanda Student Branch</strong> are proposed working identifiers covering the University of Rwanda as a whole. Treat both strings as provisional until official IEEE Student Branch branding and University of Rwanda co-branding permissions are formally confirmed. Historical UR-CST campus attribution must remain preserved on historical records, and unchartered college-level IEEE chapters must never be invented.
+                </p>
+              </div>
+
+              <!-- Error / Conflict Summary (shown in ?mode=errors) -->
+              <div data-when-mode="errors" hidden>
+                <div class="c1-error-summary" role="alert" tabindex="-1" id="s-err-summary">
+                  <h3><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>Settings could not be saved — 2 validation &amp; revision errors</h3>
+                  <p>Your entered values were preserved so you can review and retry without data loss:</p>
+                  <ul>
+                    <li><a href="#s-abandoned-hours">Abandoned upload retention window (6 hours) violates the 24–720 hour safety floor.</a></li>
+                    <li><a href="#s-emergency-reserve">Concurrent revision conflict (<code>409</code>): another Admin updated Operational Policy at 14:12 CAT. Review before overwriting.</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Degraded / Unconfigured Warning Toast (shown in ?mode=unconfigured) -->
+              <div class="c1-toast c1-toast--warning" role="status" data-when-mode="unconfigured" hidden>
+                <div class="c1-toast__body">
+                  <span class="c1-toast__title">Provider verification &amp; off-site recovery evidence unconfigured</span>
+                  <span>External diagnostic snapshots are absent or older than 36 hours. Unknown provider and journal figures remain explicitly marked <strong>— (Unknown)</strong> rather than displaying fabricated healthy values.</span>
+                </div>
+                <button class="c1-toast__close" type="button" data-toast-close aria-label="Dismiss warning">×</button>
+              </div>
+
+              <div class="c1-settings-grid">
+                <!-- LEFT BOUNDED FORM COLUMN (max 46rem) -->
+                <div class="c1-settings-main">
+                  <!-- BLOCK 1: GOVERNED IDENTITY & PUBLIC CONTACT -->
+                  <details class="c1-fold" id="sec-identity" open>
+                    <summary>1 · Institutional identity &amp; public contact</summary>
+                    <div class="c1-fold__body">
+                      <form action="#" onsubmit="return false" novalidate>
+                        <fieldset class="c1-fieldset">
+                          <legend class="c1-legend">Institutional identity &amp; public contact</legend>
+                          <p class="c1-fieldset__desc">Projected through the allowlisted <code>site_settings</code> schema. Public contact routing never exposes private officer credentials.</p>
+
+                          <div class="c1-field">
+                            <label class="c1-label" for="s-full-name">Proposed full display name <span>Public projection</span></label>
+                            <input class="c1-input" id="s-full-name" type="text" value="IEEE University of Rwanda Student Branch" aria-describedby="s-name-help" />
+                            <p class="c1-help" id="s-name-help">Provisional working display string pending formal IEEE &amp; University of Rwanda co-branding authorization.</p>
+                          </div>
+
+                          <div class="c1-field-row">
+                            <div class="c1-field">
+                              <label class="c1-label" for="s-short-name">Proposed short display name</label>
+                              <input class="c1-input" id="s-short-name" type="text" value="IEEE Univ-Rwanda Student Branch" />
+                            </div>
+                            <div class="c1-field">
+                              <label class="c1-label" for="s-brand-state">Branding authorization status</label>
+                              <input class="c1-input" id="s-brand-state" type="text" value="Working identifier — formal confirmation pending" readonly />
+                            </div>
+                          </div>
+
+                          <div class="c1-field-row">
+                            <div class="c1-field">
+                              <label class="c1-label" for="s-contact-email">Public contact routing address</label>
+                              <input class="c1-input" id="s-contact-email" type="email" value="ieee-sb@ur.ac.rw" aria-describedby="s-contact-help" />
+                              <p class="c1-help" id="s-contact-help">Receives public contact inquiry notifications [Demo].</p>
+                            </div>
+                            <div class="c1-field">
+                              <label class="c1-label" for="s-reply-to">Verified Reply-To address (Brevo)</label>
+                              <input class="c1-input" id="s-reply-to" type="email" value="chair.ieeesb@ur.ac.rw" />
+                            </div>
+                          </div>
+                        </fieldset>
+
+                        <div class="c1-savebar" style="margin-top: var(--space-4)">
+                          <span class="c1-help">Writes to <code>site_settings</code> audit history (<code>system.manage</code> + <code>aal2</code>).</span>
+                          <div class="c1-savebar__actions">
+                            <button class="btn btn--solid" type="submit">Save identity settings</button>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                  </details>
+
+                  <!-- BLOCK 2: OPERATIONAL & MEDIA RETENTION POLICY (Q8) -->
+                  <details class="c1-fold" id="sec-policy" open>
+                    <summary>2 · Operational &amp; media retention policy</summary>
+                    <div class="c1-fold__body">
+                      <form action="#" onsubmit="return false" novalidate>
+                        <fieldset class="c1-fieldset">
+                          <legend class="c1-legend">Operational &amp; media retention policy</legend>
+                          <p class="c1-fieldset__desc">Governs ImageKit version pruning, abandoned upload cleanup and Brevo daily emergency email reserve. Referenced or protected media assets are never pruned.</p>
+
+                          <div class="c1-field-row">
+                            <div class="c1-field">
+                              <label class="c1-label" for="s-versions">Retained image versions target</label>
+                              <select class="c1-select" id="s-versions" aria-describedby="s-ver-help">
+                                <option selected>2 versions (Current + 1 previous — owner default)</option>
+                                <option>3 versions (Current + 2 previous)</option>
+                              </select>
+                              <p class="c1-help" id="s-ver-help">Versions pinned by published revisions or active email templates remain protected.</p>
+                            </div>
+
+                            <div class="c1-field">
+                              <label class="c1-label" for="s-abandoned-hours">Abandoned upload window <span class="c1-label__hint">24–720 hours</span></label>
+                              <input class="c1-input" id="s-abandoned-hours" type="number" min="24" max="720" value="168" aria-describedby="s-abn-help" />
+                              <p class="c1-help" id="s-abn-help">Owner default: 168 hours (7 days) before unattached pending uploads enter cleanup.</p>
+                              <p class="c1-field-error" data-when-mode="errors" hidden><svg class="icon icon--sm" aria-hidden="true"><use href="#i-alert" /></svg>Minimum allowed window is 24 hours to prevent racing active editors.</p>
+                            </div>
+                          </div>
+
+                          <div class="c1-field-row">
+                            <div class="c1-field">
+                              <label class="c1-label" for="s-recycle-mode">Recycle-bin permanent deletion</label>
+                              <input class="c1-input" id="s-recycle-mode" type="text" value="Manual Admin purge only (media.purge + MFA aal2)" readonly />
+                              <p class="c1-help">Locked by owner decision Q8: automatic recycle-bin permanent purge is prohibited.</p>
+                            </div>
+
+                            <div class="c1-field">
+                              <label class="c1-label" for="s-emergency-reserve">Brevo critical daily reserve <span class="c1-label__hint">Units / UTC day</span></label>
+                              <input class="c1-input" id="s-emergency-reserve" type="number" min="20" max="150" value="50" aria-describedby="s-res-help" />
+                              <p class="c1-help" id="s-res-help">Reserved exclusively for Auth MFA/invitations, OTP attendance and security alerts.</p>
+                            </div>
+                          </div>
+
+                          <label class="c1-check">
+                            <input type="checkbox" checked />
+                            <span class="c1-check__copy">
+                              <strong>Enable automatic eligible orphan cleanup</strong>
+                              <span>Queues exclusively unreferenced orphan uploads after transactional reference-fence revalidation.</span>
+                            </span>
+                          </label>
+                        </fieldset>
+
+                        <div class="c1-savebar" style="margin-top: var(--space-4)">
+                          <span class="c1-dirty-flag" data-when-mode="errors" hidden>Revision conflict detected · Review constraints before saving</span>
+                          <span class="c1-help" data-when-mode="populated unconfigured">Policy constraints are summarized before confirmation.</span>
+                          <div class="c1-savebar__actions">
+                            <button class="btn btn--solid" type="button" data-dialog-open="s-policy-confirm-dialog">Review &amp; save policy</button>
+                            <button class="btn" type="reset">Reset</button>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                  </details>
+
+                  <!-- BLOCK 3: PRIVACY & DATA RETENTION SUMMARIES -->
+                  <details class="c1-fold" id="sec-privacy" open>
+                    <summary>3 · Privacy &amp; data retention schedule</summary>
+                    <div class="c1-fold__body">
+                      <div class="c1-fieldset">
+                        <h2 class="c1-legend">Privacy &amp; data retention summaries (read-only contract)</h2>
+                        <p class="c1-fieldset__desc">Enforced by database retention jobs and journal-bound R5 erasure. Browser administration holds no direct SQL erasure or restore grant.</p>
+
+                        <div class="c1-table-wrap">
+                          <table class="c1-table">
+                            <caption class="visually-hidden">Approved data collection retention windows</caption>
+                            <thead>
+                              <tr>
+                                <th scope="col">Record class</th>
+                                <th scope="col">Identity basis</th>
+                                <th scope="col">Retention &amp; erasure rule</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td data-primary="true"><span class="c1-record-title">Attendance &amp; forms</span></td>
+                                <td data-label="Basis">Full name + email required (phone optional)</td>
+                                <td data-label="Retention">24 months active operational window; journal-bound PII redaction on verified erasure</td>
+                              </tr>
+                              <tr>
+                                <td data-primary="true"><span class="c1-record-title">Contact inquiries</span></td>
+                                <td data-label="Basis">Confidential visitor PII (<code>contact.view_pii</code> + <code>aal2</code>)</td>
+                                <td data-label="Retention">12 months after resolution; excluded from public projections</td>
+                              </tr>
+                              <tr>
+                                <td data-primary="true"><span class="c1-record-title">Immutable audit trail</span></td>
+                                <td data-label="Basis">Authenticated staff actor ID &amp; scrubbed metadata</td>
+                                <td data-label="Retention">Append-only governance record; zero raw tokens or participant PII stored</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+
+                <!-- RIGHT CONTEXTUAL & DIAGNOSTIC STATUS RAIL -->
+                <aside class="c1-settings-aside" aria-label="Provider presence and recovery custody">
+                  <!-- BLOCK 4: VERIFIED SENDER & PROVIDER PRESENCE (NO SECRETS) -->
+                  <section class="c1-context-box" id="sec-providers" aria-labelledby="s-prov-title">
+                    <span class="kicker">Provider configuration presence</span>
+                    <h3 id="s-prov-title">External integrations (read-only)</h3>
+                    <p class="c1-help">API keys, webhook secrets and signing keys live exclusively in Edge/server environment custody—never in browser fields.</p>
+
+                    <dl class="c1-kv" data-when-mode="populated errors">
+                      <div>
+                        <dt>Brevo (Auth Hook + Application Mail)</dt>
+                        <dd><span class="status status--live">Server secret present · SPF/DKIM verified [Demo]</span></dd>
+                        <dd class="c1-help">All Auth &amp; app channels share 300/day UTC budget (188 remaining today).</dd>
+                      </div>
+                      <div>
+                        <dt>ImageKit (Managed Media CDN)</dt>
+                        <dd><span class="status status--live">Server secret present · 1.14 / 3.00 GB (38%) [Demo]</span></dd>
+                        <dd style="margin-top: 0.35rem">
+                          <div class="m-meter" style="--fraction: 0.38" role="meter" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1.14" aria-label="ImageKit storage used">
+                            <span class="m-meter__fill"></span>
+                          </div>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>IEEE Rwanda Flickr Reference</dt>
+                        <dd><span class="status status--published">Keyless URL / oEmbed mode</span></dd>
+                        <dd class="c1-help">Deleting local content removes local references only—never remote Flickr photos.</dd>
+                      </div>
+                    </dl>
+
+                    <!-- Unconfigured provider observation state -->
+                    <dl class="c1-kv" data-when-mode="unconfigured" hidden>
+                      <div>
+                        <dt>Brevo (Auth Hook + Application Mail)</dt>
+                        <dd><span class="status status--draft">Verification unconfigured (—)</span></dd>
+                        <dd class="c1-help">Awaiting Phase 5.4 hosted Send-Email Hook &amp; DNS verification.</dd>
+                      </div>
+                      <div>
+                        <dt>ImageKit (Managed Media CDN)</dt>
+                        <dd><span class="status">Observation unavailable (— / — GB)</span></dd>
+                      </div>
+                      <div>
+                        <dt>IEEE Rwanda Flickr Reference</dt>
+                        <dd><span class="status status--published">Keyless URL mode configured</span></dd>
+                      </div>
+                    </dl>
+                  </section>
+
+                  <!-- BLOCK 5: RECOVERY & INDEPENDENT WATCHDOG CUSTODY (R5) -->
+                  <section class="c1-context-box" id="sec-custody" aria-labelledby="s-cust-title">
+                    <span class="kicker">R5 · Recovery &amp; monitor custody</span>
+                    <h3 id="s-cust-title">Off-site backup &amp; erasure journal</h3>
+
+                    <dl class="c1-kv" data-when-mode="populated errors">
+                      <div>
+                        <dt>Encrypted off-site backup</dt>
+                        <dd><span class="status status--live">Verified 7 hours ago [Synthetic demo]</span></dd>
+                        <dd class="c1-help">Within 36-hour independent watchdog threshold.</dd>
+                      </div>
+                      <div>
+                        <dt>Signed append-only erasure journal</dt>
+                        <dd>Synced · Sequence <strong>#42 [Synthetic demo]</strong></dd>
+                        <dd class="c1-help">Replayed automatically during custodian restore so erased PII cannot return.</dd>
+                      </div>
+                      <div>
+                        <dt>Independent non-email alarm</dt>
+                        <dd><span class="status status--live">Heartbeat healthy [Demo]</span></dd>
+                      </div>
+                    </dl>
+
+                    <!-- Stale / Unavailable recovery evidence state -->
+                    <dl class="c1-kv" data-when-mode="unconfigured" hidden>
+                      <div>
+                        <dt>Encrypted off-site backup</dt>
+                        <dd><span class="status status--draft">Evidence stale or unavailable (&gt;36h)</span></dd>
+                        <dd class="c1-help">No verified off-site custody heartbeat recorded. Healthy status is never fabricated.</dd>
+                      </div>
+                      <div>
+                        <dt>Signed append-only erasure journal</dt>
+                        <dd>Head sequence: <strong>— (Unknown)</strong></dd>
+                      </div>
+                      <div>
+                        <dt>Independent non-email alarm</dt>
+                        <dd><span class="status">Not yet provisioned</span></dd>
+                      </div>
+                    </dl>
+
+                    <button class="chev chev--sm c1-select-btn" type="button" style="justify-self: start" data-dialog-open="s-custody-dialog">Custodian workflow boundary</button>
+                  </section>
+                </aside>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="b-footer">
+          <p>IEEE University of Rwanda Student Branch · ADMIN-013 System Settings</p>
+          <p class="demo-tag">All provider observations and journal figures are synthetic demonstration data</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- MODAL 1: OPERATIONAL POLICY CONFIRMATION (EXPLAINS CONSTRAINTS BEFORE COMMIT) -->
+    <dialog class="m-dialog" id="s-policy-confirm-dialog" aria-labelledby="s-pol-title">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Policy confirmation · system.manage + aal2</span>
+            <h2 id="s-pol-title">Confirm operational retention &amp; reserve policy</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close confirmation</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <p class="m-dialog__desc">Review the active safety invariants before committing this policy update:</p>
+          <dl class="c1-kv">
+            <div><dt>Protected media guarantee</dt><dd>Assets referenced by published content, retained revisions or active templates are never queued for deletion.</dd></div>
+            <div><dt>Manual recycle-bin purge</dt><dd>Recycle-bin items remain until an MFA-verified Admin explicitly purges them (<code>media.purge</code> + <code>aal2</code>).</dd></div>
+            <div><dt>Brevo UTC emergency reserve</dt><dd>50 daily units stay reserved for Auth invitations/MFA, OTP check-in and operational alerts; campaigns pause or spill over when non-reserved capacity reaches zero.</dd></div>
+          </dl>
+          <div class="c1-savebar">
+            <span class="c1-help">Logged in immutable system audit history.</span>
+            <div class="c1-savebar__actions">
+              <button class="btn btn--solid" type="button" data-dialog-close>Confirm &amp; save policy</button>
+              <button class="btn" type="button" data-dialog-close autofocus>Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- MODAL 2: CUSTODIAN WORKFLOW BOUNDARY EXPLANATION -->
+    <dialog class="m-dialog" id="s-custody-dialog" aria-labelledby="s-cus-title">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Security architecture boundary · R5</span>
+            <h2 id="s-cus-title">Why recovery &amp; secrets are read-only in the browser</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close autofocus>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close boundary explanation</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <p class="m-dialog__desc">
+            To protect against privilege escalation or compromised browser sessions, <code>age</code> decryption keys, erasure-journal signing keys, database restore execution and external provider API keys are strictly isolated in offline custodian runbooks and server environment secrets. This screen displays read-only health metadata only.
+          </p>
+          <div class="c1-savebar__actions">
+            <button class="btn btn--solid" type="button" data-dialog-close>Understood</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Non-intrusive Specimen View & State Switcher -->
+    <aside class="concept-pill" aria-label="ADMIN-013 specimen states">
+      <a href="./index.html">Batch 01</a>
+      <span class="concept-pill__sep" aria-hidden="true">|</span>
+      <button class="concept-pill__action" type="button" data-view-mode="populated" aria-pressed="true">Populated</button>
+      <button class="concept-pill__action" type="button" data-view-mode="errors" aria-pressed="false">Errors</button>
+      <button class="concept-pill__action" type="button" data-view-mode="unconfigured" aria-pressed="false">Unconfigured</button>
+      <button class="concept-pill__action" type="button" data-view-mode="mfa" aria-pressed="false">MFA (aal1)</button>
+      <button class="concept-pill__action" type="button" data-view-mode="restricted" aria-pressed="false">Restricted</button>
+      <button type="button" data-pill-hide aria-label="Hide specimen controls">×</button>
+    </aside>
+
+    <script src="../admin-concepts/vendor/gsap/gsap.min.js"></script>
+    <script src="../admin-concepts/vendor/gsap/Flip.min.js"></script>
+    <script src="../admin-concepts/motion/motion-utils.js"></script>
+    <script src="./batch01.js"></script>
+    <script>
+      /* Mirror aria-invalid and error demo value on #s-abandoned-hours when switching to ?mode=errors */
+      (function () {
+        var input = document.getElementById('s-abandoned-hours');
+        if (!input) return;
+        function sync(mode) {
+          if (mode === 'errors') {
+            input.value = '6';
+            input.setAttribute('aria-invalid', 'true');
+          } else {
+            if (input.value === '6') input.value = '168';
+            input.removeAttribute('aria-invalid');
+          }
+        }
+        Array.prototype.forEach.call(document.querySelectorAll('[data-view-mode]'), function (btn) {
+          btn.addEventListener('click', function () { sync(btn.getAttribute('data-view-mode')); });
+        });
+        var initial = new URLSearchParams(window.location.search).get('mode');
+        if (initial) sync(initial);
+      })();
+    </script>
+  </body>
+</html>

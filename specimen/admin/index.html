@@ -1,0 +1,1766 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Master Administration Workspace Specimen (ADMIN-001 – ADMIN-013) | IEEE University of Rwanda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./admin-specimen.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Skip to administration workspace</a>
+
+  <!-- Non-Production Visual Review Inspector Bar -->
+  <aside class="specimen-bar" aria-label="Phase 5.3 Visual Specimen Inspector">
+    <div class="specimen-bar__inner">
+      <div class="specimen-bar__meta">
+        <span class="specimen-tag">PHASE 5.3 SPECIMEN</span>
+        <span><strong>IEEE University of Rwanda</strong> · Master Administration Visual Baseline (Static Preview · Synthetic Demo Data)</span>
+      </div>
+      <div class="specimen-bar__controls">
+        <label for="specimen-screen-select">
+          Screen:
+          <select id="specimen-screen-select" class="specimen-select">
+            <option value="ADMIN-001">ADMIN-001 · Master Overview</option>
+            <option value="ADMIN-002">ADMIN-002 · Public Website Content</option>
+            <option value="ADMIN-003">ADMIN-003 · Events Management</option>
+            <option value="ADMIN-004">ADMIN-004 · Native Attendance &amp; QR</option>
+            <option value="ADMIN-005">ADMIN-005 · Form Creation Center</option>
+            <option value="ADMIN-006">ADMIN-006 · Form Submissions</option>
+            <option value="ADMIN-007">ADMIN-007 · Communication Center (CCC)</option>
+            <option value="ADMIN-008">ADMIN-008 · Email Template Editor &amp; Preview</option>
+            <option value="ADMIN-009">ADMIN-009 · Media Library (ImageKit + Flickr)</option>
+            <option value="ADMIN-010">ADMIN-010 · Media Storage &amp; Recycle Bin</option>
+            <option value="ADMIN-011">ADMIN-011 · People, Teams &amp; Access</option>
+            <option value="ADMIN-012">ADMIN-012 · Analytics &amp; Audit Log</option>
+            <option value="ADMIN-013">ADMIN-013 · System Settings &amp; Recovery</option>
+          </select>
+        </label>
+        <label for="specimen-role-select">
+          Simulate Role:
+          <select id="specimen-role-select" class="specimen-select">
+            <option value="ADMIN">ADMIN (MFA aal2)</option>
+            <option value="APPROVER">APPROVER (MFA aal2)</option>
+            <option value="EDITOR">EDITOR (Content &amp; Media)</option>
+            <option value="COORDINATOR">COORDINATOR (Scoped Events)</option>
+            <option value="VIEWER">VIEWER (Read-Only)</option>
+          </select>
+        </label>
+        <label for="specimen-state-select">
+          5-State Contract:
+          <select id="specimen-state-select" class="specimen-select">
+            <option value="populated">populated (Demo Data)</option>
+            <option value="loading">loading (Skeleton)</option>
+            <option value="empty">empty (0 Rows)</option>
+            <option value="error">error (Degraded / Paused)</option>
+            <option value="unconfigured">unconfigured (No Env)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- Master Administration Application Shell -->
+  <div class="admin-shell">
+    <!-- Left Institutional Navigation Rail (7 Approved Management Hubs) -->
+    <aside id="admin-sidebar" class="admin-sidebar" aria-label="Administration Management Hubs">
+      <div class="admin-brand">
+        <span class="admin-brand__kicker">Administration Suite</span>
+        <span class="admin-brand__title">IEEE University of Rwanda</span>
+        <span class="admin-brand__sub">Multi-Campus Digital Platform</span>
+        <button type="button" id="sidebar-close-btn" class="btn btn--inverse btn--compact admin-sidebar__close">Close Menu ✕</button>
+      </div>
+
+      <nav class="admin-nav" aria-label="Seven Approved Management Hubs">
+        <p class="admin-nav__heading">Management Hubs</p>
+        <ul class="admin-nav__list">
+          <!-- Hub 1 -->
+          <li>
+            <button type="button" class="admin-hub-btn is-active" data-hub="hub-1" data-min-role="VIEWER" aria-current="true">
+              <span class="admin-hub-btn__label"><span class="admin-hub-num">1</span> Overview</span>
+              <span class="admin-code-pill">001</span>
+            </button>
+            <ul class="admin-subnav" data-parent-hub="hub-1">
+              <li><button type="button" class="admin-subnav-btn" data-target-screen="ADMIN-001" aria-current="page"><span>Operational Pulse</span><span class="admin-code-pill">ADMIN-001</span></button></li>
+            </ul>
+          </li>
+
+          <!-- Hub 2 -->
+          <li>
+            <button type="button" class="admin-hub-btn" data-hub="hub-2" data-min-role="VIEWER">
+              <span class="admin-hub-btn__label"><span class="admin-hub-num">2</span> Public Website</span>
+              <span class="admin-code-pill">002</span>
+            </button>
+            <ul class="admin-subnav" data-parent-hub="hub-2" hidden>
+              <li><button type="button" class="admin-subnav-btn" data-target-screen="ADMIN-002"><span>Pages, News &amp; Governance</span><span class="admin-code-pill">ADMIN-002</span></button></li>
+            </ul>
+          </li>
+
+          <!-- Hub 3 -->
+          <li>
+            <button type="button" class="admin-hub-btn" data-hub="hub-3" data-min-role="VIEWER">
+              <span class="admin-hub-btn__label"><span class="admin-hub-num">3</span> Events, Attendance &amp; Gallery</span>
+              <span class="admin-hub-badge">4</span>
+            </button>
+            <ul class="admin-subnav" data-parent-hub="hub-3" hidden>
+              <li><button type="button" class="admin-subnav-btn" data-target-screen="ADMIN-003"><span>Events Manager</span><span class="admin-code-pill">ADMIN-003</span></button></li>
+              <li><button type="button" class="admin-subnav-btn" data-target-screen="ADMIN-004"><span>Native Attendance &amp; QR</span><span class="admin-code-pill">ADMIN-004</span></button></li>
+              <li><button type="button" class="admin-subnav-btn" data-target-screen="ADMIN-009"><span>Media Library &amp; Gallery</span><span class="admin-code-pill">ADMIN-009</span></button></li>
+              <li><button type="button" class="admin-subnav-btn" data-target-screen="ADMIN-010" data-min-role="ADMIN"><span>Storage &amp; Recycle Bin</span><span class="admin-code-pill">ADMIN-010</span></button></li>
+            </ul>
+          </li>
+
+          <!-- Hub 4 -->
+          <li>
+            <button type="button" class="admin-hub-btn" data-hub="hub-4" data-min-role="COORDINATOR">
+              <span class="admin-hub-btn__label"><span class="admin-hub-num">4</span> Forms &amp; Submissions</span>
+              <span class="admin-hub-badge">2</span>
+            </button>
+            <ul class="admin-subnav" data-parent-hub="hub-4" hidden>
+              <li><button type="button" class="admin-subnav-btn" data-target-screen="ADMIN-005" data-min-role="COORDINATOR"><span>Form Creation Center</span><span class="admin-code-pill">ADMIN-005</span></button></li>
+              <li><button type="button" class="admin-subnav-btn" data-target-screen="ADMIN-006" data-min-role="COORDINATOR"><span>Submissions &amp; Inquiries</span><span class="admin-code-pill">ADMIN-006</span></button></li>
+            </ul>
+          </li>
+
+          <!-- Hub 5 -->
+          <li>
+            <button type="button" class="admin-hub-btn" data-hub="hub-5" data-min-role="COORDINATOR">
+              <span class="admin-hub-btn__label"><span class="admin-hub-num">5</span> Communications</span>
+              <span class="admin-hub-badge">2</span>
+            </button>
+            <ul class="admin-subnav" data-parent-hub="hub-5" hidden>
+              <li><button type="button" class="admin-subnav-btn" data-target-screen="ADMIN-007" data-min-role="COORDINATOR"><span>Communication Center</span><span class="admin-code-pill">ADMIN-007</span></button></li>
+              <li><button type="button" class="admin-subnav-btn" data-target-screen="ADMIN-008" data-min-role="EDITOR"><span>Template Editor &amp; Preview</span><span class="admin-code-pill">ADMIN-008</span></button></li>
+            </ul>
+          </li>
+
+          <!-- Hub 6 -->
+          <li>
+            <button type="button" class="admin-hub-btn" data-hub="hub-6" data-min-role="COORDINATOR">
+              <span class="admin-hub-btn__label"><span class="admin-hub-num">6</span> People &amp; Access</span>
+              <span class="admin-code-pill">011</span>
+            </button>
+            <ul class="admin-subnav" data-parent-hub="hub-6" hidden>
+              <li><button type="button" class="admin-subnav-btn" data-target-screen="ADMIN-011" data-min-role="COORDINATOR"><span>Participants &amp; Officer Access</span><span class="admin-code-pill">ADMIN-011</span></button></li>
+            </ul>
+          </li>
+
+          <!-- Hub 7 -->
+          <li>
+            <button type="button" class="admin-hub-btn" data-hub="hub-7" data-min-role="VIEWER">
+              <span class="admin-hub-btn__label"><span class="admin-hub-num">7</span> Analytics, Audit &amp; Settings</span>
+              <span class="admin-hub-badge">2</span>
+            </button>
+            <ul class="admin-subnav" data-parent-hub="hub-7" hidden>
+              <li><button type="button" class="admin-subnav-btn" data-target-screen="ADMIN-012"><span>Analytics &amp; Audit Log</span><span class="admin-code-pill">ADMIN-012</span></button></li>
+              <li><button type="button" class="admin-subnav-btn" data-target-screen="ADMIN-013" data-min-role="ADMIN"><span>System Settings &amp; Recovery</span><span class="admin-code-pill">ADMIN-013</span></button></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="admin-sidebar__footer">
+        <div>IEEE Region 8 · Rwanda Ecosystem</div>
+        <div>Historical Univ-Rwanda Archive Preserved</div>
+        <a class="admin-sidebar__public-link" href="../index.html">View Master Public Specimen v1.0 ↗</a>
+      </div>
+    </aside>
+
+    <!-- Right Workspace Column -->
+    <div class="admin-workspace">
+      <!-- Top Workspace Header Bar -->
+      <header class="admin-topbar">
+        <div class="admin-topbar__left">
+          <button type="button" id="mobile-menu-btn" class="admin-menu-trigger" aria-expanded="false" aria-controls="admin-sidebar" aria-label="Open navigation hubs">
+            ☰ Menu
+          </button>
+          <nav class="admin-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><span>IEEE UR Admin</span></li>
+              <li><span id="bc-hub">1. Overview</span></li>
+              <li><span id="bc-screen" aria-current="page">ADMIN-001 · Master Dashboard Overview</span></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="admin-topbar__right">
+          <form class="admin-global-search" role="search" onsubmit="event.preventDefault();">
+            <label for="global-admin-search" class="sr-only">Search records, forms, or templates</label>
+            <input id="global-admin-search" class="admin-input admin-input--search" type="search" placeholder="Search events, forms, media…" />
+          </form>
+          <div class="admin-user-chip" aria-label="Signed-in officer session">
+            <span class="admin-avatar" aria-hidden="true">AO</span>
+            <span><strong>A. Officer</strong> (<span id="active-role-badge">ADMIN · MFA (aal2)</span>)</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Focusable Workspace -->
+      <main id="main-workspace" class="admin-main" tabindex="-1">
+        <!-- Mandatory Synthetic Demonstration Content Disclosure -->
+        <div class="demo-notice" role="note">
+          <div>
+            <span class="badge badge--demo">Synthetic Demo Data</span>
+            <strong>Visual Design Specimen Only:</strong> All numbers, quotas, schedules, and sample names (`[DEMO]`) are clearly labeled synthetic illustrations—not live institutional statistics or production records.
+          </div>
+          <span>Timezone: <strong>Africa/Kigali (CAT)</strong> · Quota Ledger Reset: <strong>00:00 UTC</strong></span>
+        </div>
+
+        <!-- Dynamic Role-Awareness Banner -->
+        <div id="role-restriction-banner" class="role-restriction-banner" role="status" hidden></div>
+
+        <!-- Canonical 5-State Runtime Previews (loading, empty, error, unconfigured) -->
+        <section class="state-override state-panel" data-state-panel="loading" aria-busy="true" hidden>
+          <span class="badge badge--info">AsyncResourceStatus: loading</span>
+          <h2 class="panel__title" style="margin-top:0.75rem;">Loading workspace records from Supabase…</h2>
+          <p class="panel__sub" style="margin-bottom:1.25rem;">Verifying active role assignment and MFA (aal2) session claim.</p>
+          <div class="skeleton-line" style="width:88%;margin-inline:auto;"></div>
+          <div class="skeleton-line" style="width:72%;margin-inline:auto;"></div>
+          <div class="skeleton-line" style="width:60%;margin-inline:auto;"></div>
+        </section>
+
+        <section class="state-override state-panel" data-state-panel="empty" hidden>
+          <span class="badge badge--neutral">AsyncResourceStatus: empty</span>
+          <h2 class="panel__title" style="margin-top:0.75rem;">No records exist in this collection yet</h2>
+          <p class="panel__sub" style="margin-bottom:1.25rem;">The live PostgreSQL query succeeded with 0 rows. Static repository archive fixtures are never silently resurrected when a configured table is empty.</p>
+          <button type="button" class="btn btn--primary" onclick="document.getElementById('specimen-state-select').value='populated';document.getElementById('specimen-state-select').dispatchEvent(new Event('change'));">Create First Record</button>
+        </section>
+
+        <section class="state-override state-panel state-panel--error" data-state-panel="error" role="alert" hidden>
+          <span class="badge badge--error">AsyncResourceStatus: error</span>
+          <h2 class="panel__title" style="margin-top:0.75rem;">Database or provider connection unavailable</h2>
+          <p class="panel__sub" style="margin-bottom:1.25rem;">Supabase did not respond (for example, during a network outage or Free-plan inactivity pause). Operations fail closed without fabricated metrics or unlogged direct Brevo sends.</p>
+          <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn--primary" onclick="document.getElementById('specimen-state-select').value='populated';document.getElementById('specimen-state-select').dispatchEvent(new Event('change'));">Retry Connection</button>
+            <button type="button" class="btn btn--outline" data-target-screen="ADMIN-013">View Recovery Runbook</button>
+          </div>
+        </section>
+
+        <section class="state-override state-panel" data-state-panel="unconfigured" hidden>
+          <span class="badge badge--warning">AsyncResourceStatus: unconfigured</span>
+          <h2 class="panel__title" style="margin-top:0.75rem;">Backend environment variables are not configured</h2>
+          <p class="panel__sub" style="margin-bottom:1.25rem;"><code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> are absent. Public routes safely render curated repository baselines while <code>/admin</code> remains locked.</p>
+          <button type="button" class="btn btn--outline" onclick="document.getElementById('specimen-state-select').value='populated';document.getElementById('specimen-state-select').dispatchEvent(new Event('change'));">Return to Populated Specimen</button>
+        </section>
+
+        <!-- ================================================================
+             POPULATED SPECIMEN SCREENS (ADMIN-001 THROUGH ADMIN-013)
+             ================================================================ -->
+        <div id="populated-screens-wrap">
+
+          <!-- ==============================================================
+               ADMIN-001 — MASTER DASHBOARD OVERVIEW
+               ============================================================== -->
+          <section id="ADMIN-001" class="admin-screen stack-lg" aria-labelledby="h1-admin-001">
+            <div class="screen-header">
+              <div>
+                <div class="screen-kicker"><span>ADMIN-001</span> · <span>Hub 1: Overview</span></div>
+                <h1 id="h1-admin-001" class="screen-title">IEEE University of Rwanda — Operational Pulse</h1>
+                <p class="screen-desc">Daily summary of university-wide activities across UR colleges and campuses, pending editorial approvals, live check-in windows, and free-tier provider health.</p>
+              </div>
+              <div class="screen-actions">
+                <button type="button" class="btn btn--primary" data-target-screen="ADMIN-003" data-min-role="EDITOR">+ New Event</button>
+                <button type="button" class="btn btn--outline" data-target-screen="ADMIN-004" data-min-role="COORDINATOR">Open QR Check-In</button>
+                <button type="button" class="btn btn--outline" data-target-screen="ADMIN-007" data-min-role="COORDINATOR">Compose Message</button>
+              </div>
+            </div>
+
+            <!-- 4 KPI Cards (Explicitly Synthetic Demo Values) -->
+            <div class="grid-4">
+              <article class="kpi-card">
+                <span class="kpi-card__label">Active Check-In Sessions <span class="badge badge--demo">Demo</span></span>
+                <span class="kpi-card__value">1 Open</span>
+                <span class="kpi-card__meta">Huye &amp; Nyarugenge Hybrid Seminar · Closes 16:30 CAT</span>
+              </article>
+              <article class="kpi-card kpi-card--navy">
+                <span class="kpi-card__label">Editorial Review Queue <span class="badge badge--demo">Demo</span></span>
+                <span class="kpi-card__value">3 Pending</span>
+                <span class="kpi-card__meta">2 News drafts · 1 Student Project awaiting APPROVER (aal2)</span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-card__label">Unresolved Inquiries <span class="badge badge--demo">Demo</span></span>
+                <span class="kpi-card__value">4 Open</span>
+                <span class="kpi-card__meta">2 Contact messages · 2 Volunteer applications</span>
+              </article>
+              <article class="kpi-card kpi-card--warning">
+                <span class="kpi-card__label">Brevo UTC Email Ledger <span class="badge badge--demo">Demo</span></span>
+                <span class="kpi-card__value">112 / 300</span>
+                <span class="kpi-card__meta">P0 Auth/OTP floor intact (44/50 left) · Resets 00:00 UTC</span>
+              </article>
+            </div>
+
+            <div class="grid-asym">
+              <!-- Pending Officer Tasks & Approval Queue -->
+              <div class="panel">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Priority Officer Queue (Synthetic Demo)</h2>
+                    <p class="panel__sub">Items requiring editorial review, attendance supervision, or inquiry triage.</p>
+                  </div>
+                  <button type="button" class="btn btn--outline btn--compact" data-target-screen="ADMIN-002">Review Content</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Item &amp; Campus Scope</th>
+                        <th scope="col">Module</th>
+                        <th scope="col">State</th>
+                        <th scope="col">Next Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td data-label="Item"><span class="row-title">[DEMO] Cross-Campus Embedded &amp; Power Workshop</span><span class="row-sub">Nyarugenge (CST) &amp; Huye Campuses · Scheduled</span></td>
+                        <td data-label="Module">Events &amp; QR</td>
+                        <td data-label="State"><span class="badge badge--published">Check-In Open</span></td>
+                        <td data-label="Action"><button type="button" class="btn btn--outline btn--compact" data-target-screen="ADMIN-004">Monitor Session</button></td>
+                      </tr>
+                      <tr>
+                        <td data-label="Item"><span class="row-title">[DEMO] Inter-College IEEE Research Reading Recap</span><span class="row-sub">Submitted by Editor · Includes 3 Flickr references</span></td>
+                        <td data-label="Module">Public Website</td>
+                        <td data-label="State"><span class="badge badge--review">In Review</span></td>
+                        <td data-label="Action"><button type="button" class="btn btn--primary btn--compact" data-target-screen="ADMIN-002" data-min-role="APPROVER">Approve &amp; Publish</button></td>
+                      </tr>
+                      <tr>
+                        <td data-label="Item"><span class="row-title">[DEMO] Partnership Inquiry — Renewable Microgrid Talk</span><span class="row-sub">Contact Submission · Retention: 12m post-resolution</span></td>
+                        <td data-label="Module">Submissions</td>
+                        <td data-label="State"><span class="badge badge--info">Received</span></td>
+                        <td data-label="Action"><button type="button" class="btn btn--outline btn--compact" data-target-screen="ADMIN-006" data-min-role="APPROVER">Triage &amp; Reply</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Free-Tier Provider & Watchdog Health Panel -->
+              <div class="stack-md">
+                <div class="panel">
+                  <div class="panel__header">
+                    <div>
+                      <h2 class="panel__title">Free-Tier Resource Budgets <span class="badge badge--demo">Demo</span></h2>
+                      <p class="panel__sub">Synchronized provider snapshots — zero fabricated gauges when unsynced.</p>
+                    </div>
+                  </div>
+                  <div class="stack-md">
+                    <div class="meter-group">
+                      <div class="meter-header"><span><strong>ImageKit Storage</strong> (3 GB cap)</span><span>1.14 GB (38%)</span></div>
+                      <div class="meter-track" role="progressbar" aria-label="ImageKit storage" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"><div class="meter-fill" style="width:38%"></div></div>
+                      <span class="field-hint">Includes 18 MB in-flight <code>uploading</code> reservations · Flickr: 0 B</span>
+                    </div>
+                    <div class="meter-group">
+                      <div class="meter-header"><span><strong>Brevo Daily Quota</strong> (300/day UTC)</span><span>112 / 290 ceiling</span></div>
+                      <div class="meter-track" role="progressbar" aria-label="Brevo daily email quota" aria-valuenow="37" aria-valuemin="0" aria-valuemax="100">
+                        <div class="meter-fill meter-fill--p0" style="width:4%" title="P0 Auth/OTP: 6"></div>
+                        <div class="meter-fill meter-fill--p1" style="width:12%" title="P1 Transactional: 36"></div>
+                        <div class="meter-fill meter-fill--p3" style="width:23%" title="P2/P3 Campaigns & Tests: 70"></div>
+                      </div>
+                      <span class="field-hint">P0 Critical: 6/50 · P1 Transactional: 36/100 · P2/P3/Tests: 70/140</span>
+                    </div>
+                    <div class="meter-group">
+                      <div class="meter-header"><span><strong>Supabase PostgreSQL</strong> (500 MB cap)</span><span>64 MB (12.8%)</span></div>
+                      <div class="meter-track" role="progressbar" aria-label="Supabase database storage" aria-valuenow="13" aria-valuemin="0" aria-valuemax="100"><div class="meter-fill" style="width:13%"></div></div>
+                      <span class="field-hint">External Ops Watchdog: Last <code>age</code> backup 7h ago (Target &le; 36h)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel panel--navy dark-context">
+                  <span class="badge badge--navy">Whole-University Governance</span>
+                  <h2 class="panel__title" style="margin-top:0.45rem;">IEEE University of Rwanda Scope</h2>
+                  <p class="panel__sub">Activities, forms, and leadership profiles welcome participants from all UR colleges (CST, CMHS, CBE, CAVM, CE, CASS). Historical Univ-Rwanda archive photography remains accurately attributed without inventing unchartered college-level IEEE chapters.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==============================================================
+               ADMIN-002 — PUBLIC WEBSITE CONTENT MANAGEMENT
+               ============================================================== -->
+          <section id="ADMIN-002" class="admin-screen stack-lg" aria-labelledby="h1-admin-002" hidden>
+            <div class="screen-header">
+              <div>
+                <div class="screen-kicker"><span>ADMIN-002</span> · <span>Hub 2: Public Website</span></div>
+                <h1 id="h1-admin-002" class="screen-title">Public Website Content &amp; Governance</h1>
+                <p class="screen-desc">Manage News &amp; Photo Reports, Leadership Terms &amp; Officer Consents, 4-Tier Technical Communities, Student Projects, Research, Opportunities, Resources, and Governed Institutional Blocks.</p>
+              </div>
+              <div class="screen-actions">
+                <button type="button" class="btn btn--primary" data-min-role="EDITOR">+ New Draft Article</button>
+                <button type="button" class="btn btn--outline" data-open-dialog="dlg-publish-content" data-min-role="APPROVER">Publish Selected (MFA aal2)</button>
+              </div>
+            </div>
+
+            <div class="subtabs" role="tablist" aria-label="Public website content collections" data-tab-group="cms-tabs">
+              <button type="button" role="tab" class="subtab is-active" aria-selected="true" aria-controls="cms-panel-news">News &amp; Reports (4)</button>
+              <button type="button" role="tab" class="subtab" aria-selected="false" aria-controls="cms-panel-leadership">Leadership &amp; Consents (6)</button>
+              <button type="button" role="tab" class="subtab" aria-selected="false" aria-controls="cms-panel-communities">4-Tier Communities (4)</button>
+              <button type="button" role="tab" class="subtab" aria-selected="false" aria-controls="cms-panel-projects">Projects, Research &amp; Directories</button>
+            </div>
+
+            <!-- Tab 1: News & Photo Reports + Revision Inspector -->
+            <div id="cms-panel-news" data-tab-panel-group="cms-tabs" class="grid-asym">
+              <div class="panel">
+                <div class="toolbar">
+                  <div class="toolbar__filters">
+                    <div class="field-group">
+                      <label class="field-label" for="cms-search">Filter Content</label>
+                      <input id="cms-search" class="admin-input" type="search" placeholder="Title or category…" data-filter-input="cms-news-table" data-filter-kind="text" />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="cms-status-filter">Lifecycle State</label>
+                      <select id="cms-status-filter" class="admin-select" data-filter-input="cms-news-table" data-filter-kind="select">
+                        <option value="">All states</option>
+                        <option value="published">published</option>
+                        <option value="in_review">in_review</option>
+                        <option value="draft">draft</option>
+                      </select>
+                    </div>
+                  </div>
+                  <span class="field-hint" data-filter-count="cms-news-table" aria-live="polite">4 matching record(s)</span>
+                </div>
+
+                <div class="table-wrap">
+                  <table id="cms-news-table" class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Title &amp; Deterministic Slug</th>
+                        <th scope="col">Revision</th>
+                        <th scope="col">Status &amp; Timestamp</th>
+                        <th scope="col">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr data-filter-row data-category="published">
+                        <td data-label="Title"><span class="row-title">TechX Rwanda Symposium Photo Report</span><span class="row-sub"><code>/news#techx</code> · Historical Baseline · Summary card only</span></td>
+                        <td data-label="Revision">v2 (Milestone)</td>
+                        <td data-label="Status"><span class="badge badge--published">published</span><span class="row-sub">2026-12-01 09:00 CAT</span></td>
+                        <td data-label="Actions"><div class="row-actions"><button type="button" class="btn btn--outline btn--compact" data-min-role="EDITOR">Create Draft Revision</button></div></td>
+                      </tr>
+                      <tr data-filter-row data-category="in_review">
+                        <td data-label="Title"><span class="row-title">[DEMO] Inter-College IEEE Research Reading Recap</span><span class="row-sub"><code>/news/inter-college-research-recap</code> · Detail page (&ge;120 chars ✓)</span></td>
+                        <td data-label="Revision">v3</td>
+                        <td data-label="Status"><span class="badge badge--review">in_review</span><span class="row-sub">published_at required on approve</span></td>
+                        <td data-label="Actions"><div class="row-actions"><button type="button" class="btn btn--primary btn--compact" data-open-dialog="dlg-publish-content" data-min-role="APPROVER">Publish</button></div></td>
+                      </tr>
+                      <tr data-filter-row data-category="draft">
+                        <td data-label="Title"><span class="row-title">[DEMO] Huye &amp; Busogo Campus Student Orientation</span><span class="row-sub"><code>/news/ur-campus-orientation</code> · Draft by Media Lead</span></td>
+                        <td data-label="Revision">v1</td>
+                        <td data-label="Status"><span class="badge badge--draft">draft</span><span class="row-sub">Hidden by PostgreSQL RLS</span></td>
+                        <td data-label="Actions"><div class="row-actions"><button type="button" class="btn btn--outline btn--compact" data-min-role="EDITOR">Edit</button></div></td>
+                      </tr>
+                      <tr data-filter-row data-category="published">
+                        <td data-label="Title"><span class="row-title">Zipline Muhanga Flight Operations Visit</span><span class="row-sub"><code>/news#zipline</code> · Historical Univ-Rwanda Provenance</span></td>
+                        <td data-label="Revision">v1 (Milestone)</td>
+                        <td data-label="Status"><span class="badge badge--published">published</span><span class="row-sub">2026-12-01 09:00 CAT</span></td>
+                        <td data-label="Actions"><div class="row-actions"><button type="button" class="btn btn--outline btn--compact" data-min-role="EDITOR">History</button></div></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Quick Editorial & Governance Guardrail Inspector -->
+              <aside class="panel stack-md" aria-label="Database Publication Guardrails">
+                <div>
+                  <span class="badge badge--navy">RLS &amp; SQL Enforced (B1 / R1)</span>
+                  <h2 class="panel__title" style="margin-top:0.4rem;">Publication Checklist</h2>
+                  <p class="panel__sub">PostgreSQL rejects invalid transitions even if bypassed via API:</p>
+                </div>
+                <ul style="margin:0;padding-left:1.15rem;font-size:0.8125rem;display:flex;flex-direction:column;gap:0.45rem;">
+                  <li><strong>Non-Null Past Timestamp:</strong> <code>published_at IS NOT NULL AND published_at &lt;= now()</code> required for public visibility.</li>
+                  <li><strong>Single-Policy Transition:</strong> Editors draft/review; only <code>APPROVER</code> or <code>ADMIN</code> with <code>aal2</code> MFA can publish or mutate live rows.</li>
+                  <li><strong>Detail-Page Completeness:</strong> <code>/news/:slug</code> detail route activates only when body &ge; 120 characters.</li>
+                  <li><strong>Pinned Revision Media:</strong> Milestones pin exact ImageKit <code>asset_version_id</code> under <code>FOR KEY SHARE</code> owner locks.</li>
+                </ul>
+              </aside>
+            </div>
+
+            <!-- Tab 2: Leadership & Officer Portrait Consent Governance -->
+            <div id="cms-panel-leadership" data-tab-panel-group="cms-tabs" class="panel" hidden>
+              <div class="panel__header">
+                <div>
+                  <h2 class="panel__title">Leadership Terms &amp; Portrait Consent Enforcement</h2>
+                  <p class="panel__sub">SQL <code>CHECK</code> forbids publishing an officer portrait unless <code>portrait_consent_status</code> is verified or owner-authorized historical. Unconsented roles render neutral placeholders automatically.</p>
+                </div>
+                <span class="badge badge--info">Active Term: Historical Baseline Archive</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Role &amp; UR College Affiliation</th>
+                      <th scope="col">Officer Name</th>
+                      <th scope="col">Portrait Consent Status</th>
+                      <th scope="col">Public Projection</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Role"><span class="row-title">Chairman</span><span class="row-sub">Historical Univ-Rwanda Baseline</span></td>
+                      <td data-label="Name"><em>Pending Verification (Never Invented)</em></td>
+                      <td data-label="Consent"><span class="badge badge--published">historical_owner_authorized</span></td>
+                      <td data-label="Projection"><code>chairman.png</code> (Historical notice shown)</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Role"><span class="row-title">Vice Chairman</span><span class="row-sub">University of Rwanda</span></td>
+                      <td data-label="Name"><em>Pending Verification</em></td>
+                      <td data-label="Consent"><span class="badge badge--warning">missing</span></td>
+                      <td data-label="Projection">Neutral <code>ProfilePlaceholder</code> (Portrait stripped by view)</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Role"><span class="row-title">[DEMO] Proposed 2027 Secretary</span><span class="row-sub">UR — College of Business &amp; Economics (CBE)</span></td>
+                      <td data-label="Name">[DEMO] Claire Uwamahoro</td>
+                      <td data-label="Consent"><span class="badge badge--published">verified_consented</span></td>
+                      <td data-label="Projection">Draft Term (Hidden until parent term is published)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tab 3: 4-Tier Technical Communities -->
+            <div id="cms-panel-communities" data-tab-panel-group="cms-tabs" class="panel" hidden>
+              <div class="panel__header">
+                <div>
+                  <h2 class="panel__title">4-Tier Technical Communities Taxonomy</h2>
+                  <p class="panel__sub">Database constraint blocks publishing <code>confirmed_sb_chapter</code> or <code>confirmed_affinity_group</code> without <code>charter_verified = true</code> and an official IEEE charter reference. Zero invented college-level chapters.</p>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="panel panel--muted">
+                  <span class="badge badge--published">Global IEEE Societies (Published)</span>
+                  <h3 class="panel__title" style="margin-top:0.4rem;">IEEE Computer Society · ComSoc · PES · SIGHT</h3>
+                  <p class="panel__sub">Clearly labeled as Global IEEE Communities linking to official <code>*.ieee.org</code> portals.</p>
+                </div>
+                <div class="panel panel--muted">
+                  <span class="badge badge--warning">Local UR Chapters &amp; Affinity Groups (0 Published)</span>
+                  <h3 class="panel__title" style="margin-top:0.4rem;">Charter Verification Gate Active</h3>
+                  <p class="panel__sub">Requires ADMIN (aal2) verification of official IEEE OU charter documentation before publication.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 4: Projects, Research & Directories -->
+            <div id="cms-panel-projects" data-tab-panel-group="cms-tabs" class="panel" hidden>
+              <h2 class="panel__title">Student Projects, Research Entries, Opportunities &amp; Official Resources</h2>
+              <p class="panel__sub">Convert verified student form submissions into draft project showcases (requiring <code>team_consent_confirmed = true</code>) or verified publication links (SQL requires non-null <code>https://ieeexplore.ieee.org/</code> or <code>https://doi.org/</code> URL).</p>
+            </div>
+          </section>
+
+          <!-- ==============================================================
+               ADMIN-003 — EVENTS MANAGEMENT
+               ============================================================== -->
+          <section id="ADMIN-003" class="admin-screen stack-lg" aria-labelledby="h1-admin-003" hidden>
+            <div class="screen-header">
+              <div>
+                <div class="screen-kicker"><span>ADMIN-003</span> · <span>Hub 3: Events, Attendance &amp; Gallery</span></div>
+                <h1 id="h1-admin-003" class="screen-title">Events &amp; Multi-Campus Activity Schedule</h1>
+                <p class="screen-desc">Coordinate scheduled IEEE University of Rwanda events, regional IEEE Region 8 gatherings, registration capacities, and documented past activity archives.</p>
+              </div>
+              <div class="screen-actions">
+                <button type="button" class="btn btn--primary" data-min-role="EDITOR">+ Schedule Event</button>
+                <button type="button" class="btn btn--outline" data-target-screen="ADMIN-004">Go to Session QR Check-In →</button>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="toolbar__filters">
+                <div class="field-group">
+                  <label class="field-label" for="evt-search">Search Events</label>
+                  <input id="evt-search" class="admin-input" type="search" placeholder="Event, campus, or venue…" data-filter-input="events-table" data-filter-kind="text" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="evt-scope">Scope / Temporal Kind</label>
+                  <select id="evt-scope" class="admin-select" data-filter-input="events-table" data-filter-kind="select">
+                    <option value="">All scopes</option>
+                    <option value="scheduled">Scheduled Upcoming</option>
+                    <option value="archive">Documented Undated Archive</option>
+                  </select>
+                </div>
+              </div>
+              <span class="field-hint" data-filter-count="events-table">3 matching record(s)</span>
+            </div>
+
+            <div class="table-wrap">
+              <table id="events-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Event &amp; Host Campus</th>
+                    <th scope="col">Scope &amp; Schedule (CAT)</th>
+                    <th scope="col">Registrations (Separate from Attendance)</th>
+                    <th scope="col">Publication</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-filter-row data-category="scheduled">
+                    <td data-label="Event"><span class="row-title">[DEMO] All-UR Engineering &amp; Applied Science Forum</span><span class="row-sub">Nyarugenge Campus (CST) + Online Hybrid · 2 Sessions</span></td>
+                    <td data-label="Schedule"><span class="badge badge--info">IEEE UR SB</span><span class="row-sub">2027-02-14 · 09:00–16:30 CAT</span></td>
+                    <td data-label="Registrations"><strong>48 / 80</strong> Confirmed · 0 Waitlisted<span class="row-sub">Personal 256-bit Check-In Passes issued</span></td>
+                    <td data-label="Publication"><span class="badge badge--published">published</span></td>
+                    <td data-label="Actions">
+                      <div class="row-actions">
+                        <button type="button" class="btn btn--outline btn--compact" data-target-screen="ADMIN-004">Sessions &amp; QR</button>
+                        <button type="button" class="btn btn--outline btn--compact" data-min-role="EDITOR">Edit</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-category="scheduled">
+                    <td data-label="Event"><span class="row-title">[DEMO] Huye Campus IEEE Standards &amp; Literature Clinic</span><span class="row-sub">Huye Campus Seminar Hall · 1 Session</span></td>
+                    <td data-label="Schedule"><span class="badge badge--info">IEEE UR SB</span><span class="row-sub">2027-03-06 · 14:00–17:00 CAT</span></td>
+                    <td data-label="Registrations">Internal Form Linked · Cap: 60<span class="row-sub">Opens upon event publication</span></td>
+                    <td data-label="Publication"><span class="badge badge--draft">draft</span></td>
+                    <td data-label="Actions">
+                      <div class="row-actions">
+                        <button type="button" class="btn btn--primary btn--compact" data-open-dialog="dlg-publish-content" data-min-role="APPROVER">Publish</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-filter-row data-category="archive">
+                    <td data-label="Event"><span class="row-title">Zipline Muhanga Autonomous Logistics Field Visit</span><span class="row-sub">Muhanga · Historical Univ-Rwanda Provenance</span></td>
+                    <td data-label="Schedule"><span class="badge badge--neutral">Documented Archive</span><span class="row-sub">Undated Archive (<code>registration_mode = 'none'</code> enforced)</span></td>
+                    <td data-label="Registrations">Closed / Historical Record<span class="row-sub">SQL forbids open registration on undated archives</span></td>
+                    <td data-label="Publication"><span class="badge badge--published">published</span></td>
+                    <td data-label="Actions">
+                      <div class="row-actions">
+                        <button type="button" class="btn btn--outline btn--compact" data-target-screen="ADMIN-009">Linked Album (3)</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ==============================================================
+               ADMIN-004 — NATIVE ATTENDANCE MANAGEMENT & QR CHECK-IN
+               ============================================================== -->
+          <section id="ADMIN-004" class="admin-screen stack-lg" aria-labelledby="h1-admin-004" hidden>
+            <div class="screen-header">
+              <div>
+                <div class="screen-kicker"><span>ADMIN-004</span> · <span>Hub 3: Native NiCE-Adapted Attendance Engine</span></div>
+                <h1 id="h1-admin-004" class="screen-title">Session Check-In, Revocable QR &amp; Verified Roster</h1>
+                <p class="screen-desc">Active Session: <strong>[DEMO] Morning Lab — Embedded &amp; Power Systems</strong> (Nyarugenge Campus · Window: 09:00–12:30 CAT). Separates advance registration from verified session presence.</p>
+              </div>
+              <div class="screen-actions">
+                <button type="button" class="btn btn--primary" data-open-dialog="dlg-manual-checkin" data-min-role="COORDINATOR">+ Officer Manual Check-In</button>
+                <button type="button" class="btn btn--outline" data-min-role="APPROVER">Extend Window (+15m)</button>
+                <button type="button" class="btn btn--danger" data-open-dialog="dlg-revoke-qr" data-min-role="COORDINATOR">Revoke &amp; Rotate QR</button>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <!-- Live Revocable QR & Printable IEEE Flyer Card -->
+              <div class="panel stack-md">
+                <div class="panel__header" style="margin-bottom:0.25rem;">
+                  <div>
+                    <h2 class="panel__title">Session QR Token (<code>static_window</code>)</h2>
+                    <p class="panel__sub">Prefix: <code>9f4c2a…</code> · Stored as SHA-256 hash only</p>
+                  </div>
+                  <span class="badge badge--published">Window Open</span>
+                </div>
+                <div class="qr-box" aria-label="Sample vector QR code for /attend/token">
+                  <svg width="144" height="144" viewBox="0 0 120 120" role="img" aria-label="Synthetic QR Code Preview">
+                    <rect width="120" height="120" fill="#ffffff"/>
+                    <rect x="8" y="8" width="32" height="32" fill="#131157"/><rect x="13" y="13" width="22" height="22" fill="#ffffff"/><rect x="18" y="18" width="12" height="12" fill="#00629b"/>
+                    <rect x="80" y="8" width="32" height="32" fill="#131157"/><rect x="85" y="13" width="22" height="22" fill="#ffffff"/><rect x="90" y="18" width="12" height="12" fill="#00629b"/>
+                    <rect x="8" y="80" width="32" height="32" fill="#131157"/><rect x="13" y="85" width="22" height="22" fill="#ffffff"/><rect x="18" y="90" width="12" height="12" fill="#00629b"/>
+                    <rect x="48" y="12" width="8" height="8" fill="#131157"/><rect x="62" y="20" width="10" height="10" fill="#131157"/><rect x="48" y="48" width="24" height="24" fill="#00629b"/>
+                    <rect x="82" y="52" width="12" height="12" fill="#131157"/><rect x="50" y="84" width="14" height="14" fill="#131157"/><rect x="76" y="82" width="28" height="10" fill="#131157"/><rect x="88" y="98" width="16" height="12" fill="#00629b"/>
+                  </svg>
+                </div>
+                <p class="field-hint" style="text-align:center;margin:0;">Optional <code>rotating_projector</code> mode narrows link-forwarding windows (documented honestly as a forwarding reducer, not physical-presence proof).</p>
+                <div class="row-actions" style="justify-content:center;">
+                  <button type="button" class="btn btn--outline btn--compact">Download IEEE A4 Poster (PNG)</button>
+                  <button type="button" class="btn btn--outline btn--compact">Projector View</button>
+                </div>
+              </div>
+
+              <!-- Public Mobile Attendee Check-In Preview (/attend/:token) -->
+              <div class="panel stack-md">
+                <h2 class="panel__title">Mobile Attendee View (<code>/attend/:token</code>)</h2>
+                <div class="mobile-checkin-frame" aria-label="Preview of public mobile check-in form">
+                  <div class="mobile-checkin-frame__head">
+                    <span class="badge badge--navy" style="padding:0.1rem 0.4rem;">IEEE University of Rwanda</span>
+                    <div style="font-weight:700;font-size:0.9375rem;margin-top:0.25rem;">[DEMO] Morning Lab Check-In</div>
+                    <div style="font-size:0.75rem;color:#e2e8f5;">Account-Free · Mandatory Identity (Q7)</div>
+                  </div>
+                  <div class="mobile-checkin-frame__body">
+                    <div class="field-group">
+                      <label class="field-label" for="preview-att-name">Full Name <span class="req-star">*</span> (Required)</label>
+                      <input id="preview-att-name" class="admin-input" type="text" value="[DEMO] Jean Paul Habimana" readonly />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="preview-att-email">Email Address <span class="req-star">*</span> (Required)</label>
+                      <input id="preview-att-email" class="admin-input" type="email" value="j.habimana.demo@ur.ac.rw" readonly />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="preview-att-phone">Phone Number (Optional by default)</label>
+                      <input id="preview-att-phone" class="admin-input" type="tel" placeholder="+250 78… (Optional)" readonly />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="preview-att-college">UR College / Affiliation (Configurable)</label>
+                      <select id="preview-att-college" class="admin-select" disabled><option>UR — College of Science &amp; Technology (CST)</option></select>
+                    </div>
+                    <span class="field-hint">Registered email detected? Prompts for Personal Pass or 6-digit HMAC OTP (R4) before linking registration.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Assurance & Conversion Breakdown -->
+              <div class="panel stack-md">
+                <h2 class="panel__title">Identity Assurance Breakdown <span class="badge badge--demo">Demo</span></h2>
+                <p class="panel__sub">Prevents raw-email impersonation (B6 / R4). Short 8-char ticket reference is lookup-only.</p>
+                <div class="kpi-card">
+                  <span class="kpi-card__label">Verified Registrants Present</span>
+                  <span class="kpi-card__value">29</span>
+                  <span class="kpi-card__meta">24 <code>ticket_verified</code> · 3 <code>email_otp_verified</code> · 2 <code>officer_verified</code></span>
+                </div>
+                <div class="kpi-card kpi-card--navy">
+                  <span class="kpi-card__label">Self-Asserted Walk-Ins</span>
+                  <span class="kpi-card__value">8</span>
+                  <span class="kpi-card__meta"><code>self_asserted_walkin</code> (Tracked separately from conversion)</span>
+                </div>
+                <div class="row-actions">
+                  <button type="button" class="btn btn--outline btn--compact" data-min-role="APPROVER">Export Formula-Safe CSV (aal2)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Attendance Roster & Audited Corrections -->
+            <div class="panel">
+              <div class="panel__header">
+                <div>
+                  <h2 class="panel__title">Session Attendance Roster &amp; Audited Corrections <span class="badge badge--demo">Demo</span></h2>
+                  <p class="panel__sub">Duplicate Policy: <code>prevent_by_email</code> (<code>enforce_phone_uniqueness = false</code>). All edits write immutable <code>attendance_corrections</code> records with mandatory reason.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Participant &amp; Canonical Email</th>
+                      <th scope="col">UR College / Role</th>
+                      <th scope="col">Identity Assurance</th>
+                      <th scope="col">Status &amp; Time (CAT)</th>
+                      <th scope="col">Audited Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Participant"><span class="row-title">[DEMO] Aline Mukamana</span><span class="row-sub"><code>a.mukamana.demo@ur.ac.rw</code> · Phone: omitted</span></td>
+                      <td data-label="College">UR — CST · Year 3</td>
+                      <td data-label="Assurance"><span class="badge badge--published">ticket_verified</span></td>
+                      <td data-label="Status">Present · 09:12 CAT</td>
+                      <td data-label="Action"><button type="button" class="btn btn--outline btn--compact" data-open-dialog="dlg-void-attendance" data-min-role="APPROVER">Correct / Void</button></td>
+                    </tr>
+                    <tr>
+                      <td data-label="Participant"><span class="row-title">[DEMO] Eric Nshimiyimana</span><span class="row-sub"><code>e.nshimiyimana.demo@ur.ac.rw</code></span></td>
+                      <td data-label="College">UR — CMHS · Year 2</td>
+                      <td data-label="Assurance"><span class="badge badge--info">email_otp_verified</span></td>
+                      <td data-label="Status">Present · 09:19 CAT</td>
+                      <td data-label="Action"><button type="button" class="btn btn--outline btn--compact" data-open-dialog="dlg-void-attendance" data-min-role="APPROVER">Correct / Void</button></td>
+                    </tr>
+                    <tr>
+                      <td data-label="Participant"><span class="row-title">[DEMO] Diane Ingabire</span><span class="row-sub"><code>d.ingabire.demo@example.rw</code></span></td>
+                      <td data-label="College">UR — CBE · Walk-In Student</td>
+                      <td data-label="Assurance"><span class="badge badge--neutral">self_asserted_walkin</span></td>
+                      <td data-label="Status">Present · 09:27 CAT</td>
+                      <td data-label="Action"><button type="button" class="btn btn--outline btn--compact" data-open-dialog="dlg-void-attendance" data-min-role="APPROVER">Correct / Void</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==============================================================
+               ADMIN-005 — UNIFIED FORM CREATION CENTER (UFCC)
+               ============================================================== -->
+          <section id="ADMIN-005" class="admin-screen stack-lg" aria-labelledby="h1-admin-005" hidden>
+            <div class="screen-header">
+              <div>
+                <div class="screen-kicker"><span>ADMIN-005</span> · <span>Hub 4: Forms &amp; Submissions</span></div>
+                <h1 id="h1-admin-005" class="screen-title">Unified Form Creation Center</h1>
+                <p class="screen-desc">Editing Draft Revision <code>r4</code> of <strong>[DEMO] All-UR Engineering Forum Registration</strong> (<code>published_version = v2</code> remains live uninterrupted until new immutable version is published).</p>
+              </div>
+              <div class="screen-actions">
+                <button type="button" class="btn btn--outline" data-min-role="COORDINATOR">Save Draft (r4)</button>
+                <button type="button" class="btn btn--primary" data-min-role="EDITOR">Publish Immutable Version v3</button>
+              </div>
+            </div>
+
+            <div class="grid-builder">
+              <!-- Starter Templates & Field Palette -->
+              <aside class="panel stack-md" aria-label="Starter templates and field types">
+                <div>
+                  <h2 class="panel__title">Institutional Templates</h2>
+                  <p class="panel__sub">Zero anonymous mode permitted (Q7).</p>
+                </div>
+                <div class="stack-md">
+                  <button type="button" class="btn btn--outline btn--compact" style="justify-content:flex-start;">Event Registration</button>
+                  <button type="button" class="btn btn--outline btn--compact" style="justify-content:flex-start;">Session Attendance</button>
+                  <button type="button" class="btn btn--outline btn--compact" style="justify-content:flex-start;">Post-Activity Feedback</button>
+                  <button type="button" class="btn btn--outline btn--compact" style="justify-content:flex-start;">Campus Membership Interest</button>
+                  <button type="button" class="btn btn--outline btn--compact" style="justify-content:flex-start;">Student Project Proposal</button>
+                  <button type="button" class="btn btn--outline btn--compact" style="justify-content:flex-start;">Contact Inquiry (/contact)</button>
+                </div>
+                <hr style="border:0;border-top:1px solid var(--border-hairline);width:100%;" />
+                <div>
+                  <h3 class="panel__title" style="font-size:0.9375rem;">Add Configurable Field</h3>
+                  <div class="row-actions" style="margin-top:0.5rem;">
+                    <span class="badge badge--neutral">+ Short Text</span>
+                    <span class="badge badge--neutral">+ Long Text</span>
+                    <span class="badge badge--neutral">+ Select / Radio</span>
+                    <span class="badge badge--neutral">+ Checkboxes</span>
+                    <span class="badge badge--neutral">+ Optional Phone</span>
+                    <span class="badge badge--neutral">+ Consent</span>
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Center Section & Field Canvas -->
+              <div class="panel stack-md">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Section 1: Participant Identity (Locked Governance Core)</h2>
+                    <p class="panel__sub"><code>validate_form_schema_json()</code> rejects any schema removing, hiding, or marking optional Full Name or Email.</p>
+                  </div>
+                  <span class="badge badge--navy">Locked Q7 Rule</span>
+                </div>
+
+                <div class="panel panel--muted stack-md">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                    <strong>1. Full Name (<code>full_name</code> · <code>short_text</code> · 2..160 chars)</strong>
+                    <span class="badge badge--published">Required · Always Visible</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                    <strong>2. Email Address (<code>email</code> · <code>lower(btrim(email))</code> · 5..254 chars)</strong>
+                    <span class="badge badge--published">Required · Always Visible</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                    <strong>3. Phone Number (<code>phone</code> · E.164 normalized)</strong>
+                    <span class="badge badge--info">Optional by Default · Configurable</span>
+                  </div>
+                </div>
+
+                <div class="panel__header" style="margin-top:0.5rem;">
+                  <div>
+                    <h2 class="panel__title">Section 2: University of Rwanda Affiliation &amp; Conditional Track</h2>
+                    <p class="panel__sub">Hidden conditional answers are cleared client-side and rejected server-side.</p>
+                  </div>
+                </div>
+
+                <div class="panel panel--muted stack-md">
+                  <div>
+                    <strong>4. UR College / Campus Affiliation (<code>campus_or_college</code> · <code>select</code> · Required)</strong>
+                    <span class="row-sub">Options: Univ-Rwanda · UR-CMHS · UR-CBE · UR-CAVM · UR-CE · UR-CASS · Other University · IEEE Professional / Guest</span>
+                  </div>
+                  <div>
+                    <strong>5. Participation Role (<code>participant_role</code> · <code>radio</code> · Controller)</strong>
+                    <span class="row-sub">Options: Attendee · Student Project Presenter · Volunteer</span>
+                  </div>
+                  <div style="border-left:3px solid var(--ieee-blue);padding-left:0.75rem;">
+                    <strong>6. Proposed Demonstration Topic (<code>demo_topic</code> · <code>long_text</code>)</strong>
+                    <span class="row-sub">Condition: Visible only when <code>participant_role equals "Student Project Presenter"</code></span>
+                  </div>
+                  <div>
+                    <strong>7. Separate Optional Updates Consent (<code>communications_opt_in</code> · <code>consent_checkbox</code>)</strong>
+                    <span class="row-sub">Optional (unchecked by default) — distinct from mandatory event registration processing notice.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Window, Capacity & Privacy Settings -->
+              <aside class="panel stack-md" aria-label="Form governance and window settings">
+                <h2 class="panel__title">Window, Capacity &amp; Privacy</h2>
+                <div class="field-group">
+                  <label class="field-label" for="ufcc-opens">Opens (Africa/Kigali)</label>
+                  <input id="ufcc-opens" class="admin-input" type="text" value="2027-01-20 08:00 CAT" readonly />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="ufcc-closes">Closes (Africa/Kigali)</label>
+                  <input id="ufcc-closes" class="admin-input" type="text" value="2027-02-13 20:00 CAT" readonly />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="ufcc-cap">Capacity &amp; Waitlist</label>
+                  <input id="ufcc-cap" class="admin-input" type="text" value="80 Confirmed + Waitlist Enabled" readonly />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="ufcc-privacy">Privacy Classification &amp; Retention</label>
+                  <input id="ufcc-privacy" class="admin-input" type="text" value="event_logistics · 24m PII scrub" readonly />
+                </div>
+                <p class="field-hint"><strong>Shared-Device Safety (HP1):</strong> Browser draft recovery uses tab-scoped <code>sessionStorage</code> by default so confidential PII never lingers silently for 7 days on shared campus lab computers.</p>
+              </aside>
+            </div>
+          </section>
+
+          <!-- ==============================================================
+               ADMIN-006 — FORM SUBMISSIONS MANAGEMENT & CONTACT TRIAGE
+               ============================================================== -->
+          <section id="ADMIN-006" class="admin-screen stack-lg" aria-labelledby="h1-admin-006" hidden>
+            <div class="screen-header">
+              <div>
+                <div class="screen-kicker"><span>ADMIN-006</span> · <span>Hub 4: Forms &amp; Submissions</span></div>
+                <h1 id="h1-admin-006" class="screen-title">Submissions &amp; Contact Inquiry Triage</h1>
+                <p class="screen-desc">Review event registrations, project proposals, volunteer applications, and confidential <code>/contact</code> inquiries with resolution-anchored retention tracking.</p>
+              </div>
+              <div class="screen-actions">
+                <button type="button" class="btn btn--outline" data-min-role="APPROVER">Export Formula-Safe CSV (MFA aal2)</button>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="toolbar__filters">
+                <div class="field-group">
+                  <label class="field-label" for="sub-search">Search Submitter or Purpose</label>
+                  <input id="sub-search" class="admin-input" type="search" placeholder="Name, email, or form…" data-filter-input="submissions-table" data-filter-kind="text" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sub-status">Review Status</label>
+                  <select id="sub-status" class="admin-select" data-filter-input="submissions-table" data-filter-kind="select">
+                    <option value="">All statuses</option>
+                    <option value="received">received</option>
+                    <option value="under_review">under_review</option>
+                    <option value="resolved">resolved</option>
+                  </select>
+                </div>
+              </div>
+              <span class="field-hint" data-filter-count="submissions-table">3 matching record(s)</span>
+            </div>
+
+            <div class="table-wrap">
+              <table id="submissions-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Submitter (Mandatory Name &amp; Email)</th>
+                    <th scope="col">Form &amp; Version</th>
+                    <th scope="col">Privacy &amp; Retention</th>
+                    <th scope="col">Triage Status</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-filter-row data-category="received">
+                    <td data-label="Submitter"><span class="row-title">[DEMO] Eng. Patrick Mutabazi</span><span class="row-sub"><code>p.mutabazi.demo@energy.rw</code></span></td>
+                    <td data-label="Form">Contact Inquiry (<code>v1</code>)<span class="row-sub">Category: Partnership</span></td>
+                    <td data-label="Privacy"><span class="badge badge--navy">confidential_pii (aal2)</span><span class="row-sub">Expires 12m after <code>resolved_at</code></span></td>
+                    <td data-label="Status"><span class="badge badge--info">received</span></td>
+                    <td data-label="Actions"><div class="row-actions"><button type="button" class="btn btn--primary btn--compact" data-target-screen="ADMIN-007" data-min-role="APPROVER">1:1 Brevo Reply</button></div></td>
+                  </tr>
+                  <tr data-filter-row data-category="under_review">
+                    <td data-label="Submitter"><span class="row-title">[DEMO] Solange Uwase</span><span class="row-sub"><code>s.uwase.demo@ur.ac.rw</code> · UR — CAVM</span></td>
+                    <td data-label="Form">Project Submission (<code>v1</code>)<span class="row-sub">Smart Irrigation Telemetry</span></td>
+                    <td data-label="Privacy"><span class="badge badge--info">public_candidate</span><span class="row-sub">Team consent checkbox verified</span></td>
+                    <td data-label="Status"><span class="badge badge--review">under_review</span><span class="row-sub">Routed to Editor Queue</span></td>
+                    <td data-label="Actions"><div class="row-actions"><button type="button" class="btn btn--outline btn--compact" data-target-screen="ADMIN-002" data-min-role="EDITOR">Convert to Draft Project</button></div></td>
+                  </tr>
+                  <tr data-filter-row data-category="resolved">
+                    <td data-label="Submitter"><span class="row-title">[DEMO] Kevin Mugisha</span><span class="row-sub"><code>k.mugisha.demo@ur.ac.rw</code> · UR — Huye</span></td>
+                    <td data-label="Form">Contact Inquiry (<code>v1</code>)<span class="row-sub">Category: Membership</span></td>
+                    <td data-label="Privacy"><span class="badge badge--neutral">Resolved 2026-12-02</span><span class="row-sub">Auto-redacts 2027-12-02</span></td>
+                    <td data-label="Status"><span class="badge badge--published">resolved</span></td>
+                    <td data-label="Actions"><div class="row-actions"><button type="button" class="btn btn--outline btn--compact" data-min-role="APPROVER">View Thread</button></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ==============================================================
+               ADMIN-007 — COMMUNICATION CREATION CENTER (CCC)
+               ============================================================== -->
+          <section id="ADMIN-007" class="admin-screen stack-lg" aria-labelledby="h1-admin-007" hidden>
+            <div class="screen-header">
+              <div>
+                <div class="screen-kicker"><span>ADMIN-007</span> · <span>Hub 5: Communications</span></div>
+                <h1 id="h1-admin-007" class="screen-title">Communication Creation Center (CCC)</h1>
+                <p class="screen-desc">Single atomic Brevo UTC quota authority across Supabase Auth Hook security emails, 1:1 transactional replies, declarative workflows, and multi-day chunked newsletters.</p>
+              </div>
+              <div class="screen-actions">
+                <button type="button" class="btn btn--primary" data-min-role="APPROVER">+ New Campaign (MFA aal2)</button>
+                <button type="button" class="btn btn--outline" data-target-screen="ADMIN-008" data-min-role="EDITOR">Open Template Studio →</button>
+              </div>
+            </div>
+
+            <!-- Atomic Daily Brevo Quota Ledger Strip (R3 / B5) -->
+            <div class="panel">
+              <div class="panel__header">
+                <div>
+                  <h2 class="panel__title">Atomic UTC Brevo Quota Ledger (<code>email_daily_quota_ledger</code>) <span class="badge badge--demo">Demo</span></h2>
+                  <p class="panel__sub">Every channel—including Supabase Auth <code>Send Email</code> Hook (1 unit/recipient; 2 units atomic for secure email change), OTPs, tests, and campaigns—reserves through <code>reserve_delivery_envelope()</code>.</p>
+                </div>
+                <span class="badge badge--published">Reset: 00:00 UTC · Drift: 0</span>
+              </div>
+              <div class="grid-4">
+                <div class="kpi-card kpi-card--navy">
+                  <span class="kpi-card__label">P0 Critical (Auth &amp; OTP)</span>
+                  <span class="kpi-card__value">6 / 50</span>
+                  <span class="kpi-card__meta">+10 emergency ceiling (290..300) · Zero logged secrets</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-card__label">P1 Transactional</span>
+                  <span class="kpi-card__value">36 / 100</span>
+                  <span class="kpi-card__meta">Registration passes, confirmations &amp; 1:1 replies</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-card__label">P2 / P3 / [TEST] Cap</span>
+                  <span class="kpi-card__value">70 / 140</span>
+                  <span class="kpi-card__meta">Excess auto-schedules to 06:00 UTC (08:00 CAT) next day</span>
+                </div>
+                <div class="kpi-card kpi-card--warning">
+                  <span class="kpi-card__label">Unknown In-Flight</span>
+                  <span class="kpi-card__value">1 Held</span>
+                  <span class="kpi-card__meta">Conservatively charged across UTC midnight until reconciled</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="subtabs" role="tablist" aria-label="Communication Center workspaces" data-tab-group="ccc-tabs">
+              <button type="button" role="tab" class="subtab is-active" aria-selected="true" aria-controls="ccc-panel-templates">Institution-Owned Templates (Auth + App)</button>
+              <button type="button" role="tab" class="subtab" aria-selected="false" aria-controls="ccc-panel-campaigns">Campaigns &amp; Multi-Day Batches</button>
+              <button type="button" role="tab" class="subtab" aria-selected="false" aria-controls="ccc-panel-workflows">Declarative Workflows</button>
+              <button type="button" role="tab" class="subtab" aria-selected="false" aria-controls="ccc-panel-ledger">Delivery &amp; Suppressions</button>
+            </div>
+
+            <!-- CCC Tab 1: Institution-Owned Auth & Application Templates -->
+            <div id="ccc-panel-templates" data-tab-panel-group="ccc-tabs" class="panel">
+              <div class="panel__header">
+                <div>
+                  <h2 class="panel__title">Institution-Owned Email Template Library</h2>
+                  <p class="panel__sub">Generic Supabase Auth SMTP is disabled. All enabled Auth actions and application triggers bind to approved IEEE University of Rwanda template versions.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Template Name &amp; Slug</th>
+                      <th scope="col">Channel &amp; Priority</th>
+                      <th scope="col">Approved Version</th>
+                      <th scope="col">Secret &amp; Media Policy</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Template"><span class="row-title">Officer Invitation &amp; Account Activation</span><span class="row-sub"><code>auth_officer_invite</code></span></td>
+                      <td data-label="Channel"><span class="badge badge--navy">auth_security · P0</span></td>
+                      <td data-label="Version">v2 (Approved)</td>
+                      <td data-label="Policy">In-memory render · <code>rendered_html = NULL</code></td>
+                      <td data-label="Action"><button type="button" class="btn btn--outline btn--compact" data-target-screen="ADMIN-008">Edit / Preview</button></td>
+                    </tr>
+                    <tr>
+                      <td data-label="Template"><span class="row-title">Secure Email Change (Old &amp; New Address Pair)</span><span class="row-sub"><code>auth_email_change_dual</code></span></td>
+                      <td data-label="Channel"><span class="badge badge--navy">auth_security · 2× P0</span></td>
+                      <td data-label="Version">v1 (Approved)</td>
+                      <td data-label="Policy">Reserves 2 recipient units atomically</td>
+                      <td data-label="Action"><button type="button" class="btn btn--outline btn--compact" data-target-screen="ADMIN-008">Edit / Preview</button></td>
+                    </tr>
+                    <tr>
+                      <td data-label="Template"><span class="row-title">Event Registration Pass &amp; Lookup Code</span><span class="row-sub"><code>event_registration_pass</code></span></td>
+                      <td data-label="Channel"><span class="badge badge--info">event_lifecycle · P1</span></td>
+                      <td data-label="Version">v3 (Approved)</td>
+                      <td data-label="Policy">Short-lived AEAD pass wiped on send · 1 pinned ImageKit banner</td>
+                      <td data-label="Action"><button type="button" class="btn btn--outline btn--compact" data-target-screen="ADMIN-008">Edit / Preview</button></td>
+                    </tr>
+                    <tr>
+                      <td data-label="Template"><span class="row-title">[DEMO] Monthly University Engineering Digest</span><span class="row-sub"><code>newsletter_monthly_digest</code></span></td>
+                      <td data-label="Channel"><span class="badge badge--published">newsletter_campaign · P3</span></td>
+                      <td data-label="Version">v1 (Approved)</td>
+                      <td data-label="Policy">RFC 8058 One-Click Unsubscribe + <code>/preferences/:token</code></td>
+                      <td data-label="Action"><button type="button" class="btn btn--outline btn--compact" data-target-screen="ADMIN-008">Edit / Preview</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- CCC Tab 2: Campaigns -->
+            <div id="ccc-panel-campaigns" data-tab-panel-group="ccc-tabs" class="panel" hidden>
+              <h2 class="panel__title">Scheduled &amp; Quota-Chunked Campaigns <span class="badge badge--demo">Demo</span></h2>
+              <p class="panel__sub"><strong>[DEMO] All-UR Forum Call for Student Demos</strong> — 210 opted-in subscribers across CST, CMHS, CBE, and CAVM: <strong>140</strong> scheduled today; <strong>70</strong> automatically spilled over to tomorrow 08:00 CAT so P0/P1 transactional capacity stays protected.</p>
+            </div>
+
+            <!-- CCC Tab 3: Declarative Workflows -->
+            <div id="ccc-panel-workflows" data-tab-panel-group="ccc-tabs" class="panel" hidden>
+              <h2 class="panel__title">Declarative Automation Workflows (Zero Arbitrary JS)</h2>
+              <p class="panel__sub">JSON-only rules deduplicated in <code>automation_executions</code> (<code>UNIQUE (workflow_id, correlation_key)</code>): <code>event.offset_minutes (-1440)</code> → 24h Pre-Event Reminder; <code>event.offset_minutes (+1440)</code> → 24h Post-Event Feedback Request; <code>form.submitted</code> → Route to Reviewer Queue (never mutates RBAC).</p>
+            </div>
+
+            <!-- CCC Tab 4: Delivery History & Scoped Suppressions -->
+            <div id="ccc-panel-ledger" data-tab-panel-group="ccc-tabs" class="panel" hidden>
+              <h2 class="panel__title">Brevo Webhook Delivery History &amp; Scoped Suppressions</h2>
+              <p class="panel__sub">Hard transport blocks (<code>hard_bounce</code>, <code>spam_complaint</code>) live in <code>email_suppressions</code>. Marketing unsubscribes live in <code>communication_contacts.marketing_consent_status = 'unsubscribed'</code> so opting out of newsletters never blocks requested P0 security or P1 registration passes.</p>
+            </div>
+          </section>
+
+          <!-- ==============================================================
+               ADMIN-008 — EMAIL TEMPLATE EDITOR & PREVIEW
+               ============================================================== -->
+          <section id="ADMIN-008" class="admin-screen stack-lg" aria-labelledby="h1-admin-008" hidden>
+            <div class="screen-header">
+              <div>
+                <div class="screen-kicker"><span>ADMIN-008</span> · <span>Hub 5: CCC Template Studio</span></div>
+                <h1 id="h1-admin-008" class="screen-title">Email Template Editor &amp; Sandboxed Preview</h1>
+                <p class="screen-desc">Editing: <strong>Event Registration Pass &amp; Lookup Code (<code>v4 draft</code>)</strong> · Visual Block Builder + Sanitized HTML/CSS Import/Export + CSP-Isolated Desktop/Mobile Preview.</p>
+              </div>
+              <div class="screen-actions">
+                <button type="button" class="btn btn--outline" data-target-screen="ADMIN-007">← Back to CCC</button>
+                <button type="button" class="btn btn--outline" data-min-role="EDITOR">Send [TEST] (Counts P2/P3 Quota)</button>
+                <button type="button" class="btn btn--primary" data-min-role="APPROVER">Approve Version v4 (aal2)</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <!-- Left Authoring Controls -->
+              <div class="panel stack-md">
+                <div class="panel__header">
+                  <h2 class="panel__title">Visual Blocks &amp; Sanitized HTML Source</h2>
+                  <div class="row-actions">
+                    <button type="button" class="btn btn--outline btn--compact">Import HTML</button>
+                    <button type="button" class="btn btn--outline btn--compact">Export HTML</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="tpl-subject">Subject Line (Entity-Escaped Variables)</label>
+                  <input id="tpl-subject" class="admin-input" type="text" value="Registration Confirmed: {{event_title}} | IEEE University of Rwanda" />
+                </div>
+
+                <div class="field-group">
+                  <span class="field-label">Allowed Context-Typed Variables (Click to Insert)</span>
+                  <div class="row-actions">
+                    <span class="badge badge--info"><code>{{first_name}}</code> (Text)</span>
+                    <span class="badge badge--info"><code>{{event_title}}</code> (Text)</span>
+                    <span class="badge badge--info"><code>{{event_date_kigali}}</code> (Text)</span>
+                    <span class="badge badge--published"><code>{{action_url}}</code> (HTTPS Allowlist)</span>
+                    <span class="badge badge--published"><code>{{preferences_url}}</code> (HTTPS Allowlist)</span>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="tpl-media">Pinned ImageKit Email Asset (<code>f-jpg,w-600</code> for Outlook compatibility)</label>
+                  <input id="tpl-media" class="admin-input" type="text" value="/ieee-ur/communications/2026/forum_banner_v2.jpg (Pinned &amp; Protected)" readonly />
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="tpl-body">Editorial Body Copy / Sanitized HTML Block</label>
+                  <textarea id="tpl-body" class="admin-textarea">Hello {{first_name | "Colleague"}},
+
+Your registration for {{event_title}} ({{event_date_kigali}} · {{event_location}}) is confirmed. Present your personal check-in pass QR or link at the session entrance.</textarea>
+                </div>
+
+                <p class="field-hint"><strong>XSS &amp; Beacon Protection (HP2):</strong> Server strips <code>&lt;script&gt;</code>, event handlers, <code>@import</code> CSS, <code>javascript:</code> URLs, and unapproved third-party images post-interpolation. Preview renders in scriptless <code>&lt;iframe sandbox=""&gt;</code>.</p>
+              </div>
+
+              <!-- Right Desktop (600px) / Mobile (375px) Preview Pane -->
+              <div class="panel stack-md">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Sandboxed Preview (<code>sandbox=""</code> · Strict CSP)</h2>
+                    <p class="panel__sub">Reply-To: Verified Institutional Mailbox · Sender: Brevo Authenticated Domain</p>
+                  </div>
+                  <div class="row-actions" role="group" aria-label="Preview viewport width">
+                    <button type="button" class="btn btn--outline btn--compact" data-email-viewport="desktop" aria-pressed="true">Desktop (600px)</button>
+                    <button type="button" class="btn btn--outline btn--compact" data-email-viewport="mobile" aria-pressed="false">Mobile (375px)</button>
+                  </div>
+                </div>
+
+                <div class="email-preview-shell">
+                  <article id="ccc-email-canvas" class="email-canvas" aria-label="Rendered institutional email preview">
+                    <div class="email-canvas__head">
+                      <div style="font-size:0.6875rem;font-weight:700;letter-spacing:0.1em;color:#fae043;text-transform:uppercase;">IEEE University of Rwanda</div>
+                      <div style="font-size:1.1875rem;font-weight:300;margin-top:0.25rem;">Registration &amp; Personal Check-In Pass</div>
+                    </div>
+                    <div class="email-canvas__body">
+                      <p style="margin-top:0;">Hello <strong>[DEMO] Aline</strong>,</p>
+                      <p>Your registration for <strong>[DEMO] All-UR Engineering &amp; Applied Science Forum</strong> (14 Feb 2027 · Nyarugenge Campus &amp; Hybrid) is confirmed.</p>
+                      <div style="background:#f4f4f5;border-left:4px solid #00629b;padding:0.85rem 1rem;margin:1rem 0;font-size:0.8125rem;">
+                        <strong>Personal Check-In Pass Issued</strong><br />
+                        Lookup Reference: <code>UR27-8K4P</code> <em>(Lookup aid only — present full inbox pass link/QR at check-in)</em>
+                      </div>
+                      <p style="margin:1.25rem 0;">
+                        <span class="btn btn--primary btn--compact" style="pointer-events:none;">Open Personal Check-In Pass</span>
+                      </p>
+                    </div>
+                    <div class="email-canvas__foot">
+                      <strong>IEEE University of Rwanda Student Branch</strong> · Kigali &amp; Multi-Campus Network<br />
+                      <span>Manage topic preferences or unsubscribe anytime via your non-expiring <span style="color:#00629b;text-decoration:underline;">Communication Preferences Center</span>.</span>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==============================================================
+               ADMIN-009 — UNIFIED MEDIA LIBRARY (IMAGEKIT + FLICKR)
+               ============================================================== -->
+          <section id="ADMIN-009" class="admin-screen stack-lg" aria-labelledby="h1-admin-009" hidden>
+            <div class="screen-header">
+              <div>
+                <div class="screen-kicker"><span>ADMIN-009</span> · <span>Hub 3: Unified Media Library</span></div>
+                <h1 id="h1-admin-009" class="screen-title">Media Library — ImageKit &amp; IEEE Rwanda Flickr</h1>
+                <p class="screen-desc">Manage immutable versioned ImageKit uploads (<code>public</code> &amp; <code>private_restricted</code> signed delivery), zero-byte URL-based IEEE Rwanda Flickr references, and active reference locks.</p>
+              </div>
+              <div class="screen-actions">
+                <button type="button" class="btn btn--primary" data-min-role="EDITOR">+ Upload to ImageKit</button>
+                <button type="button" class="btn btn--outline" data-min-role="EDITOR">+ Link IEEE Rwanda Flickr URL</button>
+                <button type="button" class="btn btn--outline" data-target-screen="ADMIN-010" data-min-role="ADMIN">Storage &amp; Recycle Bin →</button>
+              </div>
+            </div>
+
+            <!-- Keyless URL-Based Flickr Import Bar (Q9 Final) -->
+            <div class="panel panel--muted">
+              <form onsubmit="event.preventDefault();" style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:0.75rem;">
+                <div class="field-group" style="flex:1;min-width:16rem;">
+                  <label class="field-label" for="flickr-url-input">Initial Keyless Flickr Integration (Q9): Paste Verified <code>https://www.flickr.com/photos/ieeerwanda/…</code> Photo URL</label>
+                  <input id="flickr-url-input" class="admin-input" type="url" placeholder="https://www.flickr.com/photos/ieeerwanda/53981234567/" />
+                </div>
+                <button type="button" class="btn btn--outline" data-min-role="EDITOR">Validate Owner &amp; Import Reference (0 Bytes)</button>
+              </form>
+              <span class="field-hint" style="display:block;margin-top:0.4rem;">Validates <code>/photos/ieeerwanda/</code> owner path via public oEmbed, preserves photographer credit &amp; source link, consumes <strong>0 bytes</strong> of ImageKit storage, and never triggers remote Flickr deletion.</span>
+            </div>
+
+            <!-- Media Asset Cards using Authentic Checked-In Repository Photography -->
+            <div class="media-grid">
+              <!-- Card 1: ImageKit Managed Asset with Version Pinning -->
+              <article class="media-card">
+                <div class="media-card__thumb">
+                  <img src="../../src/GALLERY/INDUSTRIAL%20VISIT1.jpg" width="800" height="533" alt="Students gathered at Zipline Muhanga Flight Operations" loading="lazy" />
+                  <span class="badge badge--published media-card__provider">ImageKit · Public</span>
+                </div>
+                <div class="media-card__body">
+                  <span class="row-title">[DEMO] zipline_flight_ops_v2.jpg</span>
+                  <span class="row-sub">2048×1366 · 968 KB · SHA-256 Verified · Current: <code>v2</code> (<code>v1</code> retained)</span>
+                  <div class="row-actions">
+                    <span class="badge badge--navy">Protected: 3 References</span>
+                  </div>
+                  <span class="field-hint">Used by: Homepage Hero, Zipline Event, Milestone Revision #1. Recycle Bin blocked while referenced.</span>
+                  <div class="row-actions" style="margin-top:auto;padding-top:0.4rem;">
+                    <button type="button" class="btn btn--outline btn--compact" data-min-role="EDITOR">Upload New Version (v3)</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 2: IEEE Rwanda Flickr External Reference -->
+              <article class="media-card">
+                <div class="media-card__thumb">
+                  <img src="../../src/GALLERY/TECHX2.jpg" width="800" height="640" alt="Group photograph at IEEE Computer Society SYP TechX Rwanda" loading="lazy" />
+                  <span class="badge badge--info media-card__provider">Flickr Reference · 0 B</span>
+                </div>
+                <div class="media-card__body">
+                  <span class="row-title">[DEMO] TechX Rwanda Group Banner (Flickr)</span>
+                  <span class="row-sub">800×640 · 0 B ImageKit Quota · Credit: IEEE Rwanda (Flickr)</span>
+                  <div class="row-actions">
+                    <span class="badge badge--info">2 Local References</span>
+                  </div>
+                  <span class="field-hint">Detaching removes local DB rows only; external Flickr photo is never deleted. Includes upstream-withdrawal fallback link.</span>
+                  <div class="row-actions" style="margin-top:auto;padding-top:0.4rem;">
+                    <button type="button" class="btn btn--outline btn--compact" data-min-role="EDITOR">Edit Attribution / Alt</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 3: Private Restricted ImageKit Asset -->
+              <article class="media-card">
+                <div class="media-card__thumb" style="display:flex;align-items:center;justify-content:center;background:#131157;color:#ffffff;padding:1rem;text-align:center;">
+                  <div>
+                    <div style="font-size:0.75rem;color:#fae043;font-weight:700;text-transform:uppercase;">isPrivateFile = true</div>
+                    <div style="font-weight:600;margin-top:0.25rem;">Signed Delivery Only (&le;300s TTL)</div>
+                  </div>
+                  <span class="badge badge--warning media-card__provider">ImageKit · Private</span>
+                </div>
+                <div class="media-card__body">
+                  <span class="row-title">[DEMO] smart_irrigation_schematic.pdf</span>
+                  <span class="row-sub">1.4 MB · <code>/ieee-ur/private/2026/…</code> · Direct CDN GET Denied</span>
+                  <div class="row-actions">
+                    <span class="badge badge--neutral">0 Public Refs · 1 Submission Ref</span>
+                  </div>
+                  <span class="field-hint">Omitted from <code>get_public_media()</code> RPC; requires authorized staff role to mint 300s signed URL.</span>
+                  <div class="row-actions" style="margin-top:auto;padding-top:0.4rem;">
+                    <button type="button" class="btn btn--outline btn--compact" data-min-role="EDITOR">Mint 300s Signed View</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ==============================================================
+               ADMIN-010 — MEDIA STORAGE, RECYCLE BIN & CLEANUP SETTINGS
+               ============================================================== -->
+          <section id="ADMIN-010" class="admin-screen stack-lg" aria-labelledby="h1-admin-010" hidden>
+            <div class="screen-header">
+              <div>
+                <div class="screen-kicker"><span>ADMIN-010</span> · <span>Hub 3: Media Storage &amp; Governance (Q6 / B4 / R2)</span></div>
+                <h1 id="h1-admin-010" class="screen-title">Media Storage Quota, Recycle Bin &amp; Retention Rules</h1>
+                <p class="screen-desc">Authentic ImageKit Forever Free usage (3 GB DAM / 20 GB monthly bandwidth), manual-only Recycle Bin permanent deletion, two-phase fenced purging, and configurable retention safeguards.</p>
+              </div>
+              <div class="screen-actions">
+                <button type="button" class="btn btn--outline" data-target-screen="ADMIN-009">← Back to Media Library</button>
+                <button type="button" class="btn btn--outline" data-min-role="ADMIN">Sync ImageKit Usage Now</button>
+              </div>
+            </div>
+
+            <div class="grid-4">
+              <div class="kpi-card">
+                <span class="kpi-card__label">ImageKit DAM Storage <span class="badge badge--demo">Demo</span></span>
+                <span class="kpi-card__value">1.14 / 3.00 GB</span>
+                <span class="kpi-card__meta">Active: 980 MB · Prior Versions: 112 MB · In-Flight: 18 MB</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-card__label">Monthly Bandwidth <span class="badge badge--demo">Demo</span></span>
+                <span class="kpi-card__value">4.8 / 20.0 GB</span>
+                <span class="kpi-card__meta">Immutable versioned paths → 0/500 cache purges used</span>
+              </div>
+              <div class="kpi-card kpi-card--warning">
+                <span class="kpi-card__label">Reclaimable Storage <span class="badge badge--demo">Demo</span></span>
+                <span class="kpi-card__value">48.4 MB</span>
+                <span class="kpi-card__meta">30.2 MB Recycle Bin · 18.2 MB unreferenced v1 versions</span>
+              </div>
+              <div class="kpi-card kpi-card--navy">
+                <span class="kpi-card__label">Last Provider Sync <span class="badge badge--demo">Demo</span></span>
+                <span class="kpi-card__value">14m ago</span>
+                <span class="kpi-card__meta">Never fabricates gauges if provider API is unsynced</span>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <!-- Configurable Retention Rules (Locked Within Q6 Protection Invariants) -->
+              <div class="panel stack-md">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Configurable Media Retention Policy (Q6 Final)</h2>
+                    <p class="panel__sub">Settings are configurable by ADMIN (aal2), but configuration can <strong>never</strong> override active or protected reference locks.</p>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="ret-trash">Recycle Bin Permanent Deletion Policy</label>
+                  <select id="ret-trash" class="admin-select" disabled>
+                    <option selected>Manual ADMIN (aal2) Permanent Purge Only (Locked Q6 Rule — No 14-day auto-purge)</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="ret-versions">Retained Historical Image Versions Target</label>
+                  <select id="ret-versions" class="admin-select">
+                    <option selected>Current + 1 Previous Version (Default — Older pinned versions always survive!)</option>
+                    <option>Current + 2 Previous Versions</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="ret-abandoned">Abandoned Upload Cleanup Threshold (Hours)</label>
+                  <input id="ret-abandoned" class="admin-input" type="number" value="168" min="24" max="720" />
+                  <span class="field-hint">Default: <strong>168 hours (7 days)</strong> before unfinalized <code>uploading</code> reservations are swept.</span>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="ret-orphan">Automatic Eligible Ephemeral Orphan Cleanup</label>
+                  <select id="ret-orphan" class="admin-select">
+                    <option selected>Enabled (Auto-fences ephemeral draft uploads when total references reach 0)</option>
+                    <option>Disabled (Hold unreferenced draft uploads for manual review)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <button type="button" class="btn btn--primary btn--compact" data-min-role="ADMIN">Save Retention Policy (aal2)</button>
+                </div>
+              </div>
+
+              <!-- Recycle Bin (Manual Permanent Purge Only) -->
+              <div class="panel stack-md">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Recycle Bin (<code>lifecycle_state = 'trashed'</code>) <span class="badge badge--demo">Demo</span></h2>
+                    <p class="panel__sub">Items stay safely in the Recycle Bin until manually restored or permanently fenced &amp; purged by an ADMIN (aal2).</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Trashed Asset</th>
+                        <th scope="col">Size &amp; Refs</th>
+                        <th scope="col">Manual Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td data-label="Asset"><span class="row-title">[DEMO] duplicate_stage_test_v1.jpg</span><span class="row-sub">Trashed 19 days ago (Survived — no auto-purge!)</span></td>
+                        <td data-label="Size">6.4 MB · <strong>0 Refs</strong></td>
+                        <td data-label="Action">
+                          <div class="row-actions">
+                            <button type="button" class="btn btn--outline btn--compact" data-min-role="EDITOR">Restore</button>
+                            <button type="button" class="btn btn--danger btn--compact" data-open-dialog="dlg-purge-media" data-min-role="ADMIN">Permanent Purge</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td data-label="Asset"><span class="row-title">[DEMO] draft_poster_crop_v1.png</span><span class="row-sub">Trashed 3 days ago</span></td>
+                        <td data-label="Size">4.1 MB · <strong>0 Refs</strong></td>
+                        <td data-label="Action">
+                          <div class="row-actions">
+                            <button type="button" class="btn btn--outline btn--compact" data-min-role="EDITOR">Restore</button>
+                            <button type="button" class="btn btn--danger btn--compact" data-open-dialog="dlg-purge-media" data-min-role="ADMIN">Permanent Purge</button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==============================================================
+               ADMIN-011 — PEOPLE, TEAMS & ACCESS MANAGEMENT
+               ============================================================== -->
+          <section id="ADMIN-011" class="admin-screen stack-lg" aria-labelledby="h1-admin-011" hidden>
+            <div class="screen-header">
+              <div>
+                <div class="screen-kicker"><span>ADMIN-011</span> · <span>Hub 6: People &amp; Access</span></div>
+                <h1 id="h1-admin-011" class="screen-title">People Directory, Officer Teams &amp; RBAC Access</h1>
+                <p class="screen-desc">Separates account-free University of Rwanda participants/subscribers from invitation-only administrative officer accounts governed by 5-role RBAC, TOTP MFA (<code>aal2</code>), and last-admin locking.</p>
+              </div>
+              <div class="screen-actions">
+                <button type="button" class="btn btn--primary" data-min-role="ADMIN">+ Invite Officer (7-Day Email-Bound Token)</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <!-- Officer Accounts & Scoped Access -->
+              <div class="panel stack-md">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Administrative Team &amp; Role Assignments <span class="badge badge--demo">Demo</span></h2>
+                    <p class="panel__sub">Self-role edits and deleting/deactivating the last active ADMIN abort via advisory-locked SQL trigger.</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Officer &amp; UR College</th>
+                        <th scope="col">Role &amp; MFA</th>
+                        <th scope="col">Scope</th>
+                        <th scope="col">Manage</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td data-label="Officer"><span class="row-title">[DEMO] A. Officer (You)</span><span class="row-sub">UR — CST · Active</span></td>
+                        <td data-label="Role"><span class="badge badge--navy">ADMIN · aal2 ✓</span></td>
+                        <td data-label="Scope">University-Wide</td>
+                        <td data-label="Manage"><span class="field-hint">Self-edit blocked (B3)</span></td>
+                      </tr>
+                      <tr>
+                        <td data-label="Officer"><span class="row-title">[DEMO] M. Uwera</span><span class="row-sub">UR — CBE · Vice Chair</span></td>
+                        <td data-label="Role"><span class="badge badge--published">APPROVER · aal2 ✓</span></td>
+                        <td data-label="Scope">University-Wide</td>
+                        <td data-label="Manage"><button type="button" class="btn btn--outline btn--compact" data-open-dialog="dlg-change-role" data-min-role="ADMIN">Change Role</button></td>
+                      </tr>
+                      <tr>
+                        <td data-label="Officer"><span class="row-title">[DEMO] T. Mugabo</span><span class="row-sub">UR — Huye Campus Lead</span></td>
+                        <td data-label="Role"><span class="badge badge--info">COORDINATOR</span></td>
+                        <td data-label="Scope">2 Assigned Events</td>
+                        <td data-label="Manage"><button type="button" class="btn btn--outline btn--compact" data-open-dialog="dlg-change-role" data-min-role="ADMIN">Assign Scope</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Deduplicated Participants & Subscribers Directory -->
+              <div class="panel stack-md">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Participants &amp; Subscribers Directory <span class="badge badge--demo">Demo</span></h2>
+                    <p class="panel__sub">Paginated SQL RPC deduplicated by canonical <code>lower(btrim(email))</code>; keeps session attendance distinct from form counts.</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Participant (No Account Required)</th>
+                        <th scope="col">UR College</th>
+                        <th scope="col">Activity</th>
+                        <th scope="col">Marketing Consent</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td data-label="Participant"><span class="row-title">[DEMO] Aline Mukamana</span><span class="row-sub"><code>a.mukamana.demo@ur.ac.rw</code></span></td>
+                        <td data-label="College">UR — CST</td>
+                        <td data-label="Activity">3 Sessions · 2 Forms</td>
+                        <td data-label="Consent"><span class="badge badge--published">opted_in</span></td>
+                      </tr>
+                      <tr>
+                        <td data-label="Participant"><span class="row-title">[DEMO] Eric Nshimiyimana</span><span class="row-sub"><code>e.nshimiyimana.demo@ur.ac.rw</code></span></td>
+                        <td data-label="College">UR — CMHS</td>
+                        <td data-label="Activity">1 Session · 1 Form</td>
+                        <td data-label="Consent"><span class="badge badge--neutral">unsubscribed (P0/P1 still ok)</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==============================================================
+               ADMIN-012 — ANALYTICS & AUDIT ACTIVITY
+               ============================================================== -->
+          <section id="ADMIN-012" class="admin-screen stack-lg" aria-labelledby="h1-admin-012" hidden>
+            <div class="screen-header">
+              <div>
+                <div class="screen-kicker"><span>ADMIN-012</span> · <span>Hub 7: Analytics, Audit &amp; Settings</span></div>
+                <h1 id="h1-admin-012" class="screen-title">Platform Analytics &amp; Immutable Audit Activity</h1>
+                <p class="screen-desc">Server-side PostgreSQL aggregations in <code>Africa/Kigali</code> separating verified registration attendance from self-asserted walk-ins, paired with cursor-paginated append-only security logs.</p>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <!-- Multi-College Participation & Assurance Chart -->
+              <div class="panel stack-md">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Participation by UR College / Affiliation <span class="badge badge--demo">Synthetic Demo</span></h2>
+                    <p class="panel__sub">Computed via <code>SECURITY INVOKER</code> SQL RPC — zero fabricated production statistics.</p>
+                  </div>
+                </div>
+                <div class="bar-list">
+                  <div class="bar-row"><span>UR — CST</span><div class="meter-track"><div class="meter-fill" style="width:46%"></div></div><span>46%</span></div>
+                  <div class="bar-row"><span>UR — CBE</span><div class="meter-track"><div class="meter-fill" style="width:18%"></div></div><span>18%</span></div>
+                  <div class="bar-row"><span>UR — CMHS</span><div class="meter-track"><div class="meter-fill" style="width:14%"></div></div><span>14%</span></div>
+                  <div class="bar-row"><span>UR — CAVM &amp; CE</span><div class="meter-track"><div class="meter-fill" style="width:12%"></div></div><span>12%</span></div>
+                  <div class="bar-row"><span>Other Univ. / Guests</span><div class="meter-track"><div class="meter-fill" style="width:10%"></div></div><span>10%</span></div>
+                </div>
+              </div>
+
+              <!-- Immutable Audit Activity Log -->
+              <div class="panel stack-md">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Immutable Audit Log (<code>audit_activity_logs</code>) <span class="badge badge--demo">Demo</span></h2>
+                    <p class="panel__sub">Append-only trigger blocks <code>UPDATE</code>/<code>DELETE</code>; scrubbed of raw tokens, passwords, and PII answers.</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Time (CAT)</th>
+                        <th scope="col">Actor &amp; Role</th>
+                        <th scope="col">Audited Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td data-label="Time">14:22 CAT</td>
+                        <td data-label="Actor">[DEMO] A. Officer (<code>ADMIN</code>)</td>
+                        <td data-label="Action"><code>attendance.qr_rotated</code> · Revoked &amp; rotated session QR prefix <code>4a10e9</code></td>
+                      </tr>
+                      <tr>
+                        <td data-label="Time">11:05 CAT</td>
+                        <td data-label="Actor">[DEMO] M. Uwera (<code>APPROVER</code>)</td>
+                        <td data-label="Action"><code>exports.csv</code> · Exported formula-safe registration CSV (48 rows)</td>
+                      </tr>
+                      <tr>
+                        <td data-label="Time">09:40 CAT</td>
+                        <td data-label="Actor">System (<code>worker-maintenance</code>)</td>
+                        <td data-label="Action"><code>pii.erasure_applied</code> · Journal seq <code>#42</code> receipt verified &amp; scrubbed</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==============================================================
+               ADMIN-013 — SYSTEM SETTINGS & RECOVERY CUSTODY
+               ============================================================== -->
+          <section id="ADMIN-013" class="admin-screen stack-lg" aria-labelledby="h1-admin-013" hidden>
+            <div class="screen-header">
+              <div>
+                <div class="screen-kicker"><span>ADMIN-013</span> · <span>Hub 7: System Settings &amp; Recovery (R5 / B7)</span></div>
+                <h1 id="h1-admin-013" class="screen-title">Institutional Settings, Queues &amp; Fail-Closed Recovery</h1>
+                <p class="screen-desc">Governed public identity/contact flags (<code>site_settings</code>), operational queue monitors, write-ahead off-site PII erasure journal status, and external operations-host watchdog telemetry.</p>
+              </div>
+              <div class="screen-actions">
+                <button type="button" class="btn btn--primary" data-min-role="ADMIN">Save System Settings (MFA aal2)</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <!-- Institutional Identity & Public Contact Gates -->
+              <div class="panel stack-md">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Governed Institutional Identity &amp; Contact Gates</h2>
+                    <p class="panel__sub">Projected publicly via <code>get_public_settings()</code> only when <code>is_public = true</code>, <code>published</code>, and verified.</p>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sys-name">Working Institutional Display Identity</label>
+                  <input id="sys-name" class="admin-input" type="text" value="IEEE University of Rwanda Student Branch" readonly />
+                  <span class="field-hint">Live-text header remains active until official IEEE Brand Experience lockup &amp; UR co-branding permissions are confirmed.</span>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sys-mail">Official Branch Reply-To Mailbox Verification Gate</label>
+                  <input id="sys-mail" class="admin-input" type="text" value="Pending active inbox monitoring confirmation (IR-02 / Q2)" readonly />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sys-ret">Privacy Retention Schedule (Q8 Final)</label>
+                  <input id="sys-ret" class="admin-input" type="text" value="Contact: 12m post-resolved_at · Attendance/Reg: 24m · Accommodations: 30d post-event" readonly />
+                </div>
+              </div>
+
+              <!-- R5 Write-Ahead Off-Site Erasure Journal & External Watchdog -->
+              <div class="panel stack-md">
+                <div class="panel__header">
+                  <div>
+                    <h2 class="panel__title">Off-Site Backup, Erasure Journal &amp; External Watchdog (R5) <span class="badge badge--demo">Demo</span></h2>
+                    <p class="panel__sub">Primary monitoring runs on an external operations host with a non-email critical alarm—independent of Supabase and GitHub Actions crons.</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Subsystem</th>
+                        <th scope="col">Status (Demo)</th>
+                        <th scope="col">Fail-Closed Contract</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td data-label="Subsystem"><span class="row-title">Daily <code>age</code> X25519 Encrypted <code>pg_dump</code></span></td>
+                        <td data-label="Status"><span class="badge badge--published">Healthy (7h old)</span></td>
+                        <td data-label="Contract">Target RPO 24h / RTO 2h · Private key held offline · Alarm at &gt;36h</td>
+                      </tr>
+                      <tr>
+                        <td data-label="Subsystem"><span class="row-title">Write-Ahead Private Erasure Journal</span></td>
+                        <td data-label="Status"><span class="badge badge--published">Head Seq #42 Verified</span></td>
+                        <td data-label="Contract">Signed CAS chain · Covers modern + <code>legacy_archive</code> raw/v0 copies · Blocks restore traffic if stale/gapped</td>
+                      </tr>
+                      <tr>
+                        <td data-label="Subsystem"><span class="row-title">External Operations-Host Watchdog</span></td>
+                        <td data-label="Status"><span class="badge badge--published">Hourly Pulse OK</span></td>
+                        <td data-label="Contract">Emits non-email alarm if Supabase pauses; never bypasses Brevo ledger</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div><!-- /#populated-screens-wrap -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       NATIVE ACCESSIBLE CONFIRMATION DIALOGS FOR SENSITIVE / DESTRUCTIVE OPS
+       ====================================================================== -->
+  <dialog id="dlg-purge-media" class="admin-dialog admin-dialog--danger" aria-labelledby="dlg-purge-title">
+    <div class="admin-dialog__body">
+      <span class="badge badge--error">Destructive Operation · ADMIN + MFA (aal2)</span>
+      <h2 id="dlg-purge-title" class="admin-dialog__title" style="margin-top:0.5rem;">Permanently Purge Trashed ImageKit Asset?</h2>
+      <p style="font-size:0.875rem;color:var(--text-secondary);">This acquires a PostgreSQL <code>FOR UPDATE</code> lock, verifies <strong>0 references</strong> across all live pages, revisions, templates, and queued emails, commits the irreversible <code>pending_remote_delete</code> fence (blocking any concurrent re-attachment), and deletes the remote file from ImageKit.</p>
+    </div>
+    <div class="admin-dialog__footer">
+      <button type="button" class="btn btn--outline btn--compact" data-close-dialog>Cancel</button>
+      <button type="button" class="btn btn--danger btn--compact" data-close-dialog>Confirm Permanent Purge</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-revoke-qr" class="admin-dialog admin-dialog--danger" aria-labelledby="dlg-revoke-title">
+    <div class="admin-dialog__body">
+      <span class="badge badge--warning">Capability Token Rotation</span>
+      <h2 id="dlg-revoke-title" class="admin-dialog__title" style="margin-top:0.5rem;">Revoke Current Session QR &amp; Issue Replacement?</h2>
+      <p style="font-size:0.875rem;color:var(--text-secondary);">Previously printed or shared links for prefix <code>9f4c2a…</code> will immediately stop accepting check-ins. Existing recorded attendance rows remain intact.</p>
+    </div>
+    <div class="admin-dialog__footer">
+      <button type="button" class="btn btn--outline btn--compact" data-close-dialog>Keep Current QR</button>
+      <button type="button" class="btn btn--danger btn--compact" data-close-dialog>Revoke &amp; Generate New QR</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-void-attendance" class="admin-dialog admin-dialog--danger" aria-labelledby="dlg-void-title">
+    <div class="admin-dialog__body">
+      <span class="badge badge--navy">Immutable Audit Trail Required</span>
+      <h2 id="dlg-void-title" class="admin-dialog__title" style="margin-top:0.5rem;">Record Audited Attendance Correction / Void</h2>
+      <p style="font-size:0.875rem;color:var(--text-secondary);">Attendance rows are never silently overwritten or deleted. Provide a mandatory audit reason (10–500 characters) stored in <code>attendance_corrections</code>:</p>
+      <div class="field-group">
+        <label class="field-label" for="void-reason-input">Mandatory Correction Reason <span class="req-star">*</span></label>
+        <textarea id="void-reason-input" class="admin-textarea" placeholder="Explain why this attendance record is being corrected or voided…"></textarea>
+      </div>
+    </div>
+    <div class="admin-dialog__footer">
+      <button type="button" class="btn btn--outline btn--compact" data-close-dialog>Cancel</button>
+      <button type="button" class="btn btn--danger btn--compact" data-close-dialog>Save Audited Correction</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-manual-checkin" class="admin-dialog" aria-labelledby="dlg-manual-title">
+    <div class="admin-dialog__body">
+      <span class="badge badge--info">Officer-Verified Check-In (Q7)</span>
+      <h2 id="dlg-manual-title" class="admin-dialog__title" style="margin-top:0.5rem;">Manual Participant Check-In</h2>
+      <div class="stack-md">
+        <div class="field-group">
+          <label class="field-label" for="man-name">Full Name <span class="req-star">*</span></label>
+          <input id="man-name" class="admin-input" type="text" placeholder="Participant full name" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="man-email">Email Address <span class="req-star">*</span></label>
+          <input id="man-email" class="admin-input" type="email" placeholder="student@ur.ac.rw" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="man-phone">Phone Number (Optional)</label>
+          <input id="man-phone" class="admin-input" type="tel" placeholder="+250 78…" />
+        </div>
+      </div>
+    </div>
+    <div class="admin-dialog__footer">
+      <button type="button" class="btn btn--outline btn--compact" data-close-dialog>Cancel</button>
+      <button type="button" class="btn btn--primary btn--compact" data-close-dialog>Record Officer-Verified Presence</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-publish-content" class="admin-dialog" aria-labelledby="dlg-pub-title">
+    <div class="admin-dialog__body">
+      <span class="badge badge--published">Publication Gate · APPROVER / ADMIN (aal2)</span>
+      <h2 id="dlg-pub-title" class="admin-dialog__title" style="margin-top:0.5rem;">Confirm Public Publication</h2>
+      <p style="font-size:0.875rem;color:var(--text-secondary);">Sets <code>publication_status = 'published'</code> with a non-null <code>published_at</code> timestamp, snapshots an immutable milestone revision pinning referenced ImageKit versions, and makes the record visible to public visitors.</p>
+    </div>
+    <div class="admin-dialog__footer">
+      <button type="button" class="btn btn--outline btn--compact" data-close-dialog>Cancel</button>
+      <button type="button" class="btn btn--primary btn--compact" data-close-dialog>Publish Live</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-change-role" class="admin-dialog" aria-labelledby="dlg-role-title">
+    <div class="admin-dialog__body">
+      <span class="badge badge--navy">Privilege Mutation · ADMIN + MFA (aal2)</span>
+      <h2 id="dlg-role-title" class="admin-dialog__title" style="margin-top:0.5rem;">Update Officer Role or Resource Scope</h2>
+      <p style="font-size:0.875rem;color:var(--text-secondary);">Serialized under PostgreSQL advisory lock <code>94112822</code>. Cannot demote the last active ADMIN or mutate your own role.</p>
+    </div>
+    <div class="admin-dialog__footer">
+      <button type="button" class="btn btn--outline btn--compact" data-close-dialog>Cancel</button>
+      <button type="button" class="btn btn--primary btn--compact" data-close-dialog>Confirm Role Update</button>
+    </div>
+  </dialog>
+
+  <script src="./admin-specimen.js"></script>
+</body>
+</html>

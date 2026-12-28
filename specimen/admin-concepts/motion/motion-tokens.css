@@ -1,0 +1,106 @@
+/*
+ * Master Administration Motion System v1.0 — CSS motion tokens & native transitions.
+ * Used with motion-utils.js (GSAP Core 3.15.1 + Flip). Specimen-only; isolated from src/.
+ */
+
+:root {
+  /* Durations */
+  --motion-micro: 180ms;        /* 150–220ms: hover, press, arrow nudges */
+  --motion-nav: 260ms;          /* 220–300ms: indicators, drawers */
+  --motion-content: 320ms;      /* 250–400ms: panel and state changes */
+  --motion-content-out: 200ms;  /* exits are faster than entrances */
+  --motion-entrance: 600ms;     /* 400–650ms: whole coordinated entrance */
+
+  /* Easing (CSS equivalents of the GSAP eases in motion-utils.js) */
+  --motion-ease-out: cubic-bezier(0.2, 0, 0, 1);      /* GSAP power2.out */
+  --motion-ease-in: cubic-bezier(0.4, 0, 1, 1);       /* GSAP power2.in */
+  --motion-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1); /* GSAP power1.inOut */
+
+  /* Distances */
+  --motion-shift: 12px;
+  --motion-shift-sm: 8px;
+  --motion-nudge: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-micro: 0ms;
+    --motion-nav: 0ms;
+    --motion-content: 120ms;
+    --motion-content-out: 80ms;
+    --motion-shift: 0px;
+    --motion-shift-sm: 0px;
+    --motion-nudge: 0px;
+  }
+}
+
+/* Pre-entrance state: only applied when JS + motion are available (see inline head script). */
+.js-motion [data-enter],
+.js-motion [data-reveal] > * {
+  opacity: 0;
+}
+
+/* Hairline SVG strokes use pathLength="1" so they can be drawn with stroke-dashoffset. */
+.m-line {
+  fill: none;
+  stroke: var(--ieee-cyan);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Capacity & progress meter (static fraction without JS, animated by GSAP) */
+.m-meter {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  background: var(--border-subtle);
+}
+.m-meter__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ieee-blue);
+  transform-origin: left center;
+  transform: scaleX(var(--fraction, 0));
+  transition: transform var(--motion-content) var(--motion-ease-out);
+}
+.on-dark .m-meter { background: rgba(226, 232, 245, 0.24); }
+.on-dark .m-meter__fill { background: var(--ieee-cyan-on-dark); }
+
+/* Count-up digits: reserve final width to prevent layout shift */
+.m-count {
+  display: inline-block;
+  min-width: calc(var(--digits, 1) * 1ch);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native dialog with animated backdrop */
+.m-dialog {
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 4rem);
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  overflow: visible;
+}
+.m-dialog::backdrop {
+  background: rgba(12, 16, 24, 0.55);
+  opacity: 0;
+  transition: opacity var(--motion-content) var(--motion-ease-out);
+}
+.m-dialog.is-visible::backdrop { opacity: 1; }
+.m-dialog__panel {
+  background: var(--surface-white);
+  border-top: 2px solid var(--ieee-cyan);
+  box-shadow: var(--shadow-drawer);
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+}
+
+/* Interface state blocks (loading / empty / error / success) */
+.m-states { display: grid; }
+.m-states > [data-state] { grid-area: 1 / 1; }
+.m-states > [data-state][hidden] { display: block; visibility: hidden; }

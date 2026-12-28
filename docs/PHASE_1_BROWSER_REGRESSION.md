@@ -1,0 +1,15 @@
+# Phase 1 targeted browser regression correction
+
+This implementation follow-up addresses the 320px failure in [Copilot’s final review](PHASE_1_FINAL_REVIEW.md). The original browser evidence remains in [Copilot’s verification record](PHASE_1_BROWSER_VERIFICATION.md).
+
+- **Overflow:** Chromium reported the longest spacing demo bar at right x=321px. At 320px, the container gutter (20px), bordered panel inset (29px), fixed mobile grid tracks (112px and 64px) and two 8px gaps put the bar at x=241px. Its fixed token width was 80px, while the remaining track had only 30px inside the panel. `src/dev/dev-reference.css` now caps the demo bar at its available inline size. Token labels still show the nominal size and the bars retain their exact size where they fit. Shared components, decoration, and document overflow rules are unchanged.
+- **Focus:** The initial color assertion called `focus()` without confirming keyboard focus modality. Programmatic focus alone does not guarantee a `:focus-visible` outline. Copilot’s subsequent real Tab traversal reported the expected blue and cyan rings with 2px solid outlines and 3px offsets, superseding the earlier failure as evidence about styling. The initial run did not record its modality, so that cause is consistent with the code rather than independently reproduced. `src/dev/check-design-system.ts` now requires keyboard-visible focus to start, confirms each control matches `:focus-visible`, and checks outline color, width, style and offset. The overflow assertion compares document scroll width directly with document client width.
+- **Zoom:** Copilot used CDP page scale 2. At the 1280px viewport, the visual viewport shrank to 632.5px while the document layout width stayed 1265px. This verifies visual magnification at that layout width. Chrome browser zoom can change the CSS layout viewport and trigger breakpoints. That separate 200% reflow check remains open.
+
+## Copilot recheck handoff
+
+On this correction commit, open the Vite design-system reference in Chromium, set the viewport to 320 CSS px at 100% browser zoom and capture `document.documentElement.scrollWidth` and `document.documentElement.clientWidth`. Expect both to be 320 in the original headless setup, or scroll width no greater than client width if the browser reserves a scrollbar. Inspect the longest bar bounding box. Repeat at 390px to spot unintended layout changes.
+
+Use real Tab on the page before calling `await (await import('/src/dev/check-design-system.ts')).checkDesignSystem()`. Verify visible focus on the navy, nested muted and nested navy controls. For real 200% zoom, turn off device toolbar, use Chrome's zoom menu and record the CSS client width and scroll width along with focus, clipping and layout observations.
+
+**Implementation verification:** `npm run verify`, the six tracked regression groups, and `git diff --check` passed. The specimen still matches its tag, and the local environment template was preserved. No new browser measurements are claimed. Phase 2 remains pending Copilot’s recheck and independent approval.

@@ -1,0 +1,150 @@
+/*
+ * IEEE Univ-Rwanda Student Branch — Responsive Containers, Layered Sections & Editorial Grids
+ *
+ * Architectural Fixes (P1-02):
+ * 1. Responsive Section Spacing: Default section padding reads --section-pad-top-default and
+ *    --section-pad-bottom-default (which adapt at <=768px in tokens.css). Explicit .ds-section--spacing-compact
+ *    and .ds-section--spacing-none set their own --section-pt / --section-pb and are NEVER overridden by
+ *    viewport media queries.
+ * 2. Unclipped Chamfer & Boundary-Anchored Overlap Divider:
+ *    - Outer .ds-section manages layout and optional backdrop color without clip-path or overflow clipping.
+ *    - .ds-section__bg owns the background fill and 45° bottom-right clip-path (z-index: 0).
+ *    - .ds-section__overlap-slot anchors the 72px vertical cyan hairline at top: -36px (z-index: 5),
+ *      straddling 36px above and 36px below the boundary independently of section padding.
+ *    - .ds-section__content holds headings and interactive elements unclipped (z-index: 1).
+ */
+
+/* Containers */
+.ds-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+.ds-container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.ds-container--prose {
+  max-width: var(--container-prose);
+}
+
+/* Layered Section Architecture */
+.ds-section {
+  position: relative;
+  isolation: isolate;
+  --section-pt: var(--section-pad-top-default);
+  --section-pb: var(--section-pad-bottom-default);
+}
+
+/* Backdrop revealed behind the bottom-right 45° chamfer */
+.ds-section--backdrop-white {
+  background-color: var(--surface-white);
+}
+
+.ds-section--backdrop-muted {
+  background-color: var(--surface-muted);
+}
+
+.ds-section--backdrop-navy {
+  background-color: var(--ieee-navy);
+}
+
+/* Explicit Spacing Variants (invariant across mobile & desktop viewports) */
+.ds-section--spacing-default {
+  --section-pt: var(--section-pad-top-default);
+  --section-pb: var(--section-pad-bottom-default);
+}
+
+.ds-section--spacing-compact {
+  --section-pt: var(--section-pad-top-compact);
+  --section-pb: var(--section-pad-bottom-compact);
+}
+
+.ds-section--spacing-none {
+  --section-pt: var(--space-0);
+  --section-pb: var(--space-0);
+}
+
+/* Decorative Background Layer (sole owner of chamfer clip-path) */
+.ds-section__bg {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-bg);
+  pointer-events: none;
+  background-color: var(--surface-bg);
+}
+
+.ds-section__bg--chamfer {
+  clip-path: var(--chamfer-clip-br);
+}
+
+/* Boundary-Straddling Overlap Divider Layer (unclipped across section top edge) */
+.ds-section__overlap-slot {
+  position: absolute;
+  top: var(--divider-overlap);
+  left: 0;
+  right: 0;
+  z-index: var(--z-divider);
+  pointer-events: none;
+}
+
+/* Unclipped Content Layer */
+.ds-section__content {
+  position: relative;
+  z-index: var(--z-base);
+  padding-block: var(--section-pt) var(--section-pb);
+}
+
+/* Editorial Layout Grids */
+.ds-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-7);
+}
+
+.ds-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-7);
+}
+
+.ds-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+/* Asymmetric 1.5fr : 1fr : 1fr Editorial Innovations Grid (506:337:338 specimen ratio) */
+.ds-grid-innovations {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+/* Responsive Grid Breakpoints (never overrides explicit section spacing modifiers) */
+@media (max-width: 1024px) {
+  .ds-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ds-grid-innovations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ds-grid-innovations > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .ds-grid-2,
+  .ds-grid-3,
+  .ds-grid-4,
+  .ds-grid-innovations {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
