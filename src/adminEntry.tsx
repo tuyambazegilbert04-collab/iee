@@ -4,13 +4,17 @@ import { StaffGate } from './admin/StaffGate'
 import type { AccessSnapshot } from './admin/auth/access'
 import { unconfiguredAdapter } from './admin/data/resource'
 import { resolveLiveAccess } from './admin/live/access'
+import { createLiveAttendance } from './admin/live/attendance'
 import { createLiveAuth } from './admin/live/auth'
 import type { LiveAuthClient } from './admin/live/auth'
 import type { LiveClient } from './admin/live/client'
+import { createLiveForms, createLiveRecords } from './admin/live/institutional'
 import { createLivePeople } from './admin/live/people'
+import { createLiveSubmissions } from './admin/live/submissions'
 import { createLiveSettings } from './admin/live/settings'
 import { MotionProvider } from './admin/motion/MotionProvider'
 import { supabase } from './lib/supabase'
+const publicSite = import.meta.env.VITE_PUBLIC_CONTENT_ENABLED === 'true'
 const unconfiguredClient: LiveClient = {
   from: () => { throw new Error('Administration backend is not configured') },
   rpc: () => { throw new Error('Administration backend is not configured') },
@@ -28,7 +32,8 @@ export function Component() {
   const services = useMemo(() => {
     // The generated client is wider than the slice the adapters use.
     const client = (supabase as unknown as LiveClient | null) ?? unconfiguredClient
-    return { overview: unconfiguredAdapter, people: createLivePeople(client, saveFile), settings: createLiveSettings(client) }
+    return { overview: unconfiguredAdapter, people: createLivePeople(client, saveFile), settings: createLiveSettings(client),
+      website: createLiveRecords(client, ['news', 'project', 'research', 'community', 'term', 'officer', 'opportunity', 'resource'], publicSite), events: createLiveRecords(client, ['event'], publicSite), forms: createLiveForms(client), attendance: createLiveAttendance(client, saveFile), submissions: createLiveSubmissions(client, saveFile) }
   }, [])
   useEffect(() => {
     if (!supabase) return

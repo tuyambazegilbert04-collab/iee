@@ -19,6 +19,8 @@
     "db:verify:supabase": "node scripts/database/verify-supabase.mjs",
     "db:verify:auth": "node scripts/database/verify-auth.mjs",
     "db:verify:staff": "node scripts/database/verify-staff-operations.mjs",
+    "db:verify:institutional": "node scripts/database/verify-institutional-management.mjs",
+    "db:verify:attendance": "node scripts/database/verify-attendance-submissions.mjs",
     "supabase:local": "npx --yes supabase@3.5.0"
   },
   "dependencies": {

@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { toAdapterError } from './errors'
 import type { AdapterError } from './errors'
 /** A write either has a verified backend contract or states why it cannot run. There is no silent no-op. */
-export type Operation<Input> =
-  | { readonly available: true; run(input: Input, signal: AbortSignal): Promise<void> }
+export type Operation<Input, Result = void> =
+  | { readonly available: true; run(input: Input, signal: AbortSignal): Promise<Result> }
   | { readonly available: false; readonly reason: string }
 export type Outcome = 'committed' | 'failed' | 'ignored'
 /** Duplicate-submit guard, abort on unmount and rejection capture for every administration form. */

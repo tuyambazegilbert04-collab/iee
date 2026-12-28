@@ -1,0 +1,2644 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Native Attendance Management (ADMIN-004) — Administration · IEEE University of Rwanda</title>
+    <script>
+      (function (root) {
+        root.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('js-motion');
+          window.setTimeout(function () { root.classList.remove('js-motion'); }, 2000);
+        }
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="../admin-concepts/vendor/open-sans/open-sans.css" />
+    <link rel="stylesheet" href="../admin-concepts/concepts-shared.css" />
+    <link rel="stylesheet" href="../admin-concepts/concept-b.css" />
+    <link rel="stylesheet" href="../admin-concepts/motion/motion-tokens.css" />
+    <link rel="stylesheet" href="../admin-concepts/concept-b-motion.css" />
+    <link rel="stylesheet" href="../admin-c1-batch01/batch01.css" />
+    <link rel="stylesheet" href="./batch03.css" />
+  </head>
+  <body class="concept-b concept-b-motion c1-page" data-screen-hub="events" data-screen-id="admin-004">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 7v6M12 17h.01" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="b-topbar">
+      <a class="b-topbar__brand" href="./index.html">IEEE University of Rwanda</a>
+      <button class="b-iconbtn" type="button" data-drawer-toggle aria-controls="b-rail" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+        <span class="visually-hidden">Open navigation</span>
+      </button>
+    </div>
+    <div class="b-scrim" data-drawer-close aria-hidden="true"></div>
+
+    <div class="b-shell">
+      <!-- 1. MASTER NAVIGATION SHELL -->
+      <aside class="b-rail" id="b-rail" aria-label="Administration navigation" data-enter>
+        <div class="b-rail__head">
+          <a class="b-rail__brand" href="./index.html">
+            <strong>IEEE University of Rwanda</strong>
+            <span>Administration</span>
+          </a>
+          <button class="b-iconbtn b-rail__close" type="button" data-drawer-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close navigation</span>
+          </button>
+        </div>
+
+        <nav aria-label="Management hubs">
+          <ul class="b-hubs" id="b-hubs">
+            <li><a href="../admin-concepts/concept-b-motion.html">Overview</a></li>
+            <li data-hub-website><a href="../admin-c1-batch02/admin-002-content.html">Public Website</a></li>
+            <li><a href="./admin-004-attendance.html" aria-current="page">Events, Attendance &amp; Gallery</a></li>
+            <li><a href="./admin-006-submissions.html">Forms &amp; Submissions</a></li>
+            <li data-hub-comms><a href="#comms-pending" onclick="event.preventDefault()">Communications</a></li>
+            <li data-hub-people><a href="../admin-c1-batch01/admin-011-people.html">People &amp; Access</a></li>
+            <li data-hub-system><a href="../admin-c1-batch01/admin-013-settings.html">Analytics, Audit &amp; Settings</a></li>
+          </ul>
+        </nav>
+
+        <div class="b-rail__foot">
+          <p class="b-officer">
+            <span class="visually-hidden">Signed in as </span>
+            <strong>Synthetic Staff Reviewer</strong>
+            <span id="c1-rail-role">Administrator · All events and forms</span>
+            <span class="c1-aal-tag" id="c1-rail-aal">Authenticator confirmed</span>
+          </p>
+          <a class="b-rail__link" href="#">View public website <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external" /></svg></a>
+          <a class="b-rail__link" href="#">Sign out (disabled in specimen)</a>
+        </div>
+      </aside>
+
+      <main class="b-main" id="main" tabindex="-1">
+        <!-- Hub 3 Sub-Navigation -->
+        <nav class="c1-subnav" aria-label="Events, Attendance and Gallery sections" data-enter>
+          <a href="../admin-c1-batch02/admin-003-events.html">Events Management</a>
+          <a href="./admin-004-attendance.html" aria-current="page">Session Attendance</a>
+          <a href="#gallery-pending" onclick="event.preventDefault()">Media &amp; Gallery <span class="demo-tag">(later batch)</span></a>
+        </nav>
+
+        <div class="b3-context-bar" data-enter>
+          <span class="b3-context-bar__id">ADMIN-004 · Event session attendance</span>
+          <span class="b3-synth-badge">SYNTHETIC · Design specimen — no live records</span>
+        </div>
+
+        <!-- 2. COMPACT HEADER & PHONE-FIRST MANUAL CHECK-IN STRIP -->
+        <header class="b-header b3-attendance-header">
+          <div class="b-header__copy">
+            <ol class="b-crumbs" aria-label="Breadcrumb" data-enter>
+              <li>Administration</li>
+              <li>Events, Attendance &amp; Gallery</li>
+              <li aria-current="page">Session Attendance</li>
+            </ol>
+            <h1 class="b-title" data-enter>Session attendance</h1>
+            <p class="b-lede" data-enter>
+              Record officer check-ins, inspect the session roster separately from event registrations, and manage Kigali check-in windows.
+            </p>
+
+            <!-- Phone-first primary door check-in bar: reachable in initial viewport on 320x640 & 390x844 -->
+            <div class="b3-door-strip" data-when-state="populated errors conflict" data-enter>
+              <div class="b3-door-strip__context">
+                <span class="kicker">Selected session · Door check-in</span>
+                <span class="b3-door-strip__title" id="a-door-session-title">SYNTHETIC — Morning Keynote &amp; Instrumentation Demo</span>
+                <div class="b3-door-strip__meta">
+                  <span class="b3-window-pill b3-window-pill--warn" id="a-door-window-badge">Closing soon (last 15 minutes)</span>
+                  <span id="a-door-session-meta">28 Dec 2026 · 14:00–16:00 Kigali · Nyarugenge Campus</span>
+                </div>
+              </div>
+              <div class="b3-door-strip__actions">
+                <button class="btn btn--solid" type="button" id="a-manual-checkin-top-btn" data-dialog-open="a-manual-dialog" data-before-dialog="prepare_a_manual_dialog">
+                  Manual check-in
+                </button>
+                <button class="btn" type="button" id="a-late-top-btn" data-dialog-open="a-late-dialog" data-before-dialog="prepare_a_late_dialog">
+                  Allow late check-in…
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <nav class="b-tasks" aria-labelledby="a-tasks-title" data-when-state="populated errors empty conflict">
+            <h2 class="kicker" id="a-tasks-title" data-enter>Session actions</h2>
+            <ul>
+              <li id="a-new-session-item" data-enter>
+                <a href="#new-session" role="button" id="a-new-session-btn" onclick="event.preventDefault()" data-dialog-open="a-session-dialog" data-before-dialog="prepareNewSessionDialog">
+                  <span>Create event session</span>
+                  <span class="b-tasks__hint">Suggests today's Kigali date and ±30 minute check-in window</span>
+                </a>
+              </li>
+              <li id="a-export-task-item" data-enter>
+                <a href="#export-session" role="button" id="a-export-task-link" onclick="event.preventDefault()" data-dialog-open="a-export-dialog" data-before-dialog="prepare_a_export_dialog">
+                  <span>Export session attendance</span>
+                  <span class="b-tasks__hint">One session CSV · Full names &amp; emails · Export is recorded</span>
+                </a>
+              </li>
+              <li data-enter>
+                <a href="#sessions-code" role="button" data-activate-tab="a-tab-sessions">
+                  <span>Sessions &amp; check-in code</span>
+                  <span class="b-tasks__hint">Filter by live state, open, close, archive or inspect code status</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </header>
+
+        <!-- STATE: NO PERMISSION / RESTRICTED ACCESS -->
+        <section class="c1-workspace" data-when-state="denied" hidden aria-labelledby="a-denied-title">
+          <div class="c1-state-card c1-state-card--denied" role="region" aria-labelledby="a-denied-title">
+            <span class="kicker">No permission · Event assignment required</span>
+            <h2 id="a-denied-title">You do not have permission to access this event's attendance</h2>
+            <p>
+              Coordinators, Editors and Approvers can open attendance only for events or sessions they created or were assigned in <strong>People &amp; Access</strong>. Access across all events is reserved to Administrators.
+            </p>
+            <div>
+              <button class="btn btn--solid" type="button" onclick="window.Batch03.setSimulation({role:'admin',aal:'aal2',state:'populated'})">
+                Return to authorized Administrator view (specimen)
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATE: LOADING -->
+        <section class="c1-workspace" data-when-state="loading" hidden aria-labelledby="a-loading-title">
+          <div class="b3-loading-panel" role="status" aria-live="polite">
+            <span class="kicker">Loading · Kigali time</span>
+            <h2 id="a-loading-title" style="font-size: var(--text-h3); font-weight: 600; color: var(--text-display)">
+              Loading event sessions and separate attendance summary…
+            </h2>
+            <div class="b3-skel-grid" aria-hidden="true">
+              <div class="b3-skel-bar b3-skel-bar--wide"></div>
+              <div class="b3-skel-bar b3-skel-bar--mid"></div>
+              <div class="b3-skel-bar b3-skel-bar--row"></div>
+              <div class="b3-skel-bar b3-skel-bar--row"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATE: EMPTY (Event has no sessions yet) -->
+        <section class="c1-workspace" data-when-state="empty" hidden aria-labelledby="a-empty-title">
+          <div class="c1-state-card" role="region" aria-labelledby="a-empty-title">
+            <span class="kicker">No sessions scheduled · SYNTHETIC — Campus Robotics Orientation</span>
+            <h2 id="a-empty-title">No attendance sessions exist for this event yet</h2>
+            <p>
+              Attendance is recorded per session rather than inferred from event registrations. Create a session on a dated, active event to set its Kigali schedule, check-in window, duplicate rule and published attendance form.
+            </p>
+            <div class="c1-savebar__actions">
+              <button class="btn btn--solid" type="button" id="a-empty-create-btn" data-dialog-open="a-session-dialog" data-before-dialog="prepareNewSessionDialog">
+                Create first session
+              </button>
+              <button class="btn" type="button" onclick="window.Batch03.setSimulation({role:'admin',aal:'aal2',state:'populated'})">
+                Load sample populated event
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- POPULATED / ERRORS / CONFLICT WORKSPACE -->
+        <div data-when-state="populated errors conflict">
+          <!-- 3. SEPARATE SUMMARY LEDGER (Registered and Present are NEVER combined into one figure) -->
+          <section class="b-metrics" aria-labelledby="a-metrics-title">
+            <span class="b-metrics__rule" aria-hidden="true"></span>
+            <h2 class="visually-hidden" id="a-metrics-title">Separate session attendance and event registration summary</h2>
+            <dl>
+              <div data-enter>
+                <dt>Sessions in event</dt>
+                <dd class="b-metrics__value"><span id="a-met-sessions">6</span></dd>
+                <dd class="b-metrics__note" id="a-met-sessions-sub">Live state set by server · Auto-refreshes every 30s while open</dd>
+              </div>
+              <div data-enter>
+                <dt>Present in selected session</dt>
+                <dd class="b-metrics__value"><span id="a-met-present">4</span></dd>
+                <dd class="b-metrics__note" id="a-met-present-sub">1 self-reported · 1 excused &amp; 1 voided excluded</dd>
+              </div>
+              <div data-enter>
+                <dt>Confirmed event registrations</dt>
+                <dd class="b-metrics__value"><span id="a-met-registered">6</span></dd>
+                <dd class="b-metrics__note">Recorded separately · Never counted as present</dd>
+              </div>
+              <div data-enter>
+                <dt>Session check-in code</dt>
+                <dd class="b-metrics__value b-metrics__value--text"><span id="a-met-code">1 active (test)</span></dd>
+                <dd class="b-metrics__note" id="a-met-code-sub">Max 1 valid code · Issuing new codes not available yet</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="c1-workspace" aria-label="Session attendance management">
+            <div class="c1-container">
+              <!-- STATE: STALE REVISION CONFLICT ("someone else changed this") -->
+              <div class="b3-conflict-banner" id="a-conflict-banner" data-when-state="conflict" role="alert" hidden>
+                <div class="b3-conflict-banner__copy">
+                  <span class="kicker" style="color: var(--status-warning-text)">Concurrent update detected</span>
+                  <strong>Someone else changed this session while you had it open</strong>
+                  <p>
+                    Another officer updated the session state, check-in window, or details after your view loaded. Your change was not saved so you do not overwrite their work. Reload the latest session state before trying again.
+                  </p>
+                </div>
+                <button class="btn btn--solid" type="button" id="a-conflict-reload-btn">
+                  Reload latest session state
+                </button>
+              </div>
+
+              <!-- STATE: SERVICE ERROR -->
+              <div class="c1-toast c1-toast--danger" id="a-error-banner" data-when-state="errors" role="alert" hidden>
+                <div class="c1-toast__body">
+                  <span class="c1-toast__title">Attendance service error (simulated)</span>
+                  <span>The session roster or update request could not reach the server. No check-in or correction was saved. Try again when your connection returns.</span>
+                </div>
+              </div>
+
+              <!-- ACTION OUTCOME NOTIFICATION (Zero PII ever shown here) -->
+              <div class="c1-toast" id="a-action-toast" role="status" aria-live="polite" hidden>
+                <div class="c1-toast__body">
+                  <span class="c1-toast__title">Session updated (SYNTHETIC)</span>
+                  <span data-toast-detail>Action recorded in synthetic specimen state.</span>
+                </div>
+                <button class="c1-toast__close" type="button" data-toast-close aria-label="Dismiss notification">×</button>
+              </div>
+
+              <!-- Event & Session Context Switcher + Selected Session Export Action -->
+              <div class="c1-filter-shell">
+                <form class="c1-filter-grid" onsubmit="return false">
+                  <div class="c1-field">
+                    <label class="c1-label" for="a-event-select">Selected dated event</label>
+                    <select class="c1-select" id="a-event-select">
+                      <option value="ev-1" selected>SYNTHETIC — Inter-College Engineering &amp; Applied Science Forum (28–29 Dec 2026)</option>
+                      <option value="ev-2">SYNTHETIC — Embedded Linux &amp; Instrumentation Lab (15 Jan 2027)</option>
+                    </select>
+                  </div>
+                  <div class="c1-field">
+                    <label class="c1-label" for="a-session-select">Selected session (Kigali time)</label>
+                    <select class="c1-select" id="a-session-select"></select>
+                  </div>
+                  <button class="btn" type="button" id="a-edit-selected-session-btn" data-dialog-open="a-session-dialog" data-before-dialog="prepareEditSessionDialog">
+                    Edit session details
+                  </button>
+                  <button class="btn" type="button" id="a-export-session-btn" data-dialog-open="a-export-dialog" data-before-dialog="prepare_a_export_dialog">
+                    Export attendance…
+                  </button>
+                </form>
+              </div>
+
+              <!-- Live State & Refresh Explanation + Role Notice -->
+              <div class="c1-callout" id="a-role-notice" role="status" data-enter>
+                <span class="c1-callout__title">Administrator mode (authenticator confirmed)</span>
+                <p>Live check-in state comes from the server in Kigali time (never your device clock), and state and counts refresh every 30 seconds while check-in is open. You can manage sessions, record manual check-ins, open full check-in answers, allow late check-in, save corrections, and export one session's attendance.</p>
+              </div>
+
+              <!-- SECTION TABS -->
+              <div data-enter>
+                <div class="c1-tabs" role="tablist" aria-label="Attendance views" data-c1-tablist>
+                  <button type="button" role="tab" id="a-tab-roster" aria-selected="true" aria-controls="a-panel-roster">
+                    Session roster <span class="c1-count-pill" id="a-tab-roster-count">6</span>
+                  </button>
+                  <button type="button" role="tab" id="a-tab-sessions" aria-selected="false" aria-controls="a-panel-sessions" tabindex="-1">
+                    Sessions &amp; check-in code <span class="c1-count-pill" id="a-tab-sessions-count">6</span>
+                  </button>
+                  <button type="button" role="tab" id="a-tab-registrations" aria-selected="false" aria-controls="a-panel-registrations" tabindex="-1">
+                    Event registrations <span class="c1-count-pill" id="a-tab-reg-count">7</span>
+                  </button>
+                </div>
+
+                <!-- =========================================================
+                     TAB 1: SESSION ROSTER (AUTHENTICATOR-PROTECTED, ON-REQUEST RELOAD)
+                     ========================================================= -->
+                <div id="a-panel-roster" role="tabpanel" aria-labelledby="a-tab-roster">
+                  <!-- Viewer Gate: Viewers see sessions & counts, NEVER names -->
+                  <div class="b3-mfa-gate" id="a-roster-viewer-gate" hidden>
+                    <span class="kicker">Summary-only role · Viewer</span>
+                    <h3>Viewers can see session schedules and counts, not participant names</h3>
+                    <p>
+                      The <strong>Viewer</strong> role is limited to session schedules and separate present and registration totals. Viewing the participant roster requires check-in permission for this session and confirmation with your authenticator app.
+                    </p>
+                  </div>
+
+                  <!-- Authenticator Gate: Roster requires MFA because it exposes personal names in bulk -->
+                  <div class="b3-mfa-gate" id="a-roster-mfa-gate" hidden>
+                    <span class="kicker">Authenticator confirmation needed · Personal data protection</span>
+                    <h3>Confirm with your authenticator app to view the session roster</h3>
+                    <p>
+                      Because the session roster shows participant names and masked email addresses together, you must confirm with your authenticator app before loading it, and every view is recorded. While check-in is open, authorized officers can still record an individual <strong>Manual check-in</strong> above.
+                    </p>
+                    <div>
+                      <button class="btn btn--solid" type="button" onclick="window.Batch03.setSimulation({aal:'aal2'})">
+                        Confirm with your authenticator app (specimen)
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Authorized + Authenticator Confirmed Roster Content -->
+                  <div id="a-roster-authorized" style="display: grid; gap: var(--space-4)">
+                    <div class="c1-filter-shell" data-collapsible="true">
+                      <button class="c1-filter-toggle" type="button" data-filter-toggle aria-expanded="false">
+                        <span>Search &amp; filter session roster</span>
+                        <span>Filters ▾</span>
+                      </button>
+                      <form class="c1-filter-grid" id="a-roster-filter-form" onsubmit="event.preventDefault()">
+                        <div class="c1-field c1-field--search">
+                          <label class="c1-label" for="a-roster-q">Search participant or masked prefix</label>
+                          <input class="c1-input" id="a-roster-q" type="search" placeholder="Search synthetic name…" />
+                        </div>
+                        <div class="c1-field">
+                          <label class="c1-label" for="a-roster-status">Attendance status</label>
+                          <select class="c1-select" id="a-roster-status">
+                            <option value="all">All statuses</option>
+                            <option value="present">Present</option>
+                            <option value="excused">Excused</option>
+                            <option value="voided">Voided</option>
+                          </select>
+                        </div>
+                        <div class="c1-field">
+                          <label class="c1-label" for="a-roster-assurance">Identity check</label>
+                          <select class="c1-select" id="a-roster-assurance">
+                            <option value="all">All identity checks</option>
+                            <option value="ticket_verified">Personal pass checked</option>
+                            <option value="email_otp_verified">Email code checked</option>
+                            <option value="officer_verified">Recorded by an officer</option>
+                            <option value="self_asserted_walkin">Self-reported</option>
+                          </select>
+                        </div>
+                        <button class="btn btn--solid" type="submit">Apply</button>
+                        <button class="btn" type="reset" id="a-roster-reset">Reset</button>
+                        <button class="btn" type="button" id="a-reload-roster-btn">Reload roster</button>
+                      </form>
+                    </div>
+
+                    <p class="c1-help" id="a-roster-reload-note">
+                      <strong>Privacy &amp; reload rule:</strong> Email addresses are always masked in lists. The roster reloads only when you select <strong>Reload roster</strong>, because every view is recorded (<span id="a-roster-last-loaded">last loaded at 15:46 Kigali time</span>). <strong>Recorded by an officer</strong> and <strong>Self-reported</strong> entries are not system-verified, and no label claims proof of physical presence.
+                    </p>
+
+                    <div class="c1-table-card">
+                      <div class="c1-table-wrap">
+                        <table class="c1-table" id="a-roster-table">
+                          <caption class="visually-hidden">Synthetic session attendance roster with masked emails and identity check methods</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">Participant</th>
+                              <th scope="col">Masked email</th>
+                              <th scope="col">How identity was checked</th>
+                              <th scope="col">Source</th>
+                              <th scope="col">Status &amp; time (Kigali)</th>
+                              <th scope="col">Corrections</th>
+                              <th scope="col"><span class="visually-hidden">Actions</span></th>
+                            </tr>
+                          </thead>
+                          <tbody id="a-roster-tbody"></tbody>
+                        </table>
+                      </div>
+
+                      <!-- Empty Roster (Session has 0 attendance rows yet, e.g. ses-2) -->
+                      <div class="c1-state-card" id="a-roster-zero-session" hidden style="margin: var(--space-4)">
+                        <span class="kicker">Empty session roster</span>
+                        <h3>No one has been checked in for this session yet</h3>
+                        <p>
+                          Open check-in when the session window begins, or use <strong>Manual check-in</strong> above to record an arriving participant at the door.
+                        </p>
+                      </div>
+
+                      <!-- Filter Zero-Match State -->
+                      <div class="c1-state-card" id="a-roster-empty" hidden style="margin: var(--space-4)">
+                        <span class="kicker">No matching attendance records</span>
+                        <h3>No session roster rows match your search or filter</h3>
+                        <p>Clear the active status, identity check, or search filter to inspect all synthetic check-ins for this session.</p>
+                        <div><button class="btn" type="button" id="a-roster-empty-reset">Reset roster filters</button></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- =========================================================
+                     TAB 2: SESSIONS OF THE EVENT (WITH LIVE STATE FILTER) & CHECK-IN CODE
+                     ========================================================= -->
+                <div id="a-panel-sessions" role="tabpanel" aria-labelledby="a-tab-sessions" hidden>
+                  <div class="b3-session-grid">
+                    <!-- Sessions List, Live State Filter & Lifecycle Controls -->
+                    <div class="b3-panel">
+                      <div class="c1-detail__head">
+                        <div>
+                          <span class="kicker">Sessions of the event · Server clock (Kigali time)</span>
+                          <h2 style="font-size: var(--text-h3); font-weight: 600; color: var(--text-display)">Event session schedule &amp; live check-in states</h2>
+                        </div>
+                        <button class="btn btn--solid" type="button" id="a-panel-new-session-btn" data-dialog-open="a-session-dialog" data-before-dialog="prepareNewSessionDialog">
+                          Create session
+                        </button>
+                      </div>
+
+                      <p class="c1-help">
+                        Live check-in state is decided by the server clock (not your device) and refreshes every 30 seconds while check-in is open. Check-in policy, duplicate rule and form are fixed while a session is open or once anyone has attended.
+                      </p>
+
+                      <!-- Session List Filter by Live State -->
+                      <div class="c1-filter-shell">
+                        <form class="c1-filter-grid" id="a-sessions-filter-form" onsubmit="event.preventDefault()">
+                          <div class="c1-field">
+                            <label class="c1-label" for="a-sessions-state-filter">Filter sessions by live state</label>
+                            <select class="c1-select" id="a-sessions-state-filter">
+                              <option value="all">All states</option>
+                              <option value="draft">Draft</option>
+                              <option value="upcoming">Upcoming</option>
+                              <option value="awaiting_officer">Waiting for an officer to open</option>
+                              <option value="open">Open</option>
+                              <option value="closing_soon">Closing soon (last 15 minutes)</option>
+                              <option value="extended">Late check-in open</option>
+                              <option value="ended">Ended</option>
+                              <option value="closed">Closed</option>
+                              <option value="archived">Archived</option>
+                            </select>
+                          </div>
+                          <button class="btn btn--solid" type="submit">Apply</button>
+                          <button class="btn" type="reset" id="a-sessions-filter-reset">Reset</button>
+                        </form>
+                      </div>
+
+                      <div class="c1-table-card">
+                        <div class="c1-table-wrap">
+                          <table class="c1-table" id="a-sessions-table">
+                            <caption class="visually-hidden">Sessions belonging to the selected synthetic event</caption>
+                            <thead>
+                              <tr>
+                                <th scope="col">Session &amp; place</th>
+                                <th scope="col">Date &amp; time (Kigali)</th>
+                                <th scope="col">Live check-in state</th>
+                                <th scope="col">Present</th>
+                                <th scope="col"><span class="visually-hidden">Actions</span></th>
+                              </tr>
+                            </thead>
+                            <tbody id="a-sessions-tbody"></tbody>
+                          </table>
+                        </div>
+                        <div class="c1-state-card" id="a-sessions-filter-empty" hidden style="margin: var(--space-4)">
+                          <span class="kicker">No matching sessions</span>
+                          <h3>No sessions in this event match the chosen live state</h3>
+                          <div><button class="btn" type="button" id="a-sessions-empty-reset">Show all sessions</button></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Check-In Code Management (Zero Code Prefixes; Blocked Issuance & Flyer) -->
+                    <div class="b3-panel b3-panel--blocked" aria-labelledby="a-code-heading">
+                      <div class="c1-detail__head">
+                        <div>
+                          <span class="kicker">Check-in code management · Max 1 valid code</span>
+                          <h2 id="a-code-heading" style="font-size: var(--text-h3); font-weight: 600; color: var(--text-display)">Session check-in code</h2>
+                        </div>
+                        <span class="status status--draft" id="a-code-state-badge">Active (test record)</span>
+                      </div>
+
+                      <div class="b3-blocked-note">
+                        <strong>Not available yet — Issuing, replacing &amp; printing A4 check-in flyers</strong>
+                        <span>
+                          Issuing or replacing a check-in code and printing an A4 session flyer are not available yet because the public participant check-in page does not exist yet (Phase 5.4). Public QR scanning and participant self-service are not operational.
+                        </span>
+                      </div>
+
+                      <div class="b3-blocked-note">
+                        <strong>Not available yet — Rotating projector codes</strong>
+                        <span>
+                          Rotating projector codes are not available yet pending encrypted rotation-key custody in Phase 5.4.
+                        </span>
+                      </div>
+
+                      <dl class="c1-kv">
+                        <div><dt>Selected session</dt><dd id="a-code-session-name">SYNTHETIC — Morning Keynote &amp; Instrumentation Demo</dd></div>
+                        <div><dt>Current code state</dt><dd id="a-code-state-detail">Active (no part of any code is ever stored or shown after creation)</dd></div>
+                        <div><dt>Created (Kigali)</dt><dd id="a-code-created">28 Dec 2026 · 13:30 Kigali</dd></div>
+                        <div><dt>Expires (Kigali)</dt><dd id="a-code-expiry">28 Dec 2026 · 16:30 Kigali</dd></div>
+                        <div><dt>Single-code rule</dt><dd>Only one code can be valid at a time; closing or archiving ends it permanently.</dd></div>
+                      </dl>
+
+                      <div class="c1-savebar__actions">
+                        <button class="btn btn--solid" type="button" disabled title="Not available yet: the public participant check-in page does not exist yet">
+                          Issue / replace code (not available yet)
+                        </button>
+                        <button class="btn" type="button" disabled title="Not available yet: printable A4 flyer requires the public participant check-in page">
+                          Print A4 flyer (not available yet)
+                        </button>
+                        <button class="btn btn--danger" type="button" id="a-revoke-code-btn" data-dialog-open="a-revoke-dialog">
+                          Revoke code
+                        </button>
+                      </div>
+
+                      <div class="b3-timeline" aria-label="Session code history">
+                        <span class="kicker">Recorded code history</span>
+                        <div id="a-code-history-list" style="display: grid; gap: var(--space-2)"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- =========================================================
+                     TAB 3: EVENT REGISTRATIONS (SEPARATE FROM ATTENDANCE)
+                     ========================================================= -->
+                <div id="a-panel-registrations" role="tabpanel" aria-labelledby="a-tab-registrations" hidden>
+                  <!-- Viewer Gate -->
+                  <div class="b3-mfa-gate" id="a-reg-viewer-gate" hidden>
+                    <span class="kicker">Summary-only role · Viewer</span>
+                    <h3>Viewers can see confirmed registration totals, not registrant names</h3>
+                    <p>Viewing individual registrants and ticket references requires access to the whole event and confirmation with your authenticator app.</p>
+                  </div>
+
+                  <!-- Authenticator Gate -->
+                  <div class="b3-mfa-gate" id="a-reg-mfa-gate" hidden>
+                    <span class="kicker">Authenticator confirmation needed · Registrant personal data</span>
+                    <h3>Confirm with your authenticator app to view event registrations</h3>
+                    <p>Confirm with your authenticator app to load registrant names, masked email addresses, and ticket references for this event. Every view is recorded.</p>
+                    <div>
+                      <button class="btn btn--solid" type="button" onclick="window.Batch03.setSimulation({aal:'aal2'})">
+                        Confirm with your authenticator app (specimen)
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Authorized Registrations Table -->
+                  <div id="a-reg-authorized" style="display: grid; gap: var(--space-4)">
+                    <div class="c1-callout">
+                      <span class="c1-callout__title">Registration is separate from attendance</span>
+                      <p>Being listed as <strong>Confirmed</strong> below never counts a person as present. The final column compares each event registration against actual <strong>Present</strong> attendance records in the selected session. Officers assigned to a single session only cannot open event-wide registrations.</p>
+                    </div>
+
+                    <div class="c1-table-card">
+                      <div class="c1-table-wrap">
+                        <table class="c1-table" id="a-reg-table">
+                          <caption class="visually-hidden">Synthetic event registrations compared against attendance in the selected session</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">Registrant</th>
+                              <th scope="col">Masked email</th>
+                              <th scope="col">Ticket reference</th>
+                              <th scope="col">Registration status</th>
+                              <th scope="col">Attended selected session</th>
+                            </tr>
+                          </thead>
+                          <tbody id="a-reg-tbody"></tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="b-footer">
+          <p>IEEE University of Rwanda Student Branch · ADMIN-004 Native Attendance Management</p>
+          <p class="demo-tag">SYNTHETIC specimen · Masked emails in all lists · Registration kept separate from attendance</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- =====================================================================
+         DIALOG 1: MANUAL CHECK-IN
+         ===================================================================== -->
+    <dialog class="m-dialog m-dialog--wide" id="a-manual-dialog" aria-labelledby="a-man-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Officer manual check-in · Recorded by an officer</span>
+            <h2 id="a-man-heading">Record manual session check-in</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close manual check-in dialog</span>
+          </button>
+        </div>
+        <form class="m-dialog__body" id="a-manual-form" novalidate>
+          <p class="c1-help" id="a-man-context">
+            Recording attendance for <strong>SYNTHETIC — Morning Keynote &amp; Instrumentation Demo</strong> using published form <em>Standard Session Check-In v1</em>. Stored with identity check <strong>Recorded by an officer</strong>.
+          </p>
+
+          <div class="c1-error-summary" id="a-manual-err-wrap" role="alert" tabindex="-1" hidden>
+            <strong>Manual check-in cannot be recorded yet:</strong>
+            <ul id="a-manual-err-list"></ul>
+          </div>
+
+          <div class="c1-field-row">
+            <div class="c1-field">
+              <label class="c1-label" for="a-man-name">Participant full name (required, 2–180 characters)</label>
+              <input class="c1-input" id="a-man-name" type="text" maxlength="180" placeholder="SYNTHETIC — Participant full name" required />
+            </div>
+            <div class="c1-field">
+              <label class="c1-label" for="a-man-email">Email address (required)</label>
+              <input class="c1-input" id="a-man-email" type="email" maxlength="254" placeholder="participant.synthetic@example.org" required />
+            </div>
+          </div>
+
+          <fieldset class="b3-form-group">
+            <legend>Chosen check-in form questions · Standard Session Check-In v1</legend>
+            <div class="c1-field-row">
+              <div class="c1-field">
+                <label class="c1-label" for="a-man-phone">Phone number (optional, 7–18 digits)</label>
+                <input class="c1-input" id="a-man-phone" type="tel" placeholder="+250780000000" />
+              </div>
+              <div class="c1-field">
+                <label class="c1-label" for="a-man-campus">University of Rwanda campus or affiliation (required)</label>
+                <select class="c1-select" id="a-man-campus">
+                  <option value="Nyarugenge Campus">Nyarugenge Campus</option>
+                  <option value="Huye Campus">Huye Campus</option>
+                  <option value="Busogo Campus">Busogo Campus</option>
+                  <option value="Remera Campus">Remera Campus</option>
+                  <option value="Rukara Campus">Rukara Campus</option>
+                  <option value="External IEEE Guest">External IEEE Guest</option>
+                </select>
+              </div>
+            </div>
+            <div class="c1-field">
+              <label class="c1-label" for="a-man-note">Session topic interest (optional)</label>
+              <input class="c1-input" id="a-man-note" type="text" maxlength="200" placeholder="Optional synthetic response" />
+            </div>
+          </fieldset>
+
+          <div class="c1-field">
+            <label class="c1-label" for="a-man-reason">Reason for manual check-in (required, 10–500 characters)</label>
+            <textarea class="c1-textarea" id="a-man-reason" rows="2" maxlength="500" placeholder="Explain why an officer is recording this check-in manually (for example, door desk check-in while the public check-in page is not available yet)." required></textarea>
+            <div class="b3-char-row">
+              <span>Recorded permanently in the attendance correction history.</span>
+              <span id="a-man-reason-count">0 / 500 characters (minimum 10)</span>
+            </div>
+          </div>
+
+          <div class="c1-savebar">
+            <span class="c1-help">Confirmation notices never display participant names or email addresses.</span>
+            <div class="c1-savebar__actions">
+              <button class="btn btn--solid" type="submit" id="a-man-submit-btn">Record manual check-in</button>
+              <button class="btn" type="button" data-dialog-close>Cancel</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- =====================================================================
+         DIALOG 2: ATTENDANCE CORRECTION & HISTORY
+         ===================================================================== -->
+    <dialog class="m-dialog m-dialog--wide" id="a-correct-dialog" aria-labelledby="a-corr-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Attendance correction &amp; history · Authenticator confirmed</span>
+            <h2 id="a-corr-heading">Correct attendance status &amp; inspect history</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close attendance correction dialog</span>
+          </button>
+        </div>
+        <form class="m-dialog__body" id="a-correct-form" novalidate>
+          <dl class="c1-kv">
+            <div><dt>Participant</dt><dd id="a-corr-who">SYNTHETIC — Diane Mukamana (d•••@example.org)</dd></div>
+            <div><dt>Recorded check-in method</dt><dd id="a-corr-proof">Recorded by an officer · Entered by an officer</dd></div>
+            <div><dt>Current status</dt><dd id="a-corr-current">Present</dd></div>
+          </dl>
+
+          <div class="c1-guard-note" id="a-corr-perm-note" hidden>
+            <strong>Correction restricted:</strong> Changing attendance status requires an <strong>Administrator</strong>, or an <strong>Approver</strong> assigned to this event or session, after confirming with an authenticator app. Erased records are permanently read-only.
+          </div>
+
+          <div class="c1-error-summary" id="a-corr-err-wrap" role="alert" tabindex="-1" hidden>
+            <strong>Correction cannot be saved:</strong>
+            <ul id="a-corr-err-list"></ul>
+          </div>
+
+          <div class="c1-field">
+            <label class="c1-label" for="a-corr-status">Corrected attendance status</label>
+            <select class="c1-select" id="a-corr-status">
+              <option value="present">Present (counts toward session attendance)</option>
+              <option value="excused">Excused (kept in history; excluded from present count)</option>
+              <option value="voided">Voided (invalid or duplicate entry; excluded from present count)</option>
+            </select>
+          </div>
+
+          <div class="c1-field">
+            <label class="c1-label" for="a-corr-reason">Reason for correction (required, 10–500 characters)</label>
+            <textarea class="c1-textarea" id="a-corr-reason" rows="2" maxlength="500" placeholder="State the operational reason for changing this attendance status (10–500 characters)." required></textarea>
+            <div class="b3-char-row">
+              <span>Saved permanently in the session's correction history.</span>
+              <span id="a-corr-reason-count">0 / 500 characters (minimum 10)</span>
+            </div>
+          </div>
+
+          <div class="b3-timeline" aria-label="Recorded correction history">
+            <span class="kicker">Correction history</span>
+            <div id="a-corr-history-list" style="display: grid; gap: var(--space-2)"></div>
+          </div>
+
+          <div class="c1-savebar">
+            <span class="c1-help">Identity check label and original check-in method cannot be altered.</span>
+            <div class="c1-savebar__actions">
+              <button class="btn btn--solid" type="submit" id="a-corr-submit-btn">Save correction</button>
+              <button class="btn" type="button" data-dialog-close>Close</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- =====================================================================
+         DIALOG 3: ALLOW LATE CHECK-IN (Open OR Closed session · 5/10/15/30/60 min)
+         ===================================================================== -->
+    <dialog class="m-dialog" id="a-late-dialog" aria-labelledby="a-late-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Late check-in window · Authenticator confirmed</span>
+            <h2 id="a-late-heading">Allow late check-in</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close late check-in dialog</span>
+          </button>
+        </div>
+        <form class="m-dialog__body" id="a-late-form" novalidate>
+          <p class="c1-help" id="a-late-context">
+            Allows late check-in on an <strong>Open</strong> or already <strong>Closed</strong> session after check-in has started, as long as the new end time is later than the normal closing time. Closing the session ends late check-in early.
+          </p>
+
+          <div class="c1-guard-note" id="a-late-perm-note" hidden>
+            <strong>Late check-in unavailable:</strong> Allowing late check-in requires an open or closed session whose check-in start time has passed, and an <strong>Administrator</strong> (or an <strong>Approver</strong> assigned to this event or session) who has confirmed with their authenticator app.
+          </div>
+
+          <div class="c1-error-summary" id="a-late-err-wrap" role="alert" tabindex="-1" hidden>
+            <strong>Late check-in cannot be started:</strong>
+            <ul id="a-late-err-list"></ul>
+          </div>
+
+          <div class="c1-field">
+            <label class="c1-label" for="a-late-minutes">Duration from now (Kigali time)</label>
+            <div class="b3-preset-row" role="group" aria-label="Late check-in duration choices">
+              <button class="btn b3-preset-btn" type="button" data-late-preset="5" aria-pressed="false">5 min</button>
+              <button class="btn b3-preset-btn" type="button" data-late-preset="10" aria-pressed="false">10 min</button>
+              <button class="btn b3-preset-btn" type="button" data-late-preset="15" aria-pressed="false">15 min</button>
+              <button class="btn b3-preset-btn" type="button" data-late-preset="30" aria-pressed="true">30 min</button>
+              <button class="btn b3-preset-btn" type="button" data-late-preset="60" aria-pressed="false">60 min</button>
+            </div>
+            <select class="c1-select" id="a-late-minutes" style="margin-top: var(--space-2)">
+              <option value="5">5 minutes</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="30" selected>30 minutes</option>
+              <option value="60">60 minutes</option>
+            </select>
+            <span class="c1-help" id="a-late-preview-until">Will display: Open until 16:45 (Kigali time).</span>
+          </div>
+
+          <div class="c1-field">
+            <label class="c1-label" for="a-late-reason">Reason for late check-in (required, 10–500 characters)</label>
+            <textarea class="c1-textarea" id="a-late-reason" rows="2" maxlength="500" placeholder="For example: Speaker Q&amp;A ran past scheduled close at Nyarugenge Main Auditorium." required></textarea>
+            <div class="b3-char-row">
+              <span>Recorded in the activity log with the duration.</span>
+              <span id="a-late-reason-count">0 / 500 characters (minimum 10)</span>
+            </div>
+          </div>
+
+          <div class="c1-savebar__actions">
+            <button class="btn btn--solid" type="submit" id="a-late-submit-btn">Allow late check-in</button>
+            <button class="btn" type="button" data-dialog-close>Cancel</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- =====================================================================
+         DIALOG 4: CREATE / EDIT SESSION (4 Groups: Basics, Place, Schedule, Check-in rules)
+         ===================================================================== -->
+    <dialog class="m-dialog m-dialog--wide" id="a-session-dialog" aria-labelledby="a-ses-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker" id="a-ses-kicker">Session configuration · Kigali time</span>
+            <h2 id="a-ses-heading">Edit event session</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close session configuration dialog</span>
+          </button>
+        </div>
+        <form class="m-dialog__body" id="a-session-form" novalidate>
+          <div class="c1-error-summary" id="a-ses-err-wrap" role="alert" tabindex="-1" hidden>
+            <strong>Session details cannot be saved yet:</strong>
+            <ul id="a-ses-err-list"></ul>
+          </div>
+
+          <!-- GROUP 1: BASICS -->
+          <fieldset class="b3-form-group" id="a-ses-group-basics">
+            <legend>1. Basics</legend>
+            <div class="c1-field-row">
+              <div class="c1-field">
+                <label class="c1-label" for="a-ses-title">Session title (required, 3–180 characters)</label>
+                <input class="c1-input" id="a-ses-title" type="text" maxlength="180" value="SYNTHETIC — Morning Keynote &amp; Instrumentation Demo" required />
+              </div>
+              <div class="c1-field">
+                <label class="c1-label" for="a-ses-type">Session type (required)</label>
+                <select class="c1-select" id="a-ses-type">
+                  <option value="SYMPOSIUM">Symposium</option>
+                  <option value="WORKSHOP">Workshop</option>
+                  <option value="SEMINAR">Seminar</option>
+                  <option value="CAMPUS_FORUM">Campus forum</option>
+                  <option value="INDUSTRIAL_VISIT">Industrial visit</option>
+                  <option value="GENERAL_MEETING">General meeting</option>
+                  <option value="STUDY_GROUP">Study group</option>
+                  <option value="COMPETITION">Competition</option>
+                  <option value="WEBINAR">Webinar</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="c1-field">
+              <label class="c1-label" for="a-ses-desc">Description (optional, up to 2,000 characters)</label>
+              <textarea class="c1-textarea" id="a-ses-desc" rows="2" maxlength="2000">Synthetic plenary session demonstrating university-wide IEEE session attendance management.</textarea>
+            </div>
+          </fieldset>
+
+          <!-- GROUP 2: PLACE -->
+          <fieldset class="b3-form-group" id="a-ses-group-place">
+            <legend>2. Place</legend>
+            <div class="c1-field-row">
+              <div class="c1-field">
+                <label class="c1-label" for="a-ses-place">Place or room (required, 2–300 characters)</label>
+                <input class="c1-input" id="a-ses-place" type="text" maxlength="300" value="Main Auditorium, Block A" required />
+              </div>
+              <div class="c1-field">
+                <label class="c1-label" for="a-ses-campus">Host campus (optional)</label>
+                <select class="c1-select" id="a-ses-campus">
+                  <option value="Nyarugenge Campus">Nyarugenge Campus</option>
+                  <option value="Huye Campus">Huye Campus</option>
+                  <option value="Busogo Campus">Busogo Campus</option>
+                  <option value="Remera Campus">Remera Campus</option>
+                  <option value="Rukara Campus">Rukara Campus</option>
+                  <option value="Nyagatare Campus">Nyagatare Campus</option>
+                  <option value="">Online / Multi-campus</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- GROUP 3: SCHEDULE -->
+          <fieldset class="b3-form-group" id="a-ses-group-schedule">
+            <legend>3. Schedule (Kigali time)</legend>
+            <div class="c1-field-row">
+              <div class="c1-field">
+                <label class="c1-label" for="a-ses-date">Session date</label>
+                <input class="c1-input" id="a-ses-date" type="date" value="2026-12-28" required />
+              </div>
+              <div class="c1-field">
+                <label class="c1-label" for="a-ses-start">Start time</label>
+                <input class="c1-input" id="a-ses-start" type="time" value="14:00" required />
+              </div>
+              <div class="c1-field">
+                <label class="c1-label" for="a-ses-end">End time (must be after start)</label>
+                <input class="c1-input" id="a-ses-end" type="time" value="16:00" required />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- GROUP 4: CHECK-IN RULES -->
+          <fieldset class="b3-form-group" id="a-ses-group-rules">
+            <legend>4. Check-in rules</legend>
+            <p class="c1-help" id="a-ses-window-hint">
+              New sessions suggest today's Kigali date with check-in opening 30 minutes before the start and closing 30 minutes after the end.
+            </p>
+            <div class="c1-field-row">
+              <div class="c1-field">
+                <label class="c1-label" for="a-ses-opens">Check-in opens (Kigali time)</label>
+                <input class="c1-input" id="a-ses-opens" type="datetime-local" value="2026-12-28T13:30" required />
+              </div>
+              <div class="c1-field">
+                <label class="c1-label" for="a-ses-closes">Check-in closes (after open, up to 7 days)</label>
+                <input class="c1-input" id="a-ses-closes" type="datetime-local" value="2026-12-28T16:30" required />
+              </div>
+            </div>
+
+            <div class="c1-guard-note" id="a-ses-policy-lock-note">
+              <strong>Check-in rules locked:</strong> Check-in policy, duplicate rule and linked check-in form cannot be changed while a session is <strong>Open</strong> or once anyone has attended.
+            </div>
+
+            <div class="c1-field-row">
+              <div class="c1-field">
+                <label class="c1-label" for="a-ses-policy">Check-in policy</label>
+                <select class="c1-select" id="a-ses-policy">
+                  <option value="hybrid_ticket_and_walkin">Registered pass/code or walk-in</option>
+                  <option value="open_walkin">Open walk-in</option>
+                  <option value="registered_ticket_required">Confirmed event registration required</option>
+                </select>
+              </div>
+              <div class="c1-field">
+                <label class="c1-label" for="a-ses-dup">Duplicate rule</label>
+                <select class="c1-select" id="a-ses-dup">
+                  <option value="prevent_by_email">Prevent duplicate by email address</option>
+                  <option value="prevent_by_email_and_phone">Prevent duplicate by email and phone</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="c1-field">
+              <label class="c1-label" for="a-ses-form">Check-in form (published attendance forms only)</label>
+              <select class="c1-select" id="a-ses-form">
+                <option value="frm-att-shared">SYNTHETIC — Standard Session Check-In v1 (reusable across sessions)</option>
+                <option value="frm-att-single-used">SYNTHETIC — Single-Use Plenary Check-In v1 (one response per email · already used by another session)</option>
+              </select>
+              <span class="c1-help">A form that accepts only one response per email address can serve only one session.</span>
+            </div>
+
+            <div class="b3-blocked-note">
+              <strong>Not available yet — Check-in confirmation email</strong>
+              <label style="display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 0.25rem; opacity: 0.75">
+                <input type="checkbox" id="a-ses-email" disabled />
+                <span>Send check-in confirmation email (not available yet: requires an approved confirmation email template and active email delivery service in Phase 5.4 / 5.6).</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="c1-savebar__actions">
+            <button class="btn btn--solid" type="submit" id="a-ses-submit-btn">Save session</button>
+            <button class="btn" type="button" data-dialog-close>Cancel</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- =====================================================================
+         DIALOG 5: FULL CHECK-IN ANSWERS FROM ROSTER (Admin/Approver + Authenticator only)
+         ===================================================================== -->
+    <dialog class="m-dialog m-dialog--wide" id="a-checkin-detail-dialog" aria-labelledby="a-full-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Full check-in record · Personal data</span>
+            <h2 id="a-full-heading">Participant check-in details &amp; form answers</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close autofocus>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close full check-in dialog</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <div class="c1-callout">
+            <span class="c1-callout__title">This view is recorded</span>
+            <p>Opening a person's full check-in shows their unmasked contact details and form answers from the version they completed, and records your view in the activity log.</p>
+          </div>
+
+          <dl class="c1-kv">
+            <div><dt>Participant</dt><dd id="a-full-name">SYNTHETIC — Clarisse Uwimana</dd></div>
+            <div><dt>Email address</dt><dd id="a-full-email">clarisse.synthetic@example.org</dd></div>
+            <div><dt>Session &amp; time (Kigali)</dt><dd id="a-full-time">28 Dec 2026 · 14:04 Kigali</dd></div>
+            <div><dt>Method &amp; identity check</dt><dd id="a-full-method">Check-in code · Personal pass checked</dd></div>
+          </dl>
+
+          <div style="display: grid; gap: var(--space-2)">
+            <span class="kicker" id="a-full-form-kicker">Answers from Standard Session Check-In v1</span>
+            <dl class="b3-qa-list" id="a-full-qa-list"></dl>
+          </div>
+
+          <div class="c1-savebar__actions">
+            <button class="btn btn--solid" type="button" data-dialog-close>Close</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- =====================================================================
+         DIALOG 6: EXPORT ONE SESSION'S ATTENDANCE CSV (All 8 Required States)
+         ===================================================================== -->
+    <dialog class="m-dialog m-dialog--wide" id="a-export-dialog" aria-labelledby="a-exp-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Export one session's attendance · CSV</span>
+            <h2 id="a-exp-heading">Export session attendance</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close attendance export dialog</span>
+          </button>
+        </div>
+
+        <div class="m-dialog__body">
+          <!-- STATE A: CONFIRMATION (and WORKING while exporting) -->
+          <div id="a-exp-view-confirm" style="display: grid; gap: var(--space-4)">
+            <dl class="c1-kv">
+              <div><dt>Session</dt><dd id="a-exp-session-title">SYNTHETIC — Morning Keynote &amp; Instrumentation Demo</dd></div>
+              <div><dt>Session date (Kigali)</dt><dd id="a-exp-session-date">28 Dec 2026 · 14:00–16:00</dd></div>
+              <div><dt>Attendance records to export</dt><dd id="a-exp-record-count">5 records (erased records excluded)</dd></div>
+            </dl>
+
+            <div class="c1-callout">
+              <span class="c1-callout__title">Personal data &amp; recorded export</span>
+              <ul style="display: grid; gap: 0.25rem; padding-left: 1.1rem">
+                <li>This file contains <strong>full participant names and email addresses</strong>, and <strong>the export is recorded</strong> in the activity log.</li>
+                <li><strong>Columns included:</strong> Event, Session, Session ID, Session date, Starts, Ends, Full name, Email, Attendance, Checked in (Kigali time), Check-in method, Identity check, and After check-in closed.</li>
+                <li><strong>Left out:</strong> Phone numbers, form answers, correction reasons and check-in codes are never included.</li>
+                <li>Maximum export size: <strong>5,000 records</strong> per session.</li>
+              </ul>
+            </div>
+
+            <div class="c1-savebar">
+              <span class="c1-help">UTF-8 CSV formatted for spreadsheet software · File name never includes participant names.</span>
+              <div class="c1-savebar__actions">
+                <button class="btn btn--solid" type="button" id="a-exp-confirm-btn">Export</button>
+                <button class="btn" type="button" data-dialog-close>Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STATE B: AUTHENTICATOR (MFA) NEEDED -->
+          <div class="b3-mfa-gate" id="a-exp-view-mfa" hidden>
+            <span class="kicker">Authenticator confirmation needed</span>
+            <h3>Confirm with your authenticator app before exporting</h3>
+            <p>
+              This export downloads full participant names and email addresses for the session. Confirm with your authenticator app to continue.
+            </p>
+            <div class="c1-savebar__actions">
+              <button class="btn btn--solid" type="button" id="a-exp-mfa-btn">Confirm with your authenticator app (specimen)</button>
+              <button class="btn" type="button" data-dialog-close>Cancel</button>
+            </div>
+          </div>
+
+          <!-- STATE C: NO PERMISSION (Exact brief text; do NOT explain which rule refused it) -->
+          <div class="c1-state-card c1-state-card--denied" id="a-exp-view-denied" hidden>
+            <p style="font-size: var(--text-body); font-weight: 600; color: var(--text-display)">
+              You cannot export this session's attendance.
+            </p>
+            <div class="c1-savebar__actions">
+              <button class="btn" type="button" data-dialog-close>Close</button>
+            </div>
+          </div>
+
+          <!-- STATE D: EMPTY SESSION (Exact brief text; offer NO file) -->
+          <div class="c1-state-card" id="a-exp-view-empty" hidden>
+            <p style="font-size: var(--text-body); font-weight: 600; color: var(--text-display)">
+              No attendance to export yet.
+            </p>
+            <p class="c1-help">An empty file is never downloaded. Record attendance first and export when records exist.</p>
+            <div class="c1-savebar__actions">
+              <button class="btn" type="button" data-dialog-close>Close</button>
+            </div>
+          </div>
+
+          <!-- STATE E: SUCCESS (Count only; zero participant names in notice or file name) -->
+          <div class="c1-state-card" id="a-exp-view-success" role="status" aria-live="polite" hidden>
+            <span class="kicker" style="color: var(--status-success-text)">Export complete · Recorded</span>
+            <h3 id="a-exp-success-heading">5 attendance records exported.</h3>
+            <p class="c1-help" id="a-exp-success-file">Prepared UTF-8 file: <code>attendance-ses-1-2026-12-28.csv</code></p>
+            <div class="c1-savebar__actions">
+              <button class="btn btn--solid" type="button" data-dialog-close>Done</button>
+            </div>
+          </div>
+
+          <!-- STATE F: FAILURE & MORE THAN 5,000 RECORDS -->
+          <div class="c1-error-summary" id="a-exp-view-failure" role="alert" tabindex="-1" hidden>
+            <strong id="a-exp-failure-title">Nothing was downloaded.</strong>
+            <p id="a-exp-failure-desc" style="margin-top: 0.35rem">
+              The export service could not complete your request, so nothing was downloaded. You can try again below.
+            </p>
+            <div class="c1-savebar__actions" style="margin-top: var(--space-3)">
+              <button class="btn btn--solid" type="button" id="a-exp-retry-btn">Try again</button>
+              <button class="btn" type="button" data-dialog-close>Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- =====================================================================
+         DIALOG 7: REVOKE CHECK-IN CODE CONFIRMATION (Zero code prefix)
+         ===================================================================== -->
+    <dialog class="m-dialog" id="a-revoke-dialog" aria-labelledby="a-rev-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker" style="color: var(--status-warning-text)">Permanent revocation</span>
+            <h2 id="a-rev-heading">Revoke session check-in code?</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close revoke code dialog</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <p class="m-dialog__desc">
+            Revoking the active check-in code ends it immediately and records the revocation in the activity log. Because issuing new codes is not available yet until the public check-in page launches, no replacement code can be created from this screen yet.
+          </p>
+          <div class="c1-savebar__actions">
+            <button class="btn btn--danger" type="button" id="a-confirm-revoke-btn">Confirm revoke code</button>
+            <button class="btn" type="button" data-dialog-close autofocus>Cancel</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Non-intrusive Specimen State & Role Switcher (Plain Labels) -->
+    <aside class="concept-pill" aria-label="ADMIN-004 specimen states">
+      <a href="./index.html">Batch 03</a>
+      <span class="concept-pill__sep" aria-hidden="true">|</span>
+      <button class="concept-pill__action" type="button" data-sim-preset="populated" aria-pressed="true">Admin</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="coordinator" aria-pressed="false">Coordinator</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="viewer" aria-pressed="false">Viewer</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="mfa" aria-pressed="false">Authenticator needed</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="conflict" aria-pressed="false">Changed</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="loading" aria-pressed="false">Loading</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="empty" aria-pressed="false">Empty</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="errors" aria-pressed="false">Errors</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="denied" aria-pressed="false">No permission</button>
+      <button type="button" data-pill-hide aria-label="Hide specimen controls">×</button>
+    </aside>
+
+    <script src="../admin-concepts/vendor/gsap/gsap.min.js"></script>
+    <script src="../admin-concepts/vendor/gsap/Flip.min.js"></script>
+    <script src="../admin-concepts/motion/motion-utils.js"></script>
+    <script src="./batch03.js"></script>
+    <script>
+      (function () {
+        'use strict';
+
+        /* Plain officer-facing labels — "Recorded by an officer" never looks verified */
+        var ASSURANCE_META = {
+          ticket_verified:      { label: 'Personal pass checked', cls: 'b3-assurance b3-assurance--verified' },
+          email_otp_verified:   { label: 'Email code checked',    cls: 'b3-assurance b3-assurance--verified' },
+          officer_verified:     { label: 'Recorded by an officer', cls: 'b3-assurance b3-assurance--officer' },
+          self_asserted_walkin: { label: 'Self-reported',         cls: 'b3-assurance b3-assurance--self' }
+        };
+
+        var SOURCE_LABELS = {
+          public_qr: 'Check-in code',
+          officer_manual: 'Entered by an officer'
+        };
+
+        var STATUS_META = {
+          present: { label: 'Present', cls: 'status status--live' },
+          excused: { label: 'Excused', cls: 'status status--draft' },
+          voided:  { label: 'Voided',  cls: 'status' }
+        };
+
+        var CORRECTION_LABELS = {
+          manual_insert: 'Recorded manually by officer',
+          status_restore: 'Attendance status updated',
+          status_void: 'Marked void',
+          retention_redaction: 'Personal details erased'
+        };
+
+        /* Live server-supplied check-in states (never computed from the device clock) */
+        function describeWindowState(ses) {
+          if (ses.windowState === 'draft') return { label: 'Draft', cls: 'b3-window-pill' };
+          if (ses.windowState === 'upcoming') return { label: 'Upcoming', cls: 'b3-window-pill b3-window-pill--info' };
+          if (ses.windowState === 'awaiting_officer') return { label: 'Waiting for an officer to open', cls: 'b3-window-pill b3-window-pill--warn' };
+          if (ses.windowState === 'open') return { label: 'Open', cls: 'b3-window-pill b3-window-pill--open' };
+          if (ses.windowState === 'closing_soon') return { label: 'Closing soon (last 15 minutes)', cls: 'b3-window-pill b3-window-pill--warn' };
+          if (ses.windowState === 'extended') return { label: 'Open until ' + (ses.overrideUntilLabel || '16:45'), cls: 'b3-window-pill b3-window-pill--warn' };
+          if (ses.windowState === 'ended') return { label: 'Ended', cls: 'b3-window-pill' };
+          if (ses.windowState === 'archived') return { label: 'Archived', cls: 'b3-window-pill' };
+          return { label: 'Closed', cls: 'b3-window-pill' };
+        }
+
+        /* Simulated server clock anchor in Kigali time (16:02 Kigali on 28 Dec 2026) */
+        var SERVER_KIGALI_MINUTES = 16 * 60 + 2;
+
+        function formatKigaliHHMM(totalMins) {
+          var wrapped = ((totalMins % 1440) + 1440) % 1440;
+          var hh = String(Math.floor(wrapped / 60)).padStart(2, '0');
+          var mm = String(wrapped % 60).padStart(2, '0');
+          return hh + ':' + mm;
+        }
+
+        function kigaliTodayISO() {
+          try {
+            var parts = new Intl.DateTimeFormat('en-CA', {
+              timeZone: 'Africa/Kigali',
+              year: 'numeric',
+              month: '2-digit',
+              day: '2-digit'
+            }).formatToParts(new Date());
+            var y = parts.find(function (p) { return p.type === 'year'; }).value;
+            var m = parts.find(function (p) { return p.type === 'month'; }).value;
+            var d = parts.find(function (p) { return p.type === 'day'; }).value;
+            return y + '-' + m + '-' + d;
+          } catch (_e) {
+            return '2026-12-28';
+          }
+        }
+
+        var sessions = [
+          {
+            id: 'ses-1',
+            eventId: 'ev-1',
+            title: 'SYNTHETIC — Morning Keynote & Instrumentation Demo',
+            description: 'Synthetic plenary session demonstrating university-wide IEEE session attendance management.',
+            type: 'SYMPOSIUM',
+            status: 'open',
+            windowState: 'closing_soon',
+            openedYet: true,
+            closingAhead: true,
+            normalCloseMins: 16 * 60 + 15,
+            overrideUntilLabel: '',
+            place: 'Main Auditorium, Block A',
+            campus: 'Nyarugenge Campus',
+            date: '2026-12-28',
+            dateLabel: '28 Dec 2026',
+            start: '14:00',
+            end: '16:00',
+            opens: '2026-12-28T13:30',
+            closes: '2026-12-28T16:15',
+            policy: 'hybrid_ticket_and_walkin',
+            duplicate: 'prevent_by_email',
+            formId: 'frm-att-shared'
+          },
+          {
+            id: 'ses-2',
+            eventId: 'ev-1',
+            title: 'SYNTHETIC — Huye Power Systems Breakout',
+            description: 'Synthetic session whose check-in window has arrived and is waiting for an officer to open check-in.',
+            type: 'WORKSHOP',
+            status: 'scheduled',
+            windowState: 'awaiting_officer',
+            openedYet: true,
+            closingAhead: true,
+            normalCloseMins: 17 * 60 + 45,
+            overrideUntilLabel: '',
+            place: 'Engineering Lab B',
+            campus: 'Huye Campus',
+            date: '2026-12-28',
+            dateLabel: '28 Dec 2026',
+            start: '15:45',
+            end: '17:15',
+            opens: '2026-12-28T15:15',
+            closes: '2026-12-28T17:45',
+            policy: 'registered_ticket_required',
+            duplicate: 'prevent_by_email',
+            formId: 'frm-att-shared'
+          },
+          {
+            id: 'ses-3',
+            eventId: 'ev-1',
+            title: 'SYNTHETIC — Prior Calibration Dry-Run',
+            description: 'Closed session whose normal closing time has passed: normal Reopen is unavailable, while late check-in can reopen it temporarily.',
+            type: 'STUDY_GROUP',
+            status: 'closed',
+            windowState: 'closed',
+            openedYet: true,
+            closingAhead: false,
+            normalCloseMins: 12 * 60 + 30,
+            overrideUntilLabel: '',
+            place: 'Seminar Room 2',
+            campus: 'Busogo Campus',
+            date: '2026-12-28',
+            dateLabel: '28 Dec 2026',
+            start: '10:00',
+            end: '12:00',
+            opens: '2026-12-28T09:30',
+            closes: '2026-12-28T12:30',
+            policy: 'open_walkin',
+            duplicate: 'prevent_by_email',
+            formId: 'frm-att-shared'
+          },
+          {
+            id: 'ses-5',
+            eventId: 'ev-1',
+            title: 'SYNTHETIC — Afternoon Standards Reading Circle',
+            description: 'Session closed early while its normal 17:30 closing time is still ahead: normal Reopen is offered.',
+            type: 'SEMINAR',
+            status: 'closed',
+            windowState: 'closed',
+            openedYet: true,
+            closingAhead: true,
+            normalCloseMins: 17 * 60 + 30,
+            overrideUntilLabel: '',
+            place: 'Room 204, Engineering Building',
+            campus: 'Nyarugenge Campus',
+            date: '2026-12-28',
+            dateLabel: '28 Dec 2026',
+            start: '15:00',
+            end: '17:00',
+            opens: '2026-12-28T14:30',
+            closes: '2026-12-28T17:30',
+            policy: 'hybrid_ticket_and_walkin',
+            duplicate: 'prevent_by_email',
+            formId: 'frm-att-shared'
+          },
+          {
+            id: 'ses-6',
+            eventId: 'ev-1',
+            title: 'SYNTHETIC — Day-Two Embedded Telemetry Lab',
+            description: 'Scheduled session whose check-in window has not started yet on the server.',
+            type: 'WORKSHOP',
+            status: 'scheduled',
+            windowState: 'upcoming',
+            openedYet: false,
+            closingAhead: true,
+            normalCloseMins: 12 * 60,
+            overrideUntilLabel: '',
+            place: 'Innovation Lab 1',
+            campus: 'Remera Campus',
+            date: '2026-12-29',
+            dateLabel: '29 Dec 2026',
+            start: '09:30',
+            end: '11:30',
+            opens: '2026-12-29T09:00',
+            closes: '2026-12-29T12:00',
+            policy: 'hybrid_ticket_and_walkin',
+            duplicate: 'prevent_by_email',
+            formId: 'frm-att-shared'
+          },
+          {
+            id: 'ses-7',
+            eventId: 'ev-1',
+            title: 'SYNTHETIC — Early Morning Logistics Briefing',
+            description: 'Session whose normal check-in window ended on the server.',
+            type: 'GENERAL_MEETING',
+            status: 'open',
+            windowState: 'ended',
+            openedYet: true,
+            closingAhead: false,
+            normalCloseMins: 9 * 60 + 30,
+            overrideUntilLabel: '',
+            place: 'Committee Room B',
+            campus: 'Nyarugenge Campus',
+            date: '2026-12-28',
+            dateLabel: '28 Dec 2026',
+            start: '08:00',
+            end: '09:00',
+            opens: '2026-12-28T07:30',
+            closes: '2026-12-28T09:30',
+            policy: 'open_walkin',
+            duplicate: 'prevent_by_email',
+            formId: 'frm-att-shared'
+          },
+          {
+            id: 'ses-4',
+            eventId: 'ev-2',
+            title: 'SYNTHETIC — Embedded Linux Kernel Lab Session 1',
+            description: 'Draft workshop session for January 2027.',
+            type: 'WORKSHOP',
+            status: 'draft',
+            windowState: 'draft',
+            openedYet: false,
+            closingAhead: true,
+            normalCloseMins: 17 * 60,
+            overrideUntilLabel: '',
+            place: 'Electronics Lab 3',
+            campus: 'Nyarugenge Campus',
+            date: '2027-01-15',
+            dateLabel: '15 Jan 2027',
+            start: '13:30',
+            end: '16:30',
+            opens: '2027-01-15T13:00',
+            closes: '2027-01-15T17:00',
+            policy: 'hybrid_ticket_and_walkin',
+            duplicate: 'prevent_by_email_and_phone',
+            formId: 'frm-att-shared'
+          }
+        ];
+
+        var roster = [
+          {
+            id: 'att-1', sessionId: 'ses-1', regId: 'reg-1',
+            name: 'SYNTHETIC — Clarisse Uwimana', email: 'clarisse.synthetic@example.org',
+            assurance: 'ticket_verified', source: 'public_qr', status: 'present',
+            time: '14:04 Kigali', late: false, redacted: false,
+            answers: [
+              { q: 'University of Rwanda campus or affiliation', a: 'Nyarugenge Campus' },
+              { q: 'Phone number (optional)', a: '+250780000101' },
+              { q: 'Session topic interest', a: 'Precision sensor conditioning and instrumentation amplifiers' }
+            ],
+            history: []
+          },
+          {
+            id: 'att-2', sessionId: 'ses-1', regId: 'reg-2',
+            name: 'SYNTHETIC — Jean-Paul Habimana', email: 'jeanpaul.synthetic@example.org',
+            assurance: 'email_otp_verified', source: 'public_qr', status: 'present',
+            time: '14:11 Kigali', late: false, redacted: false,
+            answers: [
+              { q: 'University of Rwanda campus or affiliation', a: 'Huye Campus' },
+              { q: 'Session topic interest', a: 'Embedded data acquisition' }
+            ],
+            history: []
+          },
+          {
+            id: 'att-3', sessionId: 'ses-1', regId: 'reg-3',
+            name: 'SYNTHETIC — Diane Mukamana', email: 'diane.synthetic@example.org',
+            assurance: 'officer_verified', source: 'officer_manual', status: 'present',
+            time: '16:18 Kigali', late: true, redacted: false,
+            answers: [
+              { q: 'University of Rwanda campus or affiliation', a: 'Nyarugenge Campus' },
+              { q: 'Session topic interest', a: 'Oscilloscope triggering workshop' }
+            ],
+            history: [
+              { type: 'manual_insert', role: 'Coordinator', at: '28 Dec 2026 · 16:18 Kigali', reason: 'Participant arrived during late check-in window at door desk.' }
+            ]
+          },
+          {
+            id: 'att-4', sessionId: 'ses-1', regId: null,
+            name: 'SYNTHETIC — Eric Nshimiyimana', email: 'eric.synthetic@example.org',
+            assurance: 'self_asserted_walkin', source: 'public_qr', status: 'present',
+            time: '14:26 Kigali', late: false, redacted: false,
+            answers: [
+              { q: 'University of Rwanda campus or affiliation', a: 'Remera Campus' },
+              { q: 'Session topic interest', a: 'IEEE student branch projects overview' }
+            ],
+            history: []
+          },
+          {
+            id: 'att-5', sessionId: 'ses-1', regId: 'reg-4',
+            name: 'SYNTHETIC — Aline Ingabire', email: 'aline.synthetic@example.org',
+            assurance: 'officer_verified', source: 'officer_manual', status: 'excused',
+            time: '14:19 Kigali', late: false, redacted: false,
+            answers: [
+              { q: 'University of Rwanda campus or affiliation', a: 'Nyarugenge Campus' },
+              { q: 'Session topic interest', a: 'Power measurement safety' }
+            ],
+            history: [
+              { type: 'status_restore', role: 'Administrator', at: '28 Dec 2026 · 15:02 Kigali', reason: 'Marked Excused after participant was called to a concurrent laboratory examination.' },
+              { type: 'manual_insert', role: 'Editor', at: '28 Dec 2026 · 14:19 Kigali', reason: 'Door desk manual check-in upon arrival at Main Auditorium.' }
+            ]
+          },
+          {
+            id: 'att-6', sessionId: 'ses-1', regId: null,
+            name: 'Erased participant record (SYNTHETIC)', email: '',
+            assurance: 'ticket_verified', source: 'public_qr', status: 'voided',
+            time: '14:08 Kigali', late: false, redacted: true,
+            answers: [],
+            history: [
+              { type: 'retention_redaction', role: 'Administrator', at: '28 Dec 2026 · 15:40 Kigali', reason: 'Personal identifiers erased per verified privacy erasure request; aggregate history preserved.' },
+              { type: 'status_void', role: 'Approver', at: '28 Dec 2026 · 14:30 Kigali', reason: 'Duplicate test submission voided during session calibration check.' }
+            ]
+          },
+          {
+            id: 'att-7', sessionId: 'ses-3', regId: 'reg-1',
+            name: 'SYNTHETIC — Clarisse Uwimana', email: 'clarisse.synthetic@example.org',
+            assurance: 'officer_verified', source: 'officer_manual', status: 'present',
+            time: '10:05 Kigali', late: false, redacted: false,
+            answers: [{ q: 'University of Rwanda campus or affiliation', a: 'Busogo Campus' }],
+            history: [
+              { type: 'manual_insert', role: 'Administrator', at: '28 Dec 2026 · 10:05 Kigali', reason: 'Recorded by session lead at Busogo Seminar Room 2 entrance.' }
+            ]
+          },
+          {
+            id: 'att-8', sessionId: 'ses-3', regId: 'reg-5',
+            name: 'SYNTHETIC — Patrick Mugisha', email: 'patrick.synthetic@example.org',
+            assurance: 'officer_verified', source: 'officer_manual', status: 'present',
+            time: '10:09 Kigali', late: false, redacted: false,
+            answers: [{ q: 'University of Rwanda campus or affiliation', a: 'Busogo Campus' }],
+            history: [
+              { type: 'manual_insert', role: 'Administrator', at: '28 Dec 2026 · 10:09 Kigali', reason: 'Recorded by session lead at Busogo Seminar Room 2 entrance.' }
+            ]
+          },
+          {
+            id: 'att-9', sessionId: 'ses-5', regId: 'reg-6',
+            name: 'SYNTHETIC — Sandrine Uwase', email: 'sandrine.synthetic@example.org',
+            assurance: 'officer_verified', source: 'officer_manual', status: 'present',
+            time: '15:08 Kigali', late: false, redacted: false,
+            answers: [{ q: 'University of Rwanda campus or affiliation', a: 'Nyarugenge Campus' }],
+            history: [
+              { type: 'manual_insert', role: 'Administrator', at: '28 Dec 2026 · 15:08 Kigali', reason: 'Door desk manual check-in before early room pause.' }
+            ]
+          }
+        ];
+
+        var registrations = [
+          { id: 'reg-1', eventId: 'ev-1', name: 'SYNTHETIC — Clarisse Uwimana', email: 'clarisse.synthetic@example.org', ticket: 'SYN-UR-2026-0101', status: 'confirmed' },
+          { id: 'reg-2', eventId: 'ev-1', name: 'SYNTHETIC — Jean-Paul Habimana', email: 'jeanpaul.synthetic@example.org', ticket: 'SYN-UR-2026-0102', status: 'confirmed' },
+          { id: 'reg-3', eventId: 'ev-1', name: 'SYNTHETIC — Diane Mukamana', email: 'diane.synthetic@example.org', ticket: 'SYN-UR-2026-0103', status: 'confirmed' },
+          { id: 'reg-4', eventId: 'ev-1', name: 'SYNTHETIC — Aline Ingabire', email: 'aline.synthetic@example.org', ticket: 'SYN-UR-2026-0104', status: 'confirmed' },
+          { id: 'reg-5', eventId: 'ev-1', name: 'SYNTHETIC — Patrick Mugisha', email: 'patrick.synthetic@example.org', ticket: 'SYN-UR-2026-0105', status: 'confirmed' },
+          { id: 'reg-6', eventId: 'ev-1', name: 'SYNTHETIC — Sandrine Uwase', email: 'sandrine.synthetic@example.org', ticket: 'SYN-UR-2026-0106', status: 'confirmed' },
+          { id: 'reg-7', eventId: 'ev-1', name: 'SYNTHETIC — Olivier Ndayisaba', email: 'olivier.synthetic@example.org', ticket: 'SYN-UR-2026-0107', status: 'waitlisted' },
+          { id: 'reg-8', eventId: 'ev-2', name: 'SYNTHETIC — Thierry Bizimana', email: 'thierry.synthetic@example.org', ticket: 'SYN-UR-2027-0201', status: 'confirmed' }
+        ];
+
+        /* Zero code prefixes stored or returned — only state, created, expiry and revoke reason */
+        var qrTokens = [
+          { id: 'token-1', sessionId: 'ses-1', created: '28 Dec 2026 · 13:30 Kigali', expires: '28 Dec 2026 · 16:30 Kigali', state: 'active', reason: '' },
+          { id: 'token-0', sessionId: 'ses-1', created: '28 Dec 2026 · 13:05 Kigali', expires: '28 Dec 2026 · 16:00 Kigali', state: 'revoked', reason: 'Replaced' },
+          { id: 'token-2', sessionId: 'ses-3', created: '28 Dec 2026 · 09:30 Kigali', expires: '28 Dec 2026 · 12:30 Kigali', state: 'revoked', reason: 'Session closed' }
+        ];
+
+        var selectedEventId = 'ev-1';
+        var selectedSessionId = 'ses-1';
+        var editingSessionMode = 'edit';
+        var customWindowTouched = false;
+        var activeCorrectionId = 'att-3';
+        var exportInFlight = false;
+        var exportClicksCount = 0;
+
+        function esc(s) {
+          return String(s || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function getSim() {
+          return window.Batch03 ? window.Batch03.getState() : { role: 'admin', aal: 'aal2', state: 'populated' };
+        }
+
+        function canManageEvents(sim) {
+          return ['admin', 'approver', 'coordinator', 'editor'].indexOf(sim.role) !== -1;
+        }
+        function canCheckIn(sim) {
+          return ['admin', 'approver', 'coordinator', 'editor'].indexOf(sim.role) !== -1;
+        }
+        function canOverrideSession(sim) {
+          // Administrator for any session, or Approver assigned to this event/session, always with authenticator confirmed
+          return (sim.role === 'admin' || sim.role === 'approver') && sim.aal === 'aal2';
+        }
+        function canReadRoster(sim) {
+          return canCheckIn(sim) && sim.aal === 'aal2';
+        }
+        function canOpenFullCheckIn(sim) {
+          return (sim.role === 'admin' || sim.role === 'approver' || sim.role === 'approver_unscoped') && sim.aal === 'aal2';
+        }
+        function seesExportAction(sim) {
+          // Only Admins and Approvers see the export action; other roles do not see it
+          return sim.role === 'admin' || sim.role === 'approver' || sim.role === 'approver_unscoped';
+        }
+
+        function currentSession() {
+          for (var i = 0; i < sessions.length; i++) {
+            if (sessions[i].id === selectedSessionId) return sessions[i];
+          }
+          return sessions[0];
+        }
+
+        function eventSessions(evId) {
+          return sessions.filter(function (s) { return s.eventId === evId; });
+        }
+
+        function sessionRows(sesId) {
+          return roster.filter(function (r) { return r.sessionId === sesId; });
+        }
+
+        function exportableCountFor(sesId) {
+          return roster.filter(function (r) { return r.sessionId === sesId && !r.redacted; }).length;
+        }
+
+        function presentCountFor(sesId) {
+          return roster.filter(function (r) { return r.sessionId === sesId && r.status === 'present'; }).length;
+        }
+
+        function isPolicyLocked(ses) {
+          return (ses.status !== 'draft' && ses.status !== 'scheduled') || sessionRows(ses.id).length > 0;
+        }
+
+        function canAllowLateOnSession(ses) {
+          return (ses.status === 'open' || ses.status === 'closed') && Boolean(ses.openedYet);
+        }
+
+        function revokeActiveQrForSession(sesId, reason) {
+          qrTokens.forEach(function (q) {
+            if (q.sessionId === sesId && q.state === 'active') {
+              q.state = 'revoked';
+              q.reason = reason || 'Revoked by officer';
+            }
+          });
+        }
+
+        function renderAll() {
+          var sim = getSim();
+          var evList = eventSessions(selectedEventId);
+          var ses = currentSession();
+          if (ses.eventId !== selectedEventId && evList.length) {
+            selectedSessionId = evList[0].id;
+            ses = evList[0];
+          }
+
+          // Sync session dropdown
+          var sesSel = document.getElementById('a-session-select');
+          if (sesSel) {
+            sesSel.innerHTML = evList.map(function (s) {
+              var wMeta = describeWindowState(s);
+              return '<option value="' + esc(s.id) + '"' + (s.id === ses.id ? ' selected' : '') + '>' +
+                esc(s.title.replace('SYNTHETIC — ', '')) + ' · ' + esc(wMeta.label) + ' · ' + presentCountFor(s.id) + ' present</option>';
+            }).join('');
+          }
+
+          // Door check-in bar with live server window state
+          var winMeta = describeWindowState(ses);
+          document.getElementById('a-door-session-title').textContent = ses.title;
+          var doorBadge = document.getElementById('a-door-window-badge');
+          doorBadge.className = winMeta.cls;
+          doorBadge.textContent = winMeta.label;
+          document.getElementById('a-door-session-meta').textContent =
+            ses.dateLabel + ' · ' + ses.start + '–' + ses.end + ' Kigali · ' + (ses.campus || ses.place);
+
+          // Manual check-in & Late check-in button permissions (Late works on open OR closed after check-in started!)
+          var isLiveOpen = ['open', 'closing_soon', 'extended'].indexOf(ses.windowState) !== -1;
+          var manualAllowed = canCheckIn(sim) && ses.status !== 'archived' && (isLiveOpen || canOverrideSession(sim));
+          var topManualBtn = document.getElementById('a-manual-checkin-top-btn');
+          topManualBtn.disabled = !manualAllowed;
+          topManualBtn.title = !canCheckIn(sim)
+            ? 'Viewers cannot record manual check-ins'
+            : (!isLiveOpen && !canOverrideSession(sim)
+              ? 'Check-in is not currently open (recording outside the open window requires an Administrator or assigned Approver with authenticator confirmation)'
+              : '');
+
+          var lateTopBtn = document.getElementById('a-late-top-btn');
+          lateTopBtn.hidden = (sim.role === 'viewer');
+          var lateEligible = canAllowLateOnSession(ses) && canOverrideSession(sim);
+          lateTopBtn.disabled = !lateEligible;
+          lateTopBtn.title = !canAllowLateOnSession(ses)
+            ? 'Late check-in is available only on an open or closed session after check-in has opened'
+            : (!canOverrideSession(sim) ? 'Requires Administrator or assigned Approver with authenticator confirmation' : '');
+
+          // Export action visibility: ONLY Admins and Approvers see the export action!
+          var showExport = seesExportAction(sim);
+          document.getElementById('a-export-session-btn').hidden = !showExport;
+          document.getElementById('a-export-task-item').hidden = !showExport;
+
+          // Create / Edit session permissions
+          var canEditSes = canManageEvents(sim);
+          document.getElementById('a-new-session-item').hidden = !canEditSes;
+          document.getElementById('a-panel-new-session-btn').hidden = !canEditSes;
+          document.getElementById('a-empty-create-btn').disabled = !canEditSes;
+          document.getElementById('a-edit-selected-session-btn').textContent =
+            (canEditSes && ses.status !== 'archived') ? 'Edit session details' : 'Inspect session details';
+
+          // Summary ledger (strictly separate present vs registered facts + 30s auto-refresh note when open)
+          var sRows = sessionRows(ses.id);
+          var presentRows = sRows.filter(function (r) { return r.status === 'present'; });
+          var selfCount = presentRows.filter(function (r) { return r.assurance === 'self_asserted_walkin'; }).length;
+          var excCount = sRows.filter(function (r) { return r.status === 'excused'; }).length;
+          var voidCount = sRows.filter(function (r) { return r.status === 'voided'; }).length;
+          var confirmedRegs = registrations.filter(function (r) { return r.eventId === selectedEventId && r.status === 'confirmed'; });
+
+          document.getElementById('a-met-sessions').textContent = String(evList.length);
+          document.getElementById('a-met-sessions-sub').textContent = isLiveOpen
+            ? 'Server state · Auto-refreshes every 30s while open'
+            : 'Server state · Auto-refresh paused while check-in is not open';
+          document.getElementById('a-met-present').textContent = String(presentRows.length);
+          document.getElementById('a-met-present-sub').textContent =
+            selfCount + ' self-reported · ' + excCount + ' excused & ' + voidCount + ' voided excluded';
+          document.getElementById('a-met-registered').textContent = String(confirmedRegs.length);
+
+          var sesTokens = qrTokens.filter(function (q) { return q.sessionId === ses.id; });
+          var activeToken = sesTokens.find(function (q) { return q.state === 'active'; }) || null;
+          document.getElementById('a-met-code').textContent = activeToken ? '1 active (test)' : 'No active code';
+          document.getElementById('a-met-code-sub').textContent =
+            'Max 1 valid code · Issuing new codes not available yet';
+
+          // Tab counts (plain words)
+          document.getElementById('a-tab-roster-count').textContent = canReadRoster(sim) ? String(sRows.length) : 'Locked';
+          document.getElementById('a-tab-sessions-count').textContent = String(evList.length);
+          document.getElementById('a-tab-reg-count').textContent = canReadRoster(sim)
+            ? String(registrations.filter(function (r) { return r.eventId === selectedEventId; }).length)
+            : 'Locked';
+
+          // Plain-language role notice banner
+          var notice = document.getElementById('a-role-notice');
+          if (sim.role === 'viewer') {
+            notice.innerHTML = '<span class="c1-callout__title">Viewer summary-only mode</span><p>Viewers can inspect session schedules, live server check-in states, and separate present and registration counts, without seeing participant names or modifying sessions.</p>';
+          } else if (sim.aal === 'aal1') {
+            notice.innerHTML = '<span class="c1-callout__title">Authenticator confirmation needed</span><p>Confirm with your authenticator app to view the session roster, event registrations, full check-in answers, late check-in controls, corrections, or attendance exports. Officer manual check-in remains available while check-in is open.</p>';
+          } else if (sim.role === 'coordinator' || sim.role === 'editor') {
+            var rTitle = sim.role === 'coordinator' ? 'Coordinator' : 'Editor';
+            notice.innerHTML = '<span class="c1-callout__title">' + rTitle + ' mode (assigned events)</span><p>You can manage sessions on your assigned events, view the session roster on request, and record manual check-ins. Opening full check-in answers, allowing late check-in, saving corrections, and exporting attendance are reserved to Administrators and assigned Approvers.</p>';
+          } else if (sim.role === 'approver_unscoped') {
+            notice.innerHTML = '<span class="c1-callout__title">Approver (not assigned to this event)</span><p>You can read sessions and open full check-in answers after confirming with your authenticator app, while late check-in, corrections, and attendance export require ownership or assignment to this event or session.</p>';
+          } else {
+            notice.innerHTML = '<span class="c1-callout__title">Administrator / Assigned Approver mode</span><p>Live check-in state comes from the server in Kigali time (not your device clock), and state and counts refresh every 30 seconds while check-in is open. Roster reloads only on request because every view is recorded.</p>';
+          }
+
+          renderRosterTab(sim, ses, sRows);
+          renderSessionsTab(sim, evList, ses, sesTokens, activeToken);
+          renderRegistrationsTab(sim, ses);
+        }
+
+        function renderRosterTab(sim, ses, sRows) {
+          var isViewer = sim.role === 'viewer';
+          var needsMfa = !isViewer && sim.aal !== 'aal2';
+          document.getElementById('a-roster-viewer-gate').hidden = !isViewer;
+          document.getElementById('a-roster-mfa-gate').hidden = !needsMfa;
+          document.getElementById('a-roster-authorized').hidden = (isViewer || needsMfa);
+          if (isViewer || needsMfa) return;
+
+          var q = (document.getElementById('a-roster-q').value || '').trim().toLowerCase();
+          var stFilter = document.getElementById('a-roster-status').value;
+          var asFilter = document.getElementById('a-roster-assurance').value;
+
+          var filtered = sRows.filter(function (r) {
+            if (stFilter !== 'all' && r.status !== stFilter) return false;
+            if (asFilter !== 'all' && r.assurance !== asFilter) return false;
+            if (q) {
+              var masked = r.redacted ? 'erased' : window.Batch03.maskEmail(r.email);
+              if ((r.name + ' ' + masked).toLowerCase().indexOf(q) === -1) return false;
+            }
+            return true;
+          });
+
+          var tbody = document.getElementById('a-roster-tbody');
+          var zeroSesEl = document.getElementById('a-roster-zero-session');
+          var emptyEl = document.getElementById('a-roster-empty');
+          zeroSesEl.hidden = sRows.length > 0;
+          emptyEl.hidden = filtered.length > 0 || sRows.length === 0;
+
+          if (!sRows.length) {
+            tbody.innerHTML = '';
+            return;
+          }
+
+          var allowFullAnswerOpen = canOpenFullCheckIn(sim);
+
+          tbody.innerHTML = filtered.map(function (r) {
+            var aMeta = ASSURANCE_META[r.assurance] || ASSURANCE_META.self_asserted_walkin;
+            var sMeta = STATUS_META[r.status] || STATUS_META.present;
+            var masked = r.redacted ? 'Erased' : window.Batch03.maskEmail(r.email);
+            var srcText = (SOURCE_LABELS[r.source] || r.source) + (r.regId ? ' · Registered' : ' · Walk-in');
+            var corrCount = r.history.length;
+            var corrLabel = corrCount === 0 ? '0' : (corrCount === 1 ? '1 entry' : corrCount + ' entries');
+            var btnLabel = (canOverrideSession(sim) && !r.redacted) ? 'Correct / history' : 'Inspect history';
+            var fullBtnHtml = (allowFullAnswerOpen && !r.redacted)
+              ? '<button class="btn" type="button" data-open-full-checkin="' + esc(r.id) + '">Open full check-in</button>'
+              : '';
+            return '<tr data-att-id="' + esc(r.id) + '">' +
+              '<td data-primary="true">' +
+                '<span class="c1-record-title">' + esc(r.name) + '</span>' +
+                (r.redacted ? ' <span class="b3-erased-pill">Erased</span>' : '') +
+              '</td>' +
+              '<td data-label="Masked email"><code>' + esc(masked) + '</code></td>' +
+              '<td data-label="Identity check"><span class="' + aMeta.cls + '">' + esc(aMeta.label) + '</span></td>' +
+              '<td data-label="Source">' + esc(srcText) + '</td>' +
+              '<td data-label="Status & time">' +
+                '<span class="' + sMeta.cls + '">' + esc(sMeta.label) + '</span> ' +
+                '<span class="c1-record-sub" style="display:inline-block;margin-left:0.25rem">' + esc(r.time) + '</span>' +
+                (r.late ? ' <span class="b3-late-pill">After check-in closed</span>' : '') +
+              '</td>' +
+              '<td data-label="Corrections">' + esc(corrLabel) + '</td>' +
+              '<td>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center">' +
+                  fullBtnHtml +
+                  '<button class="chev chev--sm c1-select-btn" type="button" data-open-correction="' + esc(r.id) + '">' + esc(btnLabel) + '</button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>';
+          }).join('');
+        }
+
+        function renderSessionsTab(sim, evList, activeSes, sesTokens, activeToken) {
+          var canEdit = canManageEvents(sim);
+          var canLate = canOverrideSession(sim);
+          var showExp = seesExportAction(sim);
+          var stateFilter = document.getElementById('a-sessions-state-filter').value;
+          var visibleList = evList.filter(function (s) {
+            return stateFilter === 'all' || s.windowState === stateFilter;
+          });
+
+          document.getElementById('a-sessions-filter-empty').hidden = visibleList.length > 0;
+          var tbody = document.getElementById('a-sessions-tbody');
+
+          tbody.innerHTML = visibleList.map(function (s) {
+            var wMeta = describeWindowState(s);
+            var pCount = presentCountFor(s.id);
+            var locked = isPolicyLocked(s);
+            var transitions = [];
+            if (canEdit) {
+              if (s.status === 'draft') transitions = [['scheduled', 'Schedule'], ['open', 'Open check-in'], ['archived', 'Archive']];
+              else if (s.status === 'scheduled') transitions = [['open', 'Open check-in'], ['draft', 'Return to draft'], ['archived', 'Archive']];
+              else if (s.status === 'open') transitions = [['closed', 'Close check-in']];
+              else if (s.status === 'closed') {
+                // Offer normal Reopen ONLY while the normal closing time is still ahead!
+                if (s.closingAhead) transitions.push(['open', 'Reopen check-in']);
+                transitions.push(['archived', 'Archive']);
+              }
+            }
+
+            var menuItems = '<button type="button" data-select-session="' + esc(s.id) + '">Select session</button>' +
+              '<button type="button" data-edit-session="' + esc(s.id) + '">' + (canEdit && s.status !== 'archived' ? 'Edit details' : 'Inspect details') + '</button>';
+            transitions.forEach(function (t) {
+              menuItems += '<button type="button" data-transition-session="' + esc(s.id) + '" data-next-status="' + esc(t[0]) + '">' + esc(t[1]) + '</button>';
+            });
+            // After normal closing time has passed on a closed session (or while open), offer late check-in!
+            if (canAllowLateOnSession(s) && (s.status === 'open' || !s.closingAhead) && canLate) {
+              menuItems += '<button type="button" data-late-session="' + esc(s.id) + '">Allow late check-in…</button>';
+            }
+            if (showExp) {
+              menuItems += '<button type="button" data-export-session="' + esc(s.id) + '">Export attendance…</button>';
+            }
+
+            return '<tr data-ses-row="' + esc(s.id) + '"' + (s.id === activeSes.id ? ' style="background:#f0f7ff"' : '') + '>' +
+              '<td data-primary="true">' +
+                '<span class="c1-record-title">' + esc(s.title) + '</span>' +
+                '<span class="c1-record-sub">' + esc(s.campus ? s.campus + ' · ' + s.place : s.place) + (locked ? ' · Rules locked' : ' · Rules editable') + '</span>' +
+              '</td>' +
+              '<td data-label="Date & time">' + esc(s.dateLabel + ' · ' + s.start + '–' + s.end + ' Kigali') + '</td>' +
+              '<td data-label="Live state"><span class="' + wMeta.cls + '">' + esc(wMeta.label) + '</span></td>' +
+              '<td data-label="Present"><strong>' + pCount + '</strong> present</td>' +
+              '<td>' +
+                '<details class="c1-menu">' +
+                  '<summary class="btn">Actions</summary>' +
+                  '<div class="c1-menu__list">' + menuItems + '</div>' +
+                '</details>' +
+              '</td>' +
+            '</tr>';
+          }).join('');
+
+          // Check-in code panel (Zero code prefixes anywhere — only state, created, expiry and revoke reason)
+          document.getElementById('a-code-session-name').textContent = activeSes.title;
+          var badge = document.getElementById('a-code-state-badge');
+          var revokeBtn = document.getElementById('a-revoke-code-btn');
+          if (activeToken) {
+            badge.className = 'status status--draft';
+            badge.textContent = 'Active (test record)';
+            document.getElementById('a-code-state-detail').textContent = 'Active (no part of any code is returned after creation)';
+            document.getElementById('a-code-created').textContent = activeToken.created;
+            document.getElementById('a-code-expiry').textContent = activeToken.expires;
+            revokeBtn.disabled = !canCheckIn(sim);
+          } else {
+            badge.className = 'status';
+            badge.textContent = 'No valid code';
+            document.getElementById('a-code-state-detail').textContent = 'None active';
+            document.getElementById('a-code-created').textContent = '—';
+            document.getElementById('a-code-expiry').textContent = '—';
+            revokeBtn.disabled = true;
+          }
+
+          var histEl = document.getElementById('a-code-history-list');
+          if (!sesTokens.length) {
+            histEl.innerHTML = '<p class="c1-help">No check-in codes have been created for this session.</p>';
+          } else {
+            histEl.innerHTML = sesTokens.map(function (q) {
+              var stateWord = q.state.charAt(0).toUpperCase() + q.state.slice(1);
+              return '<div class="b3-timeline__item">' +
+                '<div class="b3-timeline__head">' +
+                  '<span>State: ' + esc(stateWord) + '</span>' +
+                  '<span>Expires ' + esc(q.expires) + '</span>' +
+                '</div>' +
+                '<div>Created ' + esc(q.created) + (q.reason ? ' · Revoke reason: ' + esc(q.reason) : '') + '</div>' +
+              '</div>';
+            }).join('');
+          }
+        }
+
+        function renderRegistrationsTab(sim, activeSes) {
+          var isViewer = sim.role === 'viewer';
+          var needsMfa = !isViewer && sim.aal !== 'aal2';
+          document.getElementById('a-reg-viewer-gate').hidden = !isViewer;
+          document.getElementById('a-reg-mfa-gate').hidden = !needsMfa;
+          document.getElementById('a-reg-authorized').hidden = (isViewer || needsMfa);
+          if (isViewer || needsMfa) return;
+
+          var evRegs = registrations.filter(function (r) { return r.eventId === selectedEventId; });
+          var presentRegIds = {};
+          sessionRows(activeSes.id).forEach(function (a) {
+            if (a.status === 'present' && a.regId) presentRegIds[a.regId] = true;
+          });
+
+          document.getElementById('a-reg-tbody').innerHTML = evRegs.map(function (r) {
+            var attended = Boolean(presentRegIds[r.id]);
+            var regCls = r.status === 'confirmed' ? 'status status--published' : 'status status--draft';
+            return '<tr>' +
+              '<td data-primary="true"><span class="c1-record-title">' + esc(r.name) + '</span></td>' +
+              '<td data-label="Masked email"><code>' + esc(window.Batch03.maskEmail(r.email)) + '</code></td>' +
+              '<td data-label="Ticket reference"><code>' + esc(r.ticket) + '</code></td>' +
+              '<td data-label="Registration status"><span class="' + regCls + '">' + esc(r.status.charAt(0).toUpperCase() + r.status.slice(1)) + '</span></td>' +
+              '<td data-label="Attended session">' +
+                (attended
+                  ? '<span class="status status--live">Attended this session</span>'
+                  : '<span class="status">Not recorded in this session</span>') +
+              '</td>' +
+            '</tr>';
+          }).join('');
+        }
+
+        /* ===================================================================
+           DIALOG PREPARATION & VALIDATION HOOKS
+           =================================================================== */
+        function setErrors(wrapId, listId, items) {
+          var wrap = document.getElementById(wrapId);
+          var list = document.getElementById(listId);
+          if (!items.length) {
+            wrap.hidden = true;
+            list.innerHTML = '';
+            return true;
+          }
+          list.innerHTML = items.map(function (it) {
+            return '<li><a href="#' + esc(it.id) + '">' + esc(it.msg) + '</a></li>';
+          }).join('');
+          wrap.hidden = false;
+          wrap.focus();
+          return false;
+        }
+
+        function clearInvalid(formId) {
+          Array.prototype.forEach.call(document.querySelectorAll('#' + formId + ' [aria-invalid]'), function (el) {
+            el.removeAttribute('aria-invalid');
+          });
+        }
+
+        /* 1. Manual Check-In Dialog */
+        window.prepare_a_manual_dialog = function () {
+          var sim = getSim();
+          var ses = currentSession();
+          if (!canCheckIn(sim)) return false;
+          document.getElementById('a-man-context').innerHTML =
+            'Recording attendance for <strong>' + esc(ses.title) + '</strong> (' + esc(ses.dateLabel) + ') using published form <em>Standard Session Check-In v1</em>. Stored as <strong>Recorded by an officer</strong>.';
+          clearInvalid('a-manual-form');
+          document.getElementById('a-manual-err-wrap').hidden = true;
+          return true;
+        };
+
+        window.validate_a_manual_dialog = function () {
+          clearInvalid('a-manual-form');
+          var ses = currentSession();
+          var errs = [];
+          var nameIn = document.getElementById('a-man-name');
+          var emailIn = document.getElementById('a-man-email');
+          var phoneIn = document.getElementById('a-man-phone');
+          var reasonIn = document.getElementById('a-man-reason');
+
+          var nameVal = nameIn.value.trim();
+          var emailVal = emailIn.value.trim().toLowerCase();
+          var phoneVal = phoneIn.value.trim();
+          var reasonVal = reasonIn.value.trim();
+
+          if (nameVal.length < 2 || nameVal.length > 180) {
+            nameIn.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 'a-man-name', msg: 'Participant full name is required (2–180 characters).' });
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal) || emailVal.length < 5 || emailVal.length > 254) {
+            emailIn.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 'a-man-email', msg: 'Enter a valid participant email address (5–254 characters).' });
+          } else {
+            var dup = sessionRows(ses.id).some(function (r) {
+              return !r.redacted && r.status === 'present' && r.email.toLowerCase() === emailVal;
+            });
+            if (dup) {
+              emailIn.setAttribute('aria-invalid', 'true');
+              errs.push({ id: 'a-man-email', msg: 'This participant is already marked present in the selected session.' });
+            } else if (ses.policy === 'registered_ticket_required') {
+              var hasReg = registrations.some(function (reg) {
+                return reg.eventId === ses.eventId && reg.status === 'confirmed' && reg.email.toLowerCase() === emailVal;
+              });
+              if (!hasReg) {
+                emailIn.setAttribute('aria-invalid', 'true');
+                errs.push({ id: 'a-man-email', msg: 'This session requires a confirmed event registration matching the email address.' });
+              }
+            }
+          }
+          if (phoneVal && !/^\+?[0-9]{7,18}$/.test(phoneVal)) {
+            phoneIn.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 'a-man-phone', msg: 'Optional phone number must contain 7–18 digits (with an optional leading +).' });
+          }
+          if (reasonVal.length < 10 || reasonVal.length > 500) {
+            reasonIn.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 'a-man-reason', msg: 'Reason for manual check-in must be between 10 and 500 characters.' });
+          }
+
+          return setErrors('a-manual-err-wrap', 'a-manual-err-list', errs);
+        };
+
+        document.getElementById('a-man-reason').addEventListener('input', function () {
+          document.getElementById('a-man-reason-count').textContent = this.value.trim().length + ' / 500 characters (minimum 10)';
+        });
+
+        document.getElementById('a-manual-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!window.validate_a_manual_dialog()) return;
+          var sim = getSim();
+          var ses = currentSession();
+          var emailVal = document.getElementById('a-man-email').value.trim().toLowerCase();
+          var matchedReg = registrations.find(function (reg) {
+            return reg.eventId === ses.eventId && reg.status === 'confirmed' && reg.email.toLowerCase() === emailVal;
+          });
+          var campusVal = document.getElementById('a-man-campus').value;
+          var phoneVal = document.getElementById('a-man-phone').value.trim();
+          var noteVal = document.getElementById('a-man-note').value.trim();
+          var ans = [{ q: 'University of Rwanda campus or affiliation', a: campusVal }];
+          if (phoneVal) ans.push({ q: 'Phone number (optional)', a: phoneVal });
+          if (noteVal) ans.push({ q: 'Session topic interest', a: noteVal });
+
+          var roleTitle = sim.role.charAt(0).toUpperCase() + sim.role.slice(1);
+          roster.unshift({
+            id: 'att-' + (roster.length + 1),
+            sessionId: ses.id,
+            regId: matchedReg ? matchedReg.id : null,
+            name: document.getElementById('a-man-name').value.trim(),
+            email: emailVal,
+            assurance: 'officer_verified',
+            source: 'officer_manual',
+            status: 'present',
+            time: '16:03 Kigali',
+            late: ses.windowState === 'extended',
+            redacted: false,
+            answers: ans,
+            history: [
+              {
+                type: 'manual_insert',
+                role: roleTitle,
+                at: '28 Dec 2026 · 16:03 Kigali',
+                reason: document.getElementById('a-man-reason').value.trim()
+              }
+            ]
+          });
+          document.getElementById('a-manual-form').reset();
+          document.getElementById('a-man-reason-count').textContent = '0 / 500 characters (minimum 10)';
+          window.Batch03.closeDialog('a-manual-dialog');
+          renderAll();
+          window.Batch03.notify('a-action-toast', 'success', 'Manual check-in recorded (SYNTHETIC)',
+            'Added to session roster as Recorded by an officer.');
+        });
+
+        /* 2. Correction & History Dialog */
+        function populateCorrectionDialog(attId) {
+          activeCorrectionId = attId || activeCorrectionId;
+          var rec = roster.find(function (r) { return r.id === activeCorrectionId; }) || roster[0];
+          var sim = getSim();
+          var allowed = canOverrideSession(sim) && !rec.redacted;
+          var masked = rec.redacted ? 'Erased' : window.Batch03.maskEmail(rec.email);
+          var aMeta = ASSURANCE_META[rec.assurance] || ASSURANCE_META.officer_verified;
+
+          document.getElementById('a-corr-who').textContent = rec.name + ' (' + masked + ')';
+          document.getElementById('a-corr-proof').textContent = aMeta.label + ' · ' + (SOURCE_LABELS[rec.source] || rec.source);
+          document.getElementById('a-corr-current').textContent = (STATUS_META[rec.status] || STATUS_META.present).label;
+          document.getElementById('a-corr-status').value = rec.status;
+          document.getElementById('a-corr-reason').value = '';
+          document.getElementById('a-corr-reason-count').textContent = '0 / 500 characters (minimum 10)';
+          document.getElementById('a-corr-perm-note').hidden = allowed;
+          document.getElementById('a-corr-status').disabled = !allowed;
+          document.getElementById('a-corr-reason').readOnly = !allowed;
+          document.getElementById('a-corr-submit-btn').disabled = !allowed;
+          clearInvalid('a-correct-form');
+          document.getElementById('a-corr-err-wrap').hidden = true;
+
+          var histEl = document.getElementById('a-corr-history-list');
+          if (!rec.history.length) {
+            histEl.innerHTML = '<p class="c1-help">No prior corrections recorded for this attendance entry.</p>';
+          } else {
+            histEl.innerHTML = rec.history.map(function (h) {
+              var plainType = CORRECTION_LABELS[h.type] || 'Status updated';
+              return '<div class="b3-timeline__item">' +
+                '<div class="b3-timeline__head">' +
+                  '<span>' + esc(plainType) + ' · ' + esc(h.role) + '</span>' +
+                  '<span>' + esc(h.at) + '</span>' +
+                '</div>' +
+                '<div class="b3-timeline__reason">' + esc(h.reason) + '</div>' +
+              '</div>';
+            }).join('');
+          }
+        }
+
+        window.prepare_a_correct_dialog = function () {
+          populateCorrectionDialog(activeCorrectionId);
+          return true;
+        };
+
+        window.validate_a_correct_dialog = function () {
+          clearInvalid('a-correct-form');
+          var sim = getSim();
+          var rec = roster.find(function (r) { return r.id === activeCorrectionId; }) || roster[0];
+          var errs = [];
+          if (!canOverrideSession(sim) || rec.redacted) {
+            errs.push({ id: 'a-corr-status', msg: 'Attendance corrections require an Administrator or assigned Approver who has confirmed with their authenticator app.' });
+            return setErrors('a-corr-err-wrap', 'a-corr-err-list', errs);
+          }
+          var reasonIn = document.getElementById('a-corr-reason');
+          var reasonVal = reasonIn.value.trim();
+          if (reasonVal.length < 10 || reasonVal.length > 500) {
+            reasonIn.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 'a-corr-reason', msg: 'Correction reason must be between 10 and 500 characters.' });
+          }
+          return setErrors('a-corr-err-wrap', 'a-corr-err-list', errs);
+        };
+
+        document.getElementById('a-corr-reason').addEventListener('input', function () {
+          document.getElementById('a-corr-reason-count').textContent = this.value.trim().length + ' / 500 characters (minimum 10)';
+        });
+
+        document.getElementById('a-correct-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!window.validate_a_correct_dialog()) return;
+          var sim = getSim();
+          var rec = roster.find(function (r) { return r.id === activeCorrectionId; });
+          if (!rec) return;
+          var nextStatus = document.getElementById('a-corr-status').value;
+          rec.status = nextStatus;
+          rec.history.unshift({
+            type: nextStatus === 'voided' ? 'status_void' : 'status_restore',
+            role: sim.role === 'admin' ? 'Administrator' : 'Approver',
+            at: '28 Dec 2026 · 16:04 Kigali',
+            reason: document.getElementById('a-corr-reason').value.trim()
+          });
+          window.Batch03.closeDialog('a-correct-dialog');
+          renderAll();
+          window.Batch03.notify('a-action-toast', 'success', 'Attendance correction saved (SYNTHETIC)',
+            'Status updated to ' + STATUS_META[nextStatus].label + ' and recorded in the correction history.');
+        });
+
+        /* 3. Allow Late Check-In Dialog (Open OR Closed session; 5, 10, 15, 30, 60 min -> "Open until HH:MM") */
+        function syncLateUntilPreview() {
+          var ses = currentSession();
+          var mins = Number(document.getElementById('a-late-minutes').value) || 30;
+          var endMins = SERVER_KIGALI_MINUTES + mins;
+          var untilHHMM = formatKigaliHHMM(endMins);
+          var hint = document.getElementById('a-late-preview-until');
+          if (endMins <= ses.normalCloseMins) {
+            hint.textContent = 'Note: ' + untilHHMM + ' is not later than this session\'s normal closing time (' + formatKigaliHHMM(ses.normalCloseMins) + '). Choose a longer duration or use normal Reopen.';
+          } else {
+            hint.textContent = (ses.status === 'closed' ? 'Reopens closed session — will display: ' : 'Will display: ') + 'Open until ' + untilHHMM + ' (Kigali time).';
+          }
+          Array.prototype.forEach.call(document.querySelectorAll('[data-late-preset]'), function (btn) {
+            btn.setAttribute('aria-pressed', String(Number(btn.getAttribute('data-late-preset')) === mins));
+          });
+        }
+
+        Array.prototype.forEach.call(document.querySelectorAll('[data-late-preset]'), function (btn) {
+          btn.addEventListener('click', function () {
+            document.getElementById('a-late-minutes').value = btn.getAttribute('data-late-preset');
+            syncLateUntilPreview();
+          });
+        });
+        document.getElementById('a-late-minutes').addEventListener('change', syncLateUntilPreview);
+
+        window.prepare_a_late_dialog = function () {
+          var sim = getSim();
+          var ses = currentSession();
+          var allowed = canAllowLateOnSession(ses) && canOverrideSession(sim);
+          document.getElementById('a-late-context').innerHTML = ses.status === 'closed'
+            ? 'Reopens <strong>' + esc(ses.title) + '</strong> (currently Closed) for the selected late check-in duration only. Closing the session again ends late check-in immediately.'
+            : 'Extends check-in on <strong>' + esc(ses.title) + '</strong> past its normal closing time (' + formatKigaliHHMM(ses.normalCloseMins) + ' Kigali). Closing the session ends late check-in early.';
+          document.getElementById('a-late-perm-note').hidden = allowed;
+          document.getElementById('a-late-minutes').disabled = !allowed;
+          Array.prototype.forEach.call(document.querySelectorAll('[data-late-preset]'), function (b) { b.disabled = !allowed; });
+          document.getElementById('a-late-reason').readOnly = !allowed;
+          document.getElementById('a-late-submit-btn').disabled = !allowed;
+          clearInvalid('a-late-form');
+          document.getElementById('a-late-err-wrap').hidden = true;
+          syncLateUntilPreview();
+          return true;
+        };
+
+        window.validate_a_late_dialog = function () {
+          clearInvalid('a-late-form');
+          var sim = getSim();
+          var ses = currentSession();
+          var errs = [];
+          var minIn = document.getElementById('a-late-minutes');
+          var reasonIn = document.getElementById('a-late-reason');
+          var mins = Number(minIn.value);
+          var reason = reasonIn.value.trim();
+
+          if (!canAllowLateOnSession(ses) || !canOverrideSession(sim)) {
+            errs.push({ id: 'a-late-minutes', msg: 'Late check-in requires an open or closed session after check-in has opened, and an Administrator or assigned Approver confirmed with an authenticator app.' });
+          }
+          if ([5, 10, 15, 30, 60].indexOf(mins) === -1) {
+            minIn.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 'a-late-minutes', msg: 'Choose 5, 10, 15, 30 or 60 minutes for late check-in.' });
+          } else if ((SERVER_KIGALI_MINUTES + mins) <= ses.normalCloseMins) {
+            minIn.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 'a-late-minutes', msg: 'Late check-in must end later than the normal check-in closing time (' + formatKigaliHHMM(ses.normalCloseMins) + ' Kigali).' });
+          }
+          if (reason.length < 10 || reason.length > 500) {
+            reasonIn.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 'a-late-reason', msg: 'Reason for late check-in must be between 10 and 500 characters.' });
+          }
+          return setErrors('a-late-err-wrap', 'a-late-err-list', errs);
+        };
+
+        document.getElementById('a-late-reason').addEventListener('input', function () {
+          document.getElementById('a-late-reason-count').textContent = this.value.trim().length + ' / 500 characters (minimum 10)';
+        });
+
+        document.getElementById('a-late-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!window.validate_a_late_dialog()) return;
+          var ses = currentSession();
+          var mins = Number(document.getElementById('a-late-minutes').value);
+          var wasClosed = ses.status === 'closed';
+          var untilLabel = formatKigaliHHMM(SERVER_KIGALI_MINUTES + mins);
+          ses.status = 'open';
+          ses.windowState = 'extended';
+          ses.overrideUntilLabel = untilLabel;
+          window.Batch03.closeDialog('a-late-dialog');
+          renderAll();
+          window.Batch03.notify('a-action-toast', 'success',
+            'Late check-in open until ' + untilLabel + ' (SYNTHETIC)',
+            (wasClosed ? 'Closed session reopened temporarily until ' : 'Check-in extended until ') + untilLabel + ' Kigali time.');
+        });
+
+        /* 4. Create / Edit Session Dialog (4 Groups + Today's Kigali Date & ±30m Window Suggestion) */
+        function applySuggestedCheckInWindow() {
+          if (editingSessionMode !== 'create' || customWindowTouched) return;
+          var d = document.getElementById('a-ses-date').value;
+          var st = document.getElementById('a-ses-start').value;
+          var en = document.getElementById('a-ses-end').value;
+          if (!d || !st || !en) return;
+          var stParts = st.split(':').map(Number);
+          var enParts = en.split(':').map(Number);
+          if (stParts.length < 2 || enParts.length < 2) return;
+          var openMins = Math.max(0, stParts[0] * 60 + stParts[1] - 30);
+          var closeMins = Math.min(23 * 60 + 59, enParts[0] * 60 + enParts[1] + 30);
+          document.getElementById('a-ses-opens').value = d + 'T' + formatKigaliHHMM(openMins);
+          document.getElementById('a-ses-closes').value = d + 'T' + formatKigaliHHMM(closeMins);
+        }
+
+        ['a-ses-date', 'a-ses-start', 'a-ses-end'].forEach(function (id) {
+          document.getElementById(id).addEventListener('change', applySuggestedCheckInWindow);
+        });
+        ['a-ses-opens', 'a-ses-closes'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', function () { customWindowTouched = true; });
+        });
+
+        function loadSessionForm(ses, isNew) {
+          editingSessionMode = isNew ? 'create' : 'edit';
+          customWindowTouched = false;
+          var sim = getSim();
+          var editable = canManageEvents(sim) && (isNew || ses.status !== 'archived');
+          var locked = !isNew && isPolicyLocked(ses);
+          var today = kigaliTodayISO();
+
+          document.getElementById('a-ses-heading').textContent = isNew ? 'Create event session' : (editable ? 'Edit event session' : 'Inspect event session (read-only)');
+          document.getElementById('a-ses-title').value = isNew ? '' : ses.title;
+          document.getElementById('a-ses-desc').value = isNew ? '' : ses.description;
+          document.getElementById('a-ses-type').value = isNew ? 'WORKSHOP' : ses.type;
+          document.getElementById('a-ses-place').value = isNew ? '' : ses.place;
+          document.getElementById('a-ses-campus').value = isNew ? 'Nyarugenge Campus' : ses.campus;
+          document.getElementById('a-ses-date').value = isNew ? today : ses.date;
+          document.getElementById('a-ses-start').value = isNew ? '14:00' : ses.start;
+          document.getElementById('a-ses-end').value = isNew ? '16:00' : ses.end;
+          document.getElementById('a-ses-opens').value = isNew ? (today + 'T13:30') : ses.opens;
+          document.getElementById('a-ses-closes').value = isNew ? (today + 'T16:30') : ses.closes;
+          document.getElementById('a-ses-policy').value = isNew ? 'hybrid_ticket_and_walkin' : ses.policy;
+          document.getElementById('a-ses-dup').value = isNew ? 'prevent_by_email' : ses.duplicate;
+          document.getElementById('a-ses-form').value = isNew ? 'frm-att-shared' : ses.formId;
+
+          document.getElementById('a-ses-policy-lock-note').hidden = !locked;
+          ['a-ses-title', 'a-ses-desc', 'a-ses-place', 'a-ses-date', 'a-ses-start', 'a-ses-end', 'a-ses-opens', 'a-ses-closes'].forEach(function (id) {
+            document.getElementById(id).readOnly = !editable;
+          });
+          ['a-ses-type', 'a-ses-campus'].forEach(function (id) {
+            document.getElementById(id).disabled = !editable;
+          });
+          ['a-ses-policy', 'a-ses-dup', 'a-ses-form'].forEach(function (id) {
+            document.getElementById(id).disabled = (!editable || locked);
+          });
+          document.getElementById('a-ses-submit-btn').disabled = !editable;
+          clearInvalid('a-session-form');
+          document.getElementById('a-ses-err-wrap').hidden = true;
+        }
+
+        window.prepareNewSessionDialog = function () {
+          if (!canManageEvents(getSim())) return false;
+          loadSessionForm(currentSession(), true);
+          return true;
+        };
+        window.prepareEditSessionDialog = function () {
+          loadSessionForm(currentSession(), false);
+          return true;
+        };
+        window.prepare_a_session_dialog = function () {
+          loadSessionForm(currentSession(), true);
+          return true;
+        };
+
+        window.validate_a_session_dialog = function () {
+          clearInvalid('a-session-form');
+          var errs = [];
+          var titleIn = document.getElementById('a-ses-title');
+          var placeIn = document.getElementById('a-ses-place');
+          var startIn = document.getElementById('a-ses-start');
+          var endIn = document.getElementById('a-ses-end');
+          var opensIn = document.getElementById('a-ses-opens');
+          var closesIn = document.getElementById('a-ses-closes');
+          var formIn = document.getElementById('a-ses-form');
+
+          if (titleIn.value.trim().length < 3 || titleIn.value.trim().length > 180) {
+            titleIn.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 'a-ses-title', msg: 'Session title is required (3–180 characters).' });
+          }
+          if (placeIn.value.trim().length < 2 || placeIn.value.trim().length > 300) {
+            placeIn.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 'a-ses-place', msg: 'Place or room is required (2–300 characters).' });
+          }
+          if (!startIn.value || !endIn.value || endIn.value <= startIn.value) {
+            endIn.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 'a-ses-end', msg: 'Session end time must be after the start time.' });
+          }
+          var openMs = Date.parse(opensIn.value);
+          var closeMs = Date.parse(closesIn.value);
+          if (isNaN(openMs) || isNaN(closeMs) || closeMs <= openMs || (closeMs - openMs) > 7 * 86400000) {
+            closesIn.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 'a-ses-closes', msg: 'Check-in closing time must be after check-in opening time and span no more than 7 days.' });
+          }
+          if (!formIn.disabled && formIn.value === 'frm-att-single-used') {
+            formIn.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 'a-ses-form', msg: 'A form that accepts only one response per email address can serve only one session.' });
+          }
+          return setErrors('a-ses-err-wrap', 'a-ses-err-list', errs);
+        };
+
+        document.getElementById('a-session-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!window.validate_a_session_dialog()) return;
+          var isCreate = editingSessionMode === 'create';
+          var target = isCreate ? {
+            id: 'ses-' + (sessions.length + 1),
+            eventId: selectedEventId,
+            status: 'draft',
+            windowState: 'draft',
+            openedYet: false,
+            closingAhead: true,
+            normalCloseMins: 16 * 60 + 30,
+            overrideUntilLabel: ''
+          } : currentSession();
+
+          var titleVal = document.getElementById('a-ses-title').value.trim();
+          target.title = titleVal.indexOf('SYNTHETIC') === 0 ? titleVal : 'SYNTHETIC — ' + titleVal;
+          target.description = document.getElementById('a-ses-desc').value.trim();
+          target.type = document.getElementById('a-ses-type').value;
+          target.place = document.getElementById('a-ses-place').value.trim();
+          target.campus = document.getElementById('a-ses-campus').value;
+          target.date = document.getElementById('a-ses-date').value;
+          target.dateLabel = target.date;
+          target.start = document.getElementById('a-ses-start').value;
+          target.end = document.getElementById('a-ses-end').value;
+          target.opens = document.getElementById('a-ses-opens').value;
+          target.closes = document.getElementById('a-ses-closes').value;
+          if (!document.getElementById('a-ses-policy').disabled) {
+            target.policy = document.getElementById('a-ses-policy').value;
+            target.duplicate = document.getElementById('a-ses-dup').value;
+            target.formId = document.getElementById('a-ses-form').value;
+          }
+
+          if (isCreate) {
+            sessions.push(target);
+            selectedSessionId = target.id;
+            if (getSim().state === 'empty') {
+              window.Batch03.setSimulation({ state: 'populated' });
+            }
+          }
+          window.Batch03.closeDialog('a-session-dialog');
+          renderAll();
+          window.Batch03.notify('a-action-toast', 'success',
+            isCreate ? 'Draft session created (SYNTHETIC)' : 'Session details saved (SYNTHETIC)',
+            'Saved Kigali schedule and session check-in rules.');
+        });
+
+        /* 5. Open Full Check-In Dialog (Admin & Approver + Authenticator only; view is recorded) */
+        function openFullCheckInDialog(attId, opener) {
+          var sim = getSim();
+          if (!canOpenFullCheckIn(sim)) return;
+          var rec = roster.find(function (r) { return r.id === attId; });
+          if (!rec || rec.redacted) return;
+          var ses = sessions.find(function (s) { return s.id === rec.sessionId; }) || currentSession();
+          var aMeta = ASSURANCE_META[rec.assurance] || ASSURANCE_META.self_asserted_walkin;
+
+          document.getElementById('a-full-name').textContent = rec.name;
+          document.getElementById('a-full-email').textContent = rec.email;
+          document.getElementById('a-full-time').textContent = ses.dateLabel + ' · ' + rec.time;
+          document.getElementById('a-full-method').textContent = (SOURCE_LABELS[rec.source] || rec.source) + ' · ' + aMeta.label;
+          document.getElementById('a-full-qa-list').innerHTML = (rec.answers || []).map(function (item) {
+            return '<div class="b3-qa-item"><dt>' + esc(item.q) + '</dt><dd>' + esc(item.a) + '</dd></div>';
+          }).join('');
+          window.Batch03.openDialog('a-checkin-detail-dialog', opener);
+        }
+
+        /* 6. Export One Session's Attendance Dialog (All 8 Required States) */
+        function showExportSubView(view, forcedCount) {
+          exportInFlight = (view === 'working');
+          var ses = currentSession();
+          var count = typeof forcedCount === 'number' ? forcedCount : exportableCountFor(ses.id);
+
+          document.getElementById('a-exp-session-title').textContent = ses.title;
+          document.getElementById('a-exp-session-date').textContent = ses.dateLabel + ' · ' + ses.start + '–' + ses.end + ' Kigali';
+          document.getElementById('a-exp-record-count').textContent = count + ' record' + (count === 1 ? '' : 's') + ' (erased records left out)';
+
+          var isConfirmOrWorking = (view === 'confirm' || view === 'working');
+          document.getElementById('a-exp-view-confirm').hidden = !isConfirmOrWorking;
+          document.getElementById('a-exp-view-confirm').style.display = isConfirmOrWorking ? 'grid' : 'none';
+          document.getElementById('a-exp-view-mfa').hidden = (view !== 'mfa');
+          document.getElementById('a-exp-view-denied').hidden = (view !== 'denied');
+          document.getElementById('a-exp-view-empty').hidden = (view !== 'empty');
+          document.getElementById('a-exp-view-success').hidden = (view !== 'success');
+          document.getElementById('a-exp-view-failure').hidden = (view !== 'failure' && view !== 'overlimit');
+
+          var confirmBtn = document.getElementById('a-exp-confirm-btn');
+          confirmBtn.textContent = (view === 'working') ? 'Exporting…' : 'Export';
+          confirmBtn.setAttribute('aria-busy', String(view === 'working'));
+
+          if (view === 'success') {
+            document.getElementById('a-exp-success-heading').textContent = count + ' attendance record' + (count === 1 ? '' : 's') + ' exported.';
+            document.getElementById('a-exp-success-file').innerHTML =
+              'Prepared UTF-8 file: <code>attendance-' + esc(ses.id) + '-' + esc(ses.date) + '.csv</code>';
+          } else if (view === 'overlimit') {
+            document.getElementById('a-exp-failure-title').textContent = 'Nothing was downloaded — more than 5,000 records.';
+            document.getElementById('a-exp-failure-desc').textContent =
+              'This session has more than 5,000 attendance records, which exceeds the 5,000-record single-export limit. Nothing was downloaded.';
+            document.getElementById('a-exp-retry-btn').hidden = true;
+          } else if (view === 'failure') {
+            document.getElementById('a-exp-failure-title').textContent = 'Nothing was downloaded.';
+            document.getElementById('a-exp-failure-desc').textContent =
+              'The export service could not complete your request, so nothing was downloaded. You can try again below.';
+            document.getElementById('a-exp-retry-btn').hidden = false;
+          }
+        }
+        window.setAttendanceExportState = showExportSubView;
+
+        window.prepare_a_export_dialog = function (forcedParam) {
+          var sim = getSim();
+          var forced = typeof forcedParam === 'string' ? forcedParam : '';
+          if (forced && ['confirm', 'mfa', 'denied', 'empty', 'working', 'success', 'failure', 'overlimit'].indexOf(forced) !== -1) {
+            showExportSubView(forced);
+            return true;
+          }
+          if (!seesExportAction(sim)) return false;
+          if (sim.aal !== 'aal2') {
+            showExportSubView('mfa');
+            return true;
+          }
+          if (sim.role === 'approver_unscoped') {
+            showExportSubView('denied');
+            return true;
+          }
+          var ses = currentSession();
+          var count = exportableCountFor(ses.id);
+          if (count === 0) {
+            showExportSubView('empty', 0);
+            return true;
+          }
+          if (sim.state === 'errors') {
+            showExportSubView('failure', count);
+            return true;
+          }
+          showExportSubView('confirm', count);
+          return true;
+        };
+
+        document.getElementById('a-exp-mfa-btn').addEventListener('click', function () {
+          window.Batch03.setSimulation({ aal: 'aal2' });
+          window.prepare_a_export_dialog('');
+        });
+
+        document.getElementById('a-exp-retry-btn').addEventListener('click', function () {
+          showExportSubView('confirm');
+        });
+
+        document.getElementById('a-exp-confirm-btn').addEventListener('click', function () {
+          // Second click while working does nothing!
+          if (exportInFlight) return;
+          exportClicksCount += 1;
+          var ses = currentSession();
+          var count = exportableCountFor(ses.id);
+          showExportSubView('working', count);
+          window.setTimeout(function () {
+            if (!exportInFlight) return;
+            showExportSubView('success', count);
+            // Notice: zero participant personal details in notification or file name!
+            window.Batch03.notify('a-action-toast', 'success',
+              count + ' attendance record' + (count === 1 ? '' : 's') + ' exported (SYNTHETIC)',
+              'Prepared attendance-' + ses.id + '-' + ses.date + '.csv and recorded the completed export.');
+          }, 180);
+        });
+        window.getAttendanceExportClicksCount = function () { return exportClicksCount; };
+
+        /* 7. Revoke Active Code Confirmation */
+        document.getElementById('a-confirm-revoke-btn').addEventListener('click', function () {
+          var ses = currentSession();
+          revokeActiveQrForSession(ses.id, 'Revoked manually by officer');
+          window.Batch03.closeDialog('a-revoke-dialog');
+          renderAll();
+          window.Batch03.notify('a-action-toast', 'warning', 'Session check-in code revoked (SYNTHETIC)',
+            'Active code permanently ended and recorded in session code history.');
+        });
+
+        /* 8. Event, Session, State Filter, On-Request Roster Reload & Row Actions */
+        document.getElementById('a-event-select').addEventListener('change', function () {
+          selectedEventId = this.value;
+          var list = eventSessions(selectedEventId);
+          if (list.length) selectedSessionId = list[0].id;
+          renderAll();
+        });
+
+        document.getElementById('a-session-select').addEventListener('change', function () {
+          selectedSessionId = this.value;
+          renderAll();
+        });
+
+        document.getElementById('a-reload-roster-btn').addEventListener('click', function () {
+          document.getElementById('a-roster-last-loaded').textContent = 'reloaded on request at 16:04 Kigali time';
+          renderAll();
+          window.Batch03.notify('a-action-toast', 'success', 'Session roster reloaded (SYNTHETIC)',
+            'Roster refreshed on request and recorded in the activity log.');
+        });
+
+        document.getElementById('a-roster-filter-form').addEventListener('submit', function () { renderAll(); });
+        ['a-roster-q', 'a-roster-status', 'a-roster-assurance'].forEach(function (id) {
+          var el = document.getElementById(id);
+          el.addEventListener('input', renderAll);
+          el.addEventListener('change', renderAll);
+        });
+        document.getElementById('a-roster-reset').addEventListener('click', function () {
+          window.setTimeout(renderAll, 10);
+        });
+        document.getElementById('a-roster-empty-reset').addEventListener('click', function () {
+          document.getElementById('a-roster-filter-form').reset();
+          renderAll();
+        });
+
+        document.getElementById('a-sessions-filter-form').addEventListener('submit', function () { renderAll(); });
+        document.getElementById('a-sessions-state-filter').addEventListener('change', renderAll);
+        document.getElementById('a-sessions-filter-reset').addEventListener('click', function () {
+          window.setTimeout(renderAll, 10);
+        });
+        document.getElementById('a-sessions-empty-reset').addEventListener('click', function () {
+          document.getElementById('a-sessions-filter-form').reset();
+          renderAll();
+        });
+
+        document.getElementById('a-conflict-reload-btn').addEventListener('click', function () {
+          window.Batch03.setSimulation({ state: 'populated' });
+          window.Batch03.notify('a-action-toast', 'success', 'Latest session state loaded (SYNTHETIC)',
+            'Refreshed live server check-in state and counts.');
+        });
+
+        document.addEventListener('click', function (event) {
+          var fullBtn = event.target.closest('[data-open-full-checkin]');
+          if (fullBtn) {
+            openFullCheckInDialog(fullBtn.getAttribute('data-open-full-checkin'), fullBtn);
+            return;
+          }
+          var corrBtn = event.target.closest('[data-open-correction]');
+          if (corrBtn) {
+            populateCorrectionDialog(corrBtn.getAttribute('data-open-correction'));
+            window.Batch03.openDialog('a-correct-dialog', corrBtn);
+            return;
+          }
+          var selSesBtn = event.target.closest('[data-select-session]');
+          if (selSesBtn) {
+            selectedSessionId = selSesBtn.getAttribute('data-select-session');
+            var menu = selSesBtn.closest('details.c1-menu');
+            if (menu) menu.open = false;
+            renderAll();
+            return;
+          }
+          var editSesBtn = event.target.closest('[data-edit-session]');
+          if (editSesBtn) {
+            selectedSessionId = editSesBtn.getAttribute('data-edit-session');
+            var menu2 = editSesBtn.closest('details.c1-menu');
+            if (menu2) menu2.open = false;
+            loadSessionForm(currentSession(), false);
+            window.Batch03.openDialog('a-session-dialog', editSesBtn);
+            return;
+          }
+          var lateSesBtn = event.target.closest('[data-late-session]');
+          if (lateSesBtn) {
+            selectedSessionId = lateSesBtn.getAttribute('data-late-session');
+            var menuL = lateSesBtn.closest('details.c1-menu');
+            if (menuL) menuL.open = false;
+            renderAll();
+            window.prepare_a_late_dialog();
+            window.Batch03.openDialog('a-late-dialog', lateSesBtn);
+            return;
+          }
+          var expSesBtn = event.target.closest('[data-export-session]');
+          if (expSesBtn) {
+            selectedSessionId = expSesBtn.getAttribute('data-export-session');
+            var menuE = expSesBtn.closest('details.c1-menu');
+            if (menuE) menuE.open = false;
+            renderAll();
+            if (window.prepare_a_export_dialog('')) {
+              window.Batch03.openDialog('a-export-dialog', expSesBtn);
+            }
+            return;
+          }
+          var trBtn = event.target.closest('[data-transition-session]');
+          if (trBtn) {
+            if (!canManageEvents(getSim())) return;
+            var sId = trBtn.getAttribute('data-transition-session');
+            var nextSt = trBtn.getAttribute('data-next-status');
+            var menu3 = trBtn.closest('details.c1-menu');
+            if (menu3) menu3.open = false;
+            var sObj = sessions.find(function (x) { return x.id === sId; });
+            if (!sObj) return;
+            sObj.status = nextSt;
+            if (nextSt === 'open') {
+              sObj.openedYet = true;
+              sObj.windowState = 'open';
+            } else if (nextSt === 'scheduled') {
+              sObj.windowState = sObj.openedYet ? 'awaiting_officer' : 'upcoming';
+            } else if (nextSt === 'closed' || nextSt === 'archived' || nextSt === 'draft') {
+              // Closing or archiving ends any late check-in and permanently revokes active check-in codes
+              sObj.overrideUntilLabel = '';
+              sObj.windowState = nextSt;
+              revokeActiveQrForSession(sObj.id, 'Session ' + nextSt);
+            }
+            selectedSessionId = sObj.id;
+            renderAll();
+            window.Batch03.notify('a-action-toast', 'success',
+              'Session state changed to ' + describeWindowState(sObj).label + ' (SYNTHETIC)',
+              (nextSt === 'closed' || nextSt === 'archived')
+                ? 'Active check-in codes and any late check-in window were ended.'
+                : 'Session state update recorded.');
+          }
+        });
+
+        window.Batch03.onStateChange(function () { renderAll(); });
+      })();
+    </script>
+  </body>
+</html>

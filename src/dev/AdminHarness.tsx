@@ -64,6 +64,7 @@ function Preview({ access, resource, slow, rejectSave }: { access: AccessSnapsho
 
 function Screens({ access, resource, slow, rejectSave, stale, gaps }: { access: AccessSnapshot; resource: ResourceStatus; slow: boolean; rejectSave: boolean; stale: boolean; gaps: boolean }) {
   const [store] = useState(createSyntheticStore)
-  const services = useMemo(() => { const options: SyntheticOptions = { status: resource, delay: slow ? 900 : 30, reject: rejectSave, stale, gaps, pause, onLoad: () => { loads++ }, onSave: () => { saves++ } }; return createSyntheticServices(options, store) }, [resource, slow, rejectSave, stale, gaps, store])
+  const role = access.status === 'active' ? access.role : undefined
+  const services = useMemo(() => { const options: SyntheticOptions = { status: resource, delay: slow ? 900 : 30, reject: rejectSave, stale, gaps, role, pause, onLoad: () => { loads++ }, onSave: () => { saves++ } }; return createSyntheticServices(options, store) }, [resource, slow, rejectSave, stale, gaps, store, role])
   return <AdminApp basePath="/__dev/admin" access={access} services={services} />
 }

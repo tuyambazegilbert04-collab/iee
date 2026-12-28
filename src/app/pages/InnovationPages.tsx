@@ -10,7 +10,7 @@ const programs=membershipOpportunitiesSection.opportunities.map((program,index)=
 export function ProjectsPage() {
   return <div className="interior-page" data-page-group="c">
     <EditorialSection title="Student engineering, from question to evidence" id="project-records" intro="Technical interests are a starting point for practical work. The focus areas below describe learning and exposure, not completed student projects.">
-      <EmptyState title="No verified project records are published" description="Explore documented technical focus areas and the resources below for planning and evaluating an engineering project." />
+      {import.meta.env.VITE_PUBLIC_CONTENT_ENABLED !== 'true' && <EmptyState title="No verified project records are published" description="Explore documented technical focus areas and the resources below for planning and evaluating an engineering project." />}
     </EditorialSection>
     <EditorialSection title="Technical focus areas" id="technical-focus" intro={innovationsSection.subtitle}><div className="ds-grid-3">{innovationsSection.items.map(item=><EditorialCard key={item.id} {...item} href={item.href === '/projects' ? '/research' : item.href} featured={false} />)}</div></EditorialSection>
     <EditorialSection title="A practical project framework" id="project-framework"><ol className="interior-steps">

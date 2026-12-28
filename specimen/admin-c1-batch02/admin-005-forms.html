@@ -1,0 +1,1487 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Unified Form Creation Center (ADMIN-005) — Administration · IEEE University of Rwanda</title>
+    <script>
+      (function (root) {
+        root.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('js-motion');
+          window.setTimeout(function () { root.classList.remove('js-motion'); }, 2000);
+        }
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="../admin-concepts/vendor/open-sans/open-sans.css" />
+    <link rel="stylesheet" href="../admin-concepts/concepts-shared.css" />
+    <link rel="stylesheet" href="../admin-concepts/concept-b.css" />
+    <link rel="stylesheet" href="../admin-concepts/motion/motion-tokens.css" />
+    <link rel="stylesheet" href="../admin-concepts/concept-b-motion.css" />
+    <link rel="stylesheet" href="../admin-c1-batch01/batch01.css" />
+    <link rel="stylesheet" href="./batch02.css" />
+  </head>
+  <body class="concept-b concept-b-motion c1-page" data-screen-hub="forms">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 7v6M12 17h.01" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="b-topbar">
+      <a class="b-topbar__brand" href="./index.html">IEEE University of Rwanda</a>
+      <button class="b-iconbtn" type="button" data-drawer-toggle aria-controls="b-rail" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+        <span class="visually-hidden">Open navigation</span>
+      </button>
+    </div>
+    <div class="b-scrim" data-drawer-close aria-hidden="true"></div>
+
+    <div class="b-shell">
+      <!-- 1. MASTER NAVIGATION SHELL -->
+      <aside class="b-rail" id="b-rail" aria-label="Administration navigation" data-enter>
+        <div class="b-rail__head">
+          <a class="b-rail__brand" href="./index.html">
+            <strong>IEEE University of Rwanda</strong>
+            <span>Administration</span>
+          </a>
+          <button class="b-iconbtn b-rail__close" type="button" data-drawer-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+            <span class="visually-hidden">Close navigation</span>
+          </button>
+        </div>
+
+        <nav aria-label="Management hubs">
+          <ul class="b-hubs" id="b-hubs">
+            <li><a href="../admin-concepts/concept-b-motion.html">Overview</a></li>
+            <li data-hub-website><a href="./admin-002-content.html">Public Website</a></li>
+            <li><a href="./admin-003-events.html">Events, Attendance &amp; Gallery</a></li>
+            <li><a href="./admin-005-forms.html" aria-current="page">Forms &amp; Submissions</a></li>
+            <li><a href="#comms-pending" onclick="event.preventDefault()">Communications</a></li>
+            <li><a href="../admin-c1-batch01/admin-011-people.html">People &amp; Access</a></li>
+            <li><a href="../admin-c1-batch01/admin-013-settings.html">Analytics, Audit &amp; Settings</a></li>
+          </ul>
+        </nav>
+
+        <div class="b-rail__foot">
+          <p class="b-officer">
+            <span class="visually-hidden">Signed in as </span>
+            <strong>Synthetic Staff Reviewer</strong>
+            <span id="c1-rail-role">ADMIN · Synthetic reviewer</span>
+            <span class="c1-aal-tag" id="c1-rail-aal">MFA verified (aal2)</span>
+          </p>
+          <a class="b-rail__link" href="#">View public website <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external" /></svg></a>
+          <a class="b-rail__link" href="#">Sign out (disabled in specimen)</a>
+        </div>
+      </aside>
+
+      <main class="b-main" id="main" tabindex="-1">
+        <!-- Hub 4 Sub-Navigation (strictly separating ADMIN-005 Builder from ADMIN-006 Submissions) -->
+        <nav class="c1-subnav" aria-label="Forms and Submissions sections" data-enter>
+          <a href="./admin-005-forms.html" aria-current="page">Form Creation Center</a>
+          <a href="#submissions-pending" onclick="event.preventDefault()">Form Submissions <span class="demo-tag">(ADMIN-006 · not available yet)</span></a>
+        </nav>
+
+        <div class="b2-context-bar" data-enter>
+          <span class="b2-context-bar__id">ADMIN-005 · /admin/forms</span>
+          <span class="b2-synth-badge">SYNTHETIC · Design specimen — no live records</span>
+        </div>
+
+        <!-- 2. SPLIT EDITORIAL HEADER & CONTEXTUAL TASKS -->
+        <header class="b-header">
+          <div class="b-header__copy">
+            <ol class="b-crumbs" aria-label="Breadcrumb" data-enter>
+              <li>Administration</li>
+              <li>Forms &amp; Submissions</li>
+              <li aria-current="page">Form Creation Center</li>
+            </ol>
+            <h1 class="b-title" data-enter>Unified form creation center</h1>
+            <p class="b-lede" data-enter>
+              Configure governed institutional forms with locked participant identity fields, single-hop conditional visibility, response windows, data-retention limits and immutable published form versions.
+            </p>
+          </div>
+
+          <nav class="b-tasks" aria-labelledby="f-tasks-title" data-when-state="populated errors empty">
+            <h2 class="kicker" id="f-tasks-title" data-enter>Form builder actions</h2>
+            <ul>
+              <li data-enter>
+                <a href="#builder" role="button" data-activate-tab="f-tab-builder">
+                  <span>Open active form builder</span>
+                  <span class="b-tasks__hint">Add fields, reorder questions and set single-hop conditions</span>
+                </a>
+              </li>
+              <li data-enter>
+                <a href="#preview" role="button" onclick="event.preventDefault()" data-dialog-open="f-preview-dialog" data-before-dialog="renderFormPreview">
+                  <span>Preview interactive form</span>
+                  <span class="b-tasks__hint">Test live conditional visibility before publishing</span>
+                </a>
+              </li>
+              <li data-enter>
+                <a href="#publish" role="button" onclick="event.preventDefault()" data-dialog-open="f-publish-dialog">
+                  <span>Review publication &amp; privacy notice</span>
+                  <span class="b-tasks__hint">Attach required 20–1,000 char privacy notice to immutable version</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </header>
+
+        <!-- PERMISSION DENIED BOUNDARY -->
+        <section class="c1-workspace" data-when-state="denied" hidden aria-labelledby="f-denied-title">
+          <div class="c1-container">
+            <div class="c1-boundary c1-boundary--restricted" role="alert">
+              <span class="kicker" style="color: var(--status-error-text)">Permission denied · Scope refusal</span>
+              <h2 id="f-denied-title">Permission denied</h2>
+              <p>
+                Your current session is not authorized for this form resource. Response queues and private participant answers belong exclusively to <strong>ADMIN-006</strong> and are never exposed through the form builder.
+              </p>
+              <div class="c1-boundary__actions">
+                <button class="btn btn--solid" type="button" data-sim-preset="populated">Restore Admin view (SYNTHETIC)</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AUTHORIZED BODY -->
+        <div data-when-state="populated errors empty">
+          <!-- 3. OVERVIEW LEDGER (SYNTHETIC — ZERO SUBMISSION COUNTS) -->
+          <section class="b-metrics" aria-labelledby="f-metrics-title">
+            <span class="b-metrics__rule" aria-hidden="true"></span>
+            <h2 class="visually-hidden" id="f-metrics-title">Form architecture overview</h2>
+            <dl>
+              <div data-enter>
+                <dt>Form definitions</dt>
+                <dd class="b-metrics__value">
+                  <span data-when-state="populated errors">4</span>
+                  <span data-when-state="empty" hidden>0</span>
+                </dd>
+                <dd class="b-metrics__note">SYNTHETIC · Draft, published, closed &amp; archived</dd>
+              </div>
+              <div data-enter>
+                <dt>Built-in starter templates</dt>
+                <dd class="b-metrics__value">10</dd>
+                <dd class="b-metrics__note">All 10 approved institutional collection purposes</dd>
+              </div>
+              <div data-enter>
+                <dt>Active builder schema</dt>
+                <dd class="b-metrics__value" id="f-metric-fields">6 <span>/ 40 fields</span></dd>
+                <dd class="b-metrics__note">Max 12 sections · Max 50 options per choice field</dd>
+              </div>
+              <div data-enter>
+                <dt>Identity floor</dt>
+                <dd class="b-metrics__value" style="font-size: 1.45rem">2 locked</dd>
+                <dd class="b-metrics__note">Full name &amp; Email address required; Phone optional</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- 4. WORKSPACE -->
+          <section class="c1-workspace" aria-label="Form creation center workspace">
+            <div class="c1-container">
+              <!-- Honest Backend Contract Notice -->
+              <div class="c1-callout" role="note">
+                <span class="c1-callout__title">Database contract &amp; submission boundary</span>
+                <p>
+                  Forms validate a 10-type schema (mandatory <strong>Full name</strong> + <strong>Email address</strong>, 2–40 fields, up to 12 sections, single-hop conditions, 30–3,650 day retention, and a 20–1,000 character privacy notice pinned to each immutable published version). Staff draft-save and version-publish services are <strong>not available yet</strong>, so database commit buttons remain disabled below while full builder composition and interactive preview are active. Submission review belongs to <strong>ADMIN-006</strong>.
+                </p>
+              </div>
+
+              <!-- Builder Action / Rule Validation Feedback Banner -->
+              <div class="c1-toast" id="f-action-toast" role="status" aria-live="polite" hidden>
+                <div class="c1-toast__body">
+                  <span class="c1-toast__title">Form builder update</span>
+                  <span data-toast-msg>Schema updated in synthetic workspace.</span>
+                </div>
+                <button class="c1-toast__close" type="button" data-toast-close aria-label="Dismiss notification">×</button>
+              </div>
+
+              <!-- Validation Error Summary (?state=errors) -->
+              <div data-when-state="errors" hidden>
+                <div class="c1-error-summary" role="alert" tabindex="-1" id="f-err-summary">
+                  <h3><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>3 form schema &amp; policy errors detected</h3>
+                  <p>Draft field edits remain intact. Select an item to jump to the invalid setting:</p>
+                  <ul>
+                    <li><a href="#f-prop-label">Field label is required and must be between 1 and 120 characters.</a></li>
+                    <li><a href="#f-set-retention">Data retention period must be between 30 and 3,650 days (default 730).</a></li>
+                    <li><a href="#f-set-close">Response closing time must be after the opening time (Africa/Kigali).</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Workspace Tabs: Builder | Directory & 10 Starter Templates | Form Settings & Lifecycle -->
+              <div>
+                <div class="c1-tabs" role="tablist" aria-label="Form creation center views" data-c1-tablist>
+                  <button type="button" role="tab" id="f-tab-builder" aria-controls="f-panel-builder" aria-selected="true">
+                    Form builder &amp; field rules <span class="c1-count-pill" id="f-tab-count">6 fields</span>
+                  </button>
+                  <button type="button" role="tab" id="f-tab-directory" aria-controls="f-panel-directory" aria-selected="false" tabindex="-1">
+                    Forms &amp; 10 starter templates <span class="c1-count-pill">4</span>
+                  </button>
+                  <button type="button" role="tab" id="f-tab-settings" aria-controls="f-panel-settings" aria-selected="false" tabindex="-1">
+                    Settings, retention &amp; versions
+                  </button>
+                </div>
+
+                <!-- =========================================================
+                     TAB 1: THREE-REGION FORM BUILDER (SINGLE-TASK ON <=1279PX)
+                     ========================================================= -->
+                <div id="f-panel-builder" role="tabpanel" aria-labelledby="f-tab-builder">
+                  <div class="c1-resource-box" data-when-state="empty" hidden>
+                    <span class="kicker">Empty collection · SYNTHETIC</span>
+                    <h3>No form drafts loaded</h3>
+                    <p>Choose one of the 10 built-in institutional starter templates in the second tab to start composing a form.</p>
+                    <button class="btn btn--solid" type="button" style="justify-self: start; margin-top: 0.25rem" data-sim-preset="populated">Load synthetic builder draft</button>
+                  </div>
+
+                  <div data-when-state="populated errors">
+                    <!-- Active Form Header Bar -->
+                    <div class="c1-form-block" style="margin-bottom: var(--space-5); padding-block: var(--space-4)">
+                      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3)">
+                        <div>
+                          <span class="kicker" id="f-active-purpose">Purpose: Project submission · SYNTHETIC</span>
+                          <h2 style="font-size: var(--text-h3); font-weight: 600; color: var(--text-display)" id="f-active-title">SYNTHETIC — Inter-College Project Proposal Intake</h2>
+                          <p class="c1-help" id="f-active-version-note">Published v2 is immutable · Editing draft v3 (unpublished changes)</p>
+                        </div>
+                        <div class="c1-savebar__actions">
+                          <button class="btn" type="button" data-dialog-open="f-preview-dialog" data-before-dialog="renderFormPreview">Preview form</button>
+                          <button class="btn btn--solid" type="button" data-dialog-open="f-publish-dialog">Publish version…</button>
+                          <button class="btn" type="button" disabled title="Not available yet: form draft save service is pending">Save draft (unavailable)</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Mobile / Tablet Single-Task Switcher (<=1279px) -->
+                    <div class="b2-builder-mobile-nav" role="group" aria-label="Form builder regions">
+                      <button type="button" data-builder-pane="canvas" aria-pressed="true">1 · Canvas &amp; order</button>
+                      <button type="button" data-builder-pane="palette" aria-pressed="false">2 · Add field (10 types)</button>
+                      <button type="button" data-builder-pane="props" aria-pressed="false">3 · Field properties</button>
+                    </div>
+
+                    <!-- Three Functional Regions -->
+                    <div class="b2-builder" id="f-builder-root" data-mobile-pane="canvas">
+                      <!-- REGION 1: 10-TYPE FIELD PALETTE -->
+                      <aside class="b2-palette" aria-labelledby="f-pal-title">
+                        <div>
+                          <span class="kicker">Field palette</span>
+                          <h3 class="c1-detail__title" id="f-pal-title">Add supported field</h3>
+                          <p class="c1-help">Click a field type to append it to the draft canvas (2–40 fields allowed).</p>
+                        </div>
+
+                        <div class="b2-palette-grid" id="f-palette-buttons">
+                          <button class="b2-palette-btn" type="button" data-add-type="short_text"><span>Short text</span><span>1–120 label</span></button>
+                          <button class="b2-palette-btn" type="button" data-add-type="long_text"><span>Long text</span><span>Max 6,000</span></button>
+                          <button class="b2-palette-btn" type="button" data-add-type="email"><span>Email</span><span>Address</span></button>
+                          <button class="b2-palette-btn" type="button" data-add-type="phone"><span>Telephone</span><span>Optional default</span></button>
+                          <button class="b2-palette-btn" type="button" data-add-type="number"><span>Number</span><span>Min / max</span></button>
+                          <button class="b2-palette-btn" type="button" data-add-type="date"><span>Date</span><span>Calendar date</span></button>
+                          <button class="b2-palette-btn" type="button" data-add-type="dropdown"><span>Dropdown</span><span>Up to 50 opts</span></button>
+                          <button class="b2-palette-btn" type="button" data-add-type="radio"><span>Radio group</span><span>Single choice</span></button>
+                          <button class="b2-palette-btn" type="button" data-add-type="checkbox_group"><span>Checkbox group</span><span>Multi-option</span></button>
+                          <button class="b2-palette-btn" type="button" data-add-type="consent"><span>Consent box</span><span>Req / optional</span></button>
+                        </div>
+
+                        <p class="c1-guard-note">
+                          <strong>Excluded by schema:</strong> File uploads and arbitrary regex patterns are not supported. Use external repository/DOI links for project or research attachments.
+                        </p>
+                      </aside>
+
+                      <!-- REGION 2: BOUNDED DRAFT CANVAS & KEYBOARD ORDERING -->
+                      <section class="b2-canvas" aria-labelledby="f-can-title">
+                        <div class="c1-detail__head">
+                          <div>
+                            <span class="kicker">Draft canvas · Section 1 &amp; Section 2</span>
+                            <h3 class="c1-detail__title" id="f-can-title">Questions &amp; field order</h3>
+                          </div>
+                          <span class="c1-help">Use ↑ / ↓ buttons to reorder</span>
+                        </div>
+
+                        <ol class="b2-field-list" id="f-canvas-list" aria-label="Form fields in display order">
+                          <!-- Populated dynamically & accessible -->
+                        </ol>
+                      </section>
+
+                      <!-- REGION 3: SELECTED FIELD PROPERTIES & SINGLE-HOP CONDITIONS -->
+                      <aside class="b2-props" id="f-props-pane" aria-labelledby="f-prop-heading">
+                        <div class="c1-detail__head">
+                          <div>
+                            <span class="kicker" id="f-prop-kicker">Selected field · Configurable</span>
+                            <h3 class="c1-detail__title" id="f-prop-heading">Field properties</h3>
+                          </div>
+                          <span class="c1-role-badge" id="f-prop-type-badge">Dropdown</span>
+                        </div>
+
+                        <div class="c1-guard-note" id="f-prop-lock-note" hidden>
+                          <strong>Mandatory identity lock:</strong> <em>Full name</em> and <em>Email address</em> are required on every institutional form, cannot be hidden by conditions, and cannot be removed (no anonymous submissions).
+                        </div>
+
+                        <form id="f-prop-form" action="#" onsubmit="return false" novalidate style="display: grid; gap: var(--space-4)">
+                          <div class="c1-field">
+                            <label class="c1-label" for="f-prop-label">Question label <span class="c1-label__hint">1–120 chars</span></label>
+                            <input class="c1-input" id="f-prop-label" type="text" maxlength="120" value="University of Rwanda college affiliation" aria-describedby="f-prop-label-err" />
+                            <p class="c1-field-error" id="f-prop-label-err" hidden>Question label is required and must be between 1 and 120 characters.</p>
+                          </div>
+
+                          <div class="c1-field-row">
+                            <div class="c1-field">
+                              <label class="c1-label" for="f-prop-section">Section <span class="c1-label__hint">Max 12</span></label>
+                              <select class="c1-select" id="f-prop-section">
+                                <option value="Section 1 · Participant identity">Section 1 · Participant identity</option>
+                                <option value="Section 2 · Form details" selected>Section 2 · Form details</option>
+                              </select>
+                            </div>
+
+                            <!-- S10 / Q20: Optional consent is permitted by the database -->
+                            <div class="c1-field">
+                              <label class="c1-label" for="f-prop-req">Requirement</label>
+                              <select class="c1-select" id="f-prop-req">
+                                <option value="required">Required</option>
+                                <option value="optional">Optional</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <!-- S13 + R9: Enforce non-negative minLength, <=6,000 maxLength, and min <= max -->
+                          <div id="f-prop-bounds-wrap" style="display: grid; gap: var(--space-2)">
+                            <div class="c1-field-row" id="f-prop-bounds-row">
+                              <div class="c1-field">
+                                <label class="c1-label" for="f-prop-min">Min length / value</label>
+                                <input class="c1-input" id="f-prop-min" type="number" min="0" max="6000" value="0" aria-describedby="f-prop-max-err" />
+                              </div>
+                              <div class="c1-field">
+                                <label class="c1-label" for="f-prop-max">Max length / value <span class="c1-label__hint" id="f-prop-max-hint">Max 6,000</span></label>
+                                <input class="c1-input" id="f-prop-max" type="number" min="1" max="6000" value="120" aria-describedby="f-prop-max-err" />
+                              </div>
+                            </div>
+                            <p class="c1-field-error" id="f-prop-max-err" hidden>Character bounds must be non-negative, at most 6,000 characters, and minimum cannot exceed maximum.</p>
+                          </div>
+
+                          <div class="c1-field" id="f-prop-options-wrap">
+                            <label class="c1-label" for="f-prop-options">Choice options <span class="c1-label__hint">One per line · 1–50 unique (1–120 chars)</span></label>
+                            <textarea class="c1-textarea" id="f-prop-options" style="min-height: 5.5rem" aria-describedby="f-prop-options-err">UR — CST (Science &amp; Technology)
+UR — CAVM (Agriculture &amp; Veterinary)
+UR — CMHS (Medicine &amp; Health)
+UR — CBE (Business &amp; Economics)
+UR — CE (Education)
+UR — CASS (Arts &amp; Social Sciences)</textarea>
+                            <p class="c1-field-error" id="f-prop-options-err" hidden>Enter 1 to 50 unique options (case-insensitive), each between 1 and 120 characters.</p>
+                          </div>
+
+                          <div class="c1-field">
+                            <label class="c1-label" for="f-prop-help">Helper text <span class="c1-label__hint">Optional hint</span></label>
+                            <input class="c1-input" id="f-prop-help" type="text" value="Select your primary University of Rwanda college." />
+                            <p class="c1-help">Short plain-language guidance displayed beneath the question.</p>
+                          </div>
+
+                          <!-- M7 / Q16-Q19: Database-Faithful Single-Hop Conditional Visibility -->
+                          <fieldset class="c1-fieldset" id="f-prop-cond-set">
+                            <legend class="c1-label">Conditional visibility (single hop only)</legend>
+                            <p class="c1-help">Dropdown and Radio fields require <strong>equals</strong>; Checkbox groups require <strong>includes</strong>. Matching options come strictly from the controlling field.</p>
+                            <div class="c1-field">
+                              <label class="c1-label" for="f-cond-source">Controlling field</label>
+                              <select class="c1-select" id="f-cond-source"></select>
+                            </div>
+                            <div class="c1-field-row" id="f-cond-detail-row">
+                              <div class="c1-field">
+                                <label class="c1-label" for="f-cond-op">Operator</label>
+                                <select class="c1-select" id="f-cond-op">
+                                  <option value="equals">equals</option>
+                                </select>
+                              </div>
+                              <div class="c1-field">
+                                <label class="c1-label" for="f-cond-val">Matching option</label>
+                                <select class="c1-select" id="f-cond-val"></select>
+                              </div>
+                            </div>
+                          </fieldset>
+
+                          <div class="c1-savebar">
+                            <button class="btn btn--danger" type="button" id="f-remove-field-btn">Remove field from draft</button>
+                          </div>
+                        </form>
+                      </aside>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- =========================================================
+                     TAB 2: FORMS DIRECTORY (4 STATES) & 10 STARTER TEMPLATES
+                     ========================================================= -->
+                <div id="f-panel-directory" role="tabpanel" aria-labelledby="f-tab-directory" hidden>
+                  <div style="display: grid; gap: var(--space-8)">
+                    <div class="c1-table-card">
+                      <div class="c1-table-wrap">
+                        <table class="c1-table">
+                          <caption class="visually-hidden">Synthetic forms across draft, published, closed and archived states</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">Synthetic form title &amp; purpose</th>
+                              <th scope="col">Lifecycle &amp; version state</th>
+                              <th scope="col">Retention</th>
+                              <th scope="col"><span class="visually-hidden">Actions</span></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr class="is-selected">
+                              <td data-primary="true">
+                                <span class="c1-record-title">SYNTHETIC — Inter-College Project Proposal Intake</span>
+                                <span class="c1-record-sub">Purpose: Project submission · 6 fields</span>
+                              </td>
+                              <td data-label="State"><span class="status status--published">Published v2 · draft has changes</span></td>
+                              <td data-label="Retention">730 days (default)</td>
+                              <td>
+                                <div class="c1-row-actions">
+                                  <button class="chev chev--sm c1-select-btn" type="button" data-load-template="Project submission">Edit draft v3</button>
+                                  <details class="c1-menu">
+                                    <summary aria-label="Actions for Project Proposal Intake">Actions ▾</summary>
+                                    <div class="c1-menu__list">
+                                      <button type="button" data-load-template="Project submission">Open in builder</button>
+                                      <button type="button" data-dialog-open="f-preview-dialog" data-before-dialog="renderFormPreview">Preview form</button>
+                                      <button type="button" disabled title="Not available yet: form close service is pending">Close responses (unavailable)</button>
+                                      <button type="button" class="is-danger" disabled title="Not available yet: form archive service is pending">Archive form (unavailable)</button>
+                                    </div>
+                                  </details>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td data-primary="true">
+                                <span class="c1-record-title">SYNTHETIC — Standards Clinic Event Registration</span>
+                                <span class="c1-record-sub">Purpose: Event registration · 5 fields</span>
+                              </td>
+                              <td data-label="State"><span class="status status--draft">Draft (v1 unpublished)</span></td>
+                              <td data-label="Retention">365 days</td>
+                              <td><button class="chev chev--sm c1-select-btn" type="button" data-load-template="Event registration">Load in builder</button></td>
+                            </tr>
+                            <tr>
+                              <td data-primary="true">
+                                <span class="c1-record-title">SYNTHETIC — Autumn Colloquium Participant Feedback</span>
+                                <span class="c1-record-sub">Purpose: Event feedback · Non-anonymous</span>
+                              </td>
+                              <td data-label="State"><span class="status status--draft">Closed (window ended)</span></td>
+                              <td data-label="Retention">730 days</td>
+                              <td><button class="chev chev--sm c1-select-btn" type="button" data-load-template="Event feedback">Load schema</button></td>
+                            </tr>
+                            <tr>
+                              <td data-primary="true">
+                                <span class="c1-record-title">SYNTHETIC — 2025 Volunteer Committee Intake</span>
+                                <span class="c1-record-sub">Purpose: Volunteering</span>
+                              </td>
+                              <td data-label="State"><span class="status">Archived</span></td>
+                              <td data-label="Retention">365 days</td>
+                              <td><button class="chev chev--sm c1-select-btn" type="button" data-load-template="Volunteering">Load schema</button></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <!-- All 10 Built-In Institutional Starter Templates (M8, S11, S12, S14) -->
+                    <section aria-labelledby="f-tpl-heading" style="display: grid; gap: var(--space-4)">
+                      <div class="c1-section-head">
+                        <div>
+                          <span class="kicker">Built-in application presets (no separate template table)</span>
+                          <h2 id="f-tpl-heading">10 institutional starter templates</h2>
+                        </div>
+                        <p>Every preset loads its own purpose-specific fields starting with locked <strong>Full name</strong> and <strong>Email address</strong> fields (disabled for Viewers).</p>
+                      </div>
+
+                      <div class="b2-template-grid">
+                        <article class="b2-template-card"><div><span class="kicker">01 · Public inquiry</span><h3>Contact inquiry</h3><p>Full name, email address, inquiry topic dropdown and message body (365-day retention).</p></div><button class="chev chev--sm c1-select-btn" type="button" data-load-template="Contact inquiry">Use template</button></article>
+                        <article class="b2-template-card"><div><span class="kicker">02 · Events</span><h3>Event registration</h3><p>Full name, email address, optional phone, UR college dropdown and accessibility/dietary note.</p></div><button class="chev chev--sm c1-select-btn" type="button" data-load-template="Event registration">Use template</button></article>
+                        <article class="b2-template-card"><div><span class="kicker">03 · Check-in</span><h3>Session attendance</h3><p>Full name, email address, UR college dropdown and session track confirmation (non-anonymous).</p></div><button class="chev chev--sm c1-select-btn" type="button" data-load-template="Session attendance">Use template</button></article>
+                        <article class="b2-template-card"><div><span class="kicker">04 · Joining IEEE</span><h3>Membership interest</h3><p>Full name, email address, academic year dropdown, technical interest checkboxes and optional follow-up consent.</p></div><button class="chev chev--sm c1-select-btn" type="button" data-load-template="Membership interest">Use template</button></article>
+                        <article class="b2-template-card"><div><span class="kicker">05 · Branch teams</span><h3>Volunteering</h3><p>Full name, email address, preferred committee radio choice and conditional availability note.</p></div><button class="chev chev--sm c1-select-btn" type="button" data-load-template="Volunteering">Use template</button></article>
+                        <article class="b2-template-card"><div><span class="kicker">06 · Innovation</span><h3>Project submission</h3><p>Full name, email address, optional phone, UR college, hardware lab radio with conditional bench note.</p></div><button class="chev chev--sm c1-select-btn" type="button" data-load-template="Project submission">Use template</button></article>
+                        <article class="b2-template-card"><div><span class="kicker">07 · Scholarship</span><h3>Research contribution</h3><p>Full name, email address, paper title, IEEE Xplore / DOI URL and required co-author attribution consent.</p></div><button class="chev chev--sm c1-select-btn" type="button" data-load-template="Research contribution">Use template</button></article>
+                        <article class="b2-template-card"><div><span class="kicker">08 · Quality</span><h3>Event feedback</h3><p>Full name, email address (non-anonymous policy), session rating number (1–5) and improvement notes.</p></div><button class="chev chev--sm c1-select-btn" type="button" data-load-template="Event feedback">Use template</button></article>
+                        <article class="b2-template-card"><div><span class="kicker">09 · Communications</span><h3>Newsletter</h3><p>Full name, email address, topic checkboxes and optional marketing consent (double-opt-in is not available yet).</p></div><button class="chev chev--sm c1-select-btn" type="button" data-load-template="Newsletter">Use template</button></article>
+                        <article class="b2-template-card"><div><span class="kicker">10 · Custom</span><h3>General institutional form</h3><p>Blank governed canvas starting with locked Full name and Email address identity fields.</p></div><button class="chev chev--sm c1-select-btn" type="button" data-load-template="General">Use template</button></article>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+
+                <!-- =========================================================
+                     TAB 3: FORM SETTINGS, RETENTION & IMMUTABLE VERSIONS
+                     ========================================================= -->
+                <div id="f-panel-settings" role="tabpanel" aria-labelledby="f-tab-settings" hidden>
+                  <div class="c1-settings-grid">
+                    <div class="c1-settings-main">
+                      <form class="c1-form-block" action="#" onsubmit="return false" novalidate>
+                        <fieldset class="c1-fieldset">
+                          <legend class="c1-legend">Response window, limits &amp; retention</legend>
+                          <p class="c1-fieldset__desc">Configured per form definition. Saving is disabled until the form-management write service is enabled.</p>
+
+                          <div class="c1-field-row">
+                            <div class="c1-field">
+                              <label class="c1-label" for="f-set-open">Response window opens (CAT)</label>
+                              <input class="c1-input" id="f-set-open" type="datetime-local" value="2027-01-10T08:00" />
+                            </div>
+                            <div class="c1-field">
+                              <label class="c1-label" for="f-set-close">Response window closes (CAT)</label>
+                              <input class="c1-input" id="f-set-close" type="datetime-local" value="2027-02-15T23:59" />
+                            </div>
+                          </div>
+
+                          <div class="c1-field-row">
+                            <div class="c1-field">
+                              <label class="c1-label" for="f-set-max">Maximum submissions <span class="c1-label__hint">Optional cap</span></label>
+                              <input class="c1-input" id="f-set-max" type="number" min="1" value="80" />
+                            </div>
+                            <!-- S11: Submitting a form does not verify the email -->
+                            <div class="c1-field">
+                              <label class="c1-label" for="f-set-dup">Submission policy per email</label>
+                              <select class="c1-select" id="f-set-dup">
+                                <option selected>One response per email address</option>
+                                <option>Allow multiple responses from the same email</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div class="c1-field-row">
+                            <div class="c1-field">
+                              <label class="c1-label" for="f-set-retention">Data retention period <span class="c1-label__hint">30–3,650 days</span></label>
+                              <input class="c1-input" id="f-set-retention" type="number" min="30" max="3650" value="730" />
+                              <p class="c1-help">Default: 730 days (24 months) before personal fields are scheduled for redaction.</p>
+                            </div>
+                            <!-- S1: visibility_mode -->
+                            <div class="c1-field">
+                              <label class="c1-label" for="f-set-vis">Link visibility <span class="b2-gap-tag">Read-back pending</span></label>
+                              <select class="c1-select" id="f-set-vis">
+                                <option selected>Public directory &amp; direct link</option>
+                                <option>Unlisted link only (for event/session binding)</option>
+                              </select>
+                              <p class="c1-help">Saved <code>visibility_mode</code> cannot be read back from the staff form projection yet.</p>
+                            </div>
+                          </div>
+                        </fieldset>
+
+                        <div class="c1-savebar">
+                          <span class="c1-help">Privacy notice (20–1,000 chars) is collected at version publication.</span>
+                          <div class="c1-savebar__actions">
+                            <button class="btn btn--solid" type="button" disabled title="Not available yet: form settings save service is pending">Save form settings (unavailable)</button>
+                            <button class="btn" type="button" data-dialog-open="f-publish-dialog">Open publish &amp; privacy step…</button>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+
+                    <aside class="c1-settings-aside" aria-label="Version immutability explanation">
+                      <div class="c1-context-box">
+                        <span class="kicker">Immutable published versions</span>
+                        <h3>How version pinning works</h3>
+                        <p>Publishing creates a fixed <code>form_versions</code> snapshot (for example, <strong>v2</strong>) so historical submissions always match the exact questions and privacy notice the participant saw.</p>
+                        <p class="c1-help">Subsequent builder edits modify only the working draft until an authorized officer publishes <strong>v3</strong>. Staff inspection of older version rows is not enabled yet.</p>
+                      </div>
+                    </aside>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="b-footer">
+          <p>IEEE University of Rwanda Student Branch · ADMIN-005 Unified Form Creation Center</p>
+          <p class="demo-tag">SYNTHETIC specimen · Submission triage &amp; CSV export belong to ADMIN-006</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- MODAL 1: INTERACTIVE FORM PREVIEW (LIVE CONDITIONAL VISIBILITY!) -->
+    <dialog class="m-dialog m-dialog--wide" id="f-preview-dialog" aria-labelledby="f-prev-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Preview — submissions disabled · SYNTHETIC</span>
+            <h2 id="f-prev-heading">Interactive participant form preview</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close autofocus>
+            <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+            <span class="visually-hidden">Close form preview</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <p class="m-dialog__desc">Change controlling choice fields below to verify single-hop conditional field visibility in real time:</p>
+          <form class="b2-preview-frame" id="f-preview-stage" action="#" onsubmit="return false"></form>
+          <div class="c1-savebar">
+            <span class="c1-help">Preview only — no submission is sent or stored.</span>
+            <div class="c1-savebar__actions">
+              <button class="btn btn--solid" type="button" data-dialog-close>Return to builder</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- MODAL 2: PUBLICATION CONFIRMATION & REQUIRED PRIVACY NOTICE (20-1,000 CHARS) -->
+    <dialog class="m-dialog m-dialog--wide" id="f-publish-dialog" aria-labelledby="f-pub-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Publish immutable version · Privacy notice required</span>
+            <h2 id="f-pub-heading">Publish new immutable form version?</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+            <span class="visually-hidden">Close publish dialog</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <p class="m-dialog__desc">
+            The database stores the participant privacy notice exclusively on each immutable published version (not on drafts). Once published, questions and this notice are permanently pinned for all responses collected under that version.
+          </p>
+          <div class="c1-field">
+            <label class="c1-label" for="f-privacy-notice">Version privacy &amp; data-use notice <span class="c1-label__hint">20–1,000 characters · Required</span></label>
+            <textarea class="c1-textarea" id="f-privacy-notice" maxlength="1000" autofocus>SYNTHETIC NOTICE: IEEE University of Rwanda collects your full name, email address and proposal responses solely to evaluate this student project submission and communicate review decisions. Records are retained for 730 days under branch data-protection governance.</textarea>
+            <div class="b2-char-row">
+              <span>Displayed to participants above the Submit button.</span>
+              <span id="f-privacy-count">266 / 1,000</span>
+            </div>
+          </div>
+          <p class="c1-guard-note">
+            <strong>Not available yet:</strong> Publishing a new immutable form version is disabled until the form-publication write service is enabled.
+          </p>
+          <div class="c1-savebar">
+            <span class="c1-help">Existing published versions remain unaffected while disabled.</span>
+            <div class="c1-savebar__actions">
+              <button class="btn btn--solid" type="button" disabled title="Not available yet: form version publish service is pending">Commit published version (unavailable)</button>
+              <button class="btn" type="button" data-dialog-close>Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Specimen Switcher -->
+    <aside class="concept-pill" aria-label="ADMIN-005 specimen states">
+      <a href="./index.html">Batch 02</a>
+      <span class="concept-pill__sep" aria-hidden="true">|</span>
+      <button class="concept-pill__action" type="button" data-sim-preset="populated" aria-pressed="true">Admin (aal2)</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="editor" aria-pressed="false">Editor</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="viewer" aria-pressed="false">Viewer</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="errors" aria-pressed="false">Errors</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="empty" aria-pressed="false">Empty</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="denied" aria-pressed="false">Denied</button>
+      <button type="button" data-pill-hide aria-label="Hide specimen controls">×</button>
+    </aside>
+
+    <script src="../admin-concepts/vendor/gsap/gsap.min.js"></script>
+    <script src="../admin-concepts/vendor/gsap/Flip.min.js"></script>
+    <script src="../admin-concepts/motion/motion-utils.js"></script>
+    <script src="./batch02.js"></script>
+    <script>
+      /* Interactive Schema-Faithful Form Builder Engine (M7, M8, S10, S11, S12, S13, S14) */
+      (function () {
+        var TYPE_LABELS = {
+          short_text: 'Short text',
+          long_text: 'Long text',
+          email: 'Email',
+          phone: 'Telephone',
+          number: 'Number',
+          date: 'Date',
+          dropdown: 'Dropdown',
+          radio: 'Radio group',
+          checkbox_group: 'Checkbox group',
+          consent: 'Consent ("I agree")'
+        };
+        var CHOICE_TYPES = ['dropdown', 'radio', 'checkbox_group'];
+        var UR_COLLEGES = [
+          'UR — CST (Science & Technology)',
+          'UR — CAVM (Agriculture & Veterinary)',
+          'UR — CMHS (Medicine & Health)',
+          'UR — CBE (Business & Economics)',
+          'UR — CE (Education)',
+          'UR — CASS (Arts & Social Sciences)'
+        ];
+
+        function lockedIdentityFields() {
+          return [
+            { id: 'fld-name', type: 'short_text', label: 'Participant full name', section: 'Section 1 · Participant identity', required: true, locked: true, min: 2, max: 120, options: [], help: 'Required on all institutional forms (no anonymous submissions).', cond: null },
+            { id: 'fld-email', type: 'email', label: 'Email address', section: 'Section 1 · Participant identity', required: true, locked: true, min: 5, max: 160, options: [], help: 'Required participant contact identifier and duplicate check (automated confirmation receipts are not available yet).', cond: null }
+          ];
+        }
+
+        /* M8: Complete field definitions for all 10 built-in institutional starter templates */
+        var STARTER_TEMPLATES = {
+          'Project submission': {
+            title: 'SYNTHETIC — Inter-College Project Proposal Intake',
+            versionNote: 'Published v2 is immutable · Editing draft v3 (unpublished changes)',
+            retention: 730,
+            privacy: 'SYNTHETIC NOTICE: IEEE University of Rwanda collects your full name, email address and proposal responses solely to evaluate this student project submission and communicate review decisions. Records are retained for 730 days under branch data-protection governance.',
+            extra: [
+              { id: 'fld-phone', type: 'phone', label: 'Telephone number', section: 'Section 1 · Participant identity', required: false, locked: false, min: 0, max: 30, options: [], help: 'Optional by default.', cond: null },
+              { id: 'fld-college', type: 'dropdown', label: 'University of Rwanda college affiliation', section: 'Section 2 · Form details', required: true, locked: false, min: 0, max: 120, options: UR_COLLEGES.slice(), help: 'Select your primary University of Rwanda college.', cond: null },
+              { id: 'fld-mode', type: 'radio', label: 'Prototype hardware lab requirement', section: 'Section 2 · Form details', required: true, locked: false, min: 0, max: 0, options: ['Software / simulation only', 'Requires campus bench equipment'], help: 'Determines whether safety equipment details are requested.', cond: null },
+              { id: 'fld-equip', type: 'long_text', label: 'Requested bench instruments & voltage rating', section: 'Section 2 · Form details', required: true, locked: false, min: 20, max: 1500, options: [], help: 'Shown only when campus bench equipment is selected.', cond: { sourceId: 'fld-mode', op: 'equals', value: 'Requires campus bench equipment' } }
+            ]
+          },
+          'Contact inquiry': {
+            title: 'SYNTHETIC — Public Contact Inquiry Form',
+            versionNote: 'Draft v1 (initialized from Contact inquiry preset)',
+            retention: 365,
+            privacy: 'SYNTHETIC NOTICE: IEEE University of Rwanda collects your full name, email address and inquiry message solely to route and answer your question. Records are retained for 365 days.',
+            extra: [
+              { id: 'fld-topic', type: 'dropdown', label: 'Inquiry topic', section: 'Section 2 · Form details', required: true, locked: false, min: 0, max: 120, options: ['General branch question', 'Events & workshops', 'Project collaboration', 'Media & partnerships'], help: 'Routes your inquiry to the appropriate officer.', cond: null },
+              { id: 'fld-msg', type: 'long_text', label: 'Inquiry message', section: 'Section 2 · Form details', required: true, locked: false, min: 15, max: 2000, options: [], help: 'Include relevant event or campus context.', cond: null }
+            ]
+          },
+          'Event registration': {
+            title: 'SYNTHETIC — Standards Clinic Event Registration',
+            versionNote: 'Draft v1 (initialized from Event registration preset)',
+            retention: 365,
+            privacy: 'SYNTHETIC NOTICE: IEEE University of Rwanda collects your registration details to manage venue capacity and participant records (automated email reminders are not available yet). Records are retained for 365 days.',
+            extra: [
+              { id: 'fld-phone', type: 'phone', label: 'Telephone number', section: 'Section 1 · Participant identity', required: false, locked: false, min: 0, max: 30, options: [], help: 'Optional SMS/call contact for urgent schedule changes.', cond: null },
+              { id: 'fld-college', type: 'dropdown', label: 'University of Rwanda college affiliation', section: 'Section 2 · Form details', required: true, locked: false, min: 0, max: 120, options: UR_COLLEGES.slice(), help: 'Open across all University of Rwanda colleges.', cond: null },
+              { id: 'fld-access', type: 'short_text', label: 'Accessibility or dietary accommodation note', section: 'Section 2 · Form details', required: false, locked: false, min: 0, max: 240, options: [], help: 'Optional accommodation request.', cond: null }
+            ]
+          },
+          'Session attendance': {
+            title: 'SYNTHETIC — Session Attendance Check-In Form',
+            versionNote: 'Draft v1 (initialized from Session attendance preset)',
+            retention: 365,
+            privacy: 'SYNTHETIC NOTICE: IEEE University of Rwanda records non-anonymous session attendance using your full name and email address for branch reporting. Retained for 365 days.',
+            extra: [
+              { id: 'fld-college', type: 'dropdown', label: 'University of Rwanda college affiliation', section: 'Section 2 · Form details', required: true, locked: false, min: 0, max: 120, options: UR_COLLEGES.slice(), help: 'Select your primary college.', cond: null },
+              { id: 'fld-track', type: 'radio', label: 'Attended session track', section: 'Section 2 · Form details', required: true, locked: false, min: 0, max: 0, options: ['Morning plenary', 'Afternoon technical workshop'], help: 'Confirm the session you attended.', cond: null }
+            ]
+          },
+          'Membership interest': {
+            title: 'SYNTHETIC — IEEE Membership Interest Form',
+            versionNote: 'Draft v1 (initialized from Membership interest preset)',
+            retention: 730,
+            privacy: 'SYNTHETIC NOTICE: IEEE University of Rwanda uses your contact and academic details to share student membership guidance. Retained for 730 days.',
+            extra: [
+              { id: 'fld-year', type: 'dropdown', label: 'Current academic year', section: 'Section 2 · Form details', required: true, locked: false, min: 0, max: 80, options: ['Year 1', 'Year 2', 'Year 3', 'Year 4+', 'Postgraduate'], help: 'Select your current study level.', cond: null },
+              { id: 'fld-interests', type: 'checkbox_group', label: 'Technical areas of interest', section: 'Section 2 · Form details', required: true, locked: false, min: 0, max: 0, options: ['Computing & AI', 'Power & Energy', 'Communications & Signal Processing', 'Robotics & Embedded Systems'], help: 'Select one or more areas.', cond: null },
+              { id: 'fld-followup', type: 'consent', label: 'I agree that branch officers may contact me regarding IEEE student membership', section: 'Section 2 · Form details', required: false, locked: false, min: 0, max: 0, options: [], help: 'Optional follow-up consent.', cond: null }
+            ]
+          },
+          'Volunteering': {
+            title: 'SYNTHETIC — Branch Volunteer Committee Intake',
+            versionNote: 'Draft v1 (initialized from Volunteering preset)',
+            retention: 365,
+            privacy: 'SYNTHETIC NOTICE: IEEE University of Rwanda collects volunteer applications to coordinate student committees across campuses. Retained for 365 days.',
+            extra: [
+              { id: 'fld-committee', type: 'radio', label: 'Preferred branch committee', section: 'Section 2 · Form details', required: true, locked: false, min: 0, max: 0, options: ['Technical Programs & Workshops', 'Editorial & Publications', 'Campus Outreach & Logistics'], help: 'Choose the team you wish to join.', cond: null },
+              { id: 'fld-avail', type: 'short_text', label: 'Workshop facilitation availability & lab experience', section: 'Section 2 · Form details', required: true, locked: false, min: 5, max: 240, options: [], help: 'Shown when Technical Programs & Workshops is selected.', cond: { sourceId: 'fld-committee', op: 'equals', value: 'Technical Programs & Workshops' } }
+            ]
+          },
+          'Research contribution': {
+            title: 'SYNTHETIC — Student Research & Reading Guide Submission',
+            versionNote: 'Draft v1 (initialized from Research contribution preset)',
+            retention: 730,
+            privacy: 'SYNTHETIC NOTICE: IEEE University of Rwanda collects your manuscript metadata and co-author consent to review student research listings. Retained for 730 days.',
+            extra: [
+              { id: 'fld-paper', type: 'short_text', label: 'Publication or reading-guide title', section: 'Section 2 · Form details', required: true, locked: false, min: 5, max: 180, options: [], help: 'Full title of the paper or guide.', cond: null },
+              { id: 'fld-doi', type: 'short_text', label: 'IEEE Xplore or DOI URL', section: 'Section 2 · Form details', required: true, locked: false, min: 10, max: 240, options: [], help: 'Must point to https://ieeexplore.ieee.org/ or https://doi.org/.', cond: null },
+              { id: 'fld-coauthor', type: 'consent', label: 'I confirm all listed student co-authors consented to this branch listing', section: 'Section 2 · Form details', required: true, locked: false, min: 0, max: 0, options: [], help: 'Required before editorial review.', cond: null }
+            ]
+          },
+          'Event feedback': {
+            title: 'SYNTHETIC — Post-Event Participant Feedback',
+            versionNote: 'Draft v1 (initialized from Event feedback preset · Non-anonymous)',
+            retention: 730,
+            privacy: 'SYNTHETIC NOTICE: IEEE University of Rwanda collects non-anonymous participant feedback to evaluate and improve technical events. Retained for 730 days.',
+            extra: [
+              { id: 'fld-rating', type: 'number', label: 'Overall session quality rating (1–5)', section: 'Section 2 · Form details', required: true, locked: false, min: 1, max: 5, options: [], help: '1 = Poor, 5 = Excellent.', cond: null },
+              { id: 'fld-improve', type: 'long_text', label: 'Suggested improvements for future sessions', section: 'Section 2 · Form details', required: false, locked: false, min: 0, max: 1500, options: [], help: 'Optional constructive suggestions.', cond: null }
+            ]
+          },
+          'Newsletter': {
+            title: 'SYNTHETIC — IEEE University of Rwanda Newsletter Subscription',
+            versionNote: 'Draft v1 (initialized from Newsletter preset · Double-opt-in not available yet)',
+            retention: 730,
+            privacy: 'SYNTHETIC NOTICE: IEEE University of Rwanda records your name, email address and topic preferences for future branch digests. Automated email delivery, double-opt-in verification and self-service unsubscribe links are not available yet.',
+            extra: [
+              { id: 'fld-topics', type: 'checkbox_group', label: 'Digest topics to receive', section: 'Section 2 · Form details', required: true, locked: false, min: 0, max: 0, options: ['Upcoming campus & online events', 'Student project & research highlights', 'Regional IEEE opportunities & contests'], help: 'Select at least one digest topic.', cond: null },
+              { id: 'fld-mkt-consent', type: 'consent', label: 'I optionally consent to receive periodic IEEE Student Branch newsletter updates', section: 'Section 2 · Form details', required: false, locked: false, min: 0, max: 0, options: [], help: 'Optional marketing consent (double-opt-in confirmation is not available yet).', cond: null }
+            ]
+          },
+          'General': {
+            title: 'SYNTHETIC — General Institutional Form Draft',
+            versionNote: 'Draft v1 (blank governed canvas with locked identity floor)',
+            retention: 730,
+            privacy: 'SYNTHETIC NOTICE: IEEE University of Rwanda collects your full name, email address and submitted answers solely for the stated institutional purpose. Retained for 730 days.',
+            extra: []
+          }
+        };
+
+        function cloneFieldsForTemplate(name) {
+          var tpl = STARTER_TEMPLATES[name] || STARTER_TEMPLATES['Project submission'];
+          var list = lockedIdentityFields();
+          tpl.extra.forEach(function (item) {
+            list.push({
+              id: item.id,
+              type: item.type,
+              label: item.label,
+              section: item.section,
+              required: item.required,
+              locked: false,
+              min: item.min,
+              max: item.max,
+              options: item.options ? item.options.slice() : [],
+              help: item.help || '',
+              cond: item.cond ? { sourceId: item.cond.sourceId, op: item.cond.op, value: item.cond.value } : null
+            });
+          });
+          return list;
+        }
+
+        var fields = cloneFieldsForTemplate('Project submission');
+        var selectedId = 'fld-college';
+        var viewerReadOnly = false;
+        var nextSeq = 20;
+
+        var listEl = document.getElementById('f-canvas-list');
+        var labelIn = document.getElementById('f-prop-label');
+        var labelErrEl = document.getElementById('f-prop-label-err');
+        var secIn = document.getElementById('f-prop-section');
+        var reqIn = document.getElementById('f-prop-req');
+        var minIn = document.getElementById('f-prop-min');
+        var maxIn = document.getElementById('f-prop-max');
+        var maxHintEl = document.getElementById('f-prop-max-hint');
+        var maxErrEl = document.getElementById('f-prop-max-err');
+        var optWrap = document.getElementById('f-prop-options-wrap');
+        var optIn = document.getElementById('f-prop-options');
+        var optErrEl = document.getElementById('f-prop-options-err');
+        var helpIn = document.getElementById('f-prop-help');
+        var condSource = document.getElementById('f-cond-source');
+        var condOp = document.getElementById('f-cond-op');
+        var condVal = document.getElementById('f-cond-val');
+        var condRow = document.getElementById('f-cond-detail-row');
+        var removeBtn = document.getElementById('f-remove-field-btn');
+
+        function currentField() {
+          return fields.find(function (f) { return f.id === selectedId; }) || fields[0];
+        }
+
+        /* M7 / Q16-Q19: Required operator per controlling field type */
+        function allowedOperatorForSource(sourceField) {
+          if (!sourceField) return 'equals';
+          return sourceField.type === 'checkbox_group' ? 'includes' : 'equals';
+        }
+
+        function syncConditionControls(f, locked) {
+          var controlsAnother = fields.some(function (other) { return other.cond && other.cond.sourceId === f.id; });
+          var condSet = document.getElementById('f-prop-cond-set');
+          condSet.hidden = f.locked;
+
+          condSource.innerHTML = '<option value="">Always visible (no condition)</option>';
+          fields.forEach(function (cand) {
+            if (cand.id === f.id) return;
+            if (CHOICE_TYPES.indexOf(cand.type) === -1) return;
+            if (cand.cond && cand.cond.sourceId) return; // refuse chains!
+            if (!cand.options || !cand.options.length) return;
+            var opt = document.createElement('option');
+            opt.value = cand.id;
+            opt.textContent = cand.label;
+            condSource.appendChild(opt);
+          });
+
+          var activeSourceId = (f.cond && f.cond.sourceId) || '';
+          var srcField = fields.find(function (x) { return x.id === activeSourceId; });
+          if (!srcField) {
+            f.cond = null;
+            activeSourceId = '';
+          }
+          condSource.value = activeSourceId;
+          condSource.disabled = locked || controlsAnother;
+          condRow.hidden = !activeSourceId;
+
+          if (srcField) {
+            var requiredOp = allowedOperatorForSource(srcField);
+            condOp.innerHTML = '';
+            var opOpt = document.createElement('option');
+            opOpt.value = requiredOp;
+            opOpt.textContent = requiredOp;
+            condOp.appendChild(opOpt);
+            condOp.value = requiredOp;
+            condOp.disabled = true; // Strictly determined by source field type (Q16, Q18, Q19)
+
+            condVal.innerHTML = '';
+            srcField.options.forEach(function (optLabel) {
+              var vo = document.createElement('option');
+              vo.value = optLabel;
+              vo.textContent = optLabel;
+              condVal.appendChild(vo);
+            });
+            if (srcField.options.indexOf(f.cond.value) === -1) {
+              f.cond.value = srcField.options[0];
+            }
+            f.cond.op = requiredOp;
+            condVal.value = f.cond.value;
+            condVal.disabled = locked;
+          }
+        }
+
+        function validateLabelInput() {
+          var trimmed = labelIn.value.trim();
+          if (trimmed.length < 1 || trimmed.length > 120) {
+            labelIn.setAttribute('aria-invalid', 'true');
+            labelErrEl.textContent = trimmed.length === 0
+              ? 'Question label is required (1–120 characters).'
+              : 'Question label cannot exceed 120 characters.';
+            labelErrEl.hidden = false;
+            return false;
+          }
+          labelIn.removeAttribute('aria-invalid');
+          labelErrEl.hidden = true;
+          return true;
+        }
+
+        function validateOptionsInput(f) {
+          if (CHOICE_TYPES.indexOf(f.type) === -1) {
+            optIn.removeAttribute('aria-invalid');
+            optErrEl.hidden = true;
+            return { ok: true, options: [] };
+          }
+          var lines = optIn.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+          var msg = '';
+          if (lines.length === 0) {
+            msg = 'At least 1 choice option is required.';
+          } else if (lines.length > 50) {
+            msg = 'Choice fields support at most 50 options (' + lines.length + ' entered; extra options are not silently dropped).';
+          } else if (lines.some(function (o) { return o.length > 120; })) {
+            msg = 'Each choice option must be between 1 and 120 characters.';
+          } else {
+            var seen = {};
+            var hasDup = lines.some(function (o) {
+              var k = o.toLowerCase();
+              if (seen[k]) return true;
+              seen[k] = true;
+              return false;
+            });
+            if (hasDup) msg = 'Duplicate choice options (case-insensitive) are refused by the database.';
+          }
+          if (msg) {
+            optIn.setAttribute('aria-invalid', 'true');
+            optErrEl.textContent = msg;
+            optErrEl.hidden = false;
+            return { ok: false, options: f.options };
+          }
+          optIn.removeAttribute('aria-invalid');
+          optErrEl.hidden = true;
+          return { ok: true, options: lines };
+        }
+
+        function validateBoundsInput(f) {
+          var usesBounds = (CHOICE_TYPES.indexOf(f.type) === -1 && f.type !== 'consent' && f.type !== 'date');
+          if (!usesBounds) {
+            minIn.removeAttribute('aria-invalid');
+            maxIn.removeAttribute('aria-invalid');
+            maxErrEl.hidden = true;
+            return true;
+          }
+          var minRaw = minIn.value.trim();
+          var maxRaw = maxIn.value.trim();
+          var minV = Number(minRaw);
+          var maxV = Number(maxRaw);
+          var isText = (f.type === 'short_text' || f.type === 'long_text' || f.type === 'email' || f.type === 'phone');
+          var minBad = minRaw === '' || isNaN(minV) || (isText && minV < 0);
+          var maxBad = maxRaw === '' || isNaN(maxV) || (isText && (maxV > 6000 || maxV < 1));
+          var orderBad = !isNaN(minV) && !isNaN(maxV) && minV > maxV;
+
+          if (minBad || orderBad) minIn.setAttribute('aria-invalid', 'true');
+          else minIn.removeAttribute('aria-invalid');
+
+          if (maxBad || orderBad) maxIn.setAttribute('aria-invalid', 'true');
+          else maxIn.removeAttribute('aria-invalid');
+
+          if (minBad || maxBad || orderBad) {
+            if (isText && minV < 0) maxErrEl.textContent = 'Minimum character length cannot be negative.';
+            else if (orderBad) maxErrEl.textContent = 'Minimum cannot exceed maximum.';
+            else maxErrEl.textContent = 'Maximum character length must be between 1 and 6,000 (database schema limit).';
+            maxErrEl.hidden = false;
+            return false;
+          }
+          maxErrEl.hidden = true;
+          return true;
+        }
+
+        function renderCanvas() {
+          if (!listEl) return;
+          listEl.innerHTML = '';
+          document.getElementById('f-metric-fields').innerHTML = fields.length + ' <span>/ 40 fields</span>';
+          document.getElementById('f-tab-count').textContent = fields.length + ' fields';
+
+          fields.forEach(function (f, idx) {
+            var li = document.createElement('li');
+            li.className = 'b2-field-card' + (f.id === selectedId ? ' is-selected' : '') + (f.locked ? ' b2-field-card--locked' : '');
+
+            var main = document.createElement('div');
+            main.className = 'b2-field-card__main';
+
+            var title = document.createElement('div');
+            title.className = 'b2-field-card__title';
+            title.textContent = (idx + 1) + '. ' + (f.label || '(Untitled question)');
+            var badge = document.createElement('span');
+            badge.className = 'c1-role-badge' + (f.locked ? ' c1-role-badge--muted' : '');
+            badge.textContent = f.locked ? 'LOCKED · ' + TYPE_LABELS[f.type] : TYPE_LABELS[f.type];
+            title.appendChild(badge);
+            main.appendChild(title);
+
+            var meta = document.createElement('p');
+            meta.className = 'b2-field-card__meta';
+            meta.textContent = f.section + ' · ' + (f.required ? 'Required' : 'Optional') + (f.options.length ? ' · ' + f.options.length + ' options' : '');
+            main.appendChild(meta);
+
+            if (f.cond && f.cond.sourceId) {
+              var src = fields.find(function (x) { return x.id === f.cond.sourceId; });
+              if (src && src.options.indexOf(f.cond.value) !== -1) {
+                var condTag = document.createElement('span');
+                condTag.className = 'b2-field-card__cond';
+                condTag.textContent = 'Shown when "' + src.label + '" ' + f.cond.op + ' "' + f.cond.value + '"';
+                main.appendChild(condTag);
+              }
+            }
+
+            var ctrls = document.createElement('div');
+            ctrls.className = 'b2-field-card__controls';
+
+            var editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'b2-step-btn';
+            editBtn.textContent = f.id === selectedId ? 'Editing' : 'Select';
+            editBtn.setAttribute('data-select-field', f.id);
+            editBtn.setAttribute('aria-label', 'Select ' + f.label);
+            editBtn.addEventListener('click', function () {
+              selectedId = f.id;
+              renderCanvas();
+              syncPropsPane();
+              setMobilePane('props');
+            });
+            ctrls.appendChild(editBtn);
+
+            if (!f.locked) {
+              var upBtn = document.createElement('button');
+              upBtn.type = 'button';
+              upBtn.className = 'b2-step-btn';
+              upBtn.textContent = '↑';
+              upBtn.disabled = viewerReadOnly || idx <= 2;
+              upBtn.setAttribute('data-move-up', f.id);
+              upBtn.setAttribute('aria-label', 'Move ' + f.label + ' up');
+              upBtn.addEventListener('click', function () {
+                if (idx <= 2 || viewerReadOnly) return;
+                var tmp = fields[idx - 1];
+                fields[idx - 1] = fields[idx];
+                fields[idx] = tmp;
+                renderCanvas();
+              });
+
+              var dnBtn = document.createElement('button');
+              dnBtn.type = 'button';
+              dnBtn.className = 'b2-step-btn';
+              dnBtn.textContent = '↓';
+              dnBtn.disabled = viewerReadOnly || idx >= fields.length - 1;
+              dnBtn.setAttribute('data-move-down', f.id);
+              dnBtn.setAttribute('aria-label', 'Move ' + f.label + ' down');
+              dnBtn.addEventListener('click', function () {
+                if (idx >= fields.length - 1 || viewerReadOnly) return;
+                var tmp = fields[idx + 1];
+                fields[idx + 1] = fields[idx];
+                fields[idx] = tmp;
+                renderCanvas();
+              });
+
+              ctrls.appendChild(upBtn);
+              ctrls.appendChild(dnBtn);
+            }
+
+            li.appendChild(main);
+            li.appendChild(ctrls);
+            listEl.appendChild(li);
+          });
+        }
+
+        function syncPropsPane() {
+          var f = currentField();
+          if (!f) return;
+          var locked = f.locked || viewerReadOnly;
+          document.getElementById('f-prop-kicker').textContent = f.locked ? 'Mandatory identity field · Locked' : 'Selected field · Configurable';
+          document.getElementById('f-prop-type-badge').textContent = TYPE_LABELS[f.type];
+          document.getElementById('f-prop-lock-note').hidden = !f.locked;
+
+          labelIn.value = f.label;
+          labelIn.readOnly = locked;
+          labelIn.removeAttribute('aria-invalid');
+          labelErrEl.hidden = true;
+          secIn.value = f.section;
+          secIn.disabled = locked;
+          // S10 / Q20: Optional consent is permitted; only locked identity fields force Required
+          reqIn.value = f.required ? 'required' : 'optional';
+          reqIn.disabled = locked;
+
+          var isNum = (f.type === 'number');
+          if (isNum) {
+            minIn.removeAttribute('min');
+            minIn.removeAttribute('max');
+            maxIn.removeAttribute('min');
+            maxIn.removeAttribute('max');
+            if (maxHintEl) maxHintEl.textContent = 'Numeric ceiling';
+          } else {
+            minIn.min = '0';
+            minIn.max = '6000';
+            maxIn.min = '1';
+            maxIn.max = '6000';
+            if (maxHintEl) maxHintEl.textContent = 'Max 6,000';
+          }
+          minIn.value = f.min;
+          maxIn.value = f.max;
+          minIn.readOnly = locked;
+          maxIn.readOnly = locked;
+          var hideBounds = (CHOICE_TYPES.indexOf(f.type) !== -1 || f.type === 'consent' || f.type === 'date');
+          document.getElementById('f-prop-bounds-wrap').hidden = hideBounds;
+          validateBoundsInput(f);
+
+          var isChoice = CHOICE_TYPES.indexOf(f.type) !== -1;
+          optWrap.hidden = !isChoice;
+          optIn.removeAttribute('aria-invalid');
+          optErrEl.hidden = true;
+          if (isChoice) {
+            optIn.value = f.options.join('\n');
+            optIn.readOnly = locked;
+          }
+
+          helpIn.value = f.help || '';
+          helpIn.readOnly = locked;
+
+          syncConditionControls(f, locked);
+
+          removeBtn.hidden = f.locked;
+          removeBtn.disabled = locked || fields.length <= 2;
+        }
+
+        function handlePropMutation(event) {
+          var f = currentField();
+          if (!f || f.locked || viewerReadOnly) return;
+          if (validateLabelInput()) {
+            f.label = labelIn.value.trim();
+          }
+          f.section = secIn.value;
+          f.required = (reqIn.value === 'required');
+          if (validateBoundsInput(f)) {
+            f.min = Number(minIn.value) || 0;
+            f.max = Number(maxIn.value) || 0;
+          }
+
+          if (CHOICE_TYPES.indexOf(f.type) !== -1) {
+            var optCheck = validateOptionsInput(f);
+            if (optCheck.ok) {
+              f.options = optCheck.options;
+              // Clear stale dependent conditions on committed change/blur rather than every intermediate keystroke
+              if (!event || event.type === 'change') {
+                var clearedCount = 0;
+                fields.forEach(function (other) {
+                  if (other.cond && other.cond.sourceId === f.id) {
+                    if (f.options.indexOf(other.cond.value) === -1) {
+                      other.cond = null;
+                      clearedCount++;
+                    }
+                  }
+                });
+                if (clearedCount > 0 && window.Batch02) {
+                  window.Batch02.notify('f-action-toast', 'warning', 'Stale conditional rule cleared', 'A dependent question had its condition cleared because its matching option was renamed or removed.');
+                }
+              }
+            }
+          }
+
+          f.help = helpIn.value;
+
+          if (event && event.target === condSource) {
+            if (condSource.value) {
+              var chosenSrc = fields.find(function (x) { return x.id === condSource.value; });
+              if (chosenSrc && chosenSrc.options.length) {
+                f.cond = {
+                  sourceId: chosenSrc.id,
+                  op: allowedOperatorForSource(chosenSrc),
+                  value: chosenSrc.options[0]
+                };
+              }
+            } else {
+              f.cond = null;
+            }
+            syncConditionControls(f, false);
+          } else if (condSource.value) {
+            var activeSrc = fields.find(function (x) { return x.id === condSource.value; });
+            if (activeSrc && activeSrc.options.length) {
+              var reqOp = allowedOperatorForSource(activeSrc);
+              var pickedVal = activeSrc.options.indexOf(condVal.value) !== -1 ? condVal.value : activeSrc.options[0];
+              f.cond = { sourceId: activeSrc.id, op: reqOp, value: pickedVal };
+            } else {
+              f.cond = null;
+            }
+          } else {
+            f.cond = null;
+          }
+
+          renderCanvas();
+        }
+
+        [labelIn, secIn, reqIn, minIn, maxIn, optIn, helpIn, condSource, condVal].forEach(function (el) {
+          if (!el) return;
+          el.addEventListener('input', handlePropMutation);
+          el.addEventListener('change', handlePropMutation);
+        });
+
+        removeBtn.addEventListener('click', function () {
+          var f = currentField();
+          if (!f || f.locked || viewerReadOnly || fields.length <= 2) return;
+          fields = fields.filter(function (x) { return x.id !== f.id; });
+          fields.forEach(function (x) { if (x.cond && x.cond.sourceId === f.id) x.cond = null; });
+          selectedId = fields[fields.length - 1].id;
+          renderCanvas();
+          syncPropsPane();
+          setMobilePane('canvas');
+        });
+
+        // Palette Add Field
+        document.getElementById('f-palette-buttons').addEventListener('click', function (event) {
+          var btn = event.target.closest('[data-add-type]');
+          if (!btn || btn.disabled || viewerReadOnly || fields.length >= 40) return;
+          var type = btn.getAttribute('data-add-type');
+          var newId = 'fld-custom-' + (nextSeq++);
+          var isChoice = CHOICE_TYPES.indexOf(type) !== -1;
+          fields.push({
+            id: newId,
+            type: type,
+            label: 'SYNTHETIC — New ' + TYPE_LABELS[type].toLowerCase() + ' question',
+            section: 'Section 2 · Form details',
+            required: false,
+            locked: false,
+            min: 0,
+            max: type === 'long_text' ? 2000 : (type === 'number' ? 100 : 120),
+            options: isChoice ? ['Option A (SYNTHETIC)', 'Option B (SYNTHETIC)'] : [],
+            help: type === 'consent' ? 'Explicit participant consent choice (required or optional).' : '',
+            cond: null
+          });
+          selectedId = newId;
+          renderCanvas();
+          syncPropsPane();
+          setMobilePane('props');
+        });
+
+        // Mobile / Tablet 3-region switcher
+        function setMobilePane(pane) {
+          var rootEl = document.getElementById('f-builder-root');
+          if (!rootEl) return;
+          rootEl.setAttribute('data-mobile-pane', pane);
+          Array.prototype.forEach.call(document.querySelectorAll('[data-builder-pane]'), function (b) {
+            b.setAttribute('aria-pressed', String(b.getAttribute('data-builder-pane') === pane));
+          });
+        }
+        Array.prototype.forEach.call(document.querySelectorAll('[data-builder-pane]'), function (btn) {
+          btn.addEventListener('click', function () { setMobilePane(btn.getAttribute('data-builder-pane')); });
+        });
+
+        // M8 + S14: Load complete starter template fields & config (blocked for Viewers)
+        document.addEventListener('click', function (event) {
+          var tplBtn = event.target.closest('[data-load-template]');
+          if (!tplBtn || tplBtn.disabled || viewerReadOnly) return;
+          var purpose = tplBtn.getAttribute('data-load-template');
+          var tpl = STARTER_TEMPLATES[purpose] || STARTER_TEMPLATES['General'];
+          fields = cloneFieldsForTemplate(purpose);
+          selectedId = (fields[2] && fields[2].id) || fields[0].id;
+
+          document.getElementById('f-active-purpose').textContent = 'Purpose: ' + purpose + ' · SYNTHETIC starter template';
+          document.getElementById('f-active-title').textContent = tpl.title;
+          document.getElementById('f-active-version-note').textContent = tpl.versionNote;
+          var retIn = document.getElementById('f-set-retention');
+          if (retIn) retIn.value = String(tpl.retention);
+          var privEl = document.getElementById('f-privacy-notice');
+          if (privEl) {
+            privEl.value = tpl.privacy;
+            document.getElementById('f-privacy-count').textContent = privEl.value.length + ' / 1,000';
+          }
+
+          renderCanvas();
+          syncPropsPane();
+          setMobilePane('canvas');
+          if (window.Batch02) {
+            window.Batch02.activateTab('f-tab-builder');
+            window.Batch02.notify('f-action-toast', 'success', 'Starter template loaded (SYNTHETIC)', 'Loaded "' + purpose + '" with ' + fields.length + ' governed fields.');
+          }
+        });
+
+        // Render Interactive Form Preview with exact database single-hop condition evaluation (M7 / Q18-Q19)
+        window.renderFormPreview = function () {
+          var stage = document.getElementById('f-preview-stage');
+          stage.innerHTML = '';
+          var h = document.createElement('h3');
+          h.textContent = document.getElementById('f-active-title').textContent;
+          stage.appendChild(h);
+
+          var values = {};
+          fields.forEach(function (f) {
+            if (f.options && f.options.length) {
+              values[f.id] = f.type === 'checkbox_group' ? [f.options[0]] : f.options[0];
+            }
+          });
+
+          var wrappers = {};
+
+          function refreshConditions() {
+            fields.forEach(function (f) {
+              var w = wrappers[f.id];
+              if (!w || !f.cond || !f.cond.sourceId) return;
+              var actual = values[f.cond.sourceId];
+              var show = false;
+              if (f.cond.op === 'includes') {
+                show = Array.isArray(actual) && actual.indexOf(f.cond.value) !== -1;
+              } else if (f.cond.op === 'equals') {
+                show = !Array.isArray(actual) && actual === f.cond.value;
+              }
+              w.hidden = !show;
+            });
+          }
+
+          fields.forEach(function (f, idx) {
+            var wrap = document.createElement('div');
+            wrap.className = 'c1-field';
+            wrap.setAttribute('data-preview-field', f.id);
+            wrappers[f.id] = wrap;
+            var pid = 'prev-ctrl-' + idx;
+            var reqTag = f.required ? ' (Required)' : ' (Optional)';
+
+            if (f.type === 'consent') {
+              var chkLabel = document.createElement('label');
+              chkLabel.className = 'c1-check';
+              var chk = document.createElement('input');
+              chk.type = 'checkbox';
+              var copy = document.createElement('span');
+              copy.className = 'c1-check__copy';
+              var stEl = document.createElement('strong');
+              stEl.textContent = f.label + reqTag;
+              copy.appendChild(stEl);
+              chkLabel.appendChild(chk);
+              chkLabel.appendChild(copy);
+              wrap.appendChild(chkLabel);
+            } else if (f.type === 'radio' || f.type === 'checkbox_group') {
+              var fs = document.createElement('fieldset');
+              fs.className = 'c1-fieldset';
+              var leg = document.createElement('legend');
+              leg.className = 'c1-label';
+              leg.textContent = f.label + reqTag;
+              fs.appendChild(leg);
+              f.options.forEach(function (optText, oi) {
+                var rl = document.createElement('label');
+                rl.className = 'c1-check';
+                var inp = document.createElement('input');
+                inp.type = f.type === 'radio' ? 'radio' : 'checkbox';
+                inp.name = pid;
+                inp.value = optText;
+                if (oi === 0) inp.checked = true;
+                inp.addEventListener('change', function () {
+                  if (f.type === 'radio') {
+                    values[f.id] = optText;
+                  } else {
+                    values[f.id] = Array.prototype.slice.call(fs.querySelectorAll('input:checked')).map(function (c) { return c.value; });
+                  }
+                  refreshConditions();
+                });
+                var sp = document.createElement('span');
+                sp.className = 'c1-check__copy';
+                sp.textContent = optText;
+                rl.appendChild(inp);
+                rl.appendChild(sp);
+                fs.appendChild(rl);
+              });
+              wrap.appendChild(fs);
+            } else {
+              var lbl = document.createElement('label');
+              lbl.className = 'c1-label';
+              lbl.setAttribute('for', pid);
+              lbl.textContent = f.label + reqTag;
+              wrap.appendChild(lbl);
+
+              var ctrl;
+              if (f.type === 'dropdown') {
+                ctrl = document.createElement('select');
+                ctrl.className = 'c1-select';
+                f.options.forEach(function (optText) {
+                  var o = document.createElement('option');
+                  o.value = optText;
+                  o.textContent = optText;
+                  ctrl.appendChild(o);
+                });
+                ctrl.addEventListener('change', function () {
+                  values[f.id] = ctrl.value;
+                  refreshConditions();
+                });
+              } else if (f.type === 'long_text') {
+                ctrl = document.createElement('textarea');
+                ctrl.className = 'c1-textarea';
+              } else {
+                ctrl = document.createElement('input');
+                ctrl.className = 'c1-input';
+                ctrl.type = f.type === 'phone' ? 'tel' : (f.type === 'short_text' ? 'text' : f.type);
+              }
+              ctrl.id = pid;
+              wrap.appendChild(ctrl);
+            }
+
+            if (f.help) {
+              var hp = document.createElement('p');
+              hp.className = 'c1-help';
+              hp.textContent = f.help;
+              wrap.appendChild(hp);
+            }
+            stage.appendChild(wrap);
+          });
+
+          var priv = document.createElement('p');
+          priv.className = 'c1-guard-note';
+          priv.textContent = document.getElementById('f-privacy-notice').value;
+          stage.appendChild(priv);
+          refreshConditions();
+        };
+
+        // Privacy counter
+        var privIn = document.getElementById('f-privacy-notice');
+        if (privIn) {
+          privIn.addEventListener('input', function () {
+            document.getElementById('f-privacy-count').textContent = privIn.value.length + ' / 1,000';
+          });
+        }
+
+        // Sync role (including S14 Viewer template disable) & error state
+        function syncFormRoleAndErrors() {
+          var sim = window.Batch02 ? window.Batch02.getState() : { role: 'admin', aal: 'aal2', state: 'populated' };
+          viewerReadOnly = (sim.role === 'viewer');
+          Array.prototype.forEach.call(document.querySelectorAll('#f-palette-buttons button, [data-load-template]'), function (b) {
+            b.disabled = viewerReadOnly;
+          });
+
+          var retIn = document.getElementById('f-set-retention');
+          var closeIn = document.getElementById('f-set-close');
+          if (sim.state === 'errors') {
+            labelIn.value = '';
+            labelIn.setAttribute('aria-invalid', 'true');
+            if (retIn) { retIn.value = '7'; retIn.setAttribute('aria-invalid', 'true'); }
+            if (closeIn) { closeIn.value = '2027-01-01T08:00'; closeIn.setAttribute('aria-invalid', 'true'); }
+          } else {
+            labelIn.removeAttribute('aria-invalid');
+            if (retIn && retIn.value === '7') { retIn.value = '730'; retIn.removeAttribute('aria-invalid'); }
+            else if (retIn) retIn.removeAttribute('aria-invalid');
+            if (closeIn) { closeIn.value = '2027-02-15T23:59'; closeIn.removeAttribute('aria-invalid'); }
+            syncPropsPane();
+          }
+          renderCanvas();
+          syncPropsPane();
+        }
+
+        renderCanvas();
+        syncPropsPane();
+        if (window.Batch02) window.Batch02.onStateChange(syncFormRoleAndErrors);
+      })();
+    </script>
+  </body>
+</html>

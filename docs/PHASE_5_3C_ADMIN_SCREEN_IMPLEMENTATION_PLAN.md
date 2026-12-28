@@ -65,9 +65,11 @@ Motion stays at micro 180ms, navigation/Flip 260ms, content 320ms/exit 200ms, en
 
 ### ADMIN-004 — Native Attendance Management
 
+> **Status, 28 December 2026:** built and tested locally, waiting for independent QA. Parts that depend on Phases 5.4 and 5.6 are not built. See the [implementation report](PHASE_5_3C2_BATCH_03_IMPLEMENTATION.md).
+
 - **Hub/route:** Events, Attendance & Gallery; `/admin/events/:eventId/attendance` with a selected authoritative session.
 - **Roles/permissions:** `attendance.checkin` plus session/resource access for authorized officers; `attendance.override` + aal2 for corrections. ADMIN branch authority remains; APPROVER overrides require the accepted authoritative session/event scope/assignment, not a broad role bypass. VIEWER never gains a private roster by navigation alone.
-- **Information architecture/components:** session policy/window, QR issue/revoke/rotation, print flyer, registration-vs-attendance summary, proof-assurance badges, roster filters, manual check-in/correction dialogs and reconciliation feedback.
+- **Information architecture/components:** session policy/window, QR issue/revoke/rotation, print flyer, registration-vs-attendance summary, proof-assurance badges, roster filters, manual check-in/correction dialogs and reconciliation feedback. Owner-approved extension, 28 December 2026: CSV export of one session's attendance (`exports.csv` + aal2, audited).
 - **Layout/composition:** desktop QR/control panel beside roster; tablet controls above roster; mobile condensed session summary and a single-column check-in task with QR/manual alternatives. Use the Concept B action rail without a wall of meters.
 - **Motion/states/accessibility:** status crossfade only; keep QR/pass/OTP output stationary and legible, honor reduced motion. Separate closed/not-yet-open/expired/revoked windows, duplicate/invalid proof, rate limit, unconfigured mail and permission denial. Announce outcomes once; provide labelled non-camera/manual workflows and accessible print output.
 - **Database/Edge boundary:** session/form/version integrity, session_qr_tokens, registrations/challenges/records/corrections; accepted QR/correction RPCs and trusted admission/OTP server routes. No browser HMAC/provider key, raw proof logs or client-declared presence. Native NiCE domain reuse needs provenance; public `/attend/:token` is a separate 5.4 dependency.
@@ -86,6 +88,8 @@ Motion stays at micro 180ms, navigation/Flip 260ms, content 320ms/exit 200ms, en
 - **Dependencies/priority:** P1; builder composition may precede live 5.4 submission integration, but cannot declare the latter complete.
 
 ### ADMIN-006 — Form Submissions Management
+
+> **Status, 28 December 2026:** built and tested locally, waiting for independent QA. Parts that depend on Phases 5.4 and 5.6 are not built. See the [implementation report](PHASE_5_3C2_BATCH_03_IMPLEMENTATION.md).
 
 - **Hub/route:** Forms & Submissions; `/admin/forms/submissions`, optionally selected by authorized form/record.
 - **Roles/permissions:** permitted form scope for safe queue metadata; raw submission PII through accepted `get_staff_submission` requires `contact.view_pii` + aal2 (ADMIN/APPROVER). Do not grant a COORDINATOR access through the broader specification prose when the current RPC denies it; a future scoped projection is a reviewed integration prerequisite. CSV requires `exports.csv` + aal2.

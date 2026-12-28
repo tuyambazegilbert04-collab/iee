@@ -29,3 +29,13 @@
   .interior-filter { align-items: stretch; flex-direction: column; }
   .interior-filter__field { flex-basis: auto; }
 }
+/* Published database records; rendered only when VITE_PUBLIC_CONTENT_ENABLED is on. */
+.published-content { margin-block-end: var(--space-12); }
+.published-term { display: grid; gap: var(--space-5); }.published-term + .published-term { margin-block-start: var(--space-8); }
+.published-term > h3 { font-size: var(--text-h3); font-weight: var(--font-weight-semibold); }
+.published-anchor { display: grid; min-inline-size: 0; scroll-margin-block-start: var(--space-20); }
+.published-article { max-inline-size: 48rem; gap: var(--space-8); }
+.published-prose { display: grid; gap: var(--space-4); line-height: var(--leading-relaxed); overflow-wrap: anywhere; }
+.published-prose :is(h2,h3,h4,h5,h6) { font-weight: var(--font-weight-semibold); line-height: var(--leading-snug); }.published-prose h2 { font-size: var(--text-h3); }
+.published-prose ul { list-style: disc; padding-inline-start: var(--space-5); }.published-prose ol { list-style: decimal; padding-inline-start: var(--space-5); }
+.published-prose blockquote { margin: 0; padding-inline-start: var(--space-4); border-inline-start: 2px solid var(--ieee-cyan); }

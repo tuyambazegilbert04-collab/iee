@@ -11,17 +11,19 @@ export function AdminShell({ access, basePath = '/admin', children, onSignOut, i
   const [signingOut, setSigningOut] = useState(false), [signOutError, setSignOutError] = useState('')
   const [drawer, setDrawer] = useState(false), [search, setSearch] = useState(false), [query, setQuery] = useState('')
   const location = useLocation(), main = useRef<HTMLElement>(null), root = useRef<HTMLDivElement>(null), indicator = useRef<HTMLSpanElement>(null), navigating = useRef(false)
-  useAdminMotion(root, location.pathname)
-  useFlipIndicator(indicator, location.pathname)
   const visible = hubs.filter(h => access.status === 'active' && access.hubs.includes(h.id))
   const route = resolveAdminRoute(location.pathname, basePath), hub = hubs.find(h => h.id === route?.hub)
+  // Opening another event or form changes the address but not the screen, so focus and entrance motion stay put.
+  const screen = route ? `${route.hub}:${route.page}` : location.pathname
+  useAdminMotion(root, screen)
+  useFlipIndicator(indicator, screen)
   const title = page?.title ?? (hub ?? hubs[0]).label, crumbs = page?.crumbs ?? [title]
   const areas = [...visible, ...(visible.some(h => h.id === 'system') ? [{ id: 'settings', label: 'System Settings', suffix: SETTINGS_PATH }] : [])]
   useEffect(() => {
     document.title = `${title} — Administration · ${WORKING_BRANCH_IDENTITY.shortName}`
     // Route changes only. Dialogs restore their own focus when they close.
     main.current?.focus()
-  }, [location.pathname, title])
+  }, [screen, title])
   useEffect(() => {
     const query = window.matchMedia('(min-width: 1024px)')
     const change = () => { if (query.matches) setDrawer(false) }

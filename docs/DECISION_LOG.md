@@ -311,3 +311,38 @@ Gilbert accepted Batch 01 as a **conditional pass** and authorized its live inte
 - **Authorized:** linking the repository, applying the sixteen migrations, deploying the required Edge Functions, setting backend secrets, first-Admin setup, live tests, and one controlled invitation email to a named recipient. Names and addresses are not recorded here because the repository is public.
 - **Website URL:** `https://ieee-univ-rwanda.vercel.app/`, for Auth redirects, invitation links and email callbacks.
 - **Not authorized:** resets or destructive changes, commits, pushes, Vercel deployment or configuration, unapproved emails, Batch 02.
+
+## 27 December 2026 — Publication approved, then Batch 01 closed (Gilbert Tuyambaze)
+
+- **Publication:** Gilbert approved committing Batch 01, pushing four commits to the public repository, including four temporary photographs, and deploying to Vercel with the administration pages switched on. This replaces the earlier "no commits, pushes or Vercel deployment" limits for that release only.
+- **Closure:** Batch 01 is **CLOSED — CONDITIONAL ACCEPTANCE, FOLLOW-UP DEFERRED**.
+- **Basis:** the implementation, migrations and executed tests are complete. Live invitation acceptance and full production screen verification have **not** passed and are not claimed.
+- **Freeze:** no further implementation, redesign or refactoring of Batch 01, and no reopening unless Gilbert explicitly asks.
+- **Kept open:** twelve deferred items, B01-F1 to B01-F12, in [PROGRESS.md](PROGRESS.md#batch-01-closure). They include the administrator email discrepancy (F5) and the credential-rotation requirement (F6).
+- **Effect on Batch 02:** the earlier rule that Batch 02 waits until the live integration is "verified and closed" is replaced by this conditional closure. Preparation is authorized. Batch 02 design and implementation still need Gilbert's go-ahead.
+
+## 28 December 2026 — Batch 02 closed and Batch 03 authorized (Gilbert Tuyambaze)
+
+- **Batch 02:** CLOSED — OWNER-ACCEPTED (LOCAL ACCEPTANCE). Gilbert first deferred four plan items as not implemented. They were already built, and Gilbert then instructed that they be kept and marked as developed. [Closure record](PHASE_5_3C2_BATCH_02_FINAL_COMPLETION_AUDIT.md#part-9--owner-acceptance-and-closure).
+- **Batch 03:** ADMIN-004 and ADMIN-006 authorized through the C.1, C.2 and C.3 stages. Carbon designs the screens before production implementation. Missing security or backend contracts stay blocked until built and verified.
+- **Fixed rules:** no anonymous attendance or feedback; name and email are required. Protected details need `contact.view_pii` with MFA, and CSV export needs `exports.csv` with MFA.
+- **Not authorized:** commits, pushes, deployment, hosted migrations or any hosted change.
+
+## 28 December 2026 — NiCE behaviour and attendance export approved for Batch 03 (Gilbert Tuyambaze)
+
+- **NiCE:** its attendance ideas, logic and behaviour, session management in particular, may guide ADMIN-004. Its source code, assets, credentials, data and branding may not be copied, run, imported or redistributed. Code reuse needs a separate provenance and licence review and Gilbert's authorization.
+- **Scope extension:** CSV export of one session's attendance, under ADMIN-004, with `exports.csv`, MFA, session access and an audit record.
+- **Judgement:** Gilbert asked that the brief be challenged where it does not make sense. The one part not met is recording refused exports; the reason is in the [readiness record](PHASE_5_3C1_BATCH_03_READINESS.md#approved-extension-attendance-export-for-one-session).
+- **Unchanged:** local only. No commit, push, deployment or hosted change, and no production screens before Gilbert approves Carbon's design.
+
+## 28 December 2026 — Batch 03 designs approved, production screens authorized (Gilbert Tuyambaze)
+
+- **Approved:** Carbon's revised designs for ADMIN-004 and ADMIN-006, subject to correcting all 14 [review findings](PHASE_5_3C1_BATCH_03_TECHNICAL_DESIGN_REVIEW.md#8-resolution-of-the-14-findings). None may be waived silently.
+- **Added:** refused attendance exports are recorded, archiving is confirmed first, and the 5,000-row limit is tested on both sides.
+- **Migration 0019 was changed in place** because it had never been applied to a persistent database or committed. Any later change to it needs a new migration once it has been.
+- **Not authorized:** commits, pushes, deployment, hosted changes, NiCE source code and Batch 04.
+
+## 28 December 2026 — Batches 02 and 03 released to `main` (Gilbert Tuyambaze)
+
+- **Authorized:** committing, pushing, merging everything into `main`, and deploying the website. This replaces the earlier "no commit, push or deployment" limits for this release.
+- **Not included:** hosted migrations 0017 to 0019 need a separate decision. `docs/evidence/` stays out of the public repository, because it is large and includes portraits whose publication consent is still open.

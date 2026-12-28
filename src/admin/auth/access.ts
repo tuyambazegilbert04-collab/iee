@@ -31,13 +31,20 @@ export const roleHubs: Record<StaffRole, readonly HubId[]> = {
   VIEWER: ['overview', 'website', 'events', 'forms'],
 }
 export const SETTINGS_PATH = '/system/settings'
-export interface AdminRoute { hub: HubId; page: 'hub' | 'settings' }
+export const ATTENDANCE_PATH = '/events/attendance', SUBMISSIONS_PATH = '/forms/submissions'
+export interface AdminRoute { hub: HubId; page: 'hub' | 'settings' | 'attendance' | 'submissions'; /** The event or form this address opens. The screen checks that the officer can see it. */ record?: string }
 /** Known pages only: an unknown path is null, never silently another hub. */
 export function resolveAdminRoute(pathname: string, basePath: string): AdminRoute | null {
   const path = pathname.replace(/\/+$/, '')
   if (path === basePath + SETTINGS_PATH) return { hub: 'system', page: 'settings' }
+  if (path === basePath + ATTENDANCE_PATH) return { hub: 'events', page: 'attendance' }
+  if (path === basePath + SUBMISSIONS_PATH) return { hub: 'forms', page: 'submissions' }
   const hub = hubs.find(h => basePath + h.suffix === path)
-  return hub ? { hub: hub.id, page: 'hub' } : null
+  if (hub) return { hub: hub.id, page: 'hub' }
+  const [, attended] = path.startsWith(basePath) ? /^\/events\/([\w-]{1,64})\/attendance$/.exec(path.slice(basePath.length)) ?? [] : []
+  if (attended) return { hub: 'events', page: 'attendance', record: attended }
+  const [, event, form] = path.startsWith(basePath) ? /^\/(?:events\/([\w-]{1,64})|forms\/([\w-]{1,64})\/edit)$/.exec(path.slice(basePath.length)) ?? [] : []
+  return event ? { hub: 'events', page: 'hub', record: event } : form ? { hub: 'forms', page: 'hub', record: form } : null
 }
 // Presentation contracts only. The injected trusted adapter and database remain authoritative.
 export function can(access: AccessSnapshot, operation: string) {

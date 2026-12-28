@@ -1,6 +1,6 @@
 # Phase 5.3C.2 — Batch 01 implementation (ADMIN-011, ADMIN-013)
 
-26 December 2026 · Claude Opus · **Conditional pass, accepted by Gilbert.** The backend is installed on the hosted Supabase project and its database and sign-in checks pass there. **Batch 01 is not closed:** no invitation email has been sent and the website does not have the administration pages. Gilbert approved a local commit on 26 December 2026. Nothing was pushed, and Vercel was not touched.
+26 December 2026 · Claude Opus · **CLOSED 27 December 2026 — CONDITIONAL ACCEPTANCE, FOLLOW-UP DEFERRED.** Open items: [deferred list](PROGRESS.md#batch-01-closure). The backend is installed on the hosted Supabase project and its database and sign-in checks pass there. The code is pushed to GitHub and Vercel reported a completed build. No invitation email has been sent, and the live website has not been verified.
 
 ## What works
 
@@ -64,8 +64,8 @@ After those checks the project held no users, profiles, events, contacts, settin
 1. **First Admin: done.** Gilbert ran `scripts/hosted/bootstrap-first-admin.mjs`, confirmed the mailbox and approved the invitation wording. The hosted project shows one confirmed user, one active ADMIN, template version 1 approved, and both audit entries `[EXECUTED-CHECK]`. The first two attempts failed before changing anything: the script did not understand the Supabase CLI's normal terminal output. Fixed. The address used differs from the one named in the owner confirmation.
 2. **Authenticator: done.** Gilbert's screenshot shows the Overview from a local build, signed in to the hosted project as ADMIN with "MFA verified (aal2)". It greeted the officer by email address; it now uses the stored full name, and a long name or address wraps instead of widening the sidebar.
 3. **Brevo: working.** The earlier "API Key is not enabled" refusal is gone, and the sender address is active in Brevo.
-4. **Acceptance page.** `/admin/accept-invitation` exists only in uncommitted code, so an invitation link would not work on the website today. It needs an approved commit, push and Vercel deployment with `VITE_ADMIN_ENABLED=true`. The website could not be reached from this network, so its current state is unverified.
-5. **One test invitation** to the approved recipient, after checking the wording and opening the link's page on the website. Then repeat the screens against the hosted project.
+4. **Acceptance page: deferred (B01-F1, F2).** The code is pushed and built by Vercel, but the live page has not been seen: the owner's network blocks `vercel.app`.
+5. **One test invitation: deferred (B01-F3, F4)** to the approved recipient, after checking the wording and opening the link's page on the website. Then repeat the screens against the hosted project.
 
 ## Differences from the approved specimens, for Carbon
 

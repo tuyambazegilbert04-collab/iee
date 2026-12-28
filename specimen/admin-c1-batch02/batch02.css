@@ -1,0 +1,654 @@
+/*
+ * Phase 5.3C.1 — Batch 02 Visual Design Specimens (ADMIN-002, ADMIN-003, ADMIN-005)
+ * Extends ../admin-c1-batch01/batch01.css without copying or modifying Batch 01 or Concept B files.
+ * Genuinely new patterns only: Markdown toolbar, derived SEO/social preview, media attribution box,
+ * Events month calendar (dated agenda on <=768px), and 3-region / mobile single-task Form Builder.
+ */
+
+/* ==========================================================================
+   1. Provenance Strip & Contract-Gap Badges
+   ========================================================================== */
+/* Preserve weight-300 display numeral scale on state-switched wrappers inside .b-metrics */
+.b-metrics__value > [data-when-state] {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+.b2-context-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--border-hairline);
+  background: var(--surface-white);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+.b2-context-bar__id {
+  font-weight: 700;
+  letter-spacing: var(--tracking-kicker);
+  text-transform: uppercase;
+  color: var(--ieee-navy);
+}
+.b2-synth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--status-warning-text);
+  border-radius: var(--radius-card);
+  background: #fffbeb;
+  color: var(--status-warning-text);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.b2-gap-tag {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-card);
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Wider right editor pane for ADMIN-002 / ADMIN-003 split editing */
+.b2-editor-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  min-width: 0;
+}
+.b2-editor-pane {
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--ieee-cyan);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  min-width: 0;
+}
+.b2-editor-pane form,
+.b2-props form {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.c1-page .c1-input,
+.c1-page .c1-select,
+.c1-page .c1-textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+.c1-page .btn {
+  white-space: normal;
+  text-align: center;
+}
+.c1-page .c1-detail__head {
+  flex-wrap: wrap;
+}
+.b-tasks a[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.c1-menu__list button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (min-width: 1280px) and (max-width: 1559px) {
+  .b2-editor-pane .c1-field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   2. ADMIN-002: Markdown Toolbar, Media Attribution & Derived SEO Card
+   ========================================================================== */
+.b2-md-editor {
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-card);
+  background: var(--surface-white);
+  overflow: hidden;
+  min-width: 0;
+}
+.b2-md-editor:focus-within {
+  outline: var(--focus-light);
+  outline-offset: 2px;
+}
+.b2-md-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.b2-md-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0 0.55rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: var(--ieee-navy);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+.b2-md-btn:hover:not(:disabled) {
+  background: var(--surface-white);
+  border-color: var(--border-subtle);
+  color: var(--ieee-blue);
+}
+.b2-md-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.b2-md-textarea {
+  display: block;
+  width: 100%;
+  min-height: 9.5rem;
+  padding: 0.75rem;
+  border: 0;
+  outline: none;
+  background: var(--surface-white);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  resize: vertical;
+}
+.b2-md-textarea[readonly] {
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+.b2-char-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+}
+
+/* Media selection & attribution card */
+.b2-media-box {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-muted);
+  min-width: 0;
+}
+.b2-media-thumb {
+  aspect-ratio: 4 / 3;
+  background: var(--ieee-navy);
+  color: var(--text-inverse);
+  border-radius: var(--radius-card);
+  display: grid;
+  place-items: center;
+  padding: var(--space-2);
+  text-align: center;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.b2-media-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  font-size: var(--text-caption);
+  min-width: 0;
+}
+.b2-media-meta strong {
+  font-size: var(--text-sm);
+  color: var(--text-display);
+}
+
+/* Read-only derived SEO & social sharing preview */
+.b2-seo-card {
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid var(--ieee-blue);
+  border-radius: var(--radius-card);
+  background: var(--surface-muted);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  min-width: 0;
+}
+.b2-seo-card__url {
+  font-size: var(--text-xs);
+  color: var(--status-success-text);
+  overflow-wrap: anywhere;
+}
+.b2-seo-card__title {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ieee-action-blue);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.b2-seo-card__desc {
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* Editorial preview frame inside preview dialogs */
+.b2-preview-frame {
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--ieee-navy);
+  border-radius: var(--radius-card);
+  background: var(--surface-white);
+  padding: var(--space-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.b2-preview-frame h3 {
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 300;
+  line-height: 1.25;
+  color: var(--text-display);
+}
+.b2-preview-prose {
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--text-body);
+  line-height: 1.62;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   3. ADMIN-003: Architectural Month Calendar (Dated List <= 768px)
+   ========================================================================== */
+.b2-cal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+.b2-cal-head h3 {
+  font-size: var(--text-h3);
+  font-weight: 600;
+  color: var(--text-display);
+}
+.b2-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--border-subtle);
+  border-left: 1px solid var(--border-subtle);
+  background: var(--surface-white);
+}
+.b2-cal-dow {
+  padding: var(--space-2) var(--space-2);
+  background: var(--surface-muted);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-kicker);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.b2-cal-cell {
+  min-height: 6.75rem;
+  padding: var(--space-2);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.b2-cal-cell--muted {
+  background: #fafafa;
+  color: var(--text-secondary);
+}
+.b2-cal-day {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+.b2-cal-day--today {
+  color: var(--ieee-navy);
+  border-bottom: 2px solid var(--ieee-cyan);
+  width: fit-content;
+}
+.b2-cal-event {
+  display: grid;
+  gap: 0.1rem;
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--ieee-blue);
+  border-radius: var(--radius-card);
+  background: var(--surface-white);
+  color: var(--text-display);
+  text-align: left;
+  font-size: var(--text-xs);
+  line-height: 1.3;
+}
+.b2-cal-event:hover {
+  background: var(--ieee-cyan-tint);
+  border-color: var(--ieee-blue);
+}
+.b2-cal-event--ongoing {
+  border-left-color: var(--status-success-text);
+  background: #ecfdf5;
+}
+.b2-cal-event--draft {
+  border-left-color: var(--status-warning-text);
+  background: #fffbeb;
+}
+.b2-cal-event strong {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.b2-cal-event span {
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+}
+
+/* Temporal status pill (computed, never selectable) */
+.b2-time-pill {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+.b2-time-pill--ongoing {
+  border-color: #6ee7b7;
+  background: #ecfdf5;
+  color: var(--status-success-text);
+}
+
+/* ==========================================================================
+   4. ADMIN-005: Three-Region Form Builder (Single-Task Switcher <= 1023px)
+   ========================================================================== */
+.b2-builder-mobile-nav {
+  display: none;
+}
+.b2-builder {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr) 21rem;
+  gap: var(--space-5);
+  align-items: start;
+  min-width: 0;
+}
+.b2-palette,
+.b2-canvas,
+.b2-props {
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: 0;
+}
+.b2-props {
+  border-top: 2px solid var(--ieee-cyan);
+  position: sticky;
+  top: var(--space-4);
+}
+.b2-palette-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.375rem;
+}
+.b2-palette-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-white);
+  color: var(--ieee-navy);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: left;
+}
+.b2-palette-btn:hover:not(:disabled) {
+  background: var(--surface-muted);
+  border-color: var(--ieee-blue);
+}
+.b2-palette-btn span:last-child {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* Builder canvas field cards */
+.b2-field-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.b2-field-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-white);
+  padding: var(--space-4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: start;
+  min-width: 0;
+}
+.b2-field-card.is-selected {
+  background: var(--ieee-cyan-tint);
+  border-color: var(--ieee-blue);
+  box-shadow: inset 3px 0 0 var(--ieee-cyan);
+}
+.b2-field-card--locked {
+  background: var(--surface-muted);
+  border-style: dashed;
+}
+.b2-field-card__main {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.b2-field-card__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--text-display);
+}
+.b2-field-card__meta {
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+}
+.b2-field-card__cond {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.15rem 0.5rem;
+  width: fit-content;
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid var(--ieee-navy);
+  border-radius: var(--radius-card);
+  font-size: var(--text-xs);
+  color: var(--ieee-navy);
+}
+.b2-field-card__controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+.b2-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0 0.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-white);
+  color: var(--ieee-action-blue);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+.b2-step-btn:hover:not(:disabled) {
+  background: var(--surface-muted);
+  border-color: var(--ieee-blue);
+}
+.b2-step-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Starter template cards grid */
+.b2-template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: var(--space-4);
+}
+.b2-template-card {
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--ieee-navy);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.b2-template-card h3 {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--text-display);
+}
+.b2-template-card p {
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   5. Responsive Reflow (1920 -> 1440 -> 1024 -> 1023 -> 768 -> 640 -> 390 -> 320)
+   ========================================================================== */
+@media (max-width: 1439px) {
+  .b2-builder {
+    grid-template-columns: 14rem minmax(0, 1fr) 18.5rem;
+  }
+}
+
+@media (max-width: 1279px) {
+  .b2-editor-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Below 1280px, Form Builder switches cleanly to one region at a time */
+  .b2-builder-mobile-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+  .b2-builder-mobile-nav button {
+    flex: 1 1 9rem;
+    min-height: var(--touch-target);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    background: var(--surface-white);
+    color: var(--ieee-navy);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .b2-builder-mobile-nav button[aria-pressed='true'] {
+    border-color: var(--ieee-blue);
+    border-bottom: 2px solid var(--ieee-cyan);
+    background: var(--ieee-cyan-tint);
+    color: var(--ieee-blue);
+    font-weight: 700;
+  }
+  .b2-builder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .b2-props {
+    position: static;
+  }
+  .b2-builder[data-mobile-pane='canvas'] .b2-palette,
+  .b2-builder[data-mobile-pane='canvas'] .b2-props,
+  .b2-builder[data-mobile-pane='palette'] .b2-canvas,
+  .b2-builder[data-mobile-pane='palette'] .b2-props,
+  .b2-builder[data-mobile-pane='props'] .b2-palette,
+  .b2-builder[data-mobile-pane='props'] .b2-canvas {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .b2-editor-pane,
+  .b2-palette,
+  .b2-canvas,
+  .b2-props,
+  .b2-preview-frame {
+    padding-inline: var(--space-4);
+  }
+  .b2-media-box {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .b2-media-thumb {
+    max-width: 9rem;
+  }
+  .b2-field-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Calendar becomes a clean dated agenda list on mobile */
+  .b2-cal-dow,
+  .b2-cal-cell--empty,
+  .b2-cal-cell:not(:has(.b2-cal-event)) {
+    display: none;
+  }
+  .b2-cal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    border-left: 1px solid var(--border-subtle);
+  }
+  .b2-cal-cell {
+    min-height: 0;
+    padding: var(--space-3) var(--space-4);
+  }
+  .b2-cal-day::before {
+    content: 'January 2027 · Day ';
+    font-weight: 600;
+  }
+}

@@ -1,5 +1,7 @@
 # IEEE Univ-Rwanda Student Branch — Engineering Progress Tracker
 
+**Latest status (27 December 2026):** Phase 5.3C.2 Batch 01 is **CLOSED — CONDITIONAL ACCEPTANCE, FOLLOW-UP DEFERRED**. See [closure and deferred list](#batch-01-closure). Batch 02 is **CLOSED — OWNER-ACCEPTED (LOCAL ACCEPTANCE)**; see [its closure](PHASE_5_3C2_BATCH_02_FINAL_COMPLETION_AUDIT.md#part-9--owner-acceptance-and-closure). Batch 03 (ADMIN-004 and ADMIN-006) is **built and tested locally, waiting for independent QA**; see [its report](PHASE_5_3C2_BATCH_03_IMPLEMENTATION.md). The disposition below is the earlier record.
+
 **Current Gate Disposition:** **Phases 0–4 CLOSED FOR DEVELOPMENT PROGRESSION.** Phase 4 closure is Gilbert-authorized at published revision `c7a60eb`; the additional comprehensive Carbon review was deliberately waived. No Phase 4 visual acceptance poll is claimed, and visual, content, portrait-consent, accessibility and production-release conditions remain open. Phase 5.1 and all Phase 5.2A–F database engineering are owner-accepted and CLOSED FOR LOCAL DEVELOPMENT with all recorded conditions preserved. Accepted baseline: 45/45 active tables, 15 migrations, six manifests, 110/92/11 independently passing groups. Phase 5.3B B1–B6 and ADM-B01–B10 are independently accepted and CLOSED FOR LOCAL DEVELOPMENT by Gilbert; final production-screen visual approval remains pending. PRESERVATION-01/DEPENDENCY-01 remediation awaits independent verification and the 5.3C master plan awaits owner review; only the two prior checkpoint commits exist. Approved Concept B and motion system remain binding; no redesign is authorized. Hosted/live operations remain unauthorized.
 **Last Updated:** 2026-12-11
 
@@ -243,3 +245,80 @@ Built and verified on a local Supabase stack: staff sign-in with MFA, invitation
 ## 26 December 2026 — Batch 01 hosted initialization (Claude Opus)
 
 With Gilbert's authorization, the sixteen migrations, Auth settings and Edge Function are installed on the hosted project, which Supabase labels PRODUCTION. Database, role and sign-in checks pass there and left no data behind. **Batch 01 stays open**: the first Admin has signed in with an authenticator, but the invitation page is not on the website. Brevo now accepts the key. No email was sent. Details: `docs/PHASE_5_3C2_BATCH_01_IMPLEMENTATION.md`.
+
+<a id="batch-01-closure"></a>
+## 27 December 2026 — Batch 01 closure (owner decision)
+
+**Status: CLOSED — CONDITIONAL ACCEPTANCE, FOLLOW-UP DEFERRED.** Decided by Gilbert Tuyambaze. Batch 01 (ADMIN-011 People & Access, ADMIN-013 System Settings and their live integration) is frozen: no implementation, redesign or refactoring unless Gilbert explicitly reopens it.
+
+**This closure does not claim** that a live invitation was sent or accepted, that the live website was opened, or that the production screens were fully verified.
+
+### Completed
+
+- **Screens:** staff sign-in, TOTP setup and challenge, sign-out, invitation acceptance, People & Access, System Settings. The Overview greets officers by full name.
+- **Backend:** migration 0016 and the Edge Function `admin-auth-invitations`. All sixteen migrations are applied to the hosted project, which Supabase labels PRODUCTION; seven checksum manifests match.
+- **Local tests** `[EXECUTED-CHECK]`: staff operations 10 of 10 groups including the browser journey; database 110, Supabase 92 and Auth 11; Batch 01, ADMIN-001 and focus browser suites; typecheck, lint and build.
+- **Hosted tests** `[EXECUTED-CHECK]`: Auth and API 4 of 4 groups; role matrix 110 of 110; operations 25 of 25, run in rolled-back transactions with simulated sessions.
+- **First Admin** `[EXECUTED-CHECK]`: on 27 December the hosted project held one user, one ADMIN, one verified authenticator and no invitations. Gilbert's screenshot shows the Overview signed in with MFA from a local build.
+- **Published:** commits `a540a19` and `3d4bb93`, with the earlier `ae14ed1` and `c734dbf`, were pushed to `feat/ieee-redesign`. Vercel reported the build of `3d4bb93` as completed on 26 December. Whether it was a production or a preview build is unknown `[UNVERIFIED-ENV]`.
+
+Details: [implementation report](PHASE_5_3C2_BATCH_01_IMPLEMENTATION.md).
+
+### Deferred follow-up list — Batch 01
+
+| ID | Item | Why it is open | Needed to finish |
+|---|---|---|---|
+| B01-F1 | Website address | The owner's network blocks `vercel.app` by name: DNS gets no answer and connections time out, while the same Vercel server works for another domain. Other visitors may be affected. | Gilbert chooses a domain. Then update Vercel, the Supabase Site URL and redirects, and `ADMIN_APP_URL`. |
+| B01-F2 | Live website check | Nobody has confirmed that the public site, `/admin` or `/admin/accept-invitation` loads. | Confirm the production build and its `VITE_ADMIN_ENABLED` value, then open all three pages from a network that can reach them. |
+| B01-F3 | Live invitation | No invitation email has ever been sent. Delivery and acceptance are untested on the hosted project. | F1 and F2, a role chosen by Gilbert, then one invitation to the approved recipient. |
+| B01-F4 | Production screens | People & Access and System Settings have not been used against the hosted project. | Repeat the Batch 01 browser checks while signed in as Admin. |
+| B01-F5 | Administrator email discrepancy | The Admin account uses a different address from the one named in the owner confirmation. Addresses are withheld because this repository is public. | Gilbert confirms the address in use or asks for a change. |
+| B01-F6 | Credential rotation | Text that looks like part of a password was visible in shared terminal output during first-Admin setup. Whether it is in use anywhere is unknown. | Gilbert changes it wherever it is used and confirms, naming any other credential the requirement covers. |
+| B01-F7 | Single Admin, no recovery | Password reset by email and replacing a lost authenticator are not available. One lost device locks out the only Admin. | A recovery procedure, or a second Admin. |
+| B01-F8 | Hosted backups | The hosted project has no provider backups and no point-in-time recovery. | Choose a backup plan before real records are stored. |
+| B01-F9 | Photographs | Four temporary photographs marked "All rights reserved" are public under the owner's authorization. The consent of people shown is unconfirmed. | Confirm permissions and consent, or replace them. |
+| B01-F10 | Uncommitted evidence | `docs/evidence/` (80 MB) exists only on the owner's computer, so links to it do not work on GitHub. | Decide what to keep, shrink or store elsewhere. |
+| B01-F11 | Remaining checks | Screen readers, Safari and Firefox are untested. The Phase 2 browser suite is intermittent. Session expiry was read from the token, not waited for. | Test before production release. |
+| B01-F12 | Unavailable functions | Double opt-in sign-up, provider status collection and Overview figures. | Later approved phases. |
+
+### Ready for the next batch
+
+- **Proposed Batch 02:** ADMIN-002 Public Website Content, ADMIN-003 Events and ADMIN-005 Forms. This is the next group in the [master plan](PHASE_5_3C_ADMIN_SCREEN_IMPLEMENTATION_PLAN.md); Gilbert has not confirmed it.
+- **First step is design (5.3C.1), not code.** No approved specimens exist for these three screens. The plan requires specimens, independent review and Gilbert's approval before implementation.
+- **Foundation to reuse unchanged:** the administration shell, components, access rules and live adapters from Batch 01. New database work must be additive, starting at migration 0017.
+- **Limits:** events and forms can be designed, but live registration and submissions wait for the Phase 5.4 gates.
+- **Deferred items that affect Batch 02:** F1 and F2 before any live check; F8 before real content is stored.
+
+## 27 December 2026 — Batch 02 design started (Phase 5.3C.1)
+
+Gilbert confirmed ADMIN-002, ADMIN-003 and ADMIN-005 as Batch 02, **design only**, with Carbon as design lead, Claude Opus as technical collaborator and Copilot as reviewer after the freeze. The [technical review](PHASE_5_3C1_BATCH_02_TECHNICAL_REVIEW.md) is complete; Carbon's specimens had not started at that point. No production code, migration, hosted service, commit, push or deployment is authorized.
+
+Carbon then completed the three specimens. The [post-design review](PHASE_5_3C1_BATCH_02_POST_DESIGN_REVIEW.md) found eleven required corrections, so they are **not frozen** and Copilot's review waits.
+
+Carbon corrected all 25 findings. The [technical re-verification](PHASE_5_3C1_BATCH_02_POST_REMEDIATION_TECHNICAL_VERIFICATION.md) is **conditionally ready**: 21 pass, 2 partial and 2 fail, with ten small corrections (R1–R10) listed. One failure (S7) came from an error in the earlier review. Batch 02 is not frozen.
+
+## 27 December 2026 — Batch 02 implementation, Stage A checkpoint (Phase 5.3C.2)
+
+Gilbert authorized full-stack implementation, with Claude Opus as sole owner and Carbon's corrected specimens as the reference. ADMIN-002, ADMIN-003 and ADMIN-005 now work against a real local database. Work is paused for Codex's responsive and usability audit; **this is not completion**.
+
+- Migration 0017 is additive and is **not** applied to the hosted database.
+- Nothing is committed, pushed or deployed. The public website is unchanged unless `VITE_PUBLIC_CONTENT_ENABLED=true`.
+- Test results, access instructions and limits: [implementation record](PHASE_5_3C2_BATCH_02_IMPLEMENTATION.md).
+
+## 27 December 2026 — Batch 02 Stage B and final completion audit
+
+Codex's one finding is fixed. The [final completion audit](PHASE_5_3C2_BATCH_02_FINAL_COMPLETION_AUDIT.md) verdict is **CONDITIONAL GO**: all three modules work against a real local database, and four plan items are not built (revision viewing, direct record addresses, campus and date filters, rejection reasons). Migration 0017 is not on the hosted project. Nothing is committed, pushed or deployed, and Batch 03 has not started.
+
+## 27 December 2026 — Batch 02 plan gaps completed
+
+Gilbert authorized the four plan items the audit found missing. Version history with comparison, direct addresses for events and forms, campus and date filters, and a required reason for returning content to draft now work on the local database. Migration 0018 is new and additive. Neither 0017 nor 0018 is on the hosted project, and nothing is committed, pushed or deployed. Results and open points: [completion audit, Part 8](PHASE_5_3C2_BATCH_02_FINAL_COMPLETION_AUDIT.md#part-8--completion-of-the-four-plan-gaps). Next: Copilot's independent QA.
+
+## 28 December 2026 — Batch 02 closed, Batch 03 started
+
+- **BATCH 02: CLOSED — OWNER-ACCEPTED (LOCAL ACCEPTANCE).** All four plan items found missing by the audit are marked **developed**. Details, Codex's result and release limits: [closure record](PHASE_5_3C2_BATCH_02_FINAL_COMPLETION_AUDIT.md#part-9--owner-acceptance-and-closure).
+- **Batch 03** covers ADMIN-004 Native Attendance and ADMIN-006 Form Submissions, on the local database only. Commits, pushes, deployment and hosted changes are not authorized.
+- **Batch 03 so far:** migration 0019 adds the local database functions for both screens, including the owner-approved attendance export for one session, and passes 10 of 10 test groups; the earlier database suites still pass. No production screen exists yet: Carbon designs them first. Public check-in, public form submission and related email stay blocked on Phase 5.4. See the [readiness record](PHASE_5_3C1_BATCH_03_READINESS.md) and [Carbon's brief](PHASE_5_3C1_BATCH_03_CARBON_DESIGN_BRIEF.md).
+
+## 28 December 2026 — Batch 03 screens built locally
+
+Gilbert approved the designs subject to all 14 review findings. All 14 are resolved, and ADMIN-004 and ADMIN-006 now work against the local database. Public check-in, public forms and related email still wait for Phases 5.4 and 5.6. Gilbert approved merging into `main` and deploying the website before independent QA. Migrations 0017 to 0019 are not on the hosted database, so the Batch 02 and 03 screens show an error on the live site until they are applied. Next: that decision, and independent QA by Codex and Copilot. Results and handover: [implementation report](PHASE_5_3C2_BATCH_03_IMPLEMENTATION.md).

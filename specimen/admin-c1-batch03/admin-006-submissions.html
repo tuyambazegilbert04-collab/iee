@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Form Submissions Management (ADMIN-006) — Administration · IEEE University of Rwanda</title>
+    <script>
+      (function (root) {
+        root.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('js-motion');
+          window.setTimeout(function () { root.classList.remove('js-motion'); }, 2000);
+        }
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="../admin-concepts/vendor/open-sans/open-sans.css" />
+    <link rel="stylesheet" href="../admin-concepts/concepts-shared.css" />
+    <link rel="stylesheet" href="../admin-concepts/concept-b.css" />
+    <link rel="stylesheet" href="../admin-concepts/motion/motion-tokens.css" />
+    <link rel="stylesheet" href="../admin-concepts/concept-b-motion.css" />
+    <link rel="stylesheet" href="../admin-c1-batch01/batch01.css" />
+    <link rel="stylesheet" href="./batch03.css" />
+  </head>
+  <body class="concept-b concept-b-motion c1-page" data-screen-hub="forms" data-screen-id="admin-006">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 7v6M12 17h.01" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="b-topbar">
+      <a class="b-topbar__brand" href="./index.html">IEEE University of Rwanda</a>
+      <button class="b-iconbtn" type="button" data-drawer-toggle aria-controls="b-rail" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+        <span class="visually-hidden">Open navigation</span>
+      </button>
+    </div>
+    <div class="b-scrim" data-drawer-close aria-hidden="true"></div>
+
+    <div class="b-shell">
+      <!-- 1. MASTER NAVIGATION SHELL -->
+      <aside class="b-rail" id="b-rail" aria-label="Administration navigation" data-enter>
+        <div class="b-rail__head">
+          <a class="b-rail__brand" href="./index.html">
+            <strong>IEEE University of Rwanda</strong>
+            <span>Administration</span>
+          </a>
+          <button class="b-iconbtn b-rail__close" type="button" data-drawer-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close navigation</span>
+          </button>
+        </div>
+
+        <nav aria-label="Management hubs">
+          <ul class="b-hubs" id="b-hubs">
+            <li><a href="../admin-concepts/concept-b-motion.html">Overview</a></li>
+            <li data-hub-website><a href="../admin-c1-batch02/admin-002-content.html">Public Website</a></li>
+            <li><a href="./admin-004-attendance.html">Events, Attendance &amp; Gallery</a></li>
+            <li><a href="./admin-006-submissions.html" aria-current="page">Forms &amp; Submissions</a></li>
+            <li data-hub-comms><a href="#comms-pending" onclick="event.preventDefault()">Communications</a></li>
+            <li data-hub-people><a href="../admin-c1-batch01/admin-011-people.html">People &amp; Access</a></li>
+            <li data-hub-system><a href="../admin-c1-batch01/admin-013-settings.html">Analytics, Audit &amp; Settings</a></li>
+          </ul>
+        </nav>
+
+        <div class="b-rail__foot">
+          <p class="b-officer">
+            <span class="visually-hidden">Signed in as </span>
+            <strong>Synthetic Staff Reviewer</strong>
+            <span id="c1-rail-role">Administrator · All events and forms</span>
+            <span class="c1-aal-tag" id="c1-rail-aal">Authenticator confirmed</span>
+          </p>
+          <a class="b-rail__link" href="#">View public website <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external" /></svg></a>
+          <a class="b-rail__link" href="#">Sign out (disabled in specimen)</a>
+        </div>
+      </aside>
+
+      <main class="b-main" id="main" tabindex="-1">
+        <!-- Hub 4 Sub-Navigation -->
+        <nav class="c1-subnav" aria-label="Forms and Submissions sections" data-enter>
+          <a href="../admin-c1-batch02/admin-005-forms.html">Form Creation Center</a>
+          <a href="./admin-006-submissions.html" aria-current="page">Form Submissions</a>
+        </nav>
+
+        <div class="b3-context-bar" data-enter>
+          <span class="b3-context-bar__id">ADMIN-006 · Form submissions</span>
+          <span class="b3-synth-badge">SYNTHETIC · Design specimen — no live records</span>
+        </div>
+
+        <!-- 2. SPLIT EDITORIAL HEADER & CONTEXTUAL TASKS -->
+        <header class="b-header">
+          <div class="b-header__copy">
+            <ol class="b-crumbs" aria-label="Breadcrumb" data-enter>
+              <li>Administration</li>
+              <li>Forms &amp; Submissions</li>
+              <li aria-current="page">Form Submissions</li>
+            </ol>
+            <h1 class="b-title" data-enter>Form submissions</h1>
+            <p class="b-lede" data-enter>
+              Review institutional form responses with role-based personal-data protection, recorded answer views from the exact form version completed, private reviewer notes, and recorded single-form CSV exports.
+            </p>
+          </div>
+
+          <nav class="b-tasks" aria-labelledby="s-tasks-title" data-when-state="populated errors empty conflict">
+            <h2 class="kicker" id="s-tasks-title" data-enter>Submission actions</h2>
+            <ul>
+              <li id="s-export-task-item" data-enter>
+                <a href="#export-csv" role="button" id="s-export-task-link" onclick="event.preventDefault()" data-dialog-open="s-export-dialog" data-before-dialog="prepare_s_export_dialog">
+                  <span>Export form CSV</span>
+                  <span class="b-tasks__hint">One form · Up to 5,000 rows · Contains personal data &amp; is recorded</span>
+                </a>
+              </li>
+              <li data-enter>
+                <a href="#empty-preview" role="button" onclick="event.preventDefault(); window.Batch03.setSimulation({state:'empty'})">
+                  <span>Inspect initial live empty state</span>
+                  <span class="b-tasks__hint">Why real queues start nearly empty until Phase 5.4 public forms launch</span>
+                </a>
+              </li>
+              <li data-enter>
+                <a href="../admin-c1-batch02/admin-005-forms.html">
+                  <span>Open Form Creation Center</span>
+                  <span class="b-tasks__hint">Manage form questions, retention dates and privacy notices</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </header>
+
+        <!-- STATE: NO PERMISSION / RESTRICTED ACCESS -->
+        <section class="c1-workspace" data-when-state="denied" hidden aria-labelledby="s-denied-title">
+          <div class="c1-state-card c1-state-card--denied" role="region" aria-labelledby="s-denied-title">
+            <span class="kicker">No permission · Form management access required</span>
+            <h2 id="s-denied-title">You do not have permission to view form submissions</h2>
+            <p>
+              Opening the submission queue requires form-management access and ownership or assignment to at least one form or event. <strong>Viewers</strong> can inspect form definitions in the Form Creation Center, not submission queues or personal details.
+            </p>
+            <div>
+              <button class="btn btn--solid" type="button" onclick="window.Batch03.setSimulation({role:'admin',aal:'aal2',state:'populated'})">
+                Return to authorized Administrator view (specimen)
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATE: LOADING -->
+        <section class="c1-workspace" data-when-state="loading" hidden aria-labelledby="s-loading-title">
+          <div class="b3-loading-panel" role="status" aria-live="polite">
+            <span class="kicker">Loading · Scoped submission queue</span>
+            <h2 id="s-loading-title" style="font-size: var(--text-h3); font-weight: 600; color: var(--text-display)">
+              Loading scoped form counts and submission records…
+            </h2>
+            <div class="b3-skel-grid" aria-hidden="true">
+              <div class="b3-skel-bar b3-skel-bar--wide"></div>
+              <div class="b3-skel-bar b3-skel-bar--mid"></div>
+              <div class="b3-skel-bar b3-skel-bar--row"></div>
+              <div class="b3-skel-bar b3-skel-bar--row"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATE: EMPTY -->
+        <section class="c1-workspace" data-when-state="empty" hidden aria-labelledby="s-empty-title">
+          <div class="c1-state-card" role="region" aria-labelledby="s-empty-title">
+            <span class="kicker">No visitor submissions yet · Public form service not available yet</span>
+            <h2 id="s-empty-title">Public form submissions will appear here once Phase 5.4 public form pages go live</h2>
+            <p>
+              The submission queue, personal-data protections, review workflow and recorded CSV export are ready, but the public website form submission service does not exist yet. Until public form pages go live in <strong>Phase 5.4</strong>, real queues will start almost empty (holding only check-in answers recorded manually by an officer in <strong>Session Attendance</strong>).
+            </p>
+            <p class="c1-help">
+              <strong>Also not available yet:</strong> Sending email replies to submitters from this screen requires the Communications service (<strong>Phase 5.6</strong>).
+            </p>
+            <div class="c1-savebar__actions">
+              <button class="btn btn--solid" type="button" onclick="window.Batch03.setSimulation({role:'admin',aal:'aal2',state:'populated'})">
+                Load synthetic demonstration queue
+              </button>
+              <a class="btn" href="../admin-c1-batch02/admin-005-forms.html">Open Form Creation Center</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- POPULATED / ERRORS / CONFLICT WORKSPACE -->
+        <div data-when-state="populated errors conflict">
+          <!-- 3. SUMMARY LEDGER -->
+          <section class="b-metrics" aria-labelledby="s-metrics-title">
+            <span class="b-metrics__rule" aria-hidden="true"></span>
+            <h2 class="visually-hidden" id="s-metrics-title">Submission queue summary</h2>
+            <dl>
+              <div data-enter>
+                <dt>Visible queue submissions</dt>
+                <dd class="b-metrics__value"><span id="s-met-total">6</span></dd>
+                <dd class="b-metrics__note" id="s-met-total-sub">SYNTHETIC · Scoped to your authorized forms &amp; events</dd>
+              </div>
+              <div data-enter>
+                <dt>Open for review</dt>
+                <dd class="b-metrics__value"><span id="s-met-open">2</span></dd>
+                <dd class="b-metrics__note">Received &amp; under review (excludes event-linked &amp; erased)</dd>
+              </div>
+              <div data-enter>
+                <dt>Personal data access</dt>
+                <dd class="b-metrics__value b-metrics__value--text"><span id="s-met-pii">Confirmed</span></dd>
+                <dd class="b-metrics__note" id="s-met-pii-sub">Names masked in list · Completed views &amp; exports are recorded</dd>
+              </div>
+              <div data-enter>
+                <dt>Public submission intake</dt>
+                <dd class="b-metrics__value b-metrics__value--text"><span>Phase 5.4</span></dd>
+                <dd class="b-metrics__note">Public form service &amp; email replies not available yet</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="c1-workspace" aria-label="Form submissions queue and detail review">
+            <div class="c1-container">
+              <!-- STATE: STALE REVISION CONFLICT ("someone else changed this") -->
+              <div class="b3-conflict-banner" id="s-conflict-banner" data-when-state="conflict" role="alert" hidden>
+                <div class="b3-conflict-banner__copy">
+                  <span class="kicker" style="color: var(--status-warning-text)">Concurrent review detected</span>
+                  <strong>Someone else changed this submission while you were reviewing it</strong>
+                  <p>
+                    Another reviewer updated the review state, assigned reviewer, or private notes after you opened this submission. Your save was refused so their review notes are not overwritten. Reload the latest submission first.
+                  </p>
+                </div>
+                <button class="btn btn--solid" type="button" id="s-conflict-reload-btn">
+                  Reload latest submission
+                </button>
+              </div>
+
+              <!-- STATE: SERVICE ERROR -->
+              <div class="c1-toast c1-toast--danger" id="s-error-banner" data-when-state="errors" role="alert" hidden>
+                <div class="c1-toast__body">
+                  <span class="c1-toast__title">Submission service error (simulated)</span>
+                  <span>The submission details or review update could not reach the server. No status or private note change was saved.</span>
+                </div>
+              </div>
+
+              <!-- ACTION OUTCOME NOTIFICATION -->
+              <div class="c1-toast" id="s-action-toast" role="status" aria-live="polite" hidden>
+                <div class="c1-toast__body">
+                  <span class="c1-toast__title">Review saved (SYNTHETIC)</span>
+                  <span data-toast-detail>Submission review updated in synthetic specimen state.</span>
+                </div>
+                <button class="c1-toast__close" type="button" data-toast-close aria-label="Dismiss notification">×</button>
+              </div>
+
+              <!-- Role, Privacy & Public Intake Reality Callout -->
+              <div class="c1-callout" id="s-role-notice" role="status" data-enter>
+                <span class="c1-callout__title">Administrator / Approver mode (authenticator confirmed)</span>
+                <p>The queue shows participant names and masked email addresses; opening any submission records your view and shows answers from the exact form version answered. Public submission pages (Phase 5.4) and email replies (Phase 5.6) are <strong>not available yet</strong>.</p>
+              </div>
+
+              <!-- FILTER BAR (Search by name/email hidden automatically when officer cannot see names!) -->
+              <div class="c1-filter-shell" data-collapsible="true" data-enter>
+                <button class="c1-filter-toggle" type="button" data-filter-toggle aria-expanded="false">
+                  <span>Filter submission queue</span>
+                  <span>Filters ▾</span>
+                </button>
+                <form class="c1-filter-grid" id="s-filter-form" onsubmit="event.preventDefault()">
+                  <div class="c1-field">
+                    <label class="c1-label" for="s-filter-form-id">Form</label>
+                    <select class="c1-select" id="s-filter-form-id">
+                      <option value="all">All authorized forms (4)</option>
+                      <option value="frm-proj">SYNTHETIC — Inter-College Project Proposal Intake (1)</option>
+                      <option value="frm-vol">SYNTHETIC — Branch Volunteering Application (1)</option>
+                      <option value="frm-res">SYNTHETIC — Student Research Contribution (1)</option>
+                      <option value="frm-reg">SYNTHETIC — Forum Registration Intake (1)</option>
+                      <option value="frm-contact">SYNTHETIC — General Contact Inquiry (2)</option>
+                    </select>
+                  </div>
+                  <div class="c1-field">
+                    <label class="c1-label" for="s-filter-status">Review state</label>
+                    <select class="c1-select" id="s-filter-status">
+                      <option value="all">All 7 states</option>
+                      <option value="received">Received</option>
+                      <option value="under_review">Under review</option>
+                      <option value="accepted">Accepted</option>
+                      <option value="waitlisted">Waitlisted</option>
+                      <option value="declined">Declined</option>
+                      <option value="resolved">Resolved</option>
+                      <option value="spam_quarantined">Quarantined as spam</option>
+                    </select>
+                  </div>
+                  <!-- Hidden automatically for Coordinators, Editors, Viewers & unverified MFA (aal1) -->
+                  <div class="c1-field c1-field--search" id="s-search-wrap">
+                    <label class="c1-label" for="s-filter-q">Search participant name or email</label>
+                    <input class="c1-input" id="s-filter-q" type="search" maxlength="120" placeholder="Search synthetic name…" />
+                  </div>
+                  <button class="btn btn--solid" type="submit">Apply</button>
+                  <button class="btn" type="reset" id="s-filter-reset">Reset</button>
+                  <button class="btn" type="button" id="s-export-bar-btn" data-dialog-open="s-export-dialog" data-before-dialog="prepare_s_export_dialog">
+                    Export CSV…
+                  </button>
+                </form>
+              </div>
+
+              <!-- Tablet / Phone View Switcher (<= 1023px: switches cleanly between Queue and Detail) -->
+              <div class="b3-sub-mobile-bar" aria-label="Queue and detail view switcher">
+                <span class="kicker" id="s-mobile-view-label">Viewing: Submission queue</span>
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-2)">
+                  <button class="btn btn--solid" type="button" id="s-view-list-btn" aria-pressed="true">Submission queue</button>
+                  <button class="btn" type="button" id="s-view-detail-btn" aria-pressed="false">Selected detail</button>
+                </div>
+              </div>
+
+              <!-- MASTER-DETAIL WORKSPACE (Side-by-side on desktop >=1024px; switchable on tablet/phone <=1023px) -->
+              <div class="b3-sub-split" id="s-split-root" data-mobile-view="list">
+                <!-- LEFT PANE: SUBMISSION QUEUE -->
+                <div class="b3-sub-list-pane">
+                  <div class="c1-table-card">
+                    <div class="c1-table-wrap">
+                      <table class="c1-table b3-sub-queue-table" id="s-queue-table">
+                        <caption class="visually-hidden">Synthetic institutional form submission queue</caption>
+                        <thead>
+                          <tr>
+                            <th scope="col">Form, purpose &amp; retention</th>
+                            <th scope="col" id="s-th-participant">Participant</th>
+                            <th scope="col">State</th>
+                            <th scope="col"><span class="visually-hidden">Action</span></th>
+                          </tr>
+                        </thead>
+                        <tbody id="s-queue-tbody"></tbody>
+                      </table>
+                    </div>
+                    <div class="c1-state-card" id="s-queue-empty" hidden style="margin: var(--space-4)">
+                      <span class="kicker">No matching submissions</span>
+                      <h3>No submissions match your active form, state or search filter</h3>
+                      <p>Reset the filter controls to return to all authorized synthetic submissions.</p>
+                      <div><button class="btn" type="button" id="s-queue-empty-reset">Reset filters</button></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- RIGHT PANE: SUBMISSION DETAIL & ATOMIC REVIEW -->
+                <aside class="b3-sub-detail-pane b3-panel" id="s-detail-pane" aria-labelledby="s-detail-heading" tabindex="-1">
+                  <!-- Tablet & Phone Clear Way Back -->
+                  <div class="b3-sub-back-row">
+                    <button class="btn" type="button" id="s-back-to-list-btn">← Back to submission queue</button>
+                    <span class="demo-tag">View is recorded</span>
+                  </div>
+
+                  <!-- Gate 1: Coordinator / Editor cannot open a submission -->
+                  <div class="b3-mfa-gate" id="s-detail-role-gate" hidden>
+                    <span class="kicker">Personal data protected</span>
+                    <h2 id="s-detail-role-heading" style="font-size: var(--text-h3); font-weight: 600; color: var(--text-display)">
+                      Coordinators and Editors cannot open individual submissions
+                    </h2>
+                    <p>
+                      Your role lets you track submission counts, form purpose, linked event, review state, and keep-until dates for your assigned forms and events without seeing submitter names, contact details, or answers. Ask an <strong>Administrator</strong> or <strong>Approver</strong> to read or review a submission.
+                    </p>
+                  </div>
+
+                  <!-- Gate 2: Admin / Approver without Authenticator confirmation -->
+                  <div class="b3-mfa-gate" id="s-detail-mfa-gate" hidden>
+                    <span class="kicker">Authenticator confirmation needed · Protected personal data</span>
+                    <h2 style="font-size: var(--text-h3); font-weight: 600; color: var(--text-display)">
+                      Confirm with your authenticator app to open submission details
+                    </h2>
+                    <p>
+                      Opening a submission shows full contact details and participant answers, and records your view in the activity log. Confirm with your authenticator app before opening, reviewing, or exporting submissions.
+                    </p>
+                    <div>
+                      <button class="btn btn--solid" type="button" onclick="window.Batch03.setSimulation({aal:'aal2'})">
+                        Confirm with your authenticator app (specimen)
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Authorized Detail + Review Reader -->
+                  <div id="s-detail-authorized" style="display: grid; gap: var(--space-4)">
+                    <div class="c1-detail__head">
+                      <div>
+                        <span class="kicker" id="s-det-kicker">PROJECT SUBMISSION · ANSWERED VERSION v2</span>
+                        <h2 id="s-detail-heading" style="font-size: var(--text-h3); font-weight: 600; color: var(--text-display)">
+                          SYNTHETIC — Inter-College Project Proposal Intake
+                        </h2>
+                      </div>
+                      <span class="status status--draft" id="s-det-status-badge">Received</span>
+                    </div>
+
+                    <!-- Special Record Banner: Erased -->
+                    <div class="c1-guard-note" id="s-det-erased-banner" hidden>
+                      <strong>Erased submission (read-only):</strong> Personal contact details and answers have been permanently erased under the form's retention schedule. Summary metadata is kept and review fields cannot be changed.
+                    </div>
+
+                    <!-- Special Record Banner: Linked to Attendance or Registration -->
+                    <div class="c1-callout" id="s-det-linked-banner" hidden>
+                      <span class="c1-callout__title">Linked to event registration</span>
+                      <p>This submission belongs to <strong id="s-det-linked-event">SYNTHETIC — Inter-College Engineering &amp; Applied Science Forum</strong>. Its registration or attendance state cannot be changed in this queue — <a class="chev chev--sm" href="./admin-004-attendance.html">open event sessions &amp; registrations</a>. Reviewer assignment and private notes can still be saved below.</p>
+                    </div>
+
+                    <!-- Contact & Retention Metadata -->
+                    <dl class="c1-kv" id="s-det-meta">
+                      <div><dt>Submitter</dt><dd id="s-det-name">SYNTHETIC — Nadine Uwamahoro</dd></div>
+                      <div><dt>Contact email (view recorded)</dt><dd id="s-det-email">nadine.synthetic@example.org</dd></div>
+                      <div><dt>Received (Kigali)</dt><dd id="s-det-received">27 Dec 2026 · 16:40 Kigali</dd></div>
+                      <div><dt>Keep-until date</dt><dd id="s-det-retention">27 Dec 2027 (365-day form retention)</dd></div>
+                    </dl>
+
+                    <!-- Questions & Answers from the exact answered version -->
+                    <div style="display: grid; gap: var(--space-2)">
+                      <span class="kicker" id="s-det-qa-kicker">Questions &amp; answers from answered schema v2</span>
+                      <dl class="b3-qa-list" id="s-det-qa-list"></dl>
+                    </div>
+
+                    <!-- Atomic Review Form: State + Reviewer + Private Notes saved together -->
+                    <form id="s-review-form" style="border-top: 1px solid var(--border-subtle); padding-top: var(--space-4); display: grid; gap: var(--space-4)" novalidate>
+                      <span class="kicker">Review decision &amp; private notes (saved together)</span>
+
+                      <div class="c1-error-summary" id="s-rev-err-wrap" role="alert" tabindex="-1" hidden>
+                        <strong>Review update refused:</strong>
+                        <ul id="s-rev-err-list"></ul>
+                      </div>
+
+                      <div class="c1-field-row">
+                        <div class="c1-field">
+                          <label class="c1-label" for="s-rev-status">Review state</label>
+                          <select class="c1-select" id="s-rev-status">
+                            <option value="received">Received</option>
+                            <option value="under_review">Under review</option>
+                            <option value="accepted">Accepted</option>
+                            <option value="waitlisted">Waitlisted</option>
+                            <option value="declined">Declined</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="spam_quarantined">Quarantined as spam</option>
+                          </select>
+                        </div>
+                        <div class="c1-field">
+                          <label class="c1-label" for="s-rev-reviewer">Assigned reviewer (Administrator / Approver)</label>
+                          <select class="c1-select" id="s-rev-reviewer">
+                            <option value="">Unassigned</option>
+                            <option value="rev-self">Synthetic Staff Reviewer (Administrator · You)</option>
+                            <option value="rev-grace">SYNTHETIC — Grace Mukiza (Approver)</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="c1-field">
+                        <label class="c1-label" for="s-rev-notes">Private reviewer notes (optional, up to 2,000 characters)</label>
+                        <textarea class="c1-textarea" id="s-rev-notes" rows="3" placeholder="Internal review notes saved with the state and reviewer. Never sent to the submitter, never recorded in activity logs, and left out of CSV exports."></textarea>
+                        <div class="b3-char-row">
+                          <span>Left out of activity logs and CSV exports.</span>
+                          <span id="s-rev-notes-count">0 / 2,000 characters</span>
+                        </div>
+                      </div>
+
+                      <div class="c1-savebar">
+                        <div class="c1-savebar__actions">
+                          <button class="btn btn--solid" type="submit" id="s-rev-save-btn">Save review</button>
+                          <button class="btn" type="button" disabled title="Not available yet: requires Phase 5.6 communications service">
+                            Reply by email (not available yet)
+                          </button>
+                          <button class="btn" type="button" disabled title="Not available yet: automated proposal-to-draft promotion is outside Batch 03 scope">
+                            Turn into draft (not available yet)
+                          </button>
+                        </div>
+                      </div>
+                    </form>
+
+                    <!-- Audit Timeline -->
+                    <div class="b3-timeline" aria-label="Submission timeline">
+                      <span class="kicker">Submission timeline</span>
+                      <div id="s-det-timeline" style="display: grid; gap: var(--space-2)"></div>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="b-footer">
+          <p>IEEE University of Rwanda Student Branch · ADMIN-006 Form Submissions Management</p>
+          <p class="demo-tag">SYNTHETIC specimen · Personal data protected by role &amp; authenticator · Recorded single-form CSV exports</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- =====================================================================
+         DIALOG: EXPORT FORM SUBMISSIONS CSV
+         ===================================================================== -->
+    <dialog class="m-dialog m-dialog--wide" id="s-export-dialog" aria-labelledby="s-exp-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Export one form's submissions · CSV</span>
+            <h2 id="s-exp-heading">Export form submissions as CSV</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close CSV export dialog</span>
+          </button>
+        </div>
+        <form class="m-dialog__body" id="s-export-form" novalidate>
+          <div class="c1-callout">
+            <span class="c1-callout__title">Personal data &amp; recorded export</span>
+            <ul style="display: grid; gap: 0.25rem; padding-left: 1.1rem">
+              <li>This CSV contains <strong>personal data</strong> (participant full names, email addresses and submitted answers).</li>
+              <li>Completed exports are recorded in the activity log with the form, state filter and row count.</li>
+              <li><strong>Private reviewer notes</strong>, <strong>erased records</strong>, and <strong>quarantined spam</strong> (unless specifically selected) are left out; spreadsheet formulas are neutralized.</li>
+              <li>Maximum export size: <strong>5,000 rows</strong> per single-form request.</li>
+            </ul>
+          </div>
+
+          <div class="c1-error-summary" id="s-exp-err-wrap" role="alert" tabindex="-1" hidden>
+            <strong>CSV export cannot proceed:</strong>
+            <ul id="s-exp-err-list"></ul>
+          </div>
+
+          <div class="c1-field-row">
+            <div class="c1-field">
+              <label class="c1-label" for="s-exp-form">Form to export (required · one form at a time)</label>
+              <select class="c1-select" id="s-exp-form" required>
+                <option value="">Select one form…</option>
+                <option value="frm-proj">SYNTHETIC — Inter-College Project Proposal Intake (1 exportable row)</option>
+                <option value="frm-vol">SYNTHETIC — Branch Volunteering Application (1 exportable row)</option>
+                <option value="frm-res">SYNTHETIC — Student Research Contribution (1 exportable row)</option>
+                <option value="frm-reg">SYNTHETIC — Forum Registration Intake (1 exportable row)</option>
+                <option value="frm-contact">SYNTHETIC — General Contact Inquiry (0 default rows · 1 erased, 1 spam excluded)</option>
+                <option value="frm-over-limit">SYNTHETIC — Stress Test Archive Form (5,120 rows · exceeds 5,000 limit)</option>
+              </select>
+            </div>
+            <div class="c1-field">
+              <label class="c1-label" for="s-exp-status">Optional state filter</label>
+              <select class="c1-select" id="s-exp-status">
+                <option value="">All non-spam states (leaves out quarantined spam)</option>
+                <option value="received">Received only</option>
+                <option value="under_review">Under review only</option>
+                <option value="accepted">Accepted only</option>
+                <option value="waitlisted">Waitlisted only</option>
+                <option value="declined">Declined only</option>
+                <option value="resolved">Resolved only</option>
+                <option value="spam_quarantined">Quarantined as spam only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="c1-field">
+            <label style="display: flex; align-items: flex-start; gap: 0.55rem; font-size: var(--text-sm); color: var(--text-primary)">
+              <input type="checkbox" id="s-exp-ack" style="margin-top: 0.2rem; min-width: 1.15rem; min-height: 1.15rem" />
+              <span>I confirm that this export contains personal data for institutional IEEE University of Rwanda use only and that completed exports are recorded in the activity log.</span>
+            </label>
+          </div>
+
+          <div class="c1-savebar">
+            <span class="c1-help">Generated file name never includes participant names or email addresses.</span>
+            <div class="c1-savebar__actions">
+              <button class="btn btn--solid" type="submit" id="s-exp-submit-btn">Export CSV (SYNTHETIC)</button>
+              <button class="btn" type="button" data-dialog-close>Cancel</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Non-intrusive Specimen State & Role Switcher (Plain Labels) -->
+    <aside class="concept-pill" aria-label="ADMIN-006 specimen states">
+      <a href="./index.html">Batch 03</a>
+      <span class="concept-pill__sep" aria-hidden="true">|</span>
+      <button class="concept-pill__action" type="button" data-sim-preset="populated" aria-pressed="true">Admin</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="coordinator" aria-pressed="false">Coordinator</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="editor" aria-pressed="false">Editor</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="viewer" aria-pressed="false">Viewer</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="mfa" aria-pressed="false">Authenticator needed</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="empty" aria-pressed="false">Empty</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="conflict" aria-pressed="false">Changed</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="loading" aria-pressed="false">Loading</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="errors" aria-pressed="false">Errors</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="denied" aria-pressed="false">No permission</button>
+      <button type="button" data-pill-hide aria-label="Hide specimen controls">×</button>
+    </aside>
+
+    <script src="../admin-concepts/vendor/gsap/gsap.min.js"></script>
+    <script src="../admin-concepts/vendor/gsap/Flip.min.js"></script>
+    <script src="../admin-concepts/motion/motion-utils.js"></script>
+    <script src="./batch03.js"></script>
+    <script>
+      (function () {
+        'use strict';
+
+        var STATUS_META = {
+          received:         { label: 'Received',            cls: 'status status--draft' },
+          under_review:     { label: 'Under review',        cls: 'status status--published' },
+          accepted:         { label: 'Accepted',            cls: 'status status--live' },
+          waitlisted:       { label: 'Waitlisted',          cls: 'status status--draft' },
+          declined:         { label: 'Declined',            cls: 'status' },
+          resolved:         { label: 'Resolved',            cls: 'status status--published' },
+          spam_quarantined: { label: 'Quarantined as spam', cls: 'status' }
+        };
+
+        var REVIEWER_NAMES = {
+          '': 'Unassigned',
+          'rev-self': 'Assigned to you (Synthetic Staff Reviewer)',
+          'rev-grace': 'SYNTHETIC — Grace Mukiza'
+        };
+
+        var TIMELINE_LABELS = {
+          form_submitted: 'Submitted',
+          'submission.reviewed': 'Reviewed'
+        };
+
+        var submissions = [
+          {
+            id: 'sub-101',
+            formId: 'frm-proj',
+            formTitle: 'SYNTHETIC — Inter-College Project Proposal Intake',
+            purpose: 'Project submission',
+            version: 2,
+            eventTitle: '',
+            link: '',
+            status: 'received',
+            received: '27 Dec 2026 · 16:40 Kigali',
+            keepUntil: '27 Dec 2027',
+            redacted: false,
+            scopedToCoordinator: true,
+            reviewer: '',
+            name: 'SYNTHETIC — Nadine Uwamahoro',
+            email: 'nadine.synthetic@example.org',
+            notes: '',
+            qa: [
+              { q: 'Project title (v2)', a: 'SYNTHETIC — Low-Cost Solar Micro-Inverter Telemetry Node' },
+              { q: 'Host campus or college (v2)', a: 'Nyarugenge Campus · College of Science and Technology' },
+              { q: 'Technical domain & stage (v2)', a: 'Power Electronics & Embedded Telemetry · Prototype' },
+              { q: 'Team publication consent (v2)', a: 'Confirmed by lead student proposer' }
+            ],
+            timeline: [
+              { action: 'form_submitted', role: 'System', at: '27 Dec 2026 · 16:40 Kigali', note: 'Received on published form version 2.' }
+            ]
+          },
+          {
+            id: 'sub-102',
+            formId: 'frm-vol',
+            formTitle: 'SYNTHETIC — Branch Volunteering Application',
+            purpose: 'Volunteer application',
+            version: 1,
+            eventTitle: '',
+            link: '',
+            status: 'under_review',
+            received: '26 Dec 2026 · 11:15 Kigali',
+            keepUntil: '26 Jun 2027',
+            redacted: false,
+            scopedToCoordinator: true,
+            reviewer: 'rev-self',
+            name: 'SYNTHETIC — Samuel Niyonzima',
+            email: 'samuel.synthetic@example.org',
+            notes: 'Strong Huye Campus workshop logistics experience; checking availability for January sessions.',
+            qa: [
+              { q: 'Preferred committee track (v1)', a: 'Technical Programs & Campus Workshops' },
+              { q: 'Campus affiliation (v1)', a: 'Huye Campus' },
+              { q: 'Weekly availability (v1)', a: '4–6 hours per week' }
+            ],
+            timeline: [
+              { action: 'submission.reviewed', role: 'Administrator', at: '27 Dec 2026 · 09:20 Kigali', note: 'State changed from Received to Under review; reviewer assigned.' },
+              { action: 'form_submitted', role: 'System', at: '26 Dec 2026 · 11:15 Kigali', note: 'Received on published form version 1.' }
+            ]
+          },
+          {
+            id: 'sub-103',
+            formId: 'frm-res',
+            formTitle: 'SYNTHETIC — Student Research Contribution',
+            purpose: 'Research contribution',
+            version: 1,
+            eventTitle: '',
+            link: '',
+            status: 'accepted',
+            received: '22 Dec 2026 · 14:05 Kigali',
+            keepUntil: '22 Dec 2028',
+            redacted: false,
+            scopedToCoordinator: false,
+            reviewer: 'rev-grace',
+            name: 'SYNTHETIC — Chantal Mutesi',
+            email: 'chantal.synthetic@example.org',
+            notes: 'DOI link verified against IEEE Xplore standards reading track.',
+            qa: [
+              { q: 'Contribution category (v1)', a: 'Standards reading brief' },
+              { q: 'Reference link (v1)', a: 'https://ieeexplore.ieee.org/document/0000000' },
+              { q: 'Campus or college (v1)', a: 'Remera Campus' }
+            ],
+            timeline: [
+              { action: 'submission.reviewed', role: 'Approver', at: '24 Dec 2026 · 15:10 Kigali', note: 'State changed from Under review to Accepted.' },
+              { action: 'form_submitted', role: 'System', at: '22 Dec 2026 · 14:05 Kigali', note: 'Received on published form version 1.' }
+            ]
+          },
+          {
+            id: 'sub-104',
+            formId: 'frm-reg',
+            formTitle: 'SYNTHETIC — Forum Registration Intake',
+            purpose: 'Event registration',
+            version: 1,
+            eventTitle: 'SYNTHETIC — Inter-College Engineering & Applied Science Forum',
+            link: 'registration',
+            status: 'received',
+            received: '25 Dec 2026 · 10:30 Kigali',
+            keepUntil: '25 Jun 2027',
+            redacted: false,
+            scopedToCoordinator: true,
+            reviewer: '',
+            name: 'SYNTHETIC — Clarisse Uwimana',
+            email: 'clarisse.synthetic@example.org',
+            notes: 'Dietary & accessibility logistics checked for Main Auditorium.',
+            qa: [
+              { q: 'Campus affiliation (v1)', a: 'Nyarugenge Campus' },
+              { q: 'Attendance format (v1)', a: 'In-person plenary & afternoon demo' }
+            ],
+            timeline: [
+              { action: 'form_submitted', role: 'System', at: '25 Dec 2026 · 10:30 Kigali', note: 'Linked to event registration SYN-UR-2026-0101.' }
+            ]
+          },
+          {
+            id: 'sub-105',
+            formId: 'frm-contact',
+            formTitle: 'SYNTHETIC — General Contact Inquiry',
+            purpose: 'Contact inquiry',
+            version: 1,
+            eventTitle: '',
+            link: '',
+            status: 'resolved',
+            received: '10 Nov 2026 · 08:50 Kigali',
+            keepUntil: '25 Dec 2026 (erased)',
+            redacted: true,
+            scopedToCoordinator: true,
+            reviewer: '',
+            name: '',
+            email: '',
+            notes: '',
+            qa: [],
+            timeline: [
+              { action: 'submission.reviewed', role: 'Administrator', at: '12 Nov 2026 · 13:00 Kigali', note: 'State changed from Received to Resolved.' },
+              { action: 'form_submitted', role: 'System', at: '10 Nov 2026 · 08:50 Kigali', note: 'Personal fields later erased under privacy retention schedule.' }
+            ]
+          },
+          {
+            id: 'sub-106',
+            formId: 'frm-contact',
+            formTitle: 'SYNTHETIC — General Contact Inquiry',
+            purpose: 'Contact inquiry',
+            version: 1,
+            eventTitle: '',
+            link: '',
+            status: 'spam_quarantined',
+            received: '27 Dec 2026 · 03:12 Kigali',
+            keepUntil: '26 Jan 2027',
+            redacted: false,
+            scopedToCoordinator: false,
+            reviewer: 'rev-self',
+            name: 'SYNTHETIC — Unsolicited Bulk Sender',
+            email: 'bulk.synthetic@example.org',
+            notes: 'Quarantined commercial link solicitation; excluded from default CSV exports.',
+            qa: [
+              { q: 'Inquiry topic (v1)', a: 'External commercial promotion (quarantined)' }
+            ],
+            timeline: [
+              { action: 'submission.reviewed', role: 'Administrator', at: '27 Dec 2026 · 08:05 Kigali', note: 'State changed from Received to Quarantined as spam.' },
+              { action: 'form_submitted', role: 'System', at: '27 Dec 2026 · 03:12 Kigali', note: 'Received on published form version 1.' }
+            ]
+          }
+        ];
+
+        var selectedId = 'sub-101';
+
+        function esc(s) {
+          return String(s || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function getSim() {
+          return window.Batch03 ? window.Batch03.getState() : { role: 'admin', aal: 'aal2', state: 'populated' };
+        }
+
+        function hasPiiRole(sim) {
+          return sim.role === 'admin' || sim.role === 'approver' || sim.role === 'approver_unscoped';
+        }
+
+        function canReadPii(sim) {
+          return hasPiiRole(sim) && sim.aal === 'aal2';
+        }
+
+        function canExportCsv(sim) {
+          return canReadPii(sim);
+        }
+
+        function scopedSubmissions(sim) {
+          if (sim.role === 'coordinator' || sim.role === 'editor') {
+            return submissions.filter(function (s) { return s.scopedToCoordinator; });
+          }
+          return submissions.slice();
+        }
+
+        function setMobileView(view, focusTarget) {
+          var split = document.getElementById('s-split-root');
+          split.setAttribute('data-mobile-view', view);
+          var listBtn = document.getElementById('s-view-list-btn');
+          var detBtn = document.getElementById('s-view-detail-btn');
+          var lbl = document.getElementById('s-mobile-view-label');
+          var isList = view === 'list';
+          listBtn.className = isList ? 'btn btn--solid' : 'btn';
+          detBtn.className = !isList ? 'btn btn--solid' : 'btn';
+          listBtn.setAttribute('aria-pressed', String(isList));
+          detBtn.setAttribute('aria-pressed', String(!isList));
+          lbl.textContent = isList ? 'Viewing: Submission queue' : 'Viewing: Selected submission';
+          if (focusTarget) {
+            if (isList) {
+              var activeBtn = document.querySelector('[data-select-submission="' + selectedId + '"]');
+              if (activeBtn) activeBtn.focus();
+            } else {
+              document.getElementById('s-detail-pane').focus();
+            }
+          }
+        }
+
+        function renderAll() {
+          var sim = getSim();
+          if (sim.role === 'viewer') return; // Handled by denied state in batch03.js
+
+          var piiAllowed = canReadPii(sim);
+          var roleHasPii = hasPiiRole(sim);
+          var scoped = scopedSubmissions(sim);
+
+          // Hide Search by name/email whenever officer cannot see names (Coordinator, Editor, or MFA pending aal1)
+          var searchWrap = document.getElementById('s-search-wrap');
+          searchWrap.hidden = !piiAllowed;
+          if (!piiAllowed) document.getElementById('s-filter-q').value = '';
+
+          // Hide participant column header for Coordinator/Editor; show MFA locked column for Admin/Approver at aal1
+          var thPart = document.getElementById('s-th-participant');
+          thPart.hidden = !roleHasPii;
+
+          // Export CSV visibility & permission
+          var expTaskItem = document.getElementById('s-export-task-item');
+          var expTaskLink = document.getElementById('s-export-task-link');
+          var expBarBtn = document.getElementById('s-export-bar-btn');
+          expTaskItem.hidden = !roleHasPii;
+          expBarBtn.hidden = !roleHasPii;
+          expBarBtn.disabled = !canExportCsv(sim);
+          expTaskLink.setAttribute('aria-disabled', String(!canExportCsv(sim)));
+
+          // Summary metrics
+          var openCount = scoped.filter(function (s) {
+            return (s.status === 'received' || s.status === 'under_review') && !s.link && !s.redacted;
+          }).length;
+          document.getElementById('s-met-total').textContent = String(scoped.length);
+          document.getElementById('s-met-total-sub').textContent =
+            (sim.role === 'coordinator' || sim.role === 'editor')
+              ? 'SYNTHETIC · Scoped to your assigned forms & events (no names shown)'
+              : 'SYNTHETIC · Branch-wide authorized queue';
+          document.getElementById('s-met-open').textContent = String(openCount);
+          document.getElementById('s-met-pii').textContent = piiAllowed ? 'Confirmed' : (roleHasPii ? 'Confirm needed' : 'Hidden by role');
+          document.getElementById('s-met-pii-sub').textContent = piiAllowed
+            ? 'Names masked in list · Completed views & exports are recorded'
+            : (roleHasPii ? 'Confirm with your authenticator app to view names, answers & exports' : 'Coordinators & Editors never see participant names or emails');
+
+          // Plain-language role notice banner
+          var notice = document.getElementById('s-role-notice');
+          if (!roleHasPii) {
+            var rTitle = sim.role === 'coordinator' ? 'Coordinator' : 'Editor';
+            notice.innerHTML = '<span class="c1-callout__title">' + rTitle + ' queue-only mode</span><p>You can track submission states, linked events and keep-until dates for your assigned forms without seeing participant names, email addresses or search, and you cannot open individual answers.</p>';
+          } else if (!piiAllowed) {
+            notice.innerHTML = '<span class="c1-callout__title">Authenticator confirmation needed</span><p>Confirm with your authenticator app to see participant names, masked email addresses, search, submission answers, review controls, or CSV exports.</p>';
+          } else {
+            notice.innerHTML = '<span class="c1-callout__title">Administrator / Approver mode (authenticator confirmed)</span><p>The queue shows participant names and masked email addresses; opening any submission records your view and shows answers from the exact form version answered. Public submission pages (Phase 5.4) and email replies (Phase 5.6) are <strong>not available yet</strong>.</p>';
+          }
+
+          // Filter queue
+          var fForm = document.getElementById('s-filter-form-id').value;
+          var fStatus = document.getElementById('s-filter-status').value;
+          var fQ = piiAllowed ? (document.getElementById('s-filter-q').value || '').trim().toLowerCase() : '';
+
+          var filtered = scoped.filter(function (s) {
+            if (fForm !== 'all' && s.formId !== fForm) return false;
+            if (fStatus !== 'all' && s.status !== fStatus) return false;
+            if (fQ) {
+              if (s.redacted) return false;
+              if ((s.name + ' ' + s.email).toLowerCase().indexOf(fQ) === -1) return false;
+            }
+            return true;
+          });
+
+          if (!scoped.some(function (s) { return s.id === selectedId; }) && scoped.length) {
+            selectedId = scoped[0].id;
+          }
+
+          var tbody = document.getElementById('s-queue-tbody');
+          document.getElementById('s-queue-empty').hidden = filtered.length > 0;
+
+          tbody.innerHTML = filtered.map(function (s) {
+            var st = STATUS_META[s.status] || STATUS_META.received;
+            var partCell = '';
+            if (roleHasPii) {
+              if (!piiAllowed) {
+                partCell = '<td data-label="Participant"><span class="b3-gap-tag">Authenticator needed</span></td>';
+              } else if (s.redacted) {
+                partCell = '<td data-label="Participant"><span class="b3-erased-pill">Erased record</span></td>';
+              } else {
+                partCell = '<td data-label="Participant">' +
+                  '<span class="c1-record-title">' + esc(s.name) + '</span>' +
+                  '<span class="c1-record-sub"><code>' + esc(window.Batch03.maskEmail(s.email)) + '</code></span>' +
+                '</td>';
+              }
+            }
+
+            var extraBadges = '';
+            if (s.link) extraBadges += ' <span class="b3-link-pill">Linked to ' + esc(s.link) + '</span>';
+            if (s.redacted) extraBadges += ' <span class="b3-erased-pill">Erased</span>';
+
+            var actionHtml = piiAllowed
+              ? '<button class="chev chev--sm c1-select-btn" type="button" data-select-submission="' + esc(s.id) + '">' +
+                  (s.id === selectedId ? 'Opened' : 'Open') +
+                '</button>'
+              : '<button class="btn" type="button" disabled title="' + (!roleHasPii ? 'Coordinators and Editors cannot open submissions' : 'Confirm with your authenticator app to open submission') + '">' +
+                  (!roleHasPii ? 'Restricted' : 'Confirm needed') +
+                '</button>';
+
+            var reviewerText = REVIEWER_NAMES[s.reviewer] || 'Unassigned';
+            if (!roleHasPii && s.reviewer === 'rev-self') {
+              reviewerText = 'SYNTHETIC — Assigned Administrator';
+            }
+
+            return '<tr class="b3-sub-row' + (s.id === selectedId && piiAllowed ? ' is-selected' : '') + '" data-sub-row="' + esc(s.id) + '">' +
+              '<td data-primary="true">' +
+                '<span class="c1-record-title">' + esc(s.formTitle) + ' <span class="demo-tag">v' + s.version + '</span></span>' +
+                '<span class="c1-record-sub">' + esc(s.purpose) + (s.eventTitle ? ' · ' + esc(s.eventTitle) : '') + '</span>' +
+                '<span class="c1-record-sub" data-phone-compact="hide">Received ' + esc(s.received) + ' · Keep until ' + esc(s.keepUntil) + ' · ' + esc(reviewerText) + '</span>' +
+                (extraBadges ? '<span style="display:inline-flex;flex-wrap:wrap;gap:0.25rem;margin-top:0.2rem">' + extraBadges + '</span>' : '') +
+              '</td>' +
+              partCell +
+              '<td data-label="State"><span class="' + st.cls + '">' + esc(st.label) + '</span></td>' +
+              '<td>' + actionHtml + '</td>' +
+            '</tr>';
+          }).join('');
+
+          renderDetailPane(sim, roleHasPii, piiAllowed, scoped);
+        }
+
+        function renderDetailPane(sim, roleHasPii, piiAllowed, scoped) {
+          document.getElementById('s-detail-role-gate').hidden = roleHasPii;
+          document.getElementById('s-detail-mfa-gate').hidden = !(roleHasPii && !piiAllowed);
+          document.getElementById('s-detail-authorized').hidden = !piiAllowed;
+          document.getElementById('s-view-detail-btn').disabled = !piiAllowed;
+          if (!piiAllowed) return;
+
+          var s = scoped.find(function (x) { return x.id === selectedId; }) || scoped[0];
+          if (!s) return;
+
+          var st = STATUS_META[s.status] || STATUS_META.received;
+          document.getElementById('s-det-kicker').textContent = s.purpose.toUpperCase() + ' · ANSWERED VERSION v' + s.version;
+          document.getElementById('s-detail-heading').textContent = s.formTitle;
+          var badge = document.getElementById('s-det-status-badge');
+          badge.className = st.cls;
+          badge.textContent = st.label;
+
+          document.getElementById('s-det-erased-banner').hidden = !s.redacted;
+          document.getElementById('s-det-linked-banner').hidden = !s.link;
+          if (s.link) document.getElementById('s-det-linked-event').textContent = s.eventTitle || 'Linked event';
+
+          document.getElementById('s-det-name').textContent = s.redacted ? 'Erased (no personal details retained)' : s.name;
+          document.getElementById('s-det-email').textContent = s.redacted ? 'Erased' : s.email;
+          document.getElementById('s-det-received').textContent = s.received;
+          document.getElementById('s-det-retention').textContent = s.keepUntil;
+
+          document.getElementById('s-det-qa-kicker').textContent = 'Questions & answers from answered schema v' + s.version;
+          var qaEl = document.getElementById('s-det-qa-list');
+          if (s.redacted) {
+            qaEl.innerHTML = '<div class="b3-qa-item"><dt>Responses erased</dt><dd>All personal and free-text answers have been removed under the form retention schedule.</dd></div>';
+          } else {
+            qaEl.innerHTML = s.qa.map(function (item) {
+              return '<div class="b3-qa-item"><dt>' + esc(item.q) + '</dt><dd>' + esc(item.a) + '</dd></div>';
+            }).join('');
+          }
+
+          // Review controls (erased = all read-only; linked = state locked, reviewer & notes editable; non-received cannot revert to received)
+          var statusSel = document.getElementById('s-rev-status');
+          var revSel = document.getElementById('s-rev-reviewer');
+          var notesIn = document.getElementById('s-rev-notes');
+          var saveBtn = document.getElementById('s-rev-save-btn');
+
+          statusSel.value = s.status;
+          var recOpt = statusSel.querySelector('option[value="received"]');
+          if (recOpt) recOpt.disabled = (s.status !== 'received');
+
+          statusSel.disabled = Boolean(s.redacted || s.link);
+          revSel.value = s.reviewer || '';
+          revSel.disabled = Boolean(s.redacted);
+          notesIn.value = s.notes || '';
+          notesIn.readOnly = Boolean(s.redacted);
+          saveBtn.disabled = Boolean(s.redacted);
+          document.getElementById('s-rev-notes-count').textContent = (s.notes || '').length + ' / 2,000 characters';
+
+          if (sim.state !== 'errors') {
+            document.getElementById('s-rev-err-wrap').hidden = true;
+            notesIn.removeAttribute('aria-invalid');
+          } else {
+            document.getElementById('s-rev-err-wrap').hidden = true;
+          }
+
+          document.getElementById('s-det-timeline').innerHTML = s.timeline.map(function (t) {
+            var plainAction = TIMELINE_LABELS[t.action] || 'Reviewed';
+            return '<div class="b3-timeline__item">' +
+              '<div class="b3-timeline__head">' +
+                '<span>' + esc(plainAction) + ' · ' + esc(t.role) + '</span>' +
+                '<span>' + esc(t.at) + '</span>' +
+              '</div>' +
+              '<div class="b3-timeline__reason">' + esc(t.note) + '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        /* ===================================================================
+           REVIEW FORM VALIDATION & SAVE
+           =================================================================== */
+        document.getElementById('s-rev-notes').addEventListener('input', function () {
+          var len = this.value.trim().length;
+          document.getElementById('s-rev-notes-count').textContent = len + ' / 2,000 characters';
+          if (len > 2000) {
+            this.setAttribute('aria-invalid', 'true');
+          } else {
+            this.removeAttribute('aria-invalid');
+          }
+        });
+
+        document.getElementById('s-review-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var sim = getSim();
+          if (!canReadPii(sim)) return;
+          var s = submissions.find(function (x) { return x.id === selectedId; });
+          if (!s || s.redacted) return;
+
+          var notesIn = document.getElementById('s-rev-notes');
+          var statusSel = document.getElementById('s-rev-status');
+          var errs = [];
+          notesIn.removeAttribute('aria-invalid');
+          statusSel.removeAttribute('aria-invalid');
+
+          if (notesIn.value.trim().length > 2000) {
+            notesIn.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 's-rev-notes', msg: 'Private reviewer notes cannot exceed 2,000 characters.' });
+          }
+          if (s.link && statusSel.value !== s.status) {
+            statusSel.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 's-rev-status', msg: 'Submissions linked to attendance or event registrations cannot change state here.' });
+          }
+          if (s.status !== 'received' && statusSel.value === 'received') {
+            statusSel.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 's-rev-status', msg: 'A reviewed submission cannot be moved back to Received.' });
+          }
+
+          var wrap = document.getElementById('s-rev-err-wrap');
+          var list = document.getElementById('s-rev-err-list');
+          if (errs.length) {
+            list.innerHTML = errs.map(function (it) {
+              return '<li><a href="#' + esc(it.id) + '">' + esc(it.msg) + '</a></li>';
+            }).join('');
+            wrap.hidden = false;
+            wrap.focus();
+            return;
+          }
+          wrap.hidden = true;
+
+          var prevLabel = (STATUS_META[s.status] || STATUS_META.received).label;
+          if (!s.link) s.status = statusSel.value;
+          var nextLabel = (STATUS_META[s.status] || STATUS_META.received).label;
+          s.reviewer = document.getElementById('s-rev-reviewer').value;
+          s.notes = notesIn.value.trim();
+          s.timeline.unshift({
+            action: 'submission.reviewed',
+            role: sim.role === 'admin' ? 'Administrator' : 'Approver',
+            at: '28 Dec 2026 · 00:58 Kigali',
+            note: 'Saved state (' + prevLabel + ' to ' + nextLabel + '), reviewer assignment, and private note indicator (note text is never written to the activity log).'
+          });
+          renderAll();
+          window.Batch03.notify('s-action-toast', 'success', 'Submission review saved (SYNTHETIC)',
+            'State, assigned reviewer and private notes were saved together.');
+        });
+
+        /* ===================================================================
+           EXPORT CSV DIALOG & VALIDATION
+           =================================================================== */
+        window.prepare_s_export_dialog = function () {
+          var sim = getSim();
+          if (!canExportCsv(sim)) return false;
+          document.getElementById('s-exp-err-wrap').hidden = true;
+          Array.prototype.forEach.call(document.querySelectorAll('#s-export-form [aria-invalid]'), function (el) {
+            el.removeAttribute('aria-invalid');
+          });
+          return true;
+        };
+
+        window.validate_s_export_dialog = function () {
+          var formSel = document.getElementById('s-exp-form');
+          var ackIn = document.getElementById('s-exp-ack');
+          formSel.removeAttribute('aria-invalid');
+          ackIn.removeAttribute('aria-invalid');
+          var errs = [];
+
+          if (!formSel.value) {
+            formSel.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 's-exp-form', msg: 'Select one form to export (exporting multiple forms at once is not allowed).' });
+          } else if (formSel.value === 'frm-over-limit') {
+            formSel.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 's-exp-form', msg: 'This export has more than 5,000 rows, which exceeds the single-export limit. Narrow by review state first.' });
+          }
+          if (!ackIn.checked) {
+            ackIn.setAttribute('aria-invalid', 'true');
+            errs.push({ id: 's-exp-ack', msg: 'Confirm the personal-data and activity-log notice before exporting.' });
+          }
+
+          var wrap = document.getElementById('s-exp-err-wrap');
+          var list = document.getElementById('s-exp-err-list');
+          if (errs.length) {
+            list.innerHTML = errs.map(function (it) {
+              return '<li><a href="#' + esc(it.id) + '">' + esc(it.msg) + '</a></li>';
+            }).join('');
+            wrap.hidden = false;
+            wrap.focus();
+            return false;
+          }
+          wrap.hidden = true;
+          return true;
+        };
+
+        document.getElementById('s-export-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!canExportCsv(getSim())) return;
+          if (!window.validate_s_export_dialog()) return;
+
+          var formId = document.getElementById('s-exp-form').value;
+          var stFilter = document.getElementById('s-exp-status').value;
+          var rows = submissions.filter(function (s) {
+            if (s.formId !== formId) return false;
+            if (s.redacted) return false;
+            if (!stFilter) return s.status !== 'spam_quarantined';
+            return s.status === stFilter;
+          });
+
+          window.Batch03.closeDialog('s-export-dialog');
+          var safeFile = 'synthetic-' + formId + '-submissions-2026-12-28.csv';
+          window.Batch03.notify('s-action-toast', 'success',
+            rows.length + ' submission' + (rows.length === 1 ? '' : 's') + ' exported: ' + safeFile,
+            'Completed export recorded in the activity log; private notes, erased rows and default spam were left out.');
+        });
+
+        /* ===================================================================
+           QUEUE SELECTION, FILTERS & MOBILE/TABLET SWITCHING
+           =================================================================== */
+        document.getElementById('s-filter-form').addEventListener('submit', function () { renderAll(); });
+        ['s-filter-form-id', 's-filter-status', 's-filter-q'].forEach(function (id) {
+          var el = document.getElementById(id);
+          el.addEventListener('input', renderAll);
+          el.addEventListener('change', renderAll);
+        });
+        document.getElementById('s-filter-reset').addEventListener('click', function () {
+          window.setTimeout(renderAll, 10);
+        });
+        document.getElementById('s-queue-empty-reset').addEventListener('click', function () {
+          document.getElementById('s-filter-form').reset();
+          renderAll();
+        });
+
+        document.getElementById('s-view-list-btn').addEventListener('click', function () {
+          setMobileView('list', true);
+        });
+        document.getElementById('s-view-detail-btn').addEventListener('click', function () {
+          if (canReadPii(getSim())) setMobileView('detail', true);
+        });
+        document.getElementById('s-back-to-list-btn').addEventListener('click', function () {
+          setMobileView('list', true);
+        });
+
+        document.getElementById('s-conflict-reload-btn').addEventListener('click', function () {
+          window.Batch03.setSimulation({ state: 'populated' });
+          window.Batch03.notify('s-action-toast', 'success', 'Latest submission loaded (SYNTHETIC)',
+            'Refreshed review state, assigned reviewer and private notes.');
+        });
+
+        document.addEventListener('click', function (event) {
+          var btn = event.target.closest('[data-select-submission]');
+          if (!btn) return;
+          if (!canReadPii(getSim())) return;
+          selectedId = btn.getAttribute('data-select-submission');
+          renderAll();
+          if (window.matchMedia('(max-width: 1023px)').matches) {
+            setMobileView('detail', true);
+          }
+        });
+
+        window.Batch03.onStateChange(function () {
+          if (!canReadPii(getSim())) setMobileView('list', false);
+          renderAll();
+        });
+      })();
+    </script>
+  </body>
+</html>
