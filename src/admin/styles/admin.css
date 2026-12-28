@@ -110,6 +110,7 @@
 .admin-actions > div { display:grid; position:absolute; z-index:2; min-width:14rem; max-width:calc(100vw - 3rem); background:var(--surface-white); border:1px solid var(--border-subtle); border-radius:4px; }
 .admin-actions button { text-align:left; padding:.75rem; border:0; background:none; min-height:44px; }
 
+.admin-signout:hover:not(:disabled) { text-decoration:underline; }.admin-signout:disabled { color:var(--text-secondary); }
 .admin-signout { min-height:44px; text-align:left; border:0; color:var(--ieee-action-blue); background:none; padding:0; }
 .admin-topbar button { flex:0 0 44px; }
 

@@ -64,6 +64,24 @@ export function newSession(now: number, forms: readonly CheckInForm[]): SessionV
 }
 /** Moves the check-in window with the schedule until the officer sets it. */
 export const suggestedWindow = ({ date, start, end }: SessionValues) => date && start && end ? { opens: shift(`${date}T${start}`, -30), closes: shift(`${date}T${end}`, 30) } : null
+const spell = (minutes: number) => [[Math.floor(minutes / 1440), 'day'], [Math.floor(minutes / 60) % 24, 'hour'], [minutes % 60, 'minute']].filter(([count]) => count).map(([count, unit]) => `${count} ${unit}${count === 1 ? '' : 's'}`).join(' ')
+const LONG = 120
+/** Check-in times that are allowed but do not fit the session. They never block saving. Closing early is not listed: some sessions stop check-in on purpose. */
+export function windowWarnings({ date, start, end, opens, closes }: Pick<SessionValues, 'date' | 'start' | 'end' | 'opens' | 'closes'>): string[] {
+  const at = (local: string) => Date.parse(fromKigali(local) ?? '') / 60_000, from = at(date && start && `${date}T${start}`), to = at(date && end && `${date}T${end}`), opening = at(opens), closing = at(closes)
+  // Missing or reversed times are errors, which sessionProblems reports.
+  if (!(from < to && opening < closing)) return []
+  const say = (local: string) => local.slice(0, 10) === date ? `at ${local.slice(11, 16)}` : `on ${dateText(local.slice(0, 10))} at ${local.slice(11, 16)}`
+  if (closing <= from) return [`Check-in closes ${say(closes)}, before the session starts at ${start}.`]
+  if (opening >= to) return [`Check-in opens ${say(opens)}, after the session ends at ${end}.`]
+  return [...(opening > from ? [`Check-in opens ${say(opens)}, ${spell(opening - from)} after the session starts at ${start}.`] : from - opening > LONG ? [`Check-in opens ${say(opens)}, ${spell(from - opening)} before the session starts at ${start}.`] : []),
+    ...(closing - to > LONG ? [`Check-in stays open until ${say(closes).replace(/^(at|on) /, '')}, ${spell(closing - to)} after the session ends at ${end}.`] : [])]
+}
+/** The check-in window with a date wherever it is not the session's own day. */
+export function windowText({ values: { date }, opensAt, closesAt }: Pick<EventSession, 'values' | 'opensAt' | 'closesAt'>) {
+  const from = day(opensAt), first = from === dateText(date) ? clock(opensAt) : moment(opensAt)
+  return day(closesAt) === from ? `${first}–${clock(closesAt)}` : `${first} to ${moment(closesAt)}`
+}
 const length = (value: string) => [...value.trim()].length, WEEK = 7 * 86_400_000
 export function sessionProblems(values: SessionValues, forms: readonly CheckInForm[], session: EventSession | null): Problem[] {
   const problems: Problem[] = [], add = (field: string, message: string) => problems.push({ fieldId: `session-${field}`, message })

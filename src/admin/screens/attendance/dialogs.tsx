@@ -13,18 +13,22 @@ import { CharCount } from '../editorial/FieldGrid'
 import { FormQuestions } from '../forms/FormPreview'
 import type { Answer } from '../forms/rules'
 import { Answers } from '../submissions/Answers'
-import { assuranceLabels, attendanceLabels, clock, correctionLabels, dateText, duplicateRules, lateMinutes, lateProblem, moment, newSession, policies, readAnswers, rulesLocked, sessionProblems, sessionTypes, statusDone, suggestedWindow } from './rules'
+import { assuranceLabels, attendanceLabels, clock, correctionLabels, dateText, duplicateRules, lateMinutes, lateProblem, moment, newSession, policies, readAnswers, rulesLocked, sessionProblems, sessionTypes, statusDone, suggestedWindow, windowWarnings } from './rules'
 interface Done { onDone: (message: string) => void; onCancel: () => void }
 type Dirty = { onDirty: (dirty: boolean) => void }
 const reloadAfter = (reload: () => void) => (kind: string) => kind === 'conflict' ? <div><Button onClick={reload}>Load the current version</Button></div> : null
 const campuses = ['Nyarugenge Campus', 'Huye Campus', 'Busogo Campus', 'Remera Campus', 'Rukara Campus', 'Nyagatare Campus']
 export function SessionForm({ service, event, session, forms, onDone, onCancel, onDirty, onReload }: Done & Dirty & { service: AttendanceService; event: AttendanceEvent; session: EventSession | null; forms: readonly CheckInForm[]; onReload: () => void }) {
-  const [id] = useState(() => session?.id ?? crypto.randomUUID()), [values, setValues] = useState<SessionValues>(() => session?.values ?? newSession(Date.now(), forms)), [follow, setFollow] = useState(session === null), [checked, setChecked] = useState(false)
+  const [id] = useState(() => session?.id ?? crypto.randomUUID()), [values, setValues] = useState<SessionValues>(() => session?.values ?? newSession(Date.now(), forms)), [follow, setFollow] = useState(() => {
+    // A window that still has the suggested times keeps following the schedule when the session moves.
+    const window = session && suggestedWindow(session.values)
+    return session === null || (window?.opens === session.values.opens && window.closes === session.values.closes)
+  }), [checked, setChecked] = useState(false)
   const problems = sessionProblems(values, forms, session), errorOf = (field: string) => checked ? problems.find(item => item.fieldId === `session-${field}`)?.message : undefined, locked = rulesLocked(session)
   const set = (changes: Partial<SessionValues>) => { onDirty(true); setValues(current => { const next = { ...current, ...changes }, window = follow && ('date' in changes || 'start' in changes || 'end' in changes) ? suggestedWindow(next) : null; return { ...next, ...window } }) }
   const input = (field: 'title' | 'location' | 'campus' | 'date' | 'start' | 'end' | 'opens' | 'closes', label: string, type: string, help?: string, extra: { required?: boolean; focus?: boolean; list?: string } = {}) => <FormField id={`session-${field}`} label={label} required={extra.required ?? true} help={help} error={errorOf(field)}>{props => <input {...props} data-initial-focus={extra.focus || undefined} type={type} list={extra.list} autoComplete="off" value={values[field]} onChange={change => { if (field === 'opens' || field === 'closes') setFollow(false); set({ [field]: change.target.value }) }} />}</FormField>
   const select = (field: 'type' | 'policy' | 'duplicates', label: string, options: Readonly<Record<string, string>>, disabled = false) => <FormField id={`session-${field}`} label={label} required error={errorOf(field)}>{props => <select {...props} disabled={disabled} value={values[field]} onChange={change => set({ [field]: change.target.value })}>{Object.entries(options).map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select>}</FormField>
-  const form = forms.find(item => item.id === values.formId)
+  const form = forms.find(item => item.id === values.formId), warnings = windowWarnings(values)
   return <OperationForm operation={service.saveSession} input={() => ({ id, eventId: event.id, revision: session?.revision ?? null, values })} validate={() => { setChecked(true); return problems }} submitLabel={session ? 'Save session' : 'Create draft session'} onCancel={onCancel} onFailure={session ? reloadAfter(onReload) : undefined} onDone={() => onDone(session ? 'Session details saved.' : 'Draft session created. Open check-in, or schedule it, when it is ready.')}>
     <fieldset className="b3-group"><legend>1. Basics</legend>{input('title', 'Session title', 'text', undefined, { focus: true })}{select('type', 'Session type', sessionTypes)}
       <div className="b3-reason"><FormField id="session-description" label="Description" error={errorOf('description')}>{props => <textarea {...props} rows={2} value={values.description} onChange={change => set({ description: change.target.value })} />}</FormField><CharCount value={values.description} max={2000} /></div></fieldset>
@@ -32,6 +36,7 @@ export function SessionForm({ service, event, session, forms, onDone, onCancel, 
     <fieldset className="b3-group b3-group--three"><legend>3. Schedule (Kigali time)</legend>{input('date', 'Session date', 'date')}{input('start', 'Start time', 'time')}{input('end', 'End time', 'time')}</fieldset>
     <fieldset className="b3-group b3-group--pair"><legend>4. Check-in rules</legend>
       {input('opens', 'Check-in opens (Kigali time)', 'datetime-local', follow ? 'Follows the schedule: 30 minutes before the start.' : undefined)}{input('closes', 'Check-in closes (Kigali time)', 'datetime-local', follow ? 'Follows the schedule: 30 minutes after the end.' : 'Up to 7 days after check-in opens.')}
+      <div className="b3-window" role="status">{warnings.length > 0 && <GuardNote><strong>Check these times.</strong> {warnings.join(' ')} You can still save.<div><Button onClick={() => { setFollow(true); set(suggestedWindow(values) ?? {}) }}>Use the suggested times</Button></div></GuardNote>}</div>
       {locked && <GuardNote><strong>Fixed:</strong> the check-in policy, duplicate rule and form are fixed once check-in has opened or anyone has attended.</GuardNote>}
       {select('policy', 'Check-in policy', policies, locked)}{select('duplicates', 'Duplicate rule', duplicateRules, locked)}
       <FormField id="session-form" label="Check-in form" required error={errorOf('form')} help={forms.length ? 'Published attendance forms only. A form that accepts one response per email address can serve one session.' : 'No published attendance form is available. Publish one in Forms first.'}>{props => <select {...props} disabled={locked} value={values.formId} onChange={change => set({ formId: change.target.value })}><option value="">Choose…</option>{!form && values.formId && <option value={values.formId}>Current form (no longer accepting responses)</option>}{forms.map(item => <option key={item.id} value={item.id}>{item.title} · version {item.version}{item.singleUse ? item.sessions ? ' · single use, already in use' : ' · single use' : ''}</option>)}</select>}</FormField>
@@ -46,9 +51,10 @@ const statusText: Record<SessionStatus, { label: string; text: string; danger?: 
   archived: { label: 'Archive permanently', text: 'This cannot be undone. The session can never be reopened, edited or used for check-in again. Its attendance records are kept and can still be read, corrected and exported by authorized officers.', danger: true },
 }
 export function StatusForm({ service, session, status, onDone, onCancel, onReload }: Done & { service: AttendanceService; session: EventSession; status: SessionStatus; onReload: () => void }) {
-  const { label, text, danger } = statusText[status], [sure, setSure] = useState(false), [checked, setChecked] = useState(false), permanent = status === 'archived', missing = 'Confirm that you understand this is permanent.'
+  const { label, text, danger } = statusText[status], [sure, setSure] = useState(false), [checked, setChecked] = useState(false), permanent = status === 'archived', missing = 'Confirm that you understand this is permanent.', warnings = status === 'open' || status === 'scheduled' ? windowWarnings(session.values) : []
   return <OperationForm danger={danger} operation={service.setStatus} input={() => ({ id: session.id, revision: session.revision, status })} validate={() => { setChecked(true); return permanent && !sure ? [{ fieldId: 'archive-sure', message: missing }] : [] }} submitLabel={label} onCancel={onCancel} onFailure={reloadAfter(onReload)} onDone={() => onDone(`Session ${statusDone[status]}.`)}>
     <p><strong className="b2-wrap">{session.values.title}</strong></p><p>{text}</p>
+    {warnings.length > 0 && <GuardNote><strong>Check the times first.</strong> {warnings.join(' ')}</GuardNote>}
     {permanent && <><DetailList items={[{ label: 'Present', value: session.present }, { label: 'Session date', value: dateText(session.values.date) }]} /><label className="admin-check"><input id="archive-sure" type="checkbox" aria-invalid={checked && !sure} checked={sure} onChange={event => setSure(event.target.checked)} /><span>I understand that archiving this session is permanent.</span></label></>}
   </OperationForm>
 }

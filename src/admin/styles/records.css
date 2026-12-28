@@ -88,6 +88,8 @@
 .admin-actions .is-danger:not(:disabled) { color:var(--status-error-text); }
 .admin-root .admin-link { min-height:44px; padding:0 .25rem; border:0; background:none; color:var(--ieee-navy); font-size:.875rem; font-weight:700; text-align:left; }
 .admin-link:hover:not(:disabled) { color:var(--ieee-action-blue); text-decoration:underline; }
+/* The title lines up with the text below it and with the rest of its row, and keeps a 44px touch area. */
+.admin-root .admin-records tbody th > .admin-link { padding:.75rem 0; margin-block:-.75rem; }
 .admin-root .admin-link:disabled { color:var(--text-secondary); font-weight:400; }
 
 .admin-form { display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem; }
