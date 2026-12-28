@@ -1,0 +1,1488 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Events Management (ADMIN-003) — Administration · IEEE University of Rwanda</title>
+    <script>
+      (function (root) {
+        root.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('js-motion');
+          window.setTimeout(function () { root.classList.remove('js-motion'); }, 2000);
+        }
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="../admin-concepts/vendor/open-sans/open-sans.css" />
+    <link rel="stylesheet" href="../admin-concepts/concepts-shared.css" />
+    <link rel="stylesheet" href="../admin-concepts/concept-b.css" />
+    <link rel="stylesheet" href="../admin-concepts/motion/motion-tokens.css" />
+    <link rel="stylesheet" href="../admin-concepts/concept-b-motion.css" />
+    <link rel="stylesheet" href="../admin-c1-batch01/batch01.css" />
+    <link rel="stylesheet" href="./batch02.css" />
+  </head>
+  <body class="concept-b concept-b-motion c1-page" data-screen-hub="events">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 7v6M12 17h.01" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="b-topbar">
+      <a class="b-topbar__brand" href="./index.html">IEEE University of Rwanda</a>
+      <button class="b-iconbtn" type="button" data-drawer-toggle aria-controls="b-rail" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+        <span class="visually-hidden">Open navigation</span>
+      </button>
+    </div>
+    <div class="b-scrim" data-drawer-close aria-hidden="true"></div>
+
+    <div class="b-shell">
+      <!-- 1. MASTER NAVIGATION SHELL -->
+      <aside class="b-rail" id="b-rail" aria-label="Administration navigation" data-enter>
+        <div class="b-rail__head">
+          <a class="b-rail__brand" href="./index.html">
+            <strong>IEEE University of Rwanda</strong>
+            <span>Administration</span>
+          </a>
+          <button class="b-iconbtn b-rail__close" type="button" data-drawer-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close navigation</span>
+          </button>
+        </div>
+
+        <nav aria-label="Management hubs">
+          <ul class="b-hubs" id="b-hubs">
+            <li><a href="../admin-concepts/concept-b-motion.html">Overview</a></li>
+            <li data-hub-website><a href="./admin-002-content.html">Public Website</a></li>
+            <li><a href="./admin-003-events.html" aria-current="page">Events, Attendance &amp; Gallery</a></li>
+            <li><a href="./admin-005-forms.html">Forms &amp; Submissions</a></li>
+            <li><a href="#comms-pending" onclick="event.preventDefault()">Communications</a></li>
+            <li><a href="../admin-c1-batch01/admin-011-people.html">People &amp; Access</a></li>
+            <li><a href="../admin-c1-batch01/admin-013-settings.html">Analytics, Audit &amp; Settings</a></li>
+          </ul>
+        </nav>
+
+        <div class="b-rail__foot">
+          <p class="b-officer">
+            <span class="visually-hidden">Signed in as </span>
+            <strong>Synthetic Staff Reviewer</strong>
+            <span id="c1-rail-role">ADMIN · Synthetic reviewer</span>
+            <span class="c1-aal-tag" id="c1-rail-aal">MFA verified (aal2)</span>
+          </p>
+          <a class="b-rail__link" href="#">View public website <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external" /></svg></a>
+          <a class="b-rail__link" href="#">Sign out (disabled in specimen)</a>
+        </div>
+      </aside>
+
+      <main class="b-main" id="main" tabindex="-1">
+        <!-- Hub 3 Sub-Navigation (separating Events from ADMIN-004 Attendance and ADMIN-009/010 Media) -->
+        <nav class="c1-subnav" aria-label="Events, Attendance and Gallery sections" data-enter>
+          <a href="./admin-003-events.html" aria-current="page">Events Management</a>
+          <a href="#attendance-pending" onclick="event.preventDefault()">Session Attendance <span class="demo-tag">(ADMIN-004 · later batch)</span></a>
+          <a href="#gallery-pending" onclick="event.preventDefault()">Media &amp; Gallery <span class="demo-tag">(ADMIN-009/010 · later batch)</span></a>
+        </nav>
+
+        <div class="b2-context-bar" data-enter>
+          <span class="b2-context-bar__id">ADMIN-003 · /admin/events</span>
+          <span class="b2-synth-badge">SYNTHETIC · Design specimen — no live records</span>
+        </div>
+
+        <!-- 2. SPLIT EDITORIAL HEADER & CONTEXTUAL TASKS -->
+        <header class="b-header">
+          <div class="b-header__copy">
+            <ol class="b-crumbs" aria-label="Breadcrumb" data-enter>
+              <li>Administration</li>
+              <li>Events, Attendance &amp; Gallery</li>
+              <li aria-current="page">Events Management</li>
+            </ol>
+            <h1 class="b-title" data-enter>Events management</h1>
+            <p class="b-lede" data-enter>
+              Schedule, review, preview and publish campus, online and hybrid events in Africa/Kigali time, while keeping undated historical archive entries separate from dated calendar schedules.
+            </p>
+          </div>
+
+          <nav class="b-tasks" aria-labelledby="e-tasks-title" data-when-state="populated errors empty">
+            <h2 class="kicker" id="e-tasks-title" data-enter>Event actions</h2>
+            <ul>
+              <li id="e-new-item" data-enter>
+                <a href="#e-editor-pane" id="e-new-btn">
+                  <span>Create event draft</span>
+                  <span class="b-tasks__hint">Set slug, Africa/Kigali dates, required venue, format &amp; category</span>
+                </a>
+              </li>
+              <li data-enter>
+                <a href="#calendar" role="button" data-activate-tab="e-tab-calendar">
+                  <span>Open month calendar view</span>
+                  <span class="b-tasks__hint">Inspect dated schedule (becomes a dated list on mobile)</span>
+                </a>
+              </li>
+              <li data-enter>
+                <a href="#preview" role="button" onclick="event.preventDefault()" data-dialog-open="e-preview-dialog" data-before-dialog="syncEventPreview">
+                  <span>Preview selected event</span>
+                  <span class="b-tasks__hint">Inspect public card, venue and joining-link exposure</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </header>
+
+        <!-- PERMISSION DENIED BOUNDARY -->
+        <section class="c1-workspace" data-when-state="denied" hidden aria-labelledby="e-denied-title">
+          <div class="c1-container">
+            <div class="c1-boundary c1-boundary--restricted" role="alert">
+              <span class="kicker" style="color: var(--status-error-text)">Permission denied · Scope refusal</span>
+              <h2 id="e-denied-title">Permission denied</h2>
+              <p>
+                The server refused access to this event scope for your current account. Coordinators may edit only events they created or were explicitly assigned; no records were returned.
+              </p>
+              <div class="c1-boundary__actions">
+                <button class="btn btn--solid" type="button" data-sim-preset="populated">Restore Admin view (SYNTHETIC)</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AUTHORIZED BODY -->
+        <div data-when-state="populated errors empty">
+          <!-- 3. STATUS SUMMARY LEDGER (SYNTHETIC — LIVE-SYNCED WITH SAMPLE ROWS, S6) -->
+          <section class="b-metrics" aria-labelledby="e-metrics-title">
+            <span class="b-metrics__rule" aria-hidden="true"></span>
+            <h2 class="visually-hidden" id="e-metrics-title">Events lifecycle summary</h2>
+            <dl>
+              <div data-enter>
+                <dt>Dated events</dt>
+                <dd class="b-metrics__value">
+                  <span data-when-state="populated errors" id="e-met-total">5</span>
+                  <span data-when-state="empty" hidden>0</span>
+                </dd>
+                <dd class="b-metrics__note">SYNTHETIC · Africa/Kigali (CAT, UTC+02:00)</dd>
+              </div>
+              <div data-enter>
+                <dt>Derived time labels</dt>
+                <dd class="b-metrics__value" style="font-size: 1.45rem">
+                  <span data-when-state="populated errors" id="e-met-timing">1 ongoing · 2 upcoming</span>
+                  <span data-when-state="empty" hidden>—</span>
+                </dd>
+                <dd class="b-metrics__note">2 completed · Computed from start and end times</dd>
+              </div>
+              <div data-enter>
+                <dt>Publication states</dt>
+                <dd class="b-metrics__value" style="font-size: 1.45rem">
+                  <span data-when-state="populated errors" id="e-met-pub">2 published · 1 in review</span>
+                  <span data-when-state="empty" hidden>0</span>
+                </dd>
+                <dd class="b-metrics__note" id="e-met-pub-note">1 draft · 1 archived · Visibility follows publication state</dd>
+              </div>
+              <div data-enter>
+                <dt>Undated historical archive</dt>
+                <dd class="b-metrics__value">
+                  <span data-when-state="populated errors">2</span>
+                  <span data-when-state="empty" hidden>0</span>
+                </dd>
+                <dd class="b-metrics__note">Kept in a separate list · Dates are never fabricated</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- 4. WORKSPACE -->
+          <section class="c1-workspace" aria-label="Events administration workspace">
+            <div class="c1-container">
+              <!-- Boundary notice: no rosters/check-in here -->
+              <div class="c1-callout" role="note">
+                <span class="c1-callout__title">Event lifecycle &amp; scope boundaries</span>
+                <p>
+                  <strong>Upcoming</strong>, <strong>Ongoing</strong> and <strong>Completed</strong> are computed automatically from Africa/Kigali start and end times—they are not manual status choices. Registration totals, participant rosters, QR tokens and attendance check-in are excluded here and belong to <strong>ADMIN-004</strong>.
+                </p>
+              </div>
+
+              <!-- Live Outcome / Refusal Feedback Banner (M11, M2) -->
+              <div class="c1-toast" id="e-action-toast" role="status" aria-live="polite" hidden>
+                <div class="c1-toast__body">
+                  <span class="c1-toast__title">Event lifecycle result</span>
+                  <span data-toast-msg>Event state updated in synthetic workspace.</span>
+                </div>
+                <button class="c1-toast__close" type="button" data-toast-close aria-label="Dismiss notification">×</button>
+              </div>
+
+              <!-- Validation Error Summary (?state=errors or live required-field failure) -->
+              <div id="e-err-wrap" hidden>
+                <div class="c1-error-summary" role="alert" tabindex="-1" id="e-err-summary">
+                  <h3><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg><span id="e-err-heading-text">3 event validation errors must be resolved</span></h3>
+                  <p>Your draft changes are preserved. Select an error to focus its control:</p>
+                  <ul id="e-err-list">
+                    <li><a href="#e-end">End date and time must be strictly after the start date and time (Africa/Kigali).</a></li>
+                    <li><a href="#e-venue">Venue or online platform name is required, even for online events.</a></li>
+                    <li><a href="#e-summary">Event summary must be between 15 and 500 characters.</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- View Switcher Tabs: List View | Calendar View | Undated Historical Archive -->
+              <div>
+                <div class="c1-tabs" role="tablist" aria-label="Event views" data-c1-tablist>
+                  <button type="button" role="tab" id="e-tab-list" aria-controls="e-panel-list" aria-selected="true">
+                    List view &amp; editor <span class="c1-count-pill">5</span>
+                  </button>
+                  <button type="button" role="tab" id="e-tab-calendar" aria-controls="e-panel-calendar" aria-selected="false" tabindex="-1">
+                    Calendar view · Jan 2027
+                  </button>
+                  <button type="button" role="tab" id="e-tab-undated" aria-controls="e-panel-undated" aria-selected="false" tabindex="-1">
+                    Undated historical archive <span class="c1-count-pill">2</span>
+                  </button>
+                </div>
+
+                <!-- =========================================================
+                     TAB 1: LIST VIEW + BOUNDED EVENT EDITOR
+                     ========================================================= -->
+                <div id="e-panel-list" role="tabpanel" aria-labelledby="e-tab-list">
+                  <div class="c1-resource-box" data-when-state="empty" hidden>
+                    <span class="kicker">Empty collection · SYNTHETIC</span>
+                    <h3>No scheduled events recorded</h3>
+                    <p>Create an event draft with Africa/Kigali start and end times, or inspect the undated historical archive tab.</p>
+                    <button class="btn btn--solid" type="button" style="justify-self: start; margin-top: 0.25rem" data-sim-preset="populated">Load synthetic sample events</button>
+                  </div>
+
+                  <div class="b2-editor-split" data-when-state="populated errors">
+                    <!-- LEFT: FILTERABLE EVENT LIST -->
+                    <div class="c1-list-pane">
+                      <div class="c1-filter-shell" data-collapsible="true">
+                        <button class="c1-filter-toggle" type="button" data-filter-toggle aria-expanded="false">
+                          <span>Filter events · State, timing &amp; format</span>
+                          <span>Filters ▾</span>
+                        </button>
+                        <form class="c1-filter-grid" id="e-filter-form" action="#" onsubmit="return false">
+                          <div class="c1-field c1-field--search">
+                            <label class="c1-label" for="e-q">Search event or venue</label>
+                            <input class="c1-input" id="e-q" type="search" placeholder="Search synthetic events…" />
+                          </div>
+                          <div class="c1-field">
+                            <label class="c1-label" for="e-pub-filter">Publication state</label>
+                            <select class="c1-select" id="e-pub-filter">
+                              <option value="">All states</option>
+                              <option value="draft">Draft</option>
+                              <option value="in_review">In review</option>
+                              <option value="approved">Approved</option>
+                              <option value="published">Published in database</option>
+                              <option value="archived">Archived</option>
+                            </select>
+                          </div>
+                          <div class="c1-field">
+                            <label class="c1-label" for="e-time-filter">Derived timing</label>
+                            <select class="c1-select" id="e-time-filter">
+                              <option value="">All timings</option>
+                              <option value="ongoing">Ongoing</option>
+                              <option value="upcoming">Upcoming</option>
+                              <option value="completed">Completed</option>
+                            </select>
+                          </div>
+                          <button class="btn btn--solid" type="submit">Apply</button>
+                        </form>
+                      </div>
+
+                      <div class="c1-table-card">
+                        <div class="c1-table-wrap">
+                          <table class="c1-table" id="e-table">
+                            <caption class="visually-hidden">Synthetic events with publication state and computed timing</caption>
+                            <thead>
+                              <tr>
+                                <th scope="col">Synthetic event &amp; venue</th>
+                                <th scope="col">When (CAT)</th>
+                                <th scope="col">Publication &amp; timing</th>
+                                <th scope="col"><span class="visually-hidden">Actions</span></th>
+                              </tr>
+                            </thead>
+                            <tbody data-reveal>
+                              <tr class="is-selected"
+                                  data-ev-id="ev-1"
+                                  data-ev-state="published"
+                                  data-ev-state-label="Published in database"
+                                  data-ev-time="ongoing"
+                                  data-ev-time-label="Ongoing (computed)"
+                                  data-ev-slug="synthetic-inter-college-engineering-forum"
+                                  data-ev-title="SYNTHETIC — Inter-College Engineering &amp; Applied Science Forum"
+                                  data-ev-cat="Campus Forum"
+                                  data-ev-featured="true"
+                                  data-ev-format="hybrid"
+                                  data-ev-start="2027-01-14T09:00"
+                                  data-ev-end="2027-01-14T16:30"
+                                  data-ev-venue="Sample Auditorium A (Nyarugenge) &amp; Online Stream"
+                                  data-ev-url="https://meet.example.org/synthetic-public-stream"
+                                  data-ev-reg="none"
+                                  data-ev-ext-url=""
+                                  data-ev-summary="Synthetic university-wide technical forum connecting students across engineering, computing and applied sciences.">
+                                <td data-primary="true">
+                                  <span class="c1-record-title">SYNTHETIC — Inter-College Engineering &amp; Applied Science Forum</span>
+                                  <span class="c1-record-sub">Hybrid · Sample Auditorium A · Featured</span>
+                                </td>
+                                <td data-label="When">14 Jan 2027<span class="c1-record-sub">09:00–16:30</span></td>
+                                <td data-label="State">
+                                  <span class="status status--live" data-row-status>Published in database</span>
+                                  <span class="c1-record-sub"><span class="b2-time-pill b2-time-pill--ongoing">Ongoing</span></span>
+                                </td>
+                                <td>
+                                  <div class="c1-row-actions">
+                                    <button class="chev chev--sm c1-select-btn" type="button" data-select-event>Inspect</button>
+                                    <details class="c1-menu">
+                                      <summary aria-label="Actions for Engineering Forum">Actions ▾</summary>
+                                      <div class="c1-menu__list">
+                                        <button type="button" data-select-event>Load in editor</button>
+                                        <button type="button" data-dialog-open="e-preview-dialog" data-before-dialog="prepareEventPreviewDialog">Preview event</button>
+                                        <button type="button" class="is-danger" data-row-archive data-dialog-open="e-archive-dialog" data-before-dialog="prepareEventArchiveDialog">Archive event…</button>
+                                      </div>
+                                    </details>
+                                  </div>
+                                </td>
+                              </tr>
+
+                              <tr data-ev-id="ev-2"
+                                  data-ev-state="in_review"
+                                  data-ev-state-label="In review"
+                                  data-ev-time="upcoming"
+                                  data-ev-time-label="Upcoming (computed)"
+                                  data-ev-slug="synthetic-standards-literature-search-workshop"
+                                  data-ev-title="SYNTHETIC — Standards &amp; Literature Search Workshop"
+                                  data-ev-cat="Technical Workshop"
+                                  data-ev-featured="false"
+                                  data-ev-format="in_person"
+                                  data-ev-start="2027-01-21T14:00"
+                                  data-ev-end="2027-01-21T17:00"
+                                  data-ev-venue="Sample Seminar Hall B (Huye Campus)"
+                                  data-ev-url=""
+                                  data-ev-reg="none"
+                                  data-ev-ext-url=""
+                                  data-ev-summary="Synthetic hands-on workshop introducing IEEE standards search workflows and citation ethics.">
+                                <td data-primary="true">
+                                  <span class="c1-record-title">SYNTHETIC — Standards &amp; Literature Search Workshop</span>
+                                  <span class="c1-record-sub">In person · Sample Seminar Hall B (Huye)</span>
+                                </td>
+                                <td data-label="When">21 Jan 2027<span class="c1-record-sub">14:00–17:00</span></td>
+                                <td data-label="State">
+                                  <span class="status status--draft" data-row-status>In review</span>
+                                  <span class="c1-record-sub"><span class="b2-time-pill">Upcoming</span></span>
+                                </td>
+                                <td>
+                                  <div class="c1-row-actions">
+                                    <button class="chev chev--sm c1-select-btn" type="button" data-select-event>Edit</button>
+                                  </div>
+                                </td>
+                              </tr>
+
+                              <tr data-ev-id="ev-3"
+                                  data-ev-state="draft"
+                                  data-ev-state-label="Draft"
+                                  data-ev-time="upcoming"
+                                  data-ev-time-label="Upcoming (computed)"
+                                  data-ev-slug="synthetic-wie-humanitarian-tech-dialogue"
+                                  data-ev-title="SYNTHETIC — Women in Engineering &amp; Humanitarian Tech Dialogue"
+                                  data-ev-cat="Roundtable"
+                                  data-ev-featured="true"
+                                  data-ev-format="online"
+                                  data-ev-start="2027-01-28T10:00"
+                                  data-ev-end="2027-01-28T12:30"
+                                  data-ev-venue="Online Webinar Room (public join link)"
+                                  data-ev-url="https://meet.example.org/synthetic-wie-roundtable"
+                                  data-ev-reg="external"
+                                  data-ev-ext-url="https://events.ieee.org/r8/synthetic-wie-dialogue"
+                                  data-ev-summary="Synthetic online dialogue on student humanitarian engineering project scoping across campuses.">
+                                <td data-primary="true">
+                                  <span class="c1-record-title">SYNTHETIC — Women in Engineering &amp; Humanitarian Tech Dialogue</span>
+                                  <span class="c1-record-sub">Online · Webinar Room · Featured</span>
+                                </td>
+                                <td data-label="When">28 Jan 2027<span class="c1-record-sub">10:00–12:30</span></td>
+                                <td data-label="State">
+                                  <span class="status status--draft" data-row-status>Draft</span>
+                                  <span class="c1-record-sub"><span class="b2-time-pill">Upcoming</span></span>
+                                </td>
+                                <td>
+                                  <div class="c1-row-actions">
+                                    <button class="chev chev--sm c1-select-btn" type="button" data-select-event>Edit</button>
+                                  </div>
+                                </td>
+                              </tr>
+
+                              <tr data-ev-id="ev-4"
+                                  data-ev-state="published"
+                                  data-ev-state-label="Published in database"
+                                  data-ev-time="completed"
+                                  data-ev-time-label="Completed (computed)"
+                                  data-ev-slug="synthetic-embedded-power-lab-safety-orientation"
+                                  data-ev-title="SYNTHETIC — Embedded Power Lab Safety Orientation"
+                                  data-ev-cat="Orientation"
+                                  data-ev-featured="false"
+                                  data-ev-format="in_person"
+                                  data-ev-start="2027-01-06T09:00"
+                                  data-ev-end="2027-01-06T12:00"
+                                  data-ev-venue="Sample Electronics Lab 2"
+                                  data-ev-url=""
+                                  data-ev-reg="none"
+                                  data-ev-ext-url=""
+                                  data-ev-summary="Synthetic completed laboratory orientation retained in published archive records.">
+                                <td data-primary="true">
+                                  <span class="c1-record-title">SYNTHETIC — Embedded Power Lab Safety Orientation</span>
+                                  <span class="c1-record-sub">In person · Sample Electronics Lab 2</span>
+                                </td>
+                                <td data-label="When">06 Jan 2027<span class="c1-record-sub">09:00–12:00</span></td>
+                                <td data-label="State">
+                                  <span class="status status--live" data-row-status>Published in database</span>
+                                  <span class="c1-record-sub"><span class="b2-time-pill">Completed</span></span>
+                                </td>
+                                <td>
+                                  <div class="c1-row-actions">
+                                    <button class="chev chev--sm c1-select-btn" type="button" data-select-event>Inspect</button>
+                                  </div>
+                                </td>
+                              </tr>
+
+                              <tr data-ev-id="ev-5"
+                                  data-ev-state="archived"
+                                  data-ev-state-label="Archived"
+                                  data-ev-time="completed"
+                                  data-ev-time-label="Completed (computed)"
+                                  data-ev-slug="synthetic-autumn-practice-presentation-session"
+                                  data-ev-title="SYNTHETIC — Autumn Practice Presentation Session"
+                                  data-ev-cat="Practice Session"
+                                  data-ev-featured="false"
+                                  data-ev-format="in_person"
+                                  data-ev-start="2026-11-18T15:00"
+                                  data-ev-end="2026-11-18T17:00"
+                                  data-ev-venue="Sample Lecture Room 4"
+                                  data-ev-url=""
+                                  data-ev-reg="none"
+                                  data-ev-ext-url=""
+                                  data-ev-summary="Synthetic archived event demonstrating non-destructive archiving and return-to-draft lifecycle.">
+                                <td data-primary="true">
+                                  <span class="c1-record-title">SYNTHETIC — Autumn Practice Presentation Session</span>
+                                  <span class="c1-record-sub">In person · Sample Lecture Room 4</span>
+                                </td>
+                                <td data-label="When">18 Nov 2026<span class="c1-record-sub">15:00–17:00</span></td>
+                                <td data-label="State">
+                                  <span class="status" data-row-status>Archived</span>
+                                  <span class="c1-record-sub"><span class="b2-time-pill">Completed</span></span>
+                                </td>
+                                <td>
+                                  <div class="c1-row-actions">
+                                    <button class="chev chev--sm c1-select-btn" type="button" data-select-event>Inspect</button>
+                                  </div>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      <!-- Filter zero-match empty state (S9) -->
+                      <div class="c1-resource-box" id="e-filter-empty" hidden>
+                        <span class="kicker">No matching events</span>
+                        <h3>No synthetic events match your current filter</h3>
+                        <p>Reset the search query, publication state or derived timing filter to view all scheduled events.</p>
+                        <button class="btn" type="button" id="e-filter-reset" style="justify-self: start">Reset filters</button>
+                      </div>
+                    </div>
+
+                    <!-- RIGHT: BOUNDED EVENT EDITOR & LIFECYCLE MANAGEMENT -->
+                    <section class="b2-editor-pane" id="e-editor-pane" aria-labelledby="e-ed-heading">
+                      <div class="c1-detail__head">
+                        <div>
+                          <span class="kicker">Event editor · Africa/Kigali (CAT)</span>
+                          <h2 class="c1-detail__title" id="e-ed-heading">Event details &amp; lifecycle</h2>
+                        </div>
+                        <div style="display: grid; justify-items: end; gap: 0.25rem">
+                          <span class="c1-role-badge" id="e-ed-state-badge">Published in database</span>
+                          <span class="b2-time-pill" id="e-ed-time-badge">Ongoing (computed)</span>
+                        </div>
+                      </div>
+
+                      <div class="c1-guard-note" id="e-role-notice">
+                        <strong>Published record (direct database row):</strong> Saving modifies the published database record directly after confirmation.
+                      </div>
+
+                      <form id="e-editor-form" action="#" onsubmit="return false" novalidate style="display: grid; gap: var(--space-4)">
+                        <div class="c1-field">
+                          <label class="c1-label" for="e-title">Event title <span class="c1-label__hint">4–180 characters · Required</span></label>
+                          <input class="c1-input" id="e-title" type="text" maxlength="180" value="SYNTHETIC — Inter-College Engineering &amp; Applied Science Forum" />
+                        </div>
+
+                        <!-- M4 / Q8: Required Web address slug -->
+                        <div class="c1-field">
+                          <label class="c1-label" for="e-slug">Web address slug <span class="c1-label__hint">Unique · Required</span></label>
+                          <input class="c1-input" id="e-slug" type="text" value="synthetic-inter-college-engineering-forum" />
+                          <p class="c1-help">Lowercase letters, numbers and single hyphens only (for example, <code>campus-standards-forum</code>).</p>
+                        </div>
+
+                        <div class="c1-field-row">
+                          <div class="c1-field">
+                            <label class="c1-label" for="e-category">Category <span class="c1-label__hint">Free text · Required</span></label>
+                            <input class="c1-input" id="e-category" type="text" list="e-cat-suggestions" value="Campus Forum" />
+                            <datalist id="e-cat-suggestions">
+                              <option value="Technical Workshop"></option>
+                              <option value="Symposium"></option>
+                              <option value="Campus Forum"></option>
+                              <option value="Industrial Visit"></option>
+                              <option value="Roundtable"></option>
+                            </datalist>
+                            <p class="c1-help">Suggested labels only; no fixed taxonomy table is enforced.</p>
+                          </div>
+
+                          <div class="c1-field">
+                            <label class="c1-label" for="e-format">Delivery format</label>
+                            <select class="c1-select" id="e-format">
+                              <option value="in_person">In person</option>
+                              <option value="online">Online</option>
+                              <option value="hybrid" selected>Hybrid (in person + online)</option>
+                            </select>
+                            <p class="c1-help">Public visibility follows publication state (no separate switch).</p>
+                          </div>
+                        </div>
+
+                        <div class="c1-field-row">
+                          <div class="c1-field">
+                            <label class="c1-label" for="e-start">Start (Africa/Kigali, UTC+02:00)</label>
+                            <input class="c1-input" id="e-start" type="datetime-local" value="2027-01-14T09:00" />
+                          </div>
+                          <div class="c1-field">
+                            <label class="c1-label" for="e-end">End (must be after start)</label>
+                            <input class="c1-input" id="e-end" type="datetime-local" value="2027-01-14T16:30" />
+                          </div>
+                        </div>
+
+                        <div class="c1-field">
+                          <label class="c1-label" for="e-venue">Venue or online platform name <span>Required for all formats</span></label>
+                          <input class="c1-input" id="e-venue" type="text" value="Sample Auditorium A (Nyarugenge) &amp; Online Stream" />
+                        </div>
+
+                        <div class="c1-field">
+                          <label class="c1-label" for="e-url">Online joining URL <span class="c1-label__hint">Public immediately on publish</span></label>
+                          <input class="c1-input" id="e-url" type="url" value="https://meet.example.org/synthetic-public-stream" aria-describedby="e-url-warn" />
+                          <p class="c1-guard-note" id="e-url-warn" style="margin-top: 0.25rem">
+                            <strong>Public link warning:</strong> Any URL saved here becomes readable by the public data service as soon as the event is published. Never enter private host or moderator links.
+                          </p>
+                        </div>
+
+                        <div class="c1-field">
+                          <label class="c1-label" for="e-summary">Event summary <span class="c1-label__hint">15–500 characters · Required</span></label>
+                          <textarea class="c1-textarea" id="e-summary" style="min-height: 5rem" maxlength="500">Synthetic university-wide technical forum connecting students across engineering, computing and applied sciences.</textarea>
+                        </div>
+
+                        <div class="c1-field-row">
+                          <div class="c1-field">
+                            <label class="c1-label" for="e-reg">Registration mode setting</label>
+                            <select class="c1-select" id="e-reg">
+                              <option value="none" selected>None (open entry / undated archive)</option>
+                              <option value="internal">Internal form (configured in ADMIN-005)</option>
+                              <option value="external">External registration link (https://)</option>
+                            </select>
+                            <p class="c1-help">Settings only. Live registrations and session check-in belong to ADMIN-004.</p>
+                          </div>
+
+                          <div class="c1-field">
+                            <label class="c1-label" for="e-cancel-gap">Cancel event <span class="b2-gap-tag">Not available yet</span></label>
+                            <button class="btn" id="e-cancel-gap" type="button" disabled style="width: 100%; justify-content: center">Mark as cancelled (unavailable)</button>
+                            <p class="c1-help">Event cancellation state is not enabled yet; archiving hides an event without showing a cancellation notice.</p>
+                          </div>
+                        </div>
+
+                        <!-- M4 / Q9: Required External Registration URL when registration_mode = external_link -->
+                        <div class="c1-field" id="e-ext-reg-wrap" hidden>
+                          <label class="c1-label" for="e-ext-reg-url">External registration URL (https://) <span class="c1-label__hint">Required for external mode</span></label>
+                          <input class="c1-input" id="e-ext-reg-url" type="url" placeholder="https://events.ieee.org/r8/..." value="" />
+                          <p class="c1-help">Database refuses external registration mode unless a valid <code>https://</code> registration link is supplied.</p>
+                        </div>
+
+                        <!-- M4 / Q10: Required Internal Form Selector when registration_mode = internal_form -->
+                        <div class="c1-field" id="e-int-form-wrap" hidden>
+                          <label class="c1-label" for="e-int-form-id">Linked internal registration form <span class="b2-gap-tag">Not available yet</span></label>
+                          <select class="c1-select" id="e-int-form-id" disabled>
+                            <option value="">Not available yet — staff published-form picker is pending</option>
+                          </select>
+                          <p class="c1-guard-note">
+                            <strong>Cannot save with Internal form yet:</strong> The database requires a linked <code>registration_form_id</code> whenever Internal form mode is chosen, and published form listing/creation services are not enabled yet. Use <strong>None</strong> or <strong>External registration link</strong> until form services are connected.
+                          </p>
+                        </div>
+
+                        <label class="c1-check">
+                          <input type="checkbox" id="e-featured" checked />
+                          <span class="c1-check__copy">
+                            <strong>Featured event highlight</strong>
+                            <span>Marks the event for featured placement. No database limit on featured items is enforced.</span>
+                          </span>
+                        </label>
+
+                        <!-- Event Image Picker (Read-only ADMIN-009 boundary, M5) -->
+                        <div class="c1-fieldset">
+                          <div class="c1-label">
+                            <span>Event cover image</span>
+                            <button class="chev chev--sm c1-select-btn" type="button" data-dialog-open="e-media-dialog">Inspect image attribution</button>
+                          </div>
+                          <div class="b2-media-box">
+                            <div class="b2-media-thumb" aria-hidden="true">SYNTHETIC<br />16:9 Cover</div>
+                            <div class="b2-media-meta">
+                              <strong>SYNTHETIC — Auditorium Stage Banner</strong>
+                              <span><strong>Attribution:</strong> IEEE Rwanda Flickr reference · Read-only here (managed in ADMIN-009).</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="c1-savebar">
+                          <span class="c1-help">Delete is prohibited; use Archive to withdraw from public views.</span>
+                          <div class="c1-savebar__actions">
+                            <button class="btn btn--solid" type="button" id="e-publish-btn">Publish event…</button>
+                            <button class="btn" type="button" id="e-approve-btn" hidden>Approve</button>
+                            <button class="btn" type="button" id="e-return-draft-btn" hidden>Return to draft</button>
+                            <button class="btn" type="button" id="e-save-btn">Save draft</button>
+                            <button class="btn" type="button" data-dialog-open="e-preview-dialog" data-before-dialog="syncEventPreview">Preview</button>
+                            <button class="btn btn--danger" type="button" id="e-archive-btn" data-dialog-open="e-archive-dialog" data-before-dialog="prepareEventArchiveDialog">Archive…</button>
+                          </div>
+                        </div>
+                      </form>
+                    </section>
+                  </div>
+                </div>
+
+                <!-- =========================================================
+                     TAB 2: ARCHITECTURAL MONTH CALENDAR (DATED AGENDA ON <=768PX)
+                     ========================================================= -->
+                <div id="e-panel-calendar" role="tabpanel" aria-labelledby="e-tab-calendar" hidden>
+                  <div class="b2-editor-pane">
+                    <div class="b2-cal-head">
+                      <div>
+                        <span class="kicker">Dated schedule · Africa/Kigali (CAT)</span>
+                        <h3>January 2027 (SYNTHETIC)</h3>
+                      </div>
+                      <p class="c1-help">Undated historical archive records are listed separately in the third tab. Select any calendar entry to load it in the editor.</p>
+                    </div>
+
+                    <div class="b2-cal-grid" role="region" aria-label="January 2027 synthetic events calendar">
+                      <div class="b2-cal-dow">Mon</div><div class="b2-cal-dow">Tue</div><div class="b2-cal-dow">Wed</div><div class="b2-cal-dow">Thu</div><div class="b2-cal-dow">Fri</div><div class="b2-cal-dow">Sat</div><div class="b2-cal-dow">Sun</div>
+
+                      <div class="b2-cal-cell b2-cal-cell--empty b2-cal-cell--muted"><span class="b2-cal-day">28 Dec</span></div>
+                      <div class="b2-cal-cell b2-cal-cell--empty b2-cal-cell--muted"><span class="b2-cal-day">29 Dec</span></div>
+                      <div class="b2-cal-cell b2-cal-cell--empty b2-cal-cell--muted"><span class="b2-cal-day">30 Dec</span></div>
+                      <div class="b2-cal-cell b2-cal-cell--empty b2-cal-cell--muted"><span class="b2-cal-day">31 Dec</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">1</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">2</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">3</span></div>
+
+                      <div class="b2-cal-cell"><span class="b2-cal-day">4</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">5</span></div>
+                      <div class="b2-cal-cell">
+                        <span class="b2-cal-day">6</span>
+                        <button class="b2-cal-event" type="button" data-cal-pick="ev-4">
+                          <strong>SYNTHETIC — Power Lab Orientation</strong>
+                          <span>09:00 CAT · Published · Completed</span>
+                        </button>
+                      </div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">7</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">8</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">9</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">10</span></div>
+
+                      <div class="b2-cal-cell"><span class="b2-cal-day">11</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">12</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">13</span></div>
+                      <div class="b2-cal-cell">
+                        <span class="b2-cal-day b2-cal-day--today">14 (Today)</span>
+                        <button class="b2-cal-event b2-cal-event--ongoing" type="button" data-cal-pick="ev-1">
+                          <strong>SYNTHETIC — Inter-College Engineering Forum</strong>
+                          <span>09:00–16:30 CAT · Published · Ongoing</span>
+                        </button>
+                      </div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">15</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">16</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">17</span></div>
+
+                      <div class="b2-cal-cell"><span class="b2-cal-day">18</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">19</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">20</span></div>
+                      <div class="b2-cal-cell">
+                        <span class="b2-cal-day">21</span>
+                        <button class="b2-cal-event b2-cal-event--draft" type="button" data-cal-pick="ev-2">
+                          <strong>SYNTHETIC — Standards Search Workshop</strong>
+                          <span>14:00–17:00 CAT · In review · Upcoming</span>
+                        </button>
+                      </div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">22</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">23</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">24</span></div>
+
+                      <div class="b2-cal-cell"><span class="b2-cal-day">25</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">26</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">27</span></div>
+                      <div class="b2-cal-cell">
+                        <span class="b2-cal-day">28</span>
+                        <button class="b2-cal-event b2-cal-event--draft" type="button" data-cal-pick="ev-3">
+                          <strong>SYNTHETIC — WIE &amp; Humanitarian Tech Dialogue</strong>
+                          <span>10:00–12:30 CAT · Draft · Upcoming</span>
+                        </button>
+                      </div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">29</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">30</span></div>
+                      <div class="b2-cal-cell"><span class="b2-cal-day">31</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- =========================================================
+                     TAB 3: UNDATED HISTORICAL ARCHIVE (SEPARATE FROM CALENDAR)
+                     ========================================================= -->
+                <div id="e-panel-undated" role="tabpanel" aria-labelledby="e-tab-undated" hidden>
+                  <div class="c1-stack" style="display: grid; gap: var(--space-4)">
+                    <div class="c1-callout c1-callout--muted">
+                      <span class="c1-callout__title">Undated historical activities</span>
+                      <p>Historical branch activities without confirmed calendar dates stay in this separate archive list rather than receiving invented timestamps. Registration mode is locked to <strong>None</strong>.</p>
+                    </div>
+                    <div class="c1-table-card">
+                      <div class="c1-table-wrap">
+                        <table class="c1-table">
+                          <caption class="visually-hidden">Synthetic undated historical archive events</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">Synthetic historical entry</th>
+                              <th scope="col">Recorded context</th>
+                              <th scope="col">Registration</th>
+                              <th scope="col">State</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td data-primary="true">
+                                <span class="c1-record-title">SYNTHETIC — Historical Industrial Logistics Visit</span>
+                                <span class="c1-record-sub">Undated photographic archive record</span>
+                              </td>
+                              <td data-label="Context">UR-CST historical cohort · Exact date unconfirmed</td>
+                              <td data-label="Registration">Locked to None</td>
+                              <td data-label="State"><span class="status status--live">Published in database</span></td>
+                            </tr>
+                            <tr>
+                              <td data-primary="true">
+                                <span class="c1-record-title">SYNTHETIC — Regional Student Branch Dialogue</span>
+                                <span class="c1-record-sub">Undated campus forum record</span>
+                              </td>
+                              <td data-label="Context">Documented activity · Exact date unconfirmed</td>
+                              <td data-label="Registration">Locked to None</td>
+                              <td data-label="State"><span class="status status--live">Published in database</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="b-footer">
+          <p>IEEE University of Rwanda Student Branch · ADMIN-003 Events Management</p>
+          <p class="demo-tag">SYNTHETIC specimen · Attendance &amp; rosters belong to ADMIN-004</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- MODAL 1: EVENT PREVIEW -->
+    <dialog class="m-dialog m-dialog--wide" id="e-preview-dialog" aria-labelledby="e-prev-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Preview — not published · SYNTHETIC</span>
+            <h2 id="e-prev-heading">Event detail preview</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close autofocus>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close event preview</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <article class="b2-preview-frame">
+            <span class="kicker" id="e-prev-meta">Campus Forum · Hybrid · Africa/Kigali</span>
+            <h3 id="e-prev-title">SYNTHETIC — Inter-College Engineering &amp; Applied Science Forum</h3>
+            <dl class="c1-kv">
+              <div><dt>Web address</dt><dd id="e-prev-slug">/events/synthetic-inter-college-engineering-forum</dd></div>
+              <div><dt>Schedule (CAT, UTC+02:00)</dt><dd id="e-prev-when">2027-01-14T09:00 to 2027-01-14T16:30</dd></div>
+              <div><dt>Venue / platform</dt><dd id="e-prev-venue">Sample Auditorium A (Nyarugenge) &amp; Online Stream</dd></div>
+              <div><dt>Public online link</dt><dd id="e-prev-url">https://meet.example.org/synthetic-public-stream</dd></div>
+            </dl>
+            <p id="e-prev-summary">Synthetic university-wide technical forum connecting students across engineering, computing and applied sciences.</p>
+          </article>
+          <div class="c1-savebar__actions">
+            <button class="btn btn--solid" type="button" data-dialog-close>Return to editor</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- MODAL 2: EVENT PUBLISHING CONFIRMATION (M6 PUBLIC WEBSITE NOTICE + S4 CONDITIONAL LINK WARNING) -->
+    <dialog class="m-dialog" id="e-publish-dialog" aria-labelledby="e-pub-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Publishing confirmation · content.publish + aal2</span>
+            <h2 id="e-pub-heading">Publish event in the database?</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close publish dialog</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <dl class="c1-kv">
+            <div><dt>Event</dt><dd id="e-pub-title">SYNTHETIC — Standards &amp; Literature Search Workshop</dd></div>
+            <div><dt>Venue &amp; time (Africa/Kigali)</dt><dd id="e-pub-venue">Sample Seminar Hall B (Huye Campus) · 2027-01-21T14:00</dd></div>
+            <div><dt>Target status</dt><dd>Published in the database (non-future UTC timestamp recorded; immutable revision snapshot written)</dd></div>
+            <div><dt>Public website notice</dt><dd>Public website pages currently read built-in static content and will not change until the database read cutover is enabled.</dd></div>
+          </dl>
+          <p class="c1-guard-note" id="e-pub-link-warn">
+            <strong>Online link exposure check:</strong> The configured online joining URL becomes publicly readable through the public data service immediately upon database publication, even before the public website read cutover. Confirm it contains no host-only credentials.
+          </p>
+          <div class="c1-savebar">
+            <span class="c1-help">Marks record Published in the database.</span>
+            <div class="c1-savebar__actions">
+              <button class="btn btn--solid" type="button" id="e-confirm-publish-action">Confirm event publication</button>
+              <button class="btn" type="button" data-dialog-close autofocus>Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- MODAL 2B: SAVE CHANGES TO PUBLISHED EVENT CONFIRMATION (M2 / Q2) -->
+    <dialog class="m-dialog" id="e-save-published-dialog" aria-labelledby="e-savepub-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker" style="color: var(--status-warning-text)">Direct published update · No separate working draft</span>
+            <h2 id="e-savepub-heading">Save changes directly to published event?</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close published event save dialog</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <p class="m-dialog__desc">
+            The database does not maintain a separate draft of a published event. Confirming modifies <strong id="e-savepub-title">this published event</strong> immediately in the database and writes a revision snapshot.
+          </p>
+          <div class="c1-savebar__actions">
+            <button class="btn btn--solid" type="button" id="e-confirm-save-published">Confirm published update</button>
+            <button class="btn" type="button" data-dialog-close autofocus>Cancel</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- MODAL 2C: RETURN PUBLISHED EVENT TO DRAFT CONFIRMATION (OWNER DECISION) -->
+    <dialog class="m-dialog" id="e-return-published-dialog" aria-labelledby="e-retpub-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker" style="color: var(--status-warning-text)">Withdraw published event · Confirmation required</span>
+            <h2 id="e-retpub-heading">Return published event to draft?</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close return event to draft dialog</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <p class="m-dialog__desc">
+            Returning <strong id="e-retpub-title">this published event</strong> to <strong>Draft</strong> removes its published status so it will immediately disappear from the public website and public database views until it is reviewed and published again.
+          </p>
+          <div class="c1-savebar__actions">
+            <button class="btn btn--danger" type="button" id="e-confirm-return-published">Confirm return to draft</button>
+            <button class="btn" type="button" data-dialog-close autofocus>Cancel</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- MODAL 3: EVENT IMAGE ATTRIBUTION INSPECTION (M5 / Q15: READ-ONLY SAMPLE & CLOSE ONLY) -->
+    <dialog class="m-dialog" id="e-media-dialog" aria-labelledby="e-med-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker">Event cover media · Read-only</span>
+            <h2 id="e-med-heading">Event image &amp; attribution preview</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close autofocus>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close image dialog</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <p class="c1-guard-note"><strong>Read-only sample:</strong> Staff cannot list or edit <code>media_assets</code> from event screens yet, and uploads/attribution edits belong to <strong>ADMIN-009 Media Library</strong>.</p>
+          <div class="c1-field">
+            <label class="c1-label" for="e-med-alt">Cover image alt text (read-only sample)</label>
+            <input class="c1-input" id="e-med-alt" type="text" value="Students gathered in lecture auditorium beside IEEE banner (SYNTHETIC)." readonly disabled />
+          </div>
+          <div class="c1-field">
+            <label class="c1-label" for="e-med-credit">Photographer / source credit</label>
+            <input class="c1-input" id="e-med-credit" type="text" value="IEEE Rwanda Flickr reference · All rights reserved" readonly disabled />
+          </div>
+          <div class="c1-savebar__actions">
+            <button class="btn" type="button" data-dialog-close>Close</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- MODAL 4: ARCHIVE EVENT (M1: ENFORCED AT ENTRY AND CONFIRMATION) -->
+    <dialog class="m-dialog" id="e-archive-dialog" aria-labelledby="e-arc-heading">
+      <div class="m-dialog__panel">
+        <div class="m-dialog__head">
+          <div>
+            <span class="kicker" style="color: var(--status-warning-text)">Lifecycle transition · Archive</span>
+            <h2 id="e-arc-heading">Archive event record?</h2>
+          </div>
+          <button class="b-iconbtn" type="button" data-dialog-close>
+            <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+            <span class="visually-hidden">Close archive dialog</span>
+          </button>
+        </div>
+        <div class="m-dialog__body">
+          <p class="m-dialog__desc">Archiving removes <strong id="e-arc-title">this event</strong> from public views without deleting historical audit or session links. Requires <code>ADMIN</code> or <code>APPROVER</code> with verified MFA (<code>aal2</code>). Note: archiving hides the event and does <strong>not</strong> display a public "Cancelled" notice.</p>
+          <div class="c1-savebar__actions">
+            <button class="btn btn--danger" type="button" id="e-confirm-archive-action">Confirm archive</button>
+            <button class="btn" type="button" data-dialog-close autofocus>Keep current state</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Specimen Switcher -->
+    <aside class="concept-pill" aria-label="ADMIN-003 specimen states">
+      <a href="./index.html">Batch 02</a>
+      <span class="concept-pill__sep" aria-hidden="true">|</span>
+      <button class="concept-pill__action" type="button" data-sim-preset="populated" aria-pressed="true">Admin (aal2)</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="editor" aria-pressed="false">Editor</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="mfa" aria-pressed="false">MFA (aal1)</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="viewer" aria-pressed="false">Viewer</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="errors" aria-pressed="false">Errors</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="empty" aria-pressed="false">Empty</button>
+      <button class="concept-pill__action" type="button" data-sim-preset="denied" aria-pressed="false">Denied</button>
+      <button type="button" data-pill-hide aria-label="Hide specimen controls">×</button>
+    </aside>
+
+    <script src="../admin-concepts/vendor/gsap/gsap.min.js"></script>
+    <script src="../admin-concepts/vendor/gsap/Flip.min.js"></script>
+    <script src="../admin-concepts/motion/motion-utils.js"></script>
+    <script src="./batch02.js"></script>
+    <script>
+      (function () {
+        var titleIn = document.getElementById('e-title');
+        var slugIn = document.getElementById('e-slug');
+        var catIn = document.getElementById('e-category');
+        var fmtIn = document.getElementById('e-format');
+        var startIn = document.getElementById('e-start');
+        var endIn = document.getElementById('e-end');
+        var venueIn = document.getElementById('e-venue');
+        var urlIn = document.getElementById('e-url');
+        var regIn = document.getElementById('e-reg');
+        var extRegWrap = document.getElementById('e-ext-reg-wrap');
+        var extRegUrlIn = document.getElementById('e-ext-reg-url');
+        var intFormWrap = document.getElementById('e-int-form-wrap');
+        var intFormIn = document.getElementById('e-int-form-id');
+        var sumIn = document.getElementById('e-summary');
+        var featIn = document.getElementById('e-featured');
+
+        var activeEventId = 'ev-1';
+        var activeEventState = 'published';
+
+        var STATE_META = {
+          draft: { label: 'Draft', cls: 'status status--draft' },
+          in_review: { label: 'In review', cls: 'status status--draft' },
+          approved: { label: 'Approved', cls: 'status status--published' },
+          published: { label: 'Published in database', cls: 'status status--live' },
+          archived: { label: 'Archived', cls: 'status' }
+        };
+
+        function getSim() {
+          return window.Batch02 ? window.Batch02.getState() : { role: 'admin', aal: 'aal2', state: 'populated' };
+        }
+
+        function canPublishOrArchive(sim) {
+          return (sim.role === 'admin' || sim.role === 'approver') && sim.aal === 'aal2';
+        }
+
+        function syncRegistrationFields() {
+          var mode = regIn.value;
+          extRegWrap.hidden = (mode !== 'external');
+          intFormWrap.hidden = (mode !== 'internal');
+        }
+
+        function recomputeEventMetrics() {
+          var rows = Array.prototype.slice.call(document.querySelectorAll('#e-table tbody tr[data-ev-id]'));
+          var counts = { draft: 0, in_review: 0, approved: 0, published: 0, archived: 0 };
+          rows.forEach(function (r) {
+            var st = r.getAttribute('data-ev-state');
+            if (counts[st] !== undefined) counts[st]++;
+          });
+          document.getElementById('e-met-total').textContent = String(rows.length);
+          var leadParts = [counts.published + ' published'];
+          if (counts.in_review) leadParts.push(counts.in_review + ' in review');
+          if (counts.approved) leadParts.push(counts.approved + ' approved');
+          document.getElementById('e-met-pub').textContent = leadParts.join(' · ');
+          document.getElementById('e-met-pub-note').textContent =
+            counts.draft + ' draft · ' + counts.archived + ' archived · Visibility follows publication state';
+        }
+
+        function clearEventErrors() {
+          Array.prototype.forEach.call(document.querySelectorAll('#e-editor-form [aria-invalid="true"]'), function (el) {
+            el.removeAttribute('aria-invalid');
+          });
+          document.getElementById('e-err-wrap').hidden = true;
+        }
+
+        function validateActiveEvent() {
+          clearEventErrors();
+          var errs = [];
+          var tVal = titleIn.value.trim();
+          var sVal = slugIn.value.trim();
+          var cVal = catIn.value.trim();
+          var vVal = venueIn.value.trim();
+          var sumVal = sumIn.value.trim();
+
+          if (tVal.length < 4 || tVal.length > 180) errs.push({ id: 'e-title', msg: 'Event title must be between 4 and 180 characters.' });
+          if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(sVal)) errs.push({ id: 'e-slug', msg: 'Web address slug is required (lowercase letters, numbers and single hyphens).' });
+          if (!cVal) errs.push({ id: 'e-category', msg: 'Event category is required.' });
+          if (!startIn.value || !endIn.value || endIn.value <= startIn.value) {
+            errs.push({ id: 'e-end', msg: 'End date and time must be strictly after the start date and time (Africa/Kigali).' });
+          }
+          if (!vVal) errs.push({ id: 'e-venue', msg: 'Venue or online platform name is required, even for online events.' });
+          if (sumVal.length < 15 || sumVal.length > 500) errs.push({ id: 'e-summary', msg: 'Event summary must be between 15 and 500 characters.' });
+
+          var oUrl = urlIn.value.trim();
+          if (oUrl && !/^https:\/\/.+/.test(oUrl)) {
+            errs.push({ id: 'e-url', msg: 'Online joining URL must start with lowercase https:// whenever provided.' });
+          }
+          if (regIn.value === 'external' && !/^https:\/\/.+/.test(extRegUrlIn.value.trim())) {
+            errs.push({ id: 'e-ext-reg-url', msg: 'External registration URL (lowercase https://) is required when External registration link is selected.' });
+          } else if (regIn.value === 'internal' && !intFormIn.value) {
+            errs.push({ id: 'e-reg', msg: 'Internal form mode requires selecting a published form, which is not available yet; choose None or External registration link.' });
+          }
+
+          if (errs.length) {
+            var ul = document.getElementById('e-err-list');
+            ul.innerHTML = '';
+            errs.forEach(function (e) {
+              var el = document.getElementById(e.id);
+              if (el) el.setAttribute('aria-invalid', 'true');
+              var li = document.createElement('li');
+              var a = document.createElement('a');
+              a.href = '#' + e.id;
+              a.textContent = e.msg;
+              li.appendChild(a);
+              ul.appendChild(li);
+            });
+            document.getElementById('e-err-heading-text').textContent = errs.length + ' event validation error' + (errs.length > 1 ? 's' : '') + ' must be resolved';
+            document.getElementById('e-err-wrap').hidden = false;
+            document.getElementById('e-err-summary').focus();
+            return false;
+          }
+          return true;
+        }
+
+        window.syncEventPreview = function () {
+          var link = urlIn.value.trim();
+          document.getElementById('e-prev-title').textContent = titleIn.value;
+          document.getElementById('e-prev-slug').textContent = '/events/' + (slugIn.value.trim() || 'untitled-event');
+          document.getElementById('e-pub-title').textContent = titleIn.value;
+          document.getElementById('e-savepub-title').textContent = titleIn.value;
+          var eRetTitle = document.getElementById('e-retpub-title');
+          if (eRetTitle) eRetTitle.textContent = titleIn.value;
+          document.getElementById('e-arc-title').textContent = titleIn.value;
+          document.getElementById('e-prev-meta').textContent = (catIn.value || 'Event') + ' · ' + fmtIn.value.replace('_', ' ') + ' · Africa/Kigali';
+          document.getElementById('e-prev-when').textContent = startIn.value + ' to ' + endIn.value + ' (CAT)';
+          document.getElementById('e-prev-venue').textContent = venueIn.value || 'Venue required';
+          document.getElementById('e-pub-venue').textContent = (venueIn.value || 'Venue required') + ' · ' + startIn.value;
+          document.getElementById('e-prev-url').textContent = link || 'None configured';
+          document.getElementById('e-prev-summary').textContent = sumIn.value;
+          // S4: Show online link exposure warning in publish dialog ONLY when a link exists!
+          document.getElementById('e-pub-link-warn').hidden = !link;
+        };
+
+        window.prepareEventPreviewDialog = function (opener) {
+          var row = opener && opener.closest('tr[data-ev-id]');
+          if (row) loadRow(row);
+          window.syncEventPreview();
+          return true;
+        };
+
+        window.prepareEventArchiveDialog = function (opener) {
+          var sim = getSim();
+          if (!canPublishOrArchive(sim)) {
+            if (window.Batch02) {
+              window.Batch02.notify('e-action-toast', 'warning', 'Nothing was changed (archive refused)', 'Archiving requires ADMIN or APPROVER with verified MFA (aal2).');
+            }
+            return false;
+          }
+          var row = opener && opener.closest('tr[data-ev-id]');
+          if (row) loadRow(row);
+          if (activeEventState === 'archived') return false;
+          window.syncEventPreview();
+          return true;
+        };
+
+        function loadRow(row) {
+          var table = document.getElementById('e-table');
+          Array.prototype.forEach.call(table.querySelectorAll('tr.is-selected'), function (r) { r.classList.remove('is-selected'); });
+          row.classList.add('is-selected');
+          activeEventId = row.getAttribute('data-ev-id');
+          activeEventState = row.getAttribute('data-ev-state');
+          document.getElementById('e-ed-state-badge').textContent = row.getAttribute('data-ev-state-label');
+          document.getElementById('e-ed-time-badge').textContent = row.getAttribute('data-ev-time-label');
+          titleIn.value = row.getAttribute('data-ev-title') || '';
+          slugIn.value = row.getAttribute('data-ev-slug') || '';
+          catIn.value = row.getAttribute('data-ev-cat') || '';
+          fmtIn.value = row.getAttribute('data-ev-format') || 'in_person';
+          startIn.value = row.getAttribute('data-ev-start') || '';
+          endIn.value = row.getAttribute('data-ev-end') || '';
+          venueIn.value = row.getAttribute('data-ev-venue') || '';
+          urlIn.value = row.getAttribute('data-ev-url') || '';
+          regIn.value = row.getAttribute('data-ev-reg') || 'none';
+          extRegUrlIn.value = row.getAttribute('data-ev-ext-url') || '';
+          sumIn.value = row.getAttribute('data-ev-summary') || '';
+          featIn.checked = row.getAttribute('data-ev-featured') === 'true';
+          clearEventErrors();
+          syncRegistrationFields();
+          syncEventPermissions();
+        }
+
+        function applyEventStateTransition(newState, toastTone, toastTitle, toastMsg) {
+          var meta = STATE_META[newState];
+          if (!meta) return;
+          activeEventState = newState;
+          document.getElementById('e-ed-state-badge').textContent = meta.label;
+          var row = activeEventId ? document.querySelector('tr[data-ev-id="' + activeEventId + '"]') : null;
+          if (row) {
+            row.setAttribute('data-ev-state', newState);
+            row.setAttribute('data-ev-state-label', meta.label);
+            row.setAttribute('data-ev-title', titleIn.value);
+            row.setAttribute('data-ev-slug', slugIn.value);
+            row.setAttribute('data-ev-start', startIn.value);
+            row.setAttribute('data-ev-end', endIn.value);
+            row.setAttribute('data-ev-venue', venueIn.value);
+            row.setAttribute('data-ev-url', urlIn.value);
+            row.setAttribute('data-ev-reg', regIn.value);
+            row.setAttribute('data-ev-ext-url', extRegUrlIn.value);
+            row.setAttribute('data-ev-summary', sumIn.value);
+            var stEl = row.querySelector('[data-row-status]');
+            if (stEl) { stEl.className = meta.cls; stEl.textContent = meta.label; }
+          }
+          recomputeEventMetrics();
+          syncEventPermissions();
+          if (window.Batch02) window.Batch02.notify('e-action-toast', toastTone, toastTitle, toastMsg);
+        }
+
+        function syncEventPermissions() {
+          var sim = getSim();
+          var pubBtn = document.getElementById('e-publish-btn');
+          var appBtn = document.getElementById('e-approve-btn');
+          var retBtn = document.getElementById('e-return-draft-btn');
+          var saveBtn = document.getElementById('e-save-btn');
+          var arcBtn = document.getElementById('e-archive-btn');
+          var arcConfirmBtn = document.getElementById('e-confirm-archive-action');
+          var retConfirmBtn = document.getElementById('e-confirm-return-published');
+          var newItem = document.getElementById('e-new-item');
+          var newBtn = document.getElementById('e-new-btn');
+          var notice = document.getElementById('e-role-notice');
+
+          var isViewer = (sim.role === 'viewer');
+          var isScopedAuthor = (sim.role === 'editor' || sim.role === 'coordinator');
+          var isAal1 = (sim.aal === 'aal1');
+          var isErrMode = (sim.state === 'errors');
+          var canArchive = canPublishOrArchive(sim) && activeEventState !== 'archived';
+          var locked = false;
+
+          // M1: Viewers get no create action; row-level and confirm-level Archive enforce identical MFA+role rules
+          if (newItem) newItem.hidden = isViewer;
+          if (newBtn) newBtn.setAttribute('aria-disabled', String(isViewer));
+          Array.prototype.forEach.call(document.querySelectorAll('[data-row-archive]'), function (b) {
+            var r = b.closest('tr[data-ev-id]');
+            var rArchived = r && r.getAttribute('data-ev-state') === 'archived';
+            b.disabled = !canPublishOrArchive(sim) || rArchived;
+          });
+          if (arcConfirmBtn) arcConfirmBtn.disabled = !canArchive;
+          if (retConfirmBtn) retConfirmBtn.disabled = !(canPublishOrArchive(sim) && activeEventState === 'published');
+
+          appBtn.hidden = true;
+          retBtn.hidden = true;
+          pubBtn.hidden = false;
+          saveBtn.hidden = false;
+          saveBtn.textContent = 'Save draft';
+
+          if (isViewer) {
+            locked = true;
+            pubBtn.textContent = 'Read-only (Viewer)';
+            pubBtn.disabled = true;
+            saveBtn.disabled = true;
+            arcBtn.disabled = true;
+            notice.innerHTML = '<strong>Viewer read-only mode:</strong> Viewers may inspect schedules and event details without creating, editing, submitting, publishing or archiving.';
+          } else if (isScopedAuthor) {
+            var nonEd = ['approved', 'published', 'archived'].indexOf(activeEventState) !== -1;
+            locked = nonEd;
+            pubBtn.textContent = 'Submit for review';
+            pubBtn.disabled = nonEd || isErrMode;
+            saveBtn.disabled = nonEd;
+            arcBtn.disabled = true;
+            notice.innerHTML = nonEd
+              ? '<strong>Read-only for Editor / Coordinator:</strong> Approved, Published and Archived events can only be modified by an Admin or Approver.'
+              : '<strong>Scoped Editor / Coordinator mode:</strong> Edit your assigned draft and <strong>Submit for review</strong>. Publication requires an MFA-verified Admin or Approver.';
+          } else if (isAal1) {
+            // M2 / Q1: Without MFA (aal1), approved, published and archived events are strictly read-only
+            var aal1Locked = ['approved', 'published', 'archived'].indexOf(activeEventState) !== -1;
+            locked = aal1Locked;
+            pubBtn.textContent = 'Verify MFA to publish';
+            pubBtn.disabled = isErrMode;
+            saveBtn.disabled = aal1Locked;
+            arcBtn.disabled = true;
+            notice.innerHTML = aal1Locked
+              ? '<strong>MFA pending (aal1) — Read-only event:</strong> Approved, Published and Archived events cannot be modified without TOTP verification (<code>aal2</code>); unverified saves affect 0 database rows.'
+              : '<strong>MFA pending (aal1):</strong> Draft edits are permitted, but approving, publishing or archiving requires TOTP verification (<code>aal2</code>).';
+          } else {
+            arcBtn.disabled = !canArchive;
+            locked = (activeEventState === 'archived');
+            if (activeEventState === 'published') {
+              // M2 / Q2: Published event has no separate working draft — remove Publish and confirm direct update
+              pubBtn.hidden = true;
+              saveBtn.textContent = 'Save changes to published record…';
+              saveBtn.disabled = isErrMode;
+              retBtn.hidden = false;
+              retBtn.disabled = false;
+              notice.innerHTML = '<strong>Published event (direct database row):</strong> The database keeps no separate draft of a published event. Saving modifies the published database record immediately after confirmation.';
+            } else if (activeEventState === 'archived') {
+              pubBtn.hidden = true;
+              saveBtn.hidden = true;
+              retBtn.hidden = false;
+              retBtn.disabled = false;
+              notice.innerHTML = '<strong>Archived event:</strong> Hidden from public schedules without showing a cancellation banner. Select <strong>Return to draft</strong> to reopen editing.';
+            } else if (activeEventState === 'in_review') {
+              // M11: Review workflow offers Approve and Return to draft
+              pubBtn.textContent = 'Publish event…';
+              pubBtn.disabled = isErrMode;
+              appBtn.hidden = false;
+              appBtn.disabled = isErrMode;
+              retBtn.hidden = false;
+              retBtn.disabled = false;
+              saveBtn.disabled = false;
+              notice.innerHTML = '<strong>In review:</strong> Approve this event, return it to Draft for schedule changes, or publish directly to the database (<code>aal2</code> verified).';
+            } else if (activeEventState === 'approved') {
+              pubBtn.textContent = 'Publish event…';
+              pubBtn.disabled = isErrMode;
+              retBtn.hidden = false;
+              retBtn.disabled = false;
+              saveBtn.disabled = false;
+              notice.innerHTML = '<strong>Approved &amp; ready:</strong> Manually publish to the database when ready, or return to Draft.';
+            } else {
+              pubBtn.textContent = 'Publish event…';
+              pubBtn.disabled = isErrMode;
+              saveBtn.disabled = false;
+              notice.innerHTML = '<strong>Admin / Approver MFA mode:</strong> Visibility follows publication state directly. Cancelling is disabled until a backend <code>cancelled</code> state is approved.';
+            }
+          }
+
+          [titleIn, slugIn, catIn, startIn, endIn, venueIn, urlIn, extRegUrlIn, sumIn].forEach(function (el) { if (el) el.readOnly = locked; });
+          [fmtIn, regIn, featIn].forEach(function (el) { if (el) el.disabled = locked; });
+
+          // S5: Cleanly apply and restore ALL fields mutated by ?state=errors (including endIn!)
+          if (isErrMode) {
+            endIn.value = '2027-01-14T08:00';
+            endIn.setAttribute('aria-invalid', 'true');
+            venueIn.value = '';
+            venueIn.setAttribute('aria-invalid', 'true');
+            sumIn.value = 'Too short';
+            sumIn.setAttribute('aria-invalid', 'true');
+            document.getElementById('e-err-wrap').hidden = false;
+          } else {
+            if (endIn.value === '2027-01-14T08:00' || !venueIn.value || sumIn.value === 'Too short') {
+              var curRow = activeEventId ? document.querySelector('tr[data-ev-id="' + activeEventId + '"]') : null;
+              startIn.value = curRow ? curRow.getAttribute('data-ev-start') : '2027-02-10T14:00';
+              endIn.value = curRow ? curRow.getAttribute('data-ev-end') : '2027-02-10T16:30';
+              venueIn.value = curRow ? curRow.getAttribute('data-ev-venue') : 'Sample Seminar Room 1';
+              sumIn.value = curRow ? curRow.getAttribute('data-ev-summary') : 'Synthetic event draft awaiting schedule confirmation and editorial review.';
+              clearEventErrors();
+            }
+          }
+          recomputeEventMetrics();
+        }
+
+        regIn.addEventListener('change', syncRegistrationFields);
+
+        // Primary action button handler (Publish modal, Submit for review, or MFA refusal notice)
+        document.getElementById('e-publish-btn').addEventListener('click', function () {
+          var sim = getSim();
+          if (sim.role === 'viewer') return;
+          if (sim.aal === 'aal1' && (sim.role === 'admin' || sim.role === 'approver')) {
+            if (window.Batch02) {
+              window.Batch02.notify('e-action-toast', 'warning', 'Nothing was changed (MFA verification required)', '0 database rows were modified. Complete TOTP verification (aal2) before publishing or approving events.');
+            }
+            return;
+          }
+          if (!validateActiveEvent()) return;
+          if (sim.role === 'editor' || sim.role === 'coordinator') {
+            applyEventStateTransition('in_review', 'success', 'Submitted for review (SYNTHETIC)', 'Event state changed to In review for Admin or Approver approval.');
+            return;
+          }
+          if (canPublishOrArchive(sim)) {
+            window.syncEventPreview();
+            if (window.Batch02) window.Batch02.openDialog('e-publish-dialog');
+          }
+        });
+
+        // Approve & Return to draft actions (M11)
+        document.getElementById('e-approve-btn').addEventListener('click', function () {
+          var sim = getSim();
+          if (!canPublishOrArchive(sim)) return;
+          if (!validateActiveEvent()) return;
+          applyEventStateTransition('approved', 'success', 'Event approved (SYNTHETIC)', 'Status changed to Approved. Ready for manual database publication.');
+        });
+
+        document.getElementById('e-return-draft-btn').addEventListener('click', function () {
+          var sim = getSim();
+          if (!canPublishOrArchive(sim)) return;
+          if (activeEventState === 'published') {
+            window.syncEventPreview();
+            if (window.Batch02) window.Batch02.openDialog('e-return-published-dialog');
+            return;
+          }
+          applyEventStateTransition('draft', 'success', 'Returned to draft (SYNTHETIC)', 'Event status changed to Draft and unlocked for editing.');
+        });
+
+        document.getElementById('e-confirm-return-published').addEventListener('click', function () {
+          var sim = getSim();
+          if (window.Batch02) window.Batch02.closeDialog('e-return-published-dialog');
+          if (!canPublishOrArchive(sim) || activeEventState !== 'published') return;
+          applyEventStateTransition('draft', 'warning', 'Returned published event to draft (SYNTHETIC)', 'Published status removed. The event is withdrawn from public database views until published again.');
+        });
+
+        // Save draft OR Save changes to published event confirmation (M2)
+        document.getElementById('e-save-btn').addEventListener('click', function () {
+          var sim = getSim();
+          if (sim.role === 'viewer') return;
+          if (!validateActiveEvent()) return;
+          if (activeEventState === 'published') {
+            if (!canPublishOrArchive(sim)) {
+              if (window.Batch02) window.Batch02.notify('e-action-toast', 'warning', 'Nothing was changed (0 rows affected)', 'Database refused unverified update to a published event.');
+              return;
+            }
+            window.syncEventPreview();
+            if (window.Batch02) window.Batch02.openDialog('e-save-published-dialog');
+            return;
+          }
+          applyEventStateTransition(activeEventState, 'success', 'Event draft saved (SYNTHETIC)', 'Schedule and required fields validated in synthetic workspace.');
+        });
+
+        // Confirm modal commitments
+        document.getElementById('e-confirm-publish-action').addEventListener('click', function () {
+          var sim = getSim();
+          if (window.Batch02) window.Batch02.closeDialog('e-publish-dialog');
+          if (!canPublishOrArchive(sim)) return;
+          applyEventStateTransition('published', 'success', 'Published in the database (SYNTHETIC)', 'Event status changed to Published in database. Public website pages still read static content until cutover.');
+        });
+
+        document.getElementById('e-confirm-save-published').addEventListener('click', function () {
+          var sim = getSim();
+          if (window.Batch02) window.Batch02.closeDialog('e-save-published-dialog');
+          if (!canPublishOrArchive(sim)) return;
+          applyEventStateTransition('published', 'success', 'Published event updated (SYNTHETIC)', 'Changes were saved directly to the published database row and revision history.');
+        });
+
+        document.getElementById('e-confirm-archive-action').addEventListener('click', function () {
+          var sim = getSim();
+          if (window.Batch02) window.Batch02.closeDialog('e-archive-dialog');
+          if (!canPublishOrArchive(sim)) {
+            if (window.Batch02) window.Batch02.notify('e-action-toast', 'warning', 'Nothing was changed (archive refused)', 'Archiving requires ADMIN or APPROVER with MFA (aal2).');
+            return;
+          }
+          applyEventStateTransition('archived', 'warning', 'Event archived (SYNTHETIC)', 'Event withdrawn from public database views (no public cancellation banner is shown).');
+        });
+
+        var table = document.getElementById('e-table');
+        if (table) {
+          table.addEventListener('click', function (event) {
+            var btn = event.target.closest('[data-select-event]');
+            if (!btn) return;
+            var row = btn.closest('tr[data-ev-id]');
+            if (row) loadRow(row);
+            var menu = btn.closest('details.c1-menu');
+            if (menu) menu.open = false;
+          });
+        }
+
+        document.addEventListener('click', function (event) {
+          var calBtn = event.target.closest('[data-cal-pick]');
+          if (!calBtn) return;
+          var targetRow = document.querySelector('tr[data-ev-id="' + calBtn.getAttribute('data-cal-pick') + '"]');
+          if (targetRow) {
+            if (window.Batch02) window.Batch02.activateTab('e-tab-list');
+            loadRow(targetRow);
+          }
+        });
+
+        // Filter form + zero-match empty state (S9)
+        var filterForm = document.getElementById('e-filter-form');
+        var filterEmpty = document.getElementById('e-filter-empty');
+        function applyEventFilter() {
+          var q = document.getElementById('e-q').value.trim().toLowerCase();
+          var pub = document.getElementById('e-pub-filter').value;
+          var tm = document.getElementById('e-time-filter').value;
+          var visible = 0;
+          Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), function (row) {
+            var okQ = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+            var okP = !pub || row.getAttribute('data-ev-state') === pub;
+            var okT = !tm || row.getAttribute('data-ev-time') === tm;
+            var show = okQ && okP && okT;
+            row.hidden = !show;
+            if (show) visible++;
+          });
+          if (filterEmpty) filterEmpty.hidden = (visible > 0);
+        }
+        if (filterForm && table) {
+          filterForm.addEventListener('submit', applyEventFilter);
+        }
+        document.getElementById('e-filter-reset').addEventListener('click', function () {
+          document.getElementById('e-q').value = '';
+          document.getElementById('e-pub-filter').value = '';
+          document.getElementById('e-time-filter').value = '';
+          applyEventFilter();
+        });
+
+        // New event draft (M1: blocked for Viewers)
+        document.getElementById('e-new-btn').addEventListener('click', function (event) {
+          var sim = getSim();
+          if (sim.role === 'viewer') {
+            event.preventDefault();
+            return;
+          }
+          if (window.Batch02) window.Batch02.activateTab('e-tab-list');
+          activeEventId = null;
+          activeEventState = 'draft';
+          document.getElementById('e-ed-state-badge').textContent = 'New draft';
+          document.getElementById('e-ed-time-badge').textContent = 'Upcoming (computed)';
+          titleIn.value = 'SYNTHETIC — New Technical Seminar Draft';
+          slugIn.value = 'synthetic-new-technical-seminar-draft';
+          catIn.value = 'Technical Workshop';
+          fmtIn.value = 'in_person';
+          startIn.value = '2027-02-10T14:00';
+          endIn.value = '2027-02-10T16:30';
+          venueIn.value = 'Sample Seminar Room 1';
+          urlIn.value = '';
+          regIn.value = 'none';
+          extRegUrlIn.value = '';
+          sumIn.value = 'Synthetic event draft awaiting schedule confirmation and editorial review.';
+          featIn.checked = false;
+          clearEventErrors();
+          syncRegistrationFields();
+          syncEventPermissions();
+        });
+
+        syncRegistrationFields();
+        if (window.Batch02) window.Batch02.onStateChange(syncEventPermissions);
+      })();
+    </script>
+  </body>
+</html>

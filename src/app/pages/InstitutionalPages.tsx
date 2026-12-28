@@ -49,9 +49,10 @@ export function CommunitiesPage() {
       <TemporaryPhotograph photoKey={temporaryPhotoPlacements.communities} />
       <ContentPanel variant="muted"><ul className="interior-list">{communitiesSection.regionalCollaborations.map(entry => <li key={entry}>{entry}</li>)}</ul><TextLink href="/gallery">View documented photography</TextLink></ContentPanel>
     </EditorialSection>
-    <EditorialSection title="Local chapter and affinity group status" id="local-status">
+    {/* Fixed wording could contradict a published, charter-verified chapter. */}
+    {import.meta.env.VITE_PUBLIC_CONTENT_ENABLED !== 'true' && <EditorialSection title="Local chapter and affinity group status" id="local-status">
       <div className="ds-grid-2"><InfoPanel kicker="Local chapters" title="No confirmed local chapters listed"><p>A global society listing is not confirmation of a Student Branch Chapter. Local chapter listings require formal IEEE charter documentation.</p></InfoPanel><InfoPanel kicker="Local affinity groups" title="No confirmed local affinity groups listed"><p>Global affinity networks and humanitarian programs are distinct from a chartered Univ-Rwanda Student Branch group. Confirmed local status will be listed separately.</p></InfoPanel></div>
-    </EditorialSection>
+    </EditorialSection>}
     <InstitutionalCta title="Find your place in the IEEE community" />
   </div>
 }

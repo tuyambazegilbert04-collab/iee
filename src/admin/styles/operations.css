@@ -1,0 +1,56 @@
+/* Batch 03 (ADMIN-004, ADMIN-006). Ported from the approved specimen; existing tokens only. */
+.b3-door { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem 1.5rem; padding-block:1.25rem; border-top:2px solid var(--ieee-cyan); }
+.b3-door__about { display:grid; gap:.35rem; min-width:0; flex:1 1 18rem; }
+.b3-door h2 { font-size:var(--admin-h3); font-weight:600; line-height:1.3; overflow-wrap:anywhere; }
+.b3-door__meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:.25rem 1rem; font-size:.875rem; }
+.b3-door__actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+.b3-door__why { flex:1 1 100%; }
+.b3-pick { display:flex; flex-wrap:wrap; align-items:flex-end; gap:.75rem; padding:1rem; }
+.b3-pick .admin-field { flex:1 1 14rem; min-width:0; margin:0; }
+.b3-pick > .admin-help { flex:1 1 100%; }
+.b3-assurance { font-weight:600; }
+.b3-assurance[data-assurance=self_asserted_walkin] { padding-bottom:1px; border-bottom:1px dashed var(--status-warning-text); color:var(--status-warning-text); }
+.b3-sessions { display:grid; grid-template-columns:minmax(0,1fr); gap:1.5rem; align-items:start; }
+.b3-sessions__bar { justify-content:space-between; align-items:flex-end; }.b3-sessions__bar .admin-field { flex:0 1 18rem; margin:0; }
+.b3-code { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; padding:1.5rem; border-top:2px solid var(--ieee-cyan); }
+.b3-code header { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:.75rem; }
+.b3-timeline { display:grid; grid-template-columns:minmax(0,1fr); gap:.75rem; }
+.b3-timeline :is(h3,h4) { margin:0; font-size:1rem; font-weight:600; }
+.b3-timeline ol { display:grid; gap:.75rem; }
+.b3-timeline li { display:grid; gap:.15rem; padding-left:.875rem; border-left:2px solid var(--ieee-blue); font-size:.875rem; overflow-wrap:anywhere; }
+.b3-timeline small { font-size:.8125rem; color:var(--text-secondary); }
+.b3-group { display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem 1rem; min-width:0; margin:0; padding:1rem 1.25rem 1.25rem; border:1px solid var(--border-subtle); border-radius:4px; }
+.b3-group legend { padding:0 .35rem; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ieee-navy); }
+.b3-group > :is(.admin-guard,.b3-later) { grid-column:1 / -1; }
+.b3-reason { display:grid; grid-template-columns:minmax(0,1fr); gap:.35rem; }
+.b3-reason textarea { min-height:5rem; }
+.b3-later { padding:.75rem 1rem; background:var(--surface-muted); border-left:2px solid var(--border-control); font-size:.8125rem; line-height:1.5; }
+.b3-answers { display:grid; grid-template-columns:minmax(0,1fr); gap:.75rem; }
+.b3-answers > div { display:grid; gap:.15rem; padding:.75rem 1rem; background:var(--surface-muted); border:1px solid var(--border-subtle); border-radius:4px; }
+.b3-answers dt { font-size:.8125rem; font-weight:600; color:var(--text-secondary); }
+.b3-answers dd { font-size:.9375rem; white-space:pre-wrap; overflow-wrap:anywhere; }
+.b3-queue { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:1.5rem; align-items:start; }
+.b3-queue__back { display:none; }
+.b3-review { padding-top:1.25rem; border-top:1px solid var(--border-subtle); }
+.admin-details dd > small { font-size:.8125rem; color:var(--text-secondary); }
+@media(min-width:561px) { .b3-group--pair { grid-template-columns:repeat(2,minmax(0,1fr)); }.b3-group--three { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(min-width:1440px) { .b3-sessions[data-code] { grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); } }
+@media(min-width:1024px) and (max-width:1439px) {
+  /* The list shares the row with the open submission, so its records are labelled blocks, never a cut-off table. */
+  .b3-queue .admin-records__scroll { overflow:visible; }.b3-queue .admin-records thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .b3-queue .admin-records :is(table,tbody,tr,tbody th,td) { display:block; }.b3-queue .admin-records tr { padding:1rem 0; border-bottom:1px solid var(--border-subtle); }
+  .b3-queue .admin-records :is(tbody th,td) { padding:.2rem 0; border:0; }.b3-queue .admin-records tr[data-selected] { padding-left:.75rem; background:var(--ieee-cyan-tint); box-shadow:inset 2px 0 var(--ieee-cyan); }
+  .b3-queue .admin-records tr[data-selected] > * { padding-left:0; background:none; box-shadow:none; }
+}
+@media(max-width:1023px) {
+  .b3-queue { grid-template-columns:minmax(0,1fr); }.b3-queue[data-open] .b3-queue__list,.b3-queue:not([data-open]) .b3-queue__detail { display:none; }.b3-queue__back { display:block; }
+}
+@media(max-width:768px) {
+  /* At the door, check-in comes first: the same actions remain in the strip and the panels below. */
+  .admin-main:has(.b3-door) .admin-header { padding-block:.75rem; }
+  .admin-main:has(.b3-door) .admin-header :is(ol,p,.admin-search,.admin-tasks) { display:none; }.admin-main:has(.b3-door) .admin-header h1 { margin-block:0; font-size:1.375rem; }
+  .b3-door { padding-block:.875rem; }.b3-door__actions,.b3-door__actions .ds-btn { flex:1 1 auto; }.b3-code { padding:1rem; }.b3-group { padding-inline:.875rem; }
+}
+/* An open action menu is never cut off by its table, nor by the edge of a telephone. */
+.b3-workspace .admin-records__scroll:has(details[open]) { overflow:visible; }
+@media(max-width:480px) { .b3-workspace .admin-records__actions .admin-actions > div { right:auto; left:0; } }

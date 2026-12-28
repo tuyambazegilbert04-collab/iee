@@ -1,6 +1,6 @@
 # IEEE Univ-Rwanda Student Branch — Engineering Progress Tracker
 
-**Latest status (27 December 2026):** Phase 5.3C.2 Batch 01 is **CLOSED — CONDITIONAL ACCEPTANCE, FOLLOW-UP DEFERRED**. See [closure and deferred list](#batch-01-closure). Batch 02 has not started. The disposition below is the earlier record.
+**Latest status (27 December 2026):** Phase 5.3C.2 Batch 01 is **CLOSED — CONDITIONAL ACCEPTANCE, FOLLOW-UP DEFERRED**. See [closure and deferred list](#batch-01-closure). Batch 02 is **CLOSED — OWNER-ACCEPTED (LOCAL ACCEPTANCE)**; see [its closure](PHASE_5_3C2_BATCH_02_FINAL_COMPLETION_AUDIT.md#part-9--owner-acceptance-and-closure). Batch 03 (ADMIN-004 and ADMIN-006) is **built and tested locally, waiting for independent QA**; see [its report](PHASE_5_3C2_BATCH_03_IMPLEMENTATION.md). The disposition below is the earlier record.
 
 **Current Gate Disposition:** **Phases 0–4 CLOSED FOR DEVELOPMENT PROGRESSION.** Phase 4 closure is Gilbert-authorized at published revision `c7a60eb`; the additional comprehensive Carbon review was deliberately waived. No Phase 4 visual acceptance poll is claimed, and visual, content, portrait-consent, accessibility and production-release conditions remain open. Phase 5.1 and all Phase 5.2A–F database engineering are owner-accepted and CLOSED FOR LOCAL DEVELOPMENT with all recorded conditions preserved. Accepted baseline: 45/45 active tables, 15 migrations, six manifests, 110/92/11 independently passing groups. Phase 5.3B B1–B6 and ADM-B01–B10 are independently accepted and CLOSED FOR LOCAL DEVELOPMENT by Gilbert; final production-screen visual approval remains pending. PRESERVATION-01/DEPENDENCY-01 remediation awaits independent verification and the 5.3C master plan awaits owner review; only the two prior checkpoint commits exist. Approved Concept B and motion system remain binding; no redesign is authorized. Hosted/live operations remain unauthorized.
 **Last Updated:** 2026-12-11
@@ -288,3 +288,37 @@ Details: [implementation report](PHASE_5_3C2_BATCH_01_IMPLEMENTATION.md).
 - **Foundation to reuse unchanged:** the administration shell, components, access rules and live adapters from Batch 01. New database work must be additive, starting at migration 0017.
 - **Limits:** events and forms can be designed, but live registration and submissions wait for the Phase 5.4 gates.
 - **Deferred items that affect Batch 02:** F1 and F2 before any live check; F8 before real content is stored.
+
+## 27 December 2026 — Batch 02 design started (Phase 5.3C.1)
+
+Gilbert confirmed ADMIN-002, ADMIN-003 and ADMIN-005 as Batch 02, **design only**, with Carbon as design lead, Claude Opus as technical collaborator and Copilot as reviewer after the freeze. The [technical review](PHASE_5_3C1_BATCH_02_TECHNICAL_REVIEW.md) is complete; Carbon's specimens had not started at that point. No production code, migration, hosted service, commit, push or deployment is authorized.
+
+Carbon then completed the three specimens. The [post-design review](PHASE_5_3C1_BATCH_02_POST_DESIGN_REVIEW.md) found eleven required corrections, so they are **not frozen** and Copilot's review waits.
+
+Carbon corrected all 25 findings. The [technical re-verification](PHASE_5_3C1_BATCH_02_POST_REMEDIATION_TECHNICAL_VERIFICATION.md) is **conditionally ready**: 21 pass, 2 partial and 2 fail, with ten small corrections (R1–R10) listed. One failure (S7) came from an error in the earlier review. Batch 02 is not frozen.
+
+## 27 December 2026 — Batch 02 implementation, Stage A checkpoint (Phase 5.3C.2)
+
+Gilbert authorized full-stack implementation, with Claude Opus as sole owner and Carbon's corrected specimens as the reference. ADMIN-002, ADMIN-003 and ADMIN-005 now work against a real local database. Work is paused for Codex's responsive and usability audit; **this is not completion**.
+
+- Migration 0017 is additive and is **not** applied to the hosted database.
+- Nothing is committed, pushed or deployed. The public website is unchanged unless `VITE_PUBLIC_CONTENT_ENABLED=true`.
+- Test results, access instructions and limits: [implementation record](PHASE_5_3C2_BATCH_02_IMPLEMENTATION.md).
+
+## 27 December 2026 — Batch 02 Stage B and final completion audit
+
+Codex's one finding is fixed. The [final completion audit](PHASE_5_3C2_BATCH_02_FINAL_COMPLETION_AUDIT.md) verdict is **CONDITIONAL GO**: all three modules work against a real local database, and four plan items are not built (revision viewing, direct record addresses, campus and date filters, rejection reasons). Migration 0017 is not on the hosted project. Nothing is committed, pushed or deployed, and Batch 03 has not started.
+
+## 27 December 2026 — Batch 02 plan gaps completed
+
+Gilbert authorized the four plan items the audit found missing. Version history with comparison, direct addresses for events and forms, campus and date filters, and a required reason for returning content to draft now work on the local database. Migration 0018 is new and additive. Neither 0017 nor 0018 is on the hosted project, and nothing is committed, pushed or deployed. Results and open points: [completion audit, Part 8](PHASE_5_3C2_BATCH_02_FINAL_COMPLETION_AUDIT.md#part-8--completion-of-the-four-plan-gaps). Next: Copilot's independent QA.
+
+## 28 December 2026 — Batch 02 closed, Batch 03 started
+
+- **BATCH 02: CLOSED — OWNER-ACCEPTED (LOCAL ACCEPTANCE).** All four plan items found missing by the audit are marked **developed**. Details, Codex's result and release limits: [closure record](PHASE_5_3C2_BATCH_02_FINAL_COMPLETION_AUDIT.md#part-9--owner-acceptance-and-closure).
+- **Batch 03** covers ADMIN-004 Native Attendance and ADMIN-006 Form Submissions, on the local database only. Commits, pushes, deployment and hosted changes are not authorized.
+- **Batch 03 so far:** migration 0019 adds the local database functions for both screens, including the owner-approved attendance export for one session, and passes 10 of 10 test groups; the earlier database suites still pass. No production screen exists yet: Carbon designs them first. Public check-in, public form submission and related email stay blocked on Phase 5.4. See the [readiness record](PHASE_5_3C1_BATCH_03_READINESS.md) and [Carbon's brief](PHASE_5_3C1_BATCH_03_CARBON_DESIGN_BRIEF.md).
+
+## 28 December 2026 — Batch 03 screens built locally
+
+Gilbert approved the designs subject to all 14 review findings. All 14 are resolved, and ADMIN-004 and ADMIN-006 now work against the local database. Public check-in, public forms and related email still wait for Phases 5.4 and 5.6. Gilbert approved merging into `main` and deploying the website before independent QA. Migrations 0017 to 0019 are not on the hosted database, so the Batch 02 and 03 screens show an error on the live site until they are applied. Next: that decision, and independent QA by Codex and Copilot. Results and handover: [implementation report](PHASE_5_3C2_BATCH_03_IMPLEMENTATION.md).

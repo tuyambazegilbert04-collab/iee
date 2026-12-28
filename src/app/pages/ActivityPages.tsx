@@ -7,7 +7,8 @@ import { EditorialSection, InstitutionalCta } from './PageComponents'
 
 export function ActivityArchivePage({news=false}:{news?:boolean}) {
   return <div className="interior-page" data-page-group="b">
-    {!news&&<EditorialSection title="Upcoming events" id="upcoming-events"><EmptyState title="No upcoming events are currently listed" description="Explore the documented activity archive below. New dates and registration details will be listed once confirmed." /></EditorialSection>}
+    {/* A build with published records lists its events above this archive. */}
+    {!news&&import.meta.env.VITE_PUBLIC_CONTENT_ENABLED !== 'true'&&<EditorialSection title="Upcoming events" id="upcoming-events"><EmptyState title="No upcoming events are currently listed" description="Explore the documented activity archive below. New dates and registration details will be listed once confirmed." /></EditorialSection>}
     <EditorialSection title={news?'Activity photo reports':'Documented activity archive'} id="activity-archive" intro="A curated record from the branch’s existing photographs. Exact activity dates are not published where they have not been confirmed. These are documented activities, not open registrations.">
       <FilterCollection items={archiveActivities}>{items=><div className="ds-grid-3">{items.map(item=><article key={item.id} id={item.id} className="interior-archive-card">
         {item.id === 'campus-forums' ? <TemporaryPhotograph photoKey={temporaryPhotoPlacements.campusActivity} ratio="16/10" /> : <ImageFrame {...item.image} ratio="16/10" flush />}
