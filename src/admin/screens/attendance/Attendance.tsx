@@ -18,7 +18,7 @@ import { Button } from '../../../components/ui'
 import { useUnsavedGuard } from '../editorial/useUnsavedGuard'
 import { CheckInForm, CorrectionForm, ExportForm, FullCheckIn, LateForm, RevokeForm, SessionForm, StatusForm } from './dialogs'
 import { RegistrationsPanel, RosterPanel } from './Roster'
-import { clock, dateText, day, defaultEvent, defaultSession, isOpen, mayCheckIn, moment, openUntil, sessionActions, sessionTypes, stateLabels, stateTones } from './rules'
+import { clock, dateText, day, defaultEvent, defaultSession, isOpen, mayCheckIn, moment, openUntil, sessionActions, sessionTypes, stateLabels, stateTones, windowText, windowWarnings } from './rules'
 import type { SessionAction } from './rules'
 const REFRESH = 30_000
 type Ask = { kind: 'create' } | { kind: 'edit' | 'late' | 'export'; session: EventSession } | { kind: 'status'; session: EventSession; status: SessionStatus } | { kind: 'checkin'; session: EventSession; form: Form } | { kind: 'correct' | 'answers'; session: EventSession; entry: RosterEntry } | { kind: 'revoke'; code: SessionCode }
@@ -80,7 +80,9 @@ export function Attendance({ access, service, recordId, basePath = '/admin', onS
   const reopen = () => { refresh(); setDirty(false); setOpen(false) }
   const act = (target: EventSession, action: SessionAction) => { const status = targets[action]; start(status ? { kind: 'status', session: target, status } : { kind: action === 'late' ? 'late' : 'edit', session: target }) }
   const now = Date.parse(sessions.loaded?.at ?? '') || opened, actions = session ? sessionActions(session, now) : [], until = session && openUntil(session)
-  const checkInBlocked = !checker ? 'Your role cannot check people in' : !session ? 'Create a session first' : session.state === 'archived' ? 'This session is archived' : !mayCheckIn(session, override) ? session.state === 'upcoming' ? `Check-in opens at ${clock(session.opensAt)}` : 'Check-in is not open' : forms.resource.status === 'loading' ? 'Loading the check-in form…' : !form ? 'The check-in form is not accepting responses' : false
+  // Only while the times still matter: not after check-in has ended, closed or been extended.
+  const warnings = session && ['draft', 'upcoming', 'awaiting_officer', 'open', 'closing_soon'].includes(session.state) ? windowWarnings(session.values) : []
+  const checkInBlocked = !checker ? 'Your role cannot check people in' : !session ? 'Create a session first' : session.state === 'archived' ? 'This session is archived' : !mayCheckIn(session, override) ? session.state === 'upcoming' ? `Check-in opens at ${day(session.opensAt) === day(new Date(now).toISOString()) ? clock(session.opensAt) : moment(session.opensAt)}, Kigali time` : 'Check-in is not open' : forms.resource.status === 'loading' ? 'Loading the check-in form…' : !form ? 'The check-in form is not accepting responses' : false
   const createBlocked = !manager ? 'Your role can read sessions only' : !event ? 'Choose an event first' : !event.active && 'This event cannot take new sessions'
   const exportBlocked = !exporter ? 'Your role cannot export attendance' : !verified ? 'Verify with your authenticator app first' : !session ? 'Choose a session first' : session.exportable === null && 'Only for sessions assigned to you'
   const checkIn = () => { if (session && form) start({ kind: 'checkin', session, form }) }
@@ -92,9 +94,10 @@ export function Attendance({ access, service, recordId, basePath = '/admin', onS
     tasks={allowed ? <><h2 className="admin-tasks__title">Attendance actions</h2><ul><TaskButton title="Check in a participant" hint="Name, email address and a reason are required" blocked={checkInBlocked} onClick={checkIn} /><TaskButton title="Create a session" hint="Starts as a draft" blocked={createBlocked} onClick={() => start({ kind: 'create' })} /><TaskButton title="Export attendance" hint="One session as a spreadsheet file" blocked={exportBlocked} onClick={() => session && start({ kind: 'export', session })} /></ul></> : <p>Event permission is required.</p>}>
     <AccessBoundary access={access} hub="events" action={home}>
       <div className="overview-context b3-context"><span>ADMIN-004</span><Provenance origin={service.events.origin} /></div>
-      {session && <section className="b3-door" aria-label="Selected session"><div className="b3-door__about"><h2>{session.values.title}</h2><p className="b3-door__meta"><RecordStatus tone={stateTones[session.state]}>{stateLabels[session.state]}</RecordStatus>{until ? <strong>{until}</strong> : <span>Check-in {clock(session.opensAt)}–{clock(session.closesAt)}{day(session.opensAt) !== day(session.closesAt) && ` (${day(session.closesAt)})`}</span>}<span>{session.present} present</span></p></div>
+      {session && <section className="b3-door" aria-label="Selected session"><div className="b3-door__about"><h2>{session.values.title}</h2><p className="b3-door__meta"><RecordStatus tone={stateTones[session.state]}>{stateLabels[session.state]}</RecordStatus>{until ? <strong>{until}</strong> : <span>Check-in {windowText(session)}, Kigali time</span>}<span>{session.present} present</span></p></div>
         <div className="b3-door__actions">{checker && <Button variant="pill-solid" disabled={Boolean(checkInBlocked)} onClick={checkIn}>Check in</Button>}{actions.filter(action => ['open', 'close', 'late'].includes(action)).map(action => <Button key={action} onClick={() => act(session, action)}>{actionLabels[action]}</Button>)}</div>
-        {checker && checkInBlocked && <p className="admin-help b3-door__why">{checkInBlocked}.</p>}</section>}
+        {checker && checkInBlocked && <p className="admin-help b3-door__why">{checkInBlocked}.</p>}
+        {warnings.length > 0 && <div className="b3-door__why"><GuardNote><strong>Check-in and session times do not match.</strong> {warnings.join(' ')}{session.canEdit && ' Change them in Edit details.'}</GuardNote></div>}</section>}
       <OperationalLedger items={[
         { label: 'Sessions', value: sessionsReady ? data.length : null, note: sessionsReady ? `${data.filter(item => isOpen(item.state)).length} open now` : 'Records unavailable' },
         { label: 'Present', value: session?.present ?? null, note: !session ? 'No session selected' : rosterReady ? `${tally('excused')} excused and ${tally('voided')} voided are not counted` : `${session.selfReported} self-reported` },
@@ -119,7 +122,7 @@ export function Attendance({ access, service, recordId, basePath = '/admin', onS
                     {shown.length ? <RecordTable caption="Sessions of this event" rows={shown} selectedId={session.id} columns={[
                       { key: 'title', label: 'Session', render: row => <><button type="button" className="admin-link b2-wrap" aria-current={row.id === session.id || undefined} onClick={() => setPicked(row.id)}>{row.values.title}</button><small>{sessionTypes[row.values.type]} · {row.values.location}</small></> },
                       { key: 'when', label: 'When', render: row => <>{dateText(row.values.date)}<small>{row.values.start}–{row.values.end}</small></> },
-                      { key: 'state', label: 'State', render: row => <><RecordStatus tone={stateTones[row.state]}>{stateLabels[row.state]}</RecordStatus><small>{openUntil(row) ?? `Check-in ${clock(row.opensAt)}–${clock(row.closesAt)}`}</small></> },
+                      { key: 'state', label: 'State', render: row => <><RecordStatus tone={stateTones[row.state]}>{stateLabels[row.state]}</RecordStatus><small>{openUntil(row) ?? `Check-in ${windowText(row)}`}</small></> },
                       { key: 'present', label: 'Present', render: row => row.present }]}
                       actions={manager || override ? row => { const list = sessionActions(row, now); return list.length ? <ActionMenu label="Actions" accessibleLabel={`Actions for ${row.values.title}`} actions={list.map(action => ({ label: actionLabels[action], danger: action === 'archive', onSelect: () => act(row, action) }))} /> : null } : undefined} />
                       : <section className="admin-card b2-empty"><h3>No session is in this state</h3><Button onClick={() => { setFilter(''); document.getElementById('session-state')?.focus() }}>Show all sessions</Button></section>}

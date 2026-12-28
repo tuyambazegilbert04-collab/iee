@@ -41,7 +41,7 @@ export function Component() {
     <label>Resource state<select aria-label="Resource state" value={resource} onChange={e => setResource(e.target.value as ResourceStatus)}>{['unconfigured', 'loading', 'empty', 'populated', 'error', 'denied'].map(s => <option key={s}>{s}</option>)}</select></label>
     <label>Motion<select aria-label="Motion" value={mode} onChange={e => setMode(e.target.value as MotionMode)}>{['normal', 'unavailable', 'initialization-failure'].map(m => <option key={m}>{m}</option>)}</select></label>
     <label><input type="checkbox" checked={slow} onChange={e => setSlow(e.target.checked)} />Slow adapter</label><label><input type="checkbox" checked={rejectSave} onChange={e => setRejectSave(e.target.checked)} />Reject save</label><label><input type="checkbox" checked={stale} onChange={e => setStale(e.target.checked)} />Stale observations</label><label><input type="checkbox" checked={gaps} onChange={e => setGaps(e.target.checked)} />Live contract gaps</label><button type="button" onClick={() => setMounted(!mounted)}>{mounted ? 'Unmount preview' : 'Mount preview'}</button>
-  </div></details></section>{mounted && <MotionProvider mode={mode}>{composition === 'overview' ? <Screens access={access} resource={resource} slow={slow} rejectSave={rejectSave} stale={stale} gaps={gaps} /> : <Preview access={access} resource={resource} slow={slow} rejectSave={rejectSave} />}</MotionProvider>}</>
+  </div></details></section>{mounted && <MotionProvider mode={mode}>{composition === 'overview' ? <Screens onSignOut={async () => setSession('signed-out')} access={access} resource={resource} slow={slow} rejectSave={rejectSave} stale={stale} gaps={gaps} /> : <Preview access={access} resource={resource} slow={slow} rejectSave={rejectSave} />}</MotionProvider>}</>
 }
 function Preview({ access, resource, slow, rejectSave }: { access: AccessSnapshot; resource: ResourceStatus; slow: boolean; rejectSave: boolean }) {
   const location = useLocation(), route = resolveAdminRoute(location.pathname, '/__dev/admin'), current = hubs.find(h => h.id === route?.hub) ?? hubs[0]
@@ -62,9 +62,9 @@ function Preview({ access, resource, slow, rejectSave }: { access: AccessSnapsho
   </AccessBoundary></AdminShell>
 }
 
-function Screens({ access, resource, slow, rejectSave, stale, gaps }: { access: AccessSnapshot; resource: ResourceStatus; slow: boolean; rejectSave: boolean; stale: boolean; gaps: boolean }) {
+function Screens({ access, resource, slow, rejectSave, stale, gaps, onSignOut }: { onSignOut: () => Promise<void>; access: AccessSnapshot; resource: ResourceStatus; slow: boolean; rejectSave: boolean; stale: boolean; gaps: boolean }) {
   const [store] = useState(createSyntheticStore)
   const role = access.status === 'active' ? access.role : undefined
   const services = useMemo(() => { const options: SyntheticOptions = { status: resource, delay: slow ? 900 : 30, reject: rejectSave, stale, gaps, role, pause, onLoad: () => { loads++ }, onSave: () => { saves++ } }; return createSyntheticServices(options, store) }, [resource, slow, rejectSave, stale, gaps, store, role])
-  return <AdminApp basePath="/__dev/admin" access={access} services={services} />
+  return <AdminApp basePath="/__dev/admin" access={access} services={services} onSignOut={onSignOut} />
 }

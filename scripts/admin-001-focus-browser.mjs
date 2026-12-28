@@ -28,7 +28,7 @@ const tests = {
   },
   async 'drawer wraps focus both ways and reduced motion keeps it'() {
     const page = await open(390); await page.emulateMedia({ reducedMotion: 'reduce' }); await menu(page).click(); await drawer(page).waitFor()
-    const first = drawer(page).getByRole('button', { name: 'Close Administration navigation' }), last = drawer(page).getByRole('link', { name: 'Analytics, Audit & Settings' })
+    const first = drawer(page).getByRole('button', { name: 'Close Administration navigation' }), last = drawer(page).getByRole('button', { name: 'Sign out' })
     await focused(first, 'initial'); await page.keyboard.press('Shift+Tab'); await focused(last, 'wrap back'); await page.keyboard.press('Tab'); await focused(first, 'wrap forward')
     await page.keyboard.press('Escape'); await closed(page); await focused(menu(page), 'restore')
   },
@@ -45,9 +45,10 @@ const tests = {
   },
   async 'account controls are present in the drawer; topbar targets are 44px'() {
     const page = await open(320, 480); await menu(page).click(); const out = drawer(page).getByRole('button', { name: 'Sign out' }); await out.scrollIntoViewIfNeeded()
-    assert(await out.isVisible()); assert(await out.isDisabled()); assert((await out.boundingBox()).height >= 44)
+    assert(await out.isVisible()); assert(await out.isEnabled()); assert((await out.boundingBox()).height >= 44)
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await page.keyboard.press('Escape'); await closed(page)
     for (const el of await page.locator('.admin-topbar a, .admin-topbar button').all()) assert((await el.boundingBox()).height >= 44)
+    await menu(page).click(); await out.press('Enter'); await page.getByRole('heading', { name: 'Sign in required' }).waitFor(); await menu(page).click(); assert.equal(await out.count(), 0, 'Nobody is signed in')
   },
   async 'retry keeps focus in its section and always reloads'() {
     const page = await open(1440); await page.locator('.admin-lab-tools summary').click(); await page.getByLabel('Resource state', { exact: true }).selectOption('error')

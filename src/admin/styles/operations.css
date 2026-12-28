@@ -22,6 +22,7 @@
 .b3-group { display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem 1rem; min-width:0; margin:0; padding:1rem 1.25rem 1.25rem; border:1px solid var(--border-subtle); border-radius:4px; }
 .b3-group legend { padding:0 .35rem; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ieee-navy); }
 .b3-group > :is(.admin-guard,.b3-later) { grid-column:1 / -1; }
+.b3-window { grid-column:1 / -1; }.b3-window:empty { position:absolute; }.b3-window .ds-btn { margin-top:.75rem; }
 .b3-reason { display:grid; grid-template-columns:minmax(0,1fr); gap:.35rem; }
 .b3-reason textarea { min-height:5rem; }
 .b3-later { padding:.75rem 1rem; background:var(--surface-muted); border-left:2px solid var(--border-control); font-size:.8125rem; line-height:1.5; }
